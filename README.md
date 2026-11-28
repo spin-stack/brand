@@ -30,27 +30,28 @@ system font, and asks whose product it is and which you would work in all day. `
 | `assets/mark.png` | `logos/`: the stack of disks, cut from the mark as it was drawn (1024 px on a clear ground): the tile on the brand's navy (512, 256; the touch icon at 180, the favicon at 64 and 32) for a dark ground, and clear (512, 256) for any ground: the drawing has nothing under the stack, so `mark-dark-*` (512, 256), the name the dark page asks for, is the clear mark. Each is the drawing reduced; a size it would have to enlarge fails |
 
 ```
-go tool task            # palette and mark: check, and write dist/ and logos/
-go tool task report     # every pair, its contrast or its distance in each view
-go tool task preview    # http://127.0.0.1:4330/
-go tool task check      # what CI runs: fails on a pair below its floor, or a stale dist/ or logos/
-go tool task agent-client T3CODE=<checkout>  # the fork's variable names, which t3code.css is held to
+task            # palette and mark: check, and write dist/ and logos/
+task report     # every pair, its contrast or its distance in each view
+task preview    # http://127.0.0.1:4330/
+task check      # what CI runs: fails on a pair below its floor, or a stale dist/ or logos/
+task agent-client T3CODE=<checkout>  # the fork's variable names, which t3code.css is held to
 ```
 
 And the tasks every spin-stack repository has, which are
 [go-tools' own](https://spin-stack.github.io/go-tools/tasks/) and `Taskfile.yml` includes:
 
 ```
-go tool task versions        # which pins of versions.yaml are behind their upstream
-go tool task bump NAME=task  # pin one entry at its newest version, or at TO=
-go tool task lint:workflows  # actionlint, and every action pinned by its commit; part of check
-go tool task consumers       # which brand each consumer is on: its pin, its copies, its packages
-go tool task release         # a person's: name main's head v<YYYYMMDD>.<NN>, once Gate has passed on it
+task versions              # which pins of versions.yaml are behind their upstream
+task bump NAME=actionlint  # pin one entry at its newest version, or at TO=
+task lint:workflows        # actionlint, and every action pinned by its commit; part of check
+task consumers             # which brand each consumer is on: its pin, its copies, its packages
+task release               # a person's: name main's head v<YYYYMMDD>.<NN>, once Gate has passed on it
 ```
 
-`go tool task` is [go-tools](https://github.com/spin-stack/go-tools)' task command, the one tool
-`go.mod` takes: it runs the Task go-tools pins, the version CI runs, with go-tools' commands
-on its PATH. `task check` also fails on a workflow step that is not one task (`taskgate`), on a
+`task` is [go-tools](https://github.com/spin-stack/go-tools)' task command, installed once with
+`go install github.com/spin-stack/go-tools/cmd/task@latest` (in a workflow, `uses:
+spin-stack/go-tools`): it runs the Task go-tools pins, the version CI runs, with go-tools' latest
+commands on its PATH. `task check` also fails on a workflow step that is not one task (`taskgate`), on a
 workflow `actionlint` refuses or an action used by a tag (`lint:workflows`), on a package install
 that skips Socket Firewall (`sfw check`), and on a face an output or a page names that `fonts/`
 does not ship (`cmd/palette`'s tests).
@@ -109,8 +110,8 @@ that commit in its own check: a stale copy fails there, not here. What this repo
 who is on what:
 
 ```
-go tool task consumers                                    # each consumer, read through gh
-go tool task consumers -- -checkout spin-stack/spin=../spin   # one of them from a checkout
+task consumers                                    # each consumer, read through gh
+task consumers -- -checkout spin-stack/spin=../spin   # one of them from a checkout
 ```
 
 It prints, for each, the commit and the release it is on, how far behind main that is, whether
@@ -126,7 +127,7 @@ spin-stack repository names its own: the day in UTC and which release of that da
 one, after a change consumers should take:
 
 ```
-go tool task release
+task release
 ```
 
 It refuses a commit `Gate` has not passed on (go-tools' `proven release`) and one already

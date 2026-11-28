@@ -5,7 +5,7 @@ version: '3'
 # that draws Spinbox to copy. `task check` holds them to the sources.
 
 # versions, bump, release, lint:workflows and consumers are go-tools' (its
-# internal/tasks/tasks.yml), as in every spin-stack repository; `go tool task` names the file.
+# internal/tasks/tasks.yml), as in every spin-stack repository; go-tools' `task` names the file.
 # This task cuts brand's releases: pages.yml's pass is the proof, and Gate the job it must have run.
 includes:
   common:
@@ -61,7 +61,7 @@ tasks:
         names="$(git -C {{.T3CODE}} show "$commit:apps/web/src/index.css" | grep -oE '^\s*--[a-zA-Z0-9-]+:' | tr -d ' \t:' | LC_ALL=C sort -u)"
         {
           echo '# Every custom property spin-stack/t3code declares in apps/web/src/index.css, the agent'
-          echo "# client's theme, at the commit below. Written by \`go tool task agent-client\`: edit nothing."
+          echo "# client's theme, at the commit below. Written by \`task agent-client\`: edit nothing."
           echo "# commit $commit"
           echo "$names"
         } > cmd/palette/testdata/t3code.vars
@@ -70,7 +70,7 @@ tasks:
     desc: What CI runs - fail if a pair is below its floor, dist/ or logos/ is not what the sources make, a workflow step is not one task, a workflow does not lint or uses an action by a tag, or an install skips Socket Firewall.
     cmds:
       # The Task running this one, which taskgate asks for the task names. go-tools' commands are on
-      # its PATH: `go tool task` (go-tools' cmd/task) runs the Task go-tools pins with them.
+      # its PATH: go-tools' cmd/task runs the Task go-tools pins with them.
       - taskgate -common -task {{.TASK_EXE}}
       - task: lint:workflows
       - sfw check
