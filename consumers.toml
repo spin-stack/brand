@@ -1,5 +1,5 @@
 # Every place that draws Spinbox, and what it takes from this repository. A place not here is not a
-# consumer: a new one is added here first, and `go tool task consumers` (go-tools' consumers) says
+# consumer: a new one is added here first, and `task consumers` (go-tools' consumers) says
 # which brand each is on. cmd/palette's tests hold this file: every path on the right of `copies`
 # is one this repository has, and every output in dist/ is one somebody here copies.
 #
