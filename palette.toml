@@ -84,14 +84,19 @@ destructive = "#C4384F" # the fill of a destructive action, its label white
 # ring, a text cursor - is accent_text, which keeps the cyan's hue. The tints (tint.hover,
 # tint.selected) are this navy over the surface, a neutral grey step, with accent_text as the label
 # on them.
+#
+# Light's planes are a grey page under white surfaces: a section's rows sit in a panel ([layout]),
+# and on a white page a white panel was no plane at all, only its border (2026-12-01). So the page
+# is what was the surface, and the surface - a panel, the navigation, a panel's header - is white.
+# The site keeps a white page (starlightCSS): a doc is read, not worked in panels.
 [light]
-page = "#FFFFFF"
-surface = "#F1F4F9"
+page = "#F1F4F9"
+surface = "#FFFFFF"
 raised = "#E0E6F1"
 overlay = "#FFFFFF"
 border = "#C4CCD9"
-hairline = "#E3E6ED"    # as dark's: border over the page at the least share that holds the line
-                        # floor on white (ΔE00 6.3 to border's 13)
+hairline = "#D2D8E2"    # as dark's: border over the page at the least share that holds the line
+                        # floor on the page's grey
 border_strong = "#748099"
 text = "#111827"        # the mark's navy
 muted = "#515C72"
@@ -170,6 +175,10 @@ critical = "#D04A9E" # magenta-leaning, as error is: a deutan tells it from good
 # error at the meaning tier, since a failed span takes error in a service's place, and error leans
 # pink: no pink. And from destructive, since a red bar reads as a failure whoever drew it: no red.
 #
+# Light's blue, steel blue and teal were darkened when light's page went grey (2026-12-01): on it
+# the blue and the teal fell under 4.5:1, and the teal darkened met the steel blue for a tritan
+# and error for a deutan, so the steel blue moved too.
+#
 # Eight: on white a colour dark enough for the count has little room left, and the sets of ten
 # that held the service tier there did it with a near-black and a magenta, the text's colour and
 # error's. Two services whose names hash to one slot share it, and the name tells them apart.
@@ -185,14 +194,14 @@ dark = [
   "#0A8B7D", # teal
 ]
 light = [
-  "#535FFE", # blue
+  "#4B56E8", # blue
   "#5839A6", # violet
-  "#116C98", # the cyan, darkened to a steel blue
+  "#0A6490", # the cyan, darkened to a steel blue
   "#106F39", # green
   "#565B00", # olive
   "#573900", # the yellow, darkened to a brown
   "#4B1803", # umber
-  "#03857E", # teal
+  "#007A80", # teal
 ]
 
 # The accent over a surface, for what is selected or hovered on the site (the current page in the
@@ -325,16 +334,16 @@ width_panel_min = 560   # px
 # read by scanning down it, and a row that is one line of text needs a control's height and no
 # more. No rule between rows: at this height the rows' own text is the ruling, and a line under
 # each is more ink than the names. The one line a list has is under its column heads, a hairline.
-# The row under the pointer, or holding the keyboard's focus, is a plane - the first step off the
-# page, `surface` in either theme (the checker holds it from the page at the hover tier) - and
-# never an outline. A selected row is the selected tint. A list in a section's panel takes the
-# step above the panel's own plane for the row under the pointer.
+# The row under the pointer, or holding the keyboard's focus, is a plane - `raised` in either
+# theme, the step past the panel a section's rows sit on (the checker holds it from the page and
+# from the surface at the hover tier) - and never an outline. A selected row is the selected tint.
 #
 # A row's actions appear when the row is under the pointer or holds the focus, and are absent
 # otherwise: two or three bordered buttons on every row were what a person saw before any name. At
 # rest a row is its state, its name and its facts on one line, and the whole row opens the thing.
 # The actions are reachable by keyboard in the row's order, each `controls.sm` high. An action
-# under the pointer steps one more surface up (`raised`), so it is told from its row. Where nothing
+# under the pointer is lifted off its row (`surface` in light, `overlay` in dark), so it is told
+# from it. Where nothing
 # hovers - a touch screen - the actions are drawn, and the row grows to `target_touch`.
 row = 36                # px
 

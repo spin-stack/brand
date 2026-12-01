@@ -168,8 +168,10 @@ func TestAQuietLineOrPlaneThatIsNotToldApartFails(t *testing.T) {
 		{"hairline on page", func(m *mode) { m.Hairline = m.Page }},
 		{"a secondary button's outline on page", func(m *mode) { m.Border = m.Page }},
 		{"a secondary button's outline on surface", func(m *mode) { m.Border = m.Surface }},
-		{"a row under the pointer | page", func(m *mode) { m.Surface = m.Page }},
-		{"a row's action under the pointer | its row", func(m *mode) { m.Raised = m.Surface }},
+		{"a row under the pointer | page", func(m *mode) { m.Raised = m.Page }},
+		{"a row under the pointer | its panel", func(m *mode) { m.Raised = m.Surface }},
+		// The action is lifted to the surface in light and to the overlay in dark.
+		{"a row's action under the pointer | its row", func(m *mode) { m.Surface, m.Overlay = m.Raised, m.Raised }},
 	} {
 		for _, theme := range []string{"dark", "light"} {
 			t.Run(theme+" "+tc.pair, func(t *testing.T) {

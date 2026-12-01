@@ -157,6 +157,7 @@ func holds(p palette) ([]result, error) {
 			apart("line", "a secondary button's outline on "+s, st.outline, c[s], 0)
 		}
 		apart("hover", "a row under the pointer | page", st.row, c["page"], 0)
+		apart("hover", "a row under the pointer | its panel", st.row, c["surface"], 0)
 		apart("hover", "a row's action under the pointer | its row", st.rowAction, st.row, 0)
 		for _, pair := range [][2]string{
 			{"success", "error"}, {"success", "warning"}, {"warning", "error"},
