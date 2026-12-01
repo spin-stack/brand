@@ -131,8 +131,8 @@ func holds(p palette) ([]result, error) {
 		hold("text", "text on a secondary button under the pointer", c["text"], st.controlHover, bodyText)
 		for _, s := range []string{"page", "raised"} {
 			hold("non-text", "border_strong on "+s, c["border_strong"], c[s], nonText)
-			// The ring is accent_text, not the accent: light's accent is the text's own navy, and a
-			// ring in it around a field of navy text says nothing.
+			// The ring is accent_text, not the accent: a 2 px ring is a line, and the accent is a
+			// fill's colour, light's under 4.5:1 on raised (palette.toml's [light]).
 			hold("non-text", "accent_text (the focus ring) on "+s, c["accent_text"], c[s], nonText)
 		}
 
