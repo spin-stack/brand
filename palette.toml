@@ -238,10 +238,16 @@ dense_size = 13         # px: the dashboard's body, where a table of runners is 
 # which is sized for reading an article; set a table of runners in it and it reads as shouting.
 # Each step is [size, line height] in px.
 dense_scale = { xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 32] }
+# A dashboard page has four ranks, and each is one step of that scale at one weight, the same on
+# every page: the title 3xl strong; a section's heading lg strong; a row's name base medium, and
+# the row's other facts sm regular; what explains - a page's or a section's line, a row's reason,
+# a time - sm regular in the secondary text colour. Title, section and row were 20, 14 and 13 px,
+# all strong: three ranks a reader could not tell apart, the flattest thing a design review found
+# (2026-11-30). Nothing on a page is set larger than its title, and no rank takes another's step.
 line_height = 1.6       # reading; dense text takes 1.45
 # Weight is rank, in three steps, and fonts/ ships each face at exactly these: strong for what a
-# person came to the page for - its title, a row's name; medium for what is pressed or heads a
-# column - a button, a table's header; regular for the rest. A weight between two of them is a
+# page is and how it is divided - its title, a section's heading; medium for what is pressed, what
+# heads a column and a row's name - a button, a table's header; regular for the rest. A weight between two of them is a
 # rank nobody tells from its neighbour, and one fonts/ does not ship is drawn by the browser
 # smearing the nearest.
 weight_strong = 600
@@ -301,9 +307,11 @@ width_page = 1600       # px
 # corner (`radius_sm`), on the page's plane, no shadow. A row is a label, its value and one verb
 # (Rename, Change, Manage); its detail, and its editing with Save and Cancel, open inside the row,
 # never in a dialog or on another tab. A page shows one banner at most, the one that matters most,
-# with its cause and its actions. The October review's grid of cards was a border around every
-# group of facts: a card holds rows a person acts on, and facts read for a diagnosis stay a
-# heading, a hairline and their rows. On a phone the aside goes over its card.
+# with its cause and its actions. A section's rows - settings, facts read for a diagnosis, a table -
+# sit in one panel under the section's heading, so a page reads as two planes, the page and its
+# panels, and a section is a block the eye finds before it reads a word (2026-11-30: a heading and a
+# hairline over rows on the page's own plane read as one long undivided list). One panel per
+# section, never a panel per row nor a panel inside a panel. On a phone the aside goes over its card.
 width_aside = 280       # px: a split section's aside
 # A thing with its own identity and its single action - a network policy, a resource preset, a
 # forge's app - is a panel: an edge in `border`, its header (name, state, the action and its menu) on
@@ -319,8 +327,8 @@ width_panel_min = 560   # px
 # each is more ink than the names. The one line a list has is under its column heads, a hairline.
 # The row under the pointer, or holding the keyboard's focus, is a plane - the first step off the
 # page, `surface` in either theme (the checker holds it from the page at the hover tier) - and
-# never an outline. A selected row is the selected tint. A list is on the page: on a card the
-# plane would be the card's own.
+# never an outline. A selected row is the selected tint. A list in a section's panel takes the
+# step above the panel's own plane for the row under the pointer.
 #
 # A row's actions appear when the row is under the pointer or holds the focus, and are absent
 # otherwise: two or three bordered buttons on every row were what a person saw before any name. At
