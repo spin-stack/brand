@@ -1,6 +1,6 @@
 /* Written by `task palette` from palette.toml (spin-stack/brand). Edit palette.toml, not this file. */
 html:root {
-	--background: #FFFFFF;
+	--background: #F1F4F9;
 	--foreground: #111827;
 	--card: #FFFFFF;
 	--card-foreground: #111827;
@@ -9,7 +9,7 @@ html:root {
 	--popover-foreground: #111827;
 	--primary: #111827;
 	--primary-foreground: #FFFFFF;
-	--secondary: #F1F4F9;
+	--secondary: #FFFFFF;
 	--secondary-foreground: #111827;
 	--muted: #E0E6F1;
 	--muted-foreground: #515C72;

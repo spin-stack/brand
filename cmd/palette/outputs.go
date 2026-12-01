@@ -204,12 +204,19 @@ func starlightCSS(p palette, dark, light map[string]rgb) string {
 		if !isDark {
 			sidebar = c["raised"]
 		}
+		// A doc's ground and the step off it: the page and the surface in dark. In light the two
+		// trade places, since light's page is the console's grey under its white panels, and a doc
+		// has no panels: it keeps a white ground and a grey header.
+		ground, step := c["page"], c["surface"]
+		if !isDark {
+			ground, step = c["surface"], c["page"]
+		}
 		strong := white.over(c["text"], 0.6)
 		if !isDark {
 			strong = black.over(c["text"], 0.4)
 		}
 		vars := [][2]string{
-			{"accent-low", c["accent"].over(c["page"], p.Tint.Selected).hex()},
+			{"accent-low", c["accent"].over(ground, p.Tint.Selected).hex()},
 			{"accent", c["accent"].hex()},
 			{"accent-high", c["accent_text"].over(c["text"], 0.5).hex()},
 			{"white", strong.hex()},
@@ -223,14 +230,14 @@ func starlightCSS(p palette, dark, light map[string]rgb) string {
 			// rule: lines on the page, which is the hairline's one ground. Its own choice is
 			// gray-5 in dark, the border, and gray-6 in light, a surface nothing holds as a line.
 			{"hairline-light", c["hairline"].hex()},
-			{"black", c["page"].hex()},
-			{"banner-bg", c["accent"].over(c["surface"], 0.22).hex()},
+			{"black", ground.hex()},
+			{"banner-bg", c["accent"].over(step, 0.22).hex()},
 			{"banner-text", c["text"].hex()},
 		}
 		if !isDark {
 			// Light's header is gray-7, and its sidebar and its hairlines gray-6: the sidebar a
 			// step under the header, and a hairline that shows on white.
-			vars = append(vars, [2]string{"gray-7", c["surface"].hex()})
+			vars = append(vars, [2]string{"gray-7", step.hex()})
 			// Starlight draws light's links in the accent, which here is the text's own navy: a
 			// link takes accent_text, as it does everywhere else.
 			vars = append(vars, [2]string{"text-accent", c["accent_text"].hex()})
@@ -263,10 +270,9 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	var b strings.Builder
 	b.WriteString(header)
 	block := func(sel string, c map[string]rgb, isDark bool) {
-		card := c["page"]
-		if isDark {
-			card = c["surface"]
-		}
+		// A panel's plane, the surface in either theme: a section's rows sit on it, a step off
+		// the page.
+		card := c["surface"]
 		// The label on a fill: white, or the theme's darkest ink - the dark page, the light text -
 		// whichever reads on it.
 		ink := c["text"]
@@ -394,12 +400,9 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 	var b strings.Builder
 	b.WriteString(header)
 	block := func(sel string, c map[string]rgb, isDark bool) {
-		// The dashboard's card: the page in light, the surface in dark. It is the composer's
-		// ground, which the fork takes from --card in light and --surface-raised in dark.
-		card := c["page"]
-		if isDark {
-			card = c["surface"]
-		}
+		// The dashboard's card, the surface in either theme. It is the composer's ground, which
+		// the fork takes from --card in light and --surface-raised in dark.
+		card := c["surface"]
 		st := controlStates(p, c, isDark)
 		// A state's tint under its own text, as tokens.css writes a badge. The fork's are 8% in
 		// light and 16% in dark, and the state's text is held on tint.badge alone.

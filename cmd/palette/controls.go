@@ -44,11 +44,14 @@ func controlStates(p palette, c map[string]rgb, isDark bool) states {
 		// A secondary button's outline is the border, never the input's edge: a button has its
 		// word to say what it is, and an empty input only its edge (palette.toml's [controls]).
 		outline: c["border"],
-		// The first step off the page in either theme, the quietest plane the hover tier holds.
-		row: c["surface"], rowAction: c["raised"],
+		// A row is in a section's panel, on the surface ([layout]), so under the pointer it takes
+		// the step past the surface; its action under the pointer is lifted back to white, the
+		// one plane light has past raised that is told from it.
+		row: c["raised"], rowAction: c["surface"],
 	}
 	if isDark {
 		s.control, s.controlHover = c["raised"], c["overlay"]
+		s.rowAction = c["overlay"]
 	}
 	return s
 }

@@ -1,6 +1,6 @@
 /* Written by `task palette` from palette.toml (spin-stack/brand). Edit palette.toml, not this file. */
 :root {
-	--background: 0.0 0.0% 100.0%;
+	--background: 217.5 40.0% 96.1%;
 	--foreground: 220.9 39.3% 11.0%;
 	--card: 0.0 0.0% 100.0%;
 	--card-foreground: 220.9 39.3% 11.0%;
@@ -8,14 +8,14 @@
 	--popover-foreground: 220.9 39.3% 11.0%;
 	--muted: 218.8 37.8% 91.2%;
 	--muted-foreground: 220.0 16.9% 38.2%;
-	--surface: 217.5 40.0% 96.1%;
+	--surface: 0.0 0.0% 100.0%;
 	--border: 217.1 21.6% 81.0%;
 	--input: 220.5 15.4% 52.7%;
 	--ring: 195.6 96.3% 21.2%;
 	--control-border: 217.1 21.6% 81.0%;
-	--hairline: 222.0 21.7% 91.0%;
-	--row-hover: 217.5 40.0% 96.1%;
-	--row-action-hover: 218.8 37.8% 91.2%;
+	--hairline: 217.5 21.6% 85.5%;
+	--row-hover: 218.8 37.8% 91.2%;
+	--row-action-hover: 0.0 0.0% 100.0%;
 	--primary: 220.9 39.3% 11.0%;
 	--primary-foreground: 0.0 0.0% 100.0%;
 	--link: 195.6 96.3% 21.2%;
@@ -24,7 +24,7 @@
 	--destructive-hover: 353.8 60.0% 41.4%;
 	--destructive-active: 353.8 60.0% 35.8%;
 	--secondary-hover: 218.8 37.8% 91.2%;
-	--secondary: 217.5 40.0% 96.1%;
+	--secondary: 0.0 0.0% 100.0%;
 	--secondary-foreground: 220.9 39.3% 11.0%;
 	--accent: 218.8 37.8% 91.2%;
 	--accent-foreground: 220.9 39.3% 11.0%;
@@ -40,14 +40,14 @@
 	--warning: 36.4 100.0% 25.9%;
 	--warning-foreground: 0.0 0.0% 100.0%;
 	--shadow-overlay: 0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08);
-	--trace-service-1: #535FFE;
+	--trace-service-1: #4B56E8;
 	--trace-service-2: #5839A6;
-	--trace-service-3: #116C98;
+	--trace-service-3: #0A6490;
 	--trace-service-4: #106F39;
 	--trace-service-5: #565B00;
 	--trace-service-6: #573900;
 	--trace-service-7: #4B1803;
-	--trace-service-8: #03857E;
+	--trace-service-8: #007A80;
 }
 .dark {
 	--background: 220.9 55.0% 7.8%;
@@ -64,8 +64,8 @@
 	--ring: 194.2 89.0% 64.5%;
 	--control-border: 221.0 29.5% 27.3%;
 	--hairline: 222.0 37.5% 15.7%;
-	--row-hover: 222.9 43.8% 12.5%;
-	--row-action-hover: 221.1 39.3% 17.5%;
+	--row-hover: 221.1 39.3% 17.5%;
+	--row-action-hover: 221.0 35.0% 22.9%;
 	--primary: 194.5 84.7% 53.9%;
 	--primary-foreground: 220.0 48.8% 8.4%;
 	--link: 194.2 89.0% 64.5%;
