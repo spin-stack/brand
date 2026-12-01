@@ -238,8 +238,8 @@ func starlightCSS(p palette, dark, light map[string]rgb) string {
 			// Light's header is gray-7, and its sidebar and its hairlines gray-6: the sidebar a
 			// step under the header, and a hairline that shows on white.
 			vars = append(vars, [2]string{"gray-7", step.hex()})
-			// Starlight draws light's links in the accent, which here is the text's own navy: a
-			// link takes accent_text, as it does everywhere else.
+			// Starlight draws light's links in the accent, a fill's colour that reads under 4.5:1
+			// on raised: a link takes accent_text, as it does everywhere else.
 			vars = append(vars, [2]string{"text-accent", c["accent_text"].hex()})
 		}
 		fmt.Fprintf(&b, "%s {\n", sel)
@@ -311,8 +311,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"row-hover", hsl(st.row)}, {"row-action-hover", hsl(st.rowAction)},
 			{"primary", hsl(c["accent"])}, {"primary-foreground", hsl(c["on_accent"])},
 			// The accent as a line - a link, an action written as words, the focus ring above:
-			// accent_text, held at 4.5:1 on every surface. The accent itself is a fill: light's is
-			// the text's own navy, and a link in it (text-primary) is body text.
+			// accent_text, held at 4.5:1 on every surface. The accent itself is a fill: light's
+			// reads under 4.5:1 on raised and on its own selected tint as text (text-primary).
 			{"link", hsl(c["accent_text"])},
 			{"primary-hover", hsl(st.accentHover)}, {"primary-active", hsl(st.accentActive)},
 			{"destructive-hover", hsl(st.destructiveHover)}, {"destructive-active", hsl(st.destructiveActive)},
@@ -444,7 +444,7 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 			{"warning-surface", tint("warning")},
 			{"success", c["success"].hex()}, {"success-foreground", c["success"].hex()},
 			// The fork's blue: a link in a message (--info-foreground), a notice, an update. The
-			// accent as a line, accent_text; light's accent is the text's own navy.
+			// accent as a line, accent_text; the accent is a fill's colour.
 			{"info", c["accent_text"].hex()}, {"info-foreground", c["accent_text"].hex()},
 			{"update-foreground", c["accent_text"].hex()},
 			{"app-scrollbar-thumb", c["border"].hex()}, {"app-scrollbar-thumb-hover", c["border_strong"].hex()},

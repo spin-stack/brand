@@ -7,16 +7,18 @@
 # The colors come from the spin-stack mark: a stack of disks - the layers a workspace's disk is
 # made of - in cyan and blue on navy, with a mint ring. The interface is the mark's two colours,
 # undiluted: in dark a navy ground with the cyan as the one filled action, its label navy; in light
-# a white page whose action is the navy itself, with the cyan's hue kept for links, the focus ring
-# and the cursor. A royal blue in the accent's place read as any SaaS, and a neutral graphite base
-# was picked and dropped the same day; navy and cyan are what read as Spinbox (decided 2026-11-22,
-# spin-stack/brand#46). Dark is the default.
+# a grey page under white panels whose action is the cyan deepened under a white label, with the
+# navy as the text's ink. A royal blue in the accent's place read as any SaaS, and a neutral
+# graphite base was picked and dropped the same day; navy and cyan are what read as Spinbox
+# (decided 2026-11-22, spin-stack/brand#46). Light's action was the navy itself until 2026-12-01,
+# when it took the cyan, so that the action is the mark's cyan in both themes ([light] says why).
+# Dark is the default.
 
 [brand]
-navy = "#111827"   # the mark's ground, as the avatar and the favicon's tile have it; light's ink -
-                   # its text and its primary action - and never a surface
+navy = "#111827"   # the mark's ground, as the avatar and the favicon's tile have it; light's ink
+                   # and never a surface
 cyan = "#27BFE8"   # the mark's middle disk; dark's accent is this cyan, two units of blue off it
-                   # (dark.accent says which pair asks for them)
+                   # (dark.accent says which pair asks for them), and light's is it deepened
 blue = "#2F6BE3"   # the mark's lower disk; drawings only
 deep = "#0C3C84"   # the mark's base; drawings only
 mint = "#5FE3D6"   # the ring; drawings only (an eyebrow in mint competed with every state
@@ -77,13 +79,16 @@ warning = "#E3B04B"
 error = "#EE7BB0"       # leans pink to magenta: a deutan tells it from success by its blue
 destructive = "#C4384F" # the fill of a destructive action, its label white
 
-# In light the accent is the mark's navy, so the light theme carries the brand: a white page has
-# no navy ground to carry it. The navy is also the text's ink, so the accent says "the action" by
-# being a fill - a solid button, a selected row's bar - and never by being coloured words: a link
-# in it would be body text. What is drawn as a line or as words in the accent - a link, the focus
-# ring, a text cursor - is accent_text, which keeps the cyan's hue. The tints (tint.hover,
-# tint.selected) are this navy over the surface, a neutral grey step, with accent_text as the label
-# on them.
+# In light the accent is the mark's cyan, deepened until a white label reads on it, so the light
+# theme carries the brand the way dark does: a white page has no navy ground to carry it, and the
+# action is the one saturated fill on it. Until 2026-12-01 the action was the navy, the text's own
+# ink; the cyan is what the console's destination draws (target.html, spin-stack/brand#67). The
+# accent says "the action" or "selected" by being a fill or a mark - a solid button, a selected
+# row's bar, the current tab's underline - and not by being coloured words. What is drawn as words
+# in the accent's hue - a link, an action written as words, the focus ring - is accent_text, the
+# cyan darkened further: the accent as text is 4.39:1 on raised and 3.7:1 on its own selected tint.
+# The tints (tint.hover, tint.selected) are this cyan over the surface, a pale blue, with
+# accent_text as the label on them.
 #
 # Light's planes are a grey page under white surfaces: a section's rows sit in a panel ([layout]),
 # and on a white page a white panel was no plane at all, only its border (2026-12-01). So the page
@@ -100,11 +105,12 @@ hairline = "#D2D8E2"    # as dark's: border over the page at the least share tha
 border_strong = "#748099"
 text = "#111827"        # the mark's navy
 muted = "#515C72"
-accent = "#111827"      # brand.navy: the one primary action per view, solid; indicators. Under the
-                        # pointer it lightens (tint.fill), since black over it is a step nobody sees
+accent = "#0A6FA3"      # brand.cyan deepened (hue 200 to the mark's 193): the one primary action per
+                        # view, solid; indicators; the marks that say selected (2026-12-01). Under
+                        # the pointer it darkens (tint.fill), as any mid fill does
 accent_text = "#024F6A" # the cyan's hue (196 degrees to the mark's 193), darkened until it reads on
-                        # every surface: 9.0:1 on white, 4.56:1 on the selected tint over surface
-on_accent = "#FFFFFF"
+                        # every surface: 9.0:1 on white, 5.60:1 on the selected tint over the page
+on_accent = "#FFFFFF"   # the label on the solid accent: 5.50:1 on the fill, 8.14:1 pressed
 label = "#33586E"       # the slate, darkened to read on white
 success = "#0F6844"
 warning = "#845000"
@@ -206,16 +212,20 @@ light = [
 
 # The accent over a surface, for what is selected or hovered on the site (the current page in the
 # sidebar, a hovered link): an alpha, so one value serves every surface. The label on a tint is
-# accent_text. In dark the tint is cyan over navy; in light it is the navy over white, a grey, and
-# the label's hue is what says it is selected. The dashboard keeps the accent for its one primary
-# action and its indicators: its hover and its navigation's selection are neutral, the surface a
-# step off the page. The scrim is the dark page behind a dialog, the only dim there is.
+# accent_text. In dark the tint is cyan over navy; in light it is the cyan over white, a pale blue
+# (2026-12-01; the navy's was a grey, and only the label's hue said selected). The dashboard draws
+# its one primary action, its indicators and the marks that say where a person is in the accent: a
+# selected row is the accent at tint.hover with a 2 px bar in it at the row's leading edge, the
+# current tab and a section's place in its rail a 2 px line in it (target.html). What is under the
+# pointer stays neutral, a plane ([layout]). The scrim is the dark page behind a dialog, the only
+# dim there is.
 [tint]
 hover = 0.10
 selected = 0.27      # dark's cyan over navy is close in hue: a stronger tint keeps a selection told apart
 scrim = 0.64
 # A solid fill under the pointer: black over it at this alpha, and twice it when pressed - or white
-# over a fill that is already ink, which black would not move. The fill decides, not the theme.
+# over a fill that is already ink, which black would not move. The fill decides, not the theme:
+# every fill here now is lighter than ink and darkens, light's cyan included.
 fill = 0.12
 # A state's badge (running, waiting, failed): the state's colour as a tint under its own text, so a
 # state reads as a thing and not as coloured words. Its text holds 4.5:1 on it over every surface.
@@ -336,7 +346,8 @@ width_panel_min = 560   # px
 # each is more ink than the names. The one line a list has is under its column heads, a hairline.
 # The row under the pointer, or holding the keyboard's focus, is a plane - `raised` in either
 # theme, the step past the panel a section's rows sit on (the checker holds it from the page and
-# from the surface at the hover tier) - and never an outline. A selected row is the selected tint.
+# from the surface at the hover tier) - and never an outline. A selected row is the accent at
+# tint.hover with a 2 px bar in the accent at its leading edge ([tint]): the bar says selected.
 #
 # A row's actions appear when the row is under the pointer or holds the focus, and are absent
 # otherwise: two or three bordered buttons on every row were what a person saw before any name. At
@@ -355,9 +366,10 @@ row = 36                # px
 # One filled action per view: the accent's fill, or the destructive's in a confirmation. A second
 # action on the same view is a secondary button, a third a ghost or an entry in a menu. Dark's
 # accent is the mark's cyan, the brightest thing on a navy page: two of them and neither is the
-# action, and either can be read before the page's title (spin-stack/brand#46). A dialog is a view
-# of its own, since the scrim takes the page behind it away. A row being edited is not: its Save
-# is filled only where the page has no other fill.
+# action, and either can be read before the page's title (spin-stack/brand#46). Light's, the cyan
+# deepened since 2026-12-01, is the one saturated fill on a grey page and keeps the same rule. A
+# dialog is a view of its own, since the scrim takes the page behind it away. A row being edited is
+# not: its Save is filled only where the page has no other fill.
 #
 # A secondary button is outlined with `border`, not `border_strong`: its word says it is a button,
 # at 7:1, and WCAG 1.4.11 asks 3:1 only of what is needed to find a control. Drawn with the input's

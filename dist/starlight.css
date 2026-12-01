@@ -16,8 +16,8 @@
 	--sl-color-banner-text: #EAF0F6;
 }
 :root[data-theme='light'] {
-	--sl-color-accent-low: #BFC1C5;
-	--sl-color-accent: #111827;
+	--sl-color-accent-low: #BDD8E6;
+	--sl-color-accent: #0A6FA3;
 	--sl-color-accent-high: #0A3449;
 	--sl-color-white: #0A0E17;
 	--sl-color-gray-1: #0E131F;
@@ -28,7 +28,7 @@
 	--sl-color-gray-6: #E0E6F1;
 	--sl-color-hairline-light: #D2D8E2;
 	--sl-color-black: #FFFFFF;
-	--sl-color-banner-bg: #C0C4CB;
+	--sl-color-banner-bg: #BED7E6;
 	--sl-color-banner-text: #111827;
 	--sl-color-gray-7: #F1F4F9;
 	--sl-color-text-accent: #024F6A;

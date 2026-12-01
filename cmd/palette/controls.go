@@ -6,9 +6,10 @@ package main
 //
 // A solid fill - the accent, the destructive - moves away from its own lightness, by tint.fill
 // under the pointer and twice it when pressed: black over it, or white over a fill that is already
-// ink. The fill decides and not the theme: a theme's action can be the mark's navy, where black
-// over it is a step nobody sees, and the same theme's destructive a mid red, where white over it
-// takes its white label under 4.5:1. A quiet fill - a secondary button's - steps one surface up.
+// ink. The fill decides and not the theme: an action can be ink, as light's navy was until
+// 2026-12-01, where black over it is a step nobody sees, and the same theme's destructive a mid
+// red, where white over it takes its white label under 4.5:1. A quiet fill - a secondary button's -
+// steps one surface up.
 //
 // A list's row under the pointer or the keyboard is a plane, and an action in it under the
 // pointer the next one, so that neither is drawn with a line.

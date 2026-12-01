@@ -7,7 +7,7 @@ html:root {
 	--surface-raised: #FFFFFF;
 	--popover: #FFFFFF;
 	--popover-foreground: #111827;
-	--primary: #111827;
+	--primary: #0A6FA3;
 	--primary-foreground: #FFFFFF;
 	--secondary: #FFFFFF;
 	--secondary-foreground: #111827;
@@ -16,7 +16,7 @@ html:root {
 	--accent: #E0E6F1;
 	--accent-foreground: #111827;
 	--message-surface: #E0E6F1;
-	--message-action-hover: #2E3441;
+	--message-action-hover: #09628F;
 	--border: #C4CCD9;
 	--input: #C4CCD9;
 	--ring: #024F6A;

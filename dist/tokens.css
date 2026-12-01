@@ -43,7 +43,7 @@
 	--spin-trace-service-8: #0A8B7D;
 }
 :root[data-theme='light'] {
-	--spin-accent: #111827;
+	--spin-accent: #0A6FA3;
 	--spin-accent-text: #024F6A;
 	--spin-border: #C4CCD9;
 	--spin-border-strong: #748099;
@@ -60,8 +60,8 @@
 	--spin-surface: #FFFFFF;
 	--spin-text: #111827;
 	--spin-warning: #845000;
-	--spin-accent-fill-hover: #2E3441;
-	--spin-accent-fill-active: #4A4F5B;
+	--spin-accent-fill-hover: #09628F;
+	--spin-accent-fill-active: #08547C;
 	--spin-destructive-hover: #A92A37;
 	--spin-destructive-active: #922430;
 	--spin-control: #FFFFFF;
@@ -74,8 +74,8 @@
 	--spin-warning-badge: color-mix(in srgb, var(--spin-warning) 12%, transparent);
 	--spin-error-badge: color-mix(in srgb, var(--spin-error) 12%, transparent);
 	--spin-accent-text-badge: color-mix(in srgb, var(--spin-accent-text) 12%, transparent);
-	--spin-accent-hover: #DBDEE4;
-	--spin-accent-selected: #B5B9C0;
+	--spin-accent-hover: #DAE7F0;
+	--spin-accent-selected: #B3D0E2;
 	--spin-trace-service-1: #4B56E8;
 	--spin-trace-service-2: #5839A6;
 	--spin-trace-service-3: #0A6490;
