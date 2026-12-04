@@ -2,34 +2,23 @@
 
 `target.html` draws six screens of Spinbox's console whole, each a 1440x900 desktop in light and dark. They are the destination. Every later migration of spin's dashboard is measured against these twelve images, and a screen is done when it matches its image.
 
-Two directions were drawn on 2026-12-01 and judged by a blind council. Direction A (`target/direction-a`) won 18 of 24 pairs. The operator chose A as the base and took three pieces of direction B (`target/direction-b`). The decisions below are final.
+The decisions below are what the images hold; git has how each was reached.
 
 ## Decisions, 2026-12-01
 
-1. Direction A is the base for all six screens: the Inbox, Workspaces, a workspace, Settings, the admin Overview and Runners. What won stays:
-	- A verdict line opens each page.
-	- Actions sit on the rows, and each problem's actions sit in its header.
+1. Every page opens with its verdict. Actions sit on the rows, and each problem's actions sit in its header.
+	- The workspace page opens with a verdict block: each thing that wants the person has its own line and its own button.
+	- The "Needs you" rows of Workspaces carry real buttons (Start again, Open request, Wake), and both of its tables have an Agent column.
 	- Runners keeps Drain and Cordon on its rows, and its "What changed" log.
 	- Settings warns of the API key that runs out today.
-2. From B, two pieces of layout:
-	- The workspace page opens with B's verdict block. Each thing that wants the person has its own line and its own button.
-	- The "Needs you" rows of Workspaces carry real buttons (Start again, Open request, Wake), and both of its tables have B's Agent column.
-3. The primary action in light is the brand's cyan deepened, `#0A6FA3`, under a white label. The label measures 5.50:1. Dark keeps `--spin-accent`. Replaced on 2026-12-04 in how it is written, not in its colour: palette.toml's `[light]` accent is that cyan now, so `target.html` draws it as `--spin-accent` and writes no colour of its own.
-4. A settings row or a detail row is a name over one muted line that says what it governs or why. It is 52 px high, and its value or control is on the right. The detail rows are the workspace page's facts and, on a runner's own page, a runner's facts. Long lists stay one line at 36 px: the Inbox, Workspaces and Runners.
-5. The council's findings in A are fixed:
-	- The Inbox's verdict names the oldest task, "Bump the kernel config, failed 1 h ago". A said "the oldest has waited 4 min" above a 1 h row.
-	- The Overview's fleet no longer says "0 serving" beside a green capacity line. Runners says "1 takes work: builder, degraded, none healthy". Capacity is amber: 4 GB free, so a 16 GB workspace no longer fits.
-	- No failure reason is cut off. The Inbox drops the token count from its rows, since the inspector has it. A task's message follows its title in the same cell, so the kernel panic reads in full.
-
-These stay as they were already fixed:
-
-- Four ranks of type: 24/600, 16/600, 14/500, and 13/400 muted. Replaced on 2026-12-04 for the Inbox and Workspaces (below); the other four screens keep them until those two are judged.
-- A grey page with white panels. Replaced on 2026-12-04 for the Inbox and Workspaces: they have a third plane, the spot.
-- One filled button per view.
-- A status is a colour and a shape.
-- Mono for ids, commands and clock times.
-- `--spin-*` tokens only.
-- Inter and JetBrains Mono from `fonts/`.
+2. The primary action in light is the brand's cyan deepened, `#0A6FA3`, under a white label, at 5.50:1; dark's is its own accent. Both are `--spin-accent`, and the page writes no colour of its own.
+3. A settings row or a detail row is a name over one muted line that says what it governs or why. It is 52 px high, and its value or control is on the right. The detail rows are the workspace page's facts and, on a runner's own page, a runner's facts. Long lists stay one line at 36 px: the Inbox, Workspaces and Runners.
+4. A page says what is true of what it shows:
+	- The Inbox's verdict names the oldest task, "Bump the kernel config, failed 1 h ago".
+	- The Overview's fleet does not say "0 serving" beside a green capacity line. Runners says "1 takes work: builder, degraded, none healthy". Capacity is amber: 4 GB free, so a 16 GB workspace no longer fits.
+	- No failure reason is cut off. The Inbox's rows carry no token count, since the inspector has it. A task's message follows its title in the same cell, so the kernel panic reads in full.
+5. One filled button per view. A status is a colour and a shape. Mono for ids, commands and clock times. `--spin-*` tokens only. Inter and JetBrains Mono from `fonts/`.
+6. The workspace page, Settings, the Overview and Runners keep four ranks of type (24/600, 16/600, 14/500 and 13/400 muted) on a grey page with white panels, until the Inbox and Workspaces below are judged.
 
 ## Decisions, 2026-12-04
 
