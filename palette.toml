@@ -241,11 +241,13 @@ dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 
 # Type. Inter and JetBrains Mono, the faces of the direction the team picked on prototypes of real
 # dashboard screens (2026-11-22, spin-stack/brand#46), served by the site that uses them from
-# fonts/: a sans for reading and the app's headings, and a mono for what a machine says - commands,
-# output, ids, an image, a state, a time - and for the site's headings (type.display), which set
-# Spinbox in its console's face. A title that names a thing (a workspace, a runner) is its
-# identifier, in mono. Mono beside sans is set at the sans' size, never smaller: an id or a state
-# at 11 px beside a 13 px name was the least legible thing on every screen.
+# fonts/: a sans for reading and the app's sections, and a mono for what a machine says - commands,
+# output, ids, an image, a state, a time - and for headings: the site's (type.display) and a
+# dashboard page's title (type.rank.title), which set Spinbox in its console's face. Mono beside
+# sans in a line of text is set at the sans' size, never smaller: an id or a state at 11 px beside a
+# 13 px name was the least legible thing on every screen. The label (type.rank.label) is the one
+# thing set under 13 px, because it is never in a line of text: uppercase and tracked, alone in its
+# cell or on its line.
 [type]
 sans = "Inter"
 mono = "JetBrains Mono"
@@ -255,20 +257,36 @@ reading_size = 16       # px: the docs' body. Below 16 iOS zooms into a focused 
 dense_size = 13         # px: the dashboard's body, where a table of runners is the content
 # The dashboard's scale, by the names its Tailwind theme gives them: a step under Tailwind's own,
 # which is sized for reading an article; set a table of runners in it and it reads as shouting.
-# Each step is [size, line height] in px.
-dense_scale = { xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 32] }
-# A dashboard page has four ranks, and each is one step of that scale at one weight, the same on
-# every page: the title 3xl strong; a section's heading lg strong; a row's name base medium, and
-# the row's other facts sm regular; what explains - a page's or a section's line, a row's reason,
-# a time - sm regular in the secondary text colour. Title, section and row were 20, 14 and 13 px,
-# all strong: three ranks a reader could not tell apart, the flattest thing a design review found
-# (2026-11-30). Nothing on a page is set larger than its title, and no rank takes another's step.
+# Each step is [size, line height] in px. 2xs is the label's alone.
+dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 32] }
+# A dashboard page has six ranks, and each is one size at one weight, the same on every page. Four
+# ranks from 13 to 24 px, the title 1.85 times the body, left a reader unable to tell what leads a
+# page. The operator's review of the concepts of 2026-12-04, a wider range on the same content,
+# took the range (spin-stack/brand#69):
+#   title    a page's title: the mono at the display tracking, as the site's headings are, fluid h1
+#   verdict  the one sentence a page leads with, whether anything needs the person: 2xl strong
+#   section  a section's heading: lg strong
+#   name     a row's name: base medium
+#   body     the rest, sm regular; muted for what explains - a page's or a section's line, a reason
+#   label    an eyebrow, a column's head, a figure's caption, a row's metadata: the mono, uppercase
+#            and tracked, 2xs medium, in the label colour, never a sentence
+# and figure, a count a page leads with: the mono at the title's weight, 3xl. Nothing on a page is
+# set larger than its title, and no rank takes another's size. Each is a face, a size - a step of
+# the scale, or a fluid heading with its leading - a weight, a tracking in em, and whether it is
+# set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
+rank.title = { face = "mono", fluid = "h1", leading = 1.15, weight = 600, tracking = -0.035 }
+rank.verdict = { face = "sans", step = "2xl", weight = 600, tracking = -0.02 }
+rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.01 }
+rank.name = { face = "sans", step = "base", weight = 500, tracking = 0 }
+rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
+rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.08, upper = true }
+rank.figure = { face = "mono", step = "3xl", weight = 600, tracking = -0.02 }
 line_height = 1.6       # reading; dense text takes 1.45
 # Weight is rank, in three steps, and fonts/ ships each face at exactly these: strong for what a
-# page is and how it is divided - its title, a section's heading; medium for what is pressed, what
-# heads a column and a row's name - a button, a table's header; regular for the rest. A weight between two of them is a
-# rank nobody tells from its neighbour, and one fonts/ does not ship is drawn by the browser
-# smearing the nearest.
+# page is, what it says and how it is divided - its title, its verdict, a figure, a section's
+# heading; medium for what is pressed, what heads a column and a row's name - a button, a label;
+# regular for the rest. A weight between two of them is a rank nobody tells from its neighbour, and
+# one fonts/ does not ship is drawn by the browser smearing the nearest.
 weight_strong = 600
 weight_medium = 500
 weight_regular = 400

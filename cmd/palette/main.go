@@ -120,6 +120,22 @@ func (t trace) colors() (dark, light []rgb, err error) {
 	return dark, light, nil
 }
 
+// rank is one rank of a dashboard page's type, as palette.toml writes it: a face, a size - a step
+// of the dense scale, or a fluid heading with its leading - a weight, a tracking in em, and whether
+// it is set in capitals.
+type rank struct {
+	Face     string
+	Step     string  `json:",omitempty"`
+	Fluid    string  `json:",omitempty"`
+	Leading  float64 `json:",omitempty"`
+	Weight   int
+	Tracking float64
+	Upper    bool `json:",omitempty"`
+}
+
+// ranks is a dashboard page's ranks in the order it is read: the names the outputs write them by.
+var ranks = []string{"title", "verdict", "section", "name", "body", "label", "figure"}
+
 type palette struct {
 	Brand map[string]string
 	Dark  mode
@@ -148,8 +164,10 @@ type palette struct {
 		Display         string
 		DisplayTracking float64 `toml:"display_tracking"`
 		Fluid           map[string][2]int
-		Numeric         string
-		Wordmark        string
+		// A dashboard page's ranks of type, by the names in ranks.
+		Rank     map[string]rank
+		Numeric  string
+		Wordmark string
 	}
 	Layout struct {
 		Measure, Sidebar       int

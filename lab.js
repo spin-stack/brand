@@ -68,7 +68,7 @@ export const screens = {
 	}),
 	workspace: () => ({
 		current: 'Workspaces',
-		main: `<div class="head"><h1 class="id">api</h1><span class="badge ok">running</span><span class="ctx"><b>acme/api</b> · on <b>runner-a1</b> · 4 CPU · 8.0 GB</span><span class="grow"></span>${button('secondary', 'Stop')}${button('primary', 'Open terminal')}${more}</div>
+		main: `<div class="head"><h1>api</h1><span class="badge ok">running</span><span class="ctx"><b>acme/api</b> · on <b>runner-a1</b> · 4 CPU · 8.0 GB</span><span class="grow"></span>${button('secondary', 'Stop')}${button('primary', 'Open terminal')}${more}</div>
 			<div class="tabs"><a class="current" href="#">Overview</a><a href="#">Terminal</a><a href="#">Snapshots</a><a href="#">Network</a><a href="#">Settings</a></div>
 			<div class="two">
 				<div><h3>Agent</h3>${terminal()}</div>
