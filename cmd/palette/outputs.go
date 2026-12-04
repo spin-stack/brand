@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -173,6 +174,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	for _, k := range []string{"display", "h1", "h2", "h3", "h4"} {
 		fmt.Fprintf(&b, "\t--spin-text-%s: %s;\n", k, fluid(p, k))
 	}
+	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-measure: %dch;\n\t--spin-sidebar: %drem;\n", p.Layout.Measure, p.Layout.Sidebar)
 	b.WriteString(appSizeVars(p))
 	fmt.Fprintf(&b, "\t--spin-radius-sm: %dpx;\n\t--spin-radius: %dpx;\n\t--spin-radius-lg: %dpx;\n", p.Layout.RadiusSm, p.Layout.Radius, p.Layout.RadiusLg)
@@ -368,7 +370,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	// The word the sidebar writes beside the mark: the app's catalog audit holds its text to this.
 	fmt.Fprintf(&b, "\t--spin-wordmark: %q;\n", p.Type.Wordmark)
 	fmt.Fprintf(&b, "\t--spin-font-sans: '%s', %s;\n\t--spin-font-mono: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans, p.Type.Mono, p.Type.FallbackMono)
-	for _, k := range []string{"xs", "sm", "base", "lg", "xl", "2xl", "3xl"} {
+	for _, k := range []string{"2xs", "xs", "sm", "base", "lg", "xl", "2xl", "3xl"} {
 		step, ok := p.Type.DenseScale[k]
 		if !ok {
 			panic("palette.toml's dense_scale has no " + k)
@@ -376,6 +378,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		fmt.Fprintf(&b, "\t--spin-text-%s: %dpx;\n\t--spin-text-%s-lh: %dpx;\n", k, step[0], k, step[1])
 	}
 	b.WriteString(weightVars(p))
+	// A page's ranks, which the dashboard's theme maps onto its own names.
+	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-heading-tracking: %gem;\n", p.Type.HeadingTracking)
 	fmt.Fprintf(&b, "\t--spin-numeric: %s;\n", p.Type.Numeric)
 	fmt.Fprintf(&b, "\t--spin-duration-fast: %dms;\n\t--spin-duration: %dms;\n", p.Motion.Fast, p.Motion.Base)
@@ -491,6 +495,54 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 // width. A size a consumer has no variable for is one it writes itself, and then it drifts.
 func appSizeVars(p palette) string {
 	return fmt.Sprintf("\t--spin-row: %dpx;\n\t--spin-sidebar-app: %dpx;\n", p.Layout.Row, p.Layout.SidebarApp)
+}
+
+// rankVars is a dashboard page's ranks of type ([type].rank) as --spin-rank-<rank>-<property>, the
+// six a rank is set by, so that a consumer sets a rank whole and writes no size, weight or tracking
+// of its own. A rank palette.toml writes wrong panics, as a missing step of the scale does.
+func rankVars(p palette) string {
+	for name := range p.Type.Rank {
+		if !slices.Contains(ranks, name) {
+			panic("palette.toml's type.rank." + name + " is a rank nothing writes")
+		}
+	}
+	var b strings.Builder
+	for _, name := range ranks {
+		r, ok := p.Type.Rank[name]
+		if !ok {
+			panic("palette.toml's type.rank has no " + name)
+		}
+		var size, lh string
+		switch {
+		case r.Step != "" && r.Fluid == "" && r.Leading == 0:
+			s, ok := p.Type.DenseScale[r.Step]
+			if !ok {
+				panic("palette.toml's type.rank." + name + " is on " + r.Step + ", which dense_scale has not")
+			}
+			size, lh = fmt.Sprintf("%dpx", s[0]), fmt.Sprintf("%dpx", s[1])
+		case r.Fluid != "" && r.Step == "" && r.Leading > 0:
+			size, lh = fluid(p, r.Fluid), fmt.Sprintf("%g", r.Leading)
+		default:
+			panic("palette.toml's type.rank." + name + " is a step of the scale, or a fluid heading with its leading: one of the two")
+		}
+		if r.Face != "sans" && r.Face != "mono" {
+			panic("palette.toml's type.rank." + name + " is in " + r.Face + ", neither sans nor mono")
+		}
+		if r.Weight != p.Type.WeightRegular && r.Weight != p.Type.WeightMedium && r.Weight != p.Type.WeightStrong {
+			panic(fmt.Sprintf("palette.toml's type.rank.%s is at %d, a weight fonts/ does not ship", name, r.Weight))
+		}
+		textCase := "none"
+		if r.Upper {
+			textCase = "uppercase"
+		}
+		for _, v := range [][2]string{
+			{"font", "var(--spin-font-" + r.Face + ")"}, {"size", size}, {"lh", lh},
+			{"weight", fmt.Sprint(r.Weight)}, {"tracking", fmt.Sprintf("%gem", r.Tracking)}, {"case", textCase},
+		} {
+			fmt.Fprintf(&b, "\t--spin-rank-%s-%s: %s;\n", name, v[0], v[1])
+		}
+	}
+	return b.String()
 }
 
 // weightVars is the three ranks a weight says (type.weight_*), which are also the weights fonts/

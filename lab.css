@@ -13,6 +13,16 @@
 .badge.busy { color: var(--spin-accent-text); background: var(--spin-accent-text-badge); } .badge.busy::before { background: none; border: 2px solid currentColor; border-right-color: transparent; width: 6px; height: 6px; }
 .badge.idle { color: var(--spin-muted); box-shadow: inset 0 0 0 1px var(--spin-border); } .badge.idle::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
 
+/* A dashboard page's ranks of type ([type].rank), each set whole from its six variables. The label
+   is in the label colour wherever it is; what explains is the body in the secondary colour. */
+.rank-title { font: var(--spin-rank-title-weight) var(--spin-rank-title-size)/var(--spin-rank-title-lh) var(--spin-rank-title-font); letter-spacing: var(--spin-rank-title-tracking); text-transform: var(--spin-rank-title-case); }
+.rank-verdict { font: var(--spin-rank-verdict-weight) var(--spin-rank-verdict-size)/var(--spin-rank-verdict-lh) var(--spin-rank-verdict-font); letter-spacing: var(--spin-rank-verdict-tracking); text-transform: var(--spin-rank-verdict-case); }
+.rank-section { font: var(--spin-rank-section-weight) var(--spin-rank-section-size)/var(--spin-rank-section-lh) var(--spin-rank-section-font); letter-spacing: var(--spin-rank-section-tracking); text-transform: var(--spin-rank-section-case); }
+.rank-name { font: var(--spin-rank-name-weight) var(--spin-rank-name-size)/var(--spin-rank-name-lh) var(--spin-rank-name-font); letter-spacing: var(--spin-rank-name-tracking); text-transform: var(--spin-rank-name-case); }
+.rank-body { font: var(--spin-rank-body-weight) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-rank-body-font); letter-spacing: var(--spin-rank-body-tracking); text-transform: var(--spin-rank-body-case); }
+.rank-label { font: var(--spin-rank-label-weight) var(--spin-rank-label-size)/var(--spin-rank-label-lh) var(--spin-rank-label-font); letter-spacing: var(--spin-rank-label-tracking); text-transform: var(--spin-rank-label-case); color: var(--spin-label); }
+.rank-figure { font: var(--spin-rank-figure-weight) var(--spin-rank-figure-size)/var(--spin-rank-figure-lh) var(--spin-rank-figure-font); letter-spacing: var(--spin-rank-figure-tracking); text-transform: var(--spin-rank-figure-case); font-variant-numeric: var(--spin-numeric); }
+
 /* Buttons: one geometry from the site to the dashboard - the control heights, the small radius,
    a fill and an outline - and the states palette.toml derives and checks (dist/tokens.css). A
    secondary button's outline is --spin-control-border, the border: the input's 3:1 edge
@@ -38,11 +48,11 @@
 kbd { font: 11px var(--spin-font-mono); color: var(--spin-muted); border: 1px solid var(--spin-border); border-radius: 4px; padding: 0 4px; }
 
 /* A list of many is a table on the page: rows --spin-row high with no rule between them, and one
-   line, a hairline under the column heads. Headers in the muted sans, ids in mono, figures right
+   line, a hairline under the column heads. Headers in the label rank, ids in mono, figures right
    and tabular. The row under the pointer or holding the focus is a plane (--spin-row-hover), never
    an outline; a selected one is the accent's tint. */
 .grid { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--spin-font-sans); font-variant-numeric: var(--spin-numeric); }
-.grid th { font-weight: 500; font-size: 12px; color: var(--spin-muted); text-align: left; height: var(--spin-control-md); padding: 0 10px; border-bottom: 1px solid var(--spin-hairline); white-space: nowrap; }
+.grid th { font: var(--spin-rank-label-weight) var(--spin-rank-label-size)/var(--spin-rank-label-lh) var(--spin-rank-label-font); letter-spacing: var(--spin-rank-label-tracking); text-transform: var(--spin-rank-label-case); color: var(--spin-label); text-align: left; height: var(--spin-control-md); padding: 0 10px; border-bottom: 1px solid var(--spin-hairline); white-space: nowrap; }
 .grid td { height: var(--spin-row); padding: 0 10px; border-bottom: 0; white-space: nowrap; }
 .grid .n { text-align: right; } .grid .id { font-family: var(--spin-font-mono); color: var(--spin-muted); }
 .grid tr { position: relative; }
@@ -112,9 +122,8 @@ kbd { font: 11px var(--spin-font-mono); color: var(--spin-muted); border: 1px so
 .app main { min-width: 0; padding: 24px 32px 48px; }
 .app .column { max-width: var(--spin-width-page); margin: 0 auto; }
 .app .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: var(--spin-control-lg); }
-/* [type].dense_scale's 2xl: the size of a page's title in the dashboard. */
-.app h1 { margin: 0; font: var(--spin-heading-weight) 20px/28px var(--spin-font-heading); letter-spacing: var(--spin-heading-tracking); }
-.app h1.id { font-family: var(--spin-font-mono); letter-spacing: 0; }
+/* A page's title is the title rank: the mono, at the display tracking. */
+.app h1 { margin: 0; font: var(--spin-rank-title-weight) var(--spin-rank-title-size)/var(--spin-rank-title-lh) var(--spin-rank-title-font); letter-spacing: var(--spin-rank-title-tracking); }
 .app h3 { margin: 0 0 .25rem; font: var(--spin-heading-weight) 14px/22px var(--spin-font-sans); letter-spacing: 0; }
 .app .head .ctx, .app .sub { color: var(--spin-muted); }
 .app .head .ctx b { font: 400 13px var(--spin-font-mono); }

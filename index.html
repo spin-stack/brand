@@ -112,6 +112,10 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .scale .h { font-family: var(--spin-font-heading); font-weight: var(--spin-heading-weight); letter-spacing: var(--spin-heading-tracking); }
 .scale .d { font-family: var(--spin-font-display); font-weight: var(--spin-heading-weight); letter-spacing: var(--spin-display-tracking); word-spacing: -0.12em; }
 .scale .m { font-family: var(--spin-font-mono); }
+/* The ranks, each beside what the browser set it at. */
+.ranks { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 1rem; align-items: baseline; }
+.ranks > code { font: 12px var(--spin-font-mono); color: var(--spin-muted); }
+.ranks > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .scale { grid-template-columns: 1fr; gap: 0 0; } .scale > div { margin-bottom: .6rem; } }
 .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 /* A chart as Grafana draws one, and a trace as the dashboard does: the marks at the sizes the checker holds them for. */
@@ -366,7 +370,9 @@ D  /etc/issue</pre>
 
 <section class="only-full" id="type">
 	<span class="label">Type</span>
-	<p class="muted">Inter for what a person reads and JetBrains Mono for what a machine says, the mono at the sans' size beside it. The site's headings are the mono at the display tracking with its word gaps closed; the app's are the sans.</p>
+	<p class="muted">Inter for what a person reads and JetBrains Mono for what a machine says, the mono at the sans' size beside it in a line of text. The site's headings and a dashboard page's title are the mono at the display tracking; the app's sections are the sans.</p>
+	<p class="muted">A dashboard page has six ranks and a figure, each one size at one weight, the same on every page (<code>[type].rank</code>, written as <code>--spin-rank-&lt;rank&gt;-{font,size,lh,weight,tracking,case}</code>): the title, the verdict a page leads with, a section, a row's name, the body, and the label - the one thing under 13 px, uppercase and tracked, never a sentence. Here in each theme, whichever this page is in; each caption is what the browser set.</p>
+	<div class="screens-pair" id="ranks"></div>
 	<div class="scale">
 		<span>display · mono</span><div class="d" style="font-size:var(--spin-text-display)">A virtual machine per workspace</div>
 		<span>h1 · sans</span><div class="h" style="font-size:var(--spin-text-h1)">Snapshots and rollback</div>
@@ -427,7 +433,7 @@ D  /etc/issue</pre>
 <section class="only-full" id="tables">
 	<span class="label">Lists</span>
 	<div class="grid-wrap" data-list data-hover="1" data-caption="Terminal" data-selected="2" data-focus="4"></div>
-	<p class="muted" style="font-size:13px">A list of many is a table on the page, its rows <code>--spin-row</code> high (36 px) with no rule between them: the one line is a hairline under the column heads. Headers in the muted sans, never uppercase; a row's name in the mono at the strong weight; figures right-aligned in tabular digits (<code>--spin-numeric</code>). The row under the pointer or holding the focus is a plane, <code>--spin-row-hover</code>, and its actions are drawn only then, where its age was: icons alone, each with a caption that shows at once with its name and its key. The caption is in the row, to the left of the actions, in room the last column keeps for it: above its action it covered the age of the row above. Here agent-1 is under the pointer with the pointer on Terminal, ci-job is selected and docs holds the keyboard's focus; the same list <a href="#dashboard">in the dashboard above</a> answers a real pointer. The whole row opens the workspace. On a touch screen, where nothing hovers, the actions are drawn and a row is 44 px; on a phone a table scrolls inside its frame, the page does not.</p>
+	<p class="muted" style="font-size:13px">A list of many is a table on the page, its rows <code>--spin-row</code> high (36 px) with no rule between them: the one line is a hairline under the column heads. Headers in the label rank, the mono uppercase and tracked in the label colour; a row's name in the mono at the strong weight; figures right-aligned in tabular digits (<code>--spin-numeric</code>). The row under the pointer or holding the focus is a plane, <code>--spin-row-hover</code>, and its actions are drawn only then, where its age was: icons alone, each with a caption that shows at once with its name and its key. The caption is in the row, to the left of the actions, in room the last column keeps for it: above its action it covered the age of the row above. Here agent-1 is under the pointer with the pointer on Terminal, ci-job is selected and docs holds the keyboard's focus; the same list <a href="#dashboard">in the dashboard above</a> answers a real pointer. The whole row opens the workspace. On a touch screen, where nothing hovers, the actions are drawn and a row is 44 px; on a phone a table scrolls inside its frame, the page does not.</p>
 </section>
 
 <section class="only-full" id="panels">
@@ -598,7 +604,17 @@ document.getElementById('marks').innerHTML = grounds.map(([theme, role, name]) =
 	[['tile', (n) => (n <= 16 ? 'favicon-32' : 'favicon-64'), 'tile'], ['clear', () => 'mark-clear-256', '']].map(([cut, file, cls]) =>
 		`<span>${cut}</span>` + sizes.map((n) => `<img class="${cls}" src="logos/${file(n)}.png" width="${n}" height="${n}" alt="The ${cut} cut at ${n} px on ${name}">`).join('')).join('') +
 	`</div><figcaption>${name}</figcaption></figure>`).join('');
-document.getElementById('terminals').innerHTML = [['spin-dark', 'On dark\'s page'], ['spin-light', 'On light\'s page']].map(([theme, name]) =>
+// The ranks in each theme, each captioned with the size, leading and weight the browser set it at,
+// so that the caption is the token and not a copy of it.
+const ranked = [['label', '7 workspaces in 4 projects'], ['title', 'Workspaces'], ['verdict', '3 need you.'], ['section', 'Needs you'], ['name', 'payments-ledger'],
+	['body', 'Asks you to approve a command'], ['body muted', 'Its network allows github and goproxy'], ['figure', '4']];
+document.getElementById('ranks').innerHTML = [['spin-dark', 'In dark'], ['spin-light', 'In light']].map(([theme, name]) =>
+	`<figure><div class="on ${theme}"><div class="ranks">${ranked.map(([r, text]) => `<code></code><div class="rank-${r}">${text}</div>`).join('')}</div></div><figcaption>${name}</figcaption></figure>`).join('');
+for (const el of document.querySelectorAll('#ranks .ranks > div')) {
+	const s = getComputedStyle(el), r = el.className.replace('rank-', '');
+	el.previousElementSibling.textContent = `${r} · ${s.fontFamily.includes('Mono') ? 'mono' : 'sans'} ${s.fontWeight} · ${parseFloat(s.fontSize)}/${parseFloat(s.lineHeight)}${s.textTransform === 'uppercase' ? ' · caps' : ''}`;
+}
+document.getElementById('terminals').innerHTML =[['spin-dark', 'On dark\'s page'], ['spin-light', 'On light\'s page']].map(([theme, name]) =>
 	`<figure><div class="on ${theme}"><div class="head"><b>api</b><span class="badge ok">running</span><span class="muted">acme/api · 4 CPU · 8.0 GB</span></div>${terminal()}</div><figcaption>${name}</figcaption></figure>`).join('');
 // Light's tints: what each is made of, and what task palette measured for it on a copy of the
 // palette whose light tint was that colour. Floors: 4.5:1; apart 10 as drawn and 6 in the worst

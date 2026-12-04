@@ -25,7 +25,7 @@ system font, and asks whose product it is and which you would work in all day. `
 
 | Source | What it makes |
 |---|---|
-| `palette.toml` | `dist/`: `tokens.css` (every role as `--spin-*`), `starlight.css` (the website's `--sl-color-*`), `dashboard.css` (shadcn's HSL variables, light on `:root`, dark on `.dark`, and the dashboard's radius, scrim, dense type scale, heading tracking, motion and a terminal's black surface and sixteen ANSI colours as `--terminal-*`), `t3code.css` (the agent client's own variables, the roots its theme derives the rest from, on `html:root` and `html.dark:root`, with the dashboard's corner and the faces), `tokens.json`, and `perception.js` and `simulate.svg` for the preview |
+| `palette.toml` | `dist/`: `tokens.css` (every role as `--spin-*`), `starlight.css` (the website's `--sl-color-*`), `dashboard.css` (shadcn's HSL variables, light on `:root`, dark on `.dark`, and the dashboard's radius, scrim, dense type scale, a page's ranks of type, heading tracking, motion and a terminal's black surface and sixteen ANSI colours as `--terminal-*`), `t3code.css` (the agent client's own variables, the roots its theme derives the rest from, on `html:root` and `html.dark:root`, with the dashboard's corner and the faces), `tokens.json`, and `perception.js` and `simulate.svg` for the preview |
 | spin's `dashboard/e2e/catalog.spec.ts` | `screens/`: every route, tab, dialog and menu of the app in both themes at 1440 and 390 px, and what each draws that this palette does not have - a colour, a face, a size, a radius, contrast, overflow, a target too small (`task screens SCREENS=<dir>`). The catalog and the audit are committed; the images, hundreds a release, are an archive on a release of this repository that `screens.json` names and Pages unpacks. [See them](https://spin-stack.github.io/brand/screens.html) |
 | `assets/mark.png` | `logos/`: the stack of disks, cut from the mark as it was drawn (1024 px on a clear ground): the tile on the brand's navy (512, 256; the touch icon at 180, the favicon at 64 and 32) for a dark ground, and clear (512, 256) for any ground: the drawing has nothing under the stack, so `mark-dark-*` (512, 256), the name the dark page asks for, is the clear mark. Each is the drawing reduced; a size it would have to enlarge fails |
 
@@ -80,10 +80,12 @@ does not ship (`cmd/palette`'s tests).
   diamond, a square), since a floor for colour-vision deficiencies is a floor, not comfort.
 
 Type and layout are tokens too: Inter and JetBrains Mono (`fonts/`, OFL) at three weights that
-say rank (600 a page's title and a row's name, 500 a button and a table's header, 400 the rest;
-`--spin-weight-*`), a 16 px reading size (below it iOS zooms into a focused input) and 13 px for
-the dashboard's tables, a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer
-(WCAG 2.2, 2.5.8 and 2.5.5).
+say rank (600 a page's title, its verdict, a figure and a section's heading, 500 a button, a label
+and a row's name, 400 the rest; `--spin-weight-*`), a 16 px reading size (below it iOS zooms into a
+focused input) and 13 px for the dashboard's tables, a dashboard page's six ranks and its figure,
+each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
+a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer (WCAG 2.2, 2.5.8 and
+2.5.5).
 Sizes are variables in every output, so that a consumer has no number of its own to drift from:
 a control's three heights (28, 32 and 36 px, `--spin-control-*`), a list's row (36 px,
 `--spin-row`), the radius, and the two sidebars, the docs' in rem (`--spin-sidebar`, and
