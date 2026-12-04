@@ -14,22 +14,11 @@
 @font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
 @font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
 
-/* The console's destination: direction A's density and verdicts, with direction B's verdict block on
-   a workspace, its buttons on the rows that need you, its cyan primary and its description rows.
-   Every colour, radius and named size is a --spin-* token but the one below. tokens.css has no
-   spacing scale, so the padding steps are declared once here. */
+/* The console's destination. Every colour, radius and named size is a --spin-* token: the one
+   filled action per view and the marks that say "selected" are --spin-accent, which in light is
+   the mark's cyan deepened. tokens.css has no spacing scale, so the padding steps are declared
+   once here. */
 :root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --inspector: 384px; }
-
-/* The primary: the one filled action per view, and the marks that say "selected". Dark keeps
-   --spin-accent. In light it is the mark's cyan deepened to #0A6FA3 under a white label, 5.50:1:
-   the value palette.toml's [light] accent takes in phase 1. Its hover and the selected row's tint
-   are mixed from it the way palette.toml mixes them (tint.fill, tint.hover). */
-:root { --primary: var(--spin-accent); --primary-hover: var(--spin-accent-fill-hover); --primary-tint: var(--spin-accent-hover); }
-:root[data-theme='light'] {
-	--primary: #0A6FA3;
-	--primary-hover: color-mix(in srgb, var(--primary) 88%, var(--spin-terminal-background));
-	--primary-tint: color-mix(in srgb, var(--primary) 10%, var(--spin-surface));
-}
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -107,8 +96,8 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 /* Buttons: one fill per view, a second action outlined, the rest a word. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-control-gap); height: var(--spin-control-md); padding: 0 var(--s3); border-radius: var(--spin-radius-sm); border: 1px solid transparent; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--spin-duration-fast) var(--spin-ease); }
 .btn.sm { height: var(--spin-control-sm); padding: 0 10px; }
-.btn.primary { background: var(--primary); color: var(--spin-on-accent); }
-.btn.primary:hover { background: var(--primary-hover); }
+.btn.primary { background: var(--spin-accent); color: var(--spin-on-accent); }
+.btn.primary:hover { background: var(--spin-accent-fill-hover); }
 .btn.secondary { background: var(--spin-control); border-color: var(--spin-control-border); }
 .btn.secondary:hover { background: var(--spin-control-hover); }
 .btn.ghost { background: transparent; color: var(--spin-muted); }
@@ -133,7 +122,10 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .r { display: grid; align-items: center; column-gap: var(--s4); height: var(--spin-row); padding: 0 var(--s3); white-space: nowrap; }
 .r > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .r:hover { background: var(--spin-row-hover); }
-.r.sel { background: var(--primary-tint); box-shadow: inset 2px 0 0 var(--primary); }
+/* A selected row: the accent at tint.selected over its panel and an edge in the accent; every word
+   on it in the text's colour, which is what reads on the tint. */
+.r.sel { background: var(--spin-row-selected); box-shadow: inset 2px 0 0 var(--spin-accent); }
+.r.sel :is(.muted, .t, .err-t, .link) { color: var(--spin-text); }
 .r.head { height: var(--spin-control-md); border-bottom: 1px solid var(--spin-hairline); font-size: 12px; font-weight: 500; color: var(--spin-muted); }
 .r.head:hover { background: none; }
 /* How long, in the sans's tabular figures; a clock's time, in the mono. */
@@ -184,13 +176,11 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 /* Tabs: one row, an object's. */
 .tabs { display: flex; gap: var(--s6); margin: calc(-1 * var(--s2)) 0 var(--s6); border-bottom: 1px solid var(--spin-hairline); }
 .tabs a { display: inline-flex; align-items: center; gap: 6px; height: var(--spin-control-lg); margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--spin-muted); }
-.tabs a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--primary); }
+.tabs a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--spin-accent); }
 .tabs a .n { color: var(--spin-muted); font-weight: 400; }
 
 .tools { display: flex; align-items: center; gap: var(--s4); margin: calc(-1 * var(--s2)) 0 var(--s6); }
 .input { display: inline-flex; align-items: center; gap: var(--s2); width: 280px; height: var(--spin-control-md); padding: 0 10px; background: var(--spin-control); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); color: var(--spin-muted); }
-.chip { display: inline-flex; align-items: center; gap: var(--s2); color: var(--spin-text); }
-.chip .n { color: var(--spin-muted); }
 
 /* A terminal is black in either theme. */
 .term { margin: 0; padding: 10px var(--s3); background: var(--spin-terminal-background); color: var(--spin-terminal-foreground); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); font: 13px/20px var(--spin-font-mono); white-space: pre-wrap; }
@@ -216,7 +206,7 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .rail { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
 .rail .head { margin-bottom: var(--s2); color: var(--spin-muted); font-weight: 500; }
 .rail a { display: flex; align-items: center; height: var(--spin-control-sm); padding-left: var(--s3); border-left: 2px solid var(--spin-hairline); color: var(--spin-muted); }
-.rail a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--primary); }
+.rail a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--spin-accent); }
 
 /* An incident: the problem's head with what answers it, then cause, impact, evidence. */
 .prob .ph2 { display: flex; align-items: center; gap: var(--s3); height: 48px; padding: 0 var(--s3); border-bottom: 1px solid var(--spin-hairline); }
@@ -226,6 +216,51 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .ev { display: flex; gap: var(--s4); }
 .sub { color: var(--spin-muted); }
 .nest { display: inline-flex; align-items: center; gap: var(--s2); padding-left: var(--s6); }
+
+/* The Inbox and Workspaces, redrawn on the ranks and the spot of 2026-12-04 (palette.toml's
+   [type].rank and spot): the frame takes .ranks. The other four screens keep the ranks of
+   2026-12-01 until the operator has judged these two. Each rank is set whole from its six
+   variables. */
+.ranks h1 { font: var(--spin-rank-title-weight) var(--spin-rank-title-size)/var(--spin-rank-title-lh) var(--spin-rank-title-font); letter-spacing: var(--spin-rank-title-tracking); text-transform: var(--spin-rank-title-case); }
+.ranks h2 { font: var(--spin-rank-section-weight) var(--spin-rank-section-size)/var(--spin-rank-section-lh) var(--spin-rank-section-font); letter-spacing: var(--spin-rank-section-tracking); text-transform: var(--spin-rank-section-case); }
+.ranks .name { font: var(--spin-rank-name-weight) var(--spin-rank-name-size)/var(--spin-rank-name-lh) var(--spin-rank-name-font); letter-spacing: var(--spin-rank-name-tracking); text-transform: var(--spin-rank-name-case); }
+.label, .ranks .r.head, .ranks .side .group { font: var(--spin-rank-label-weight) var(--spin-rank-label-size)/var(--spin-rank-label-lh) var(--spin-rank-label-font); letter-spacing: var(--spin-rank-label-tracking); text-transform: var(--spin-rank-label-case); color: var(--spin-label); }
+.ranks .side .group { margin: var(--s6) var(--s2) var(--s2); }
+.ranks .r.head { height: var(--spin-control-md); }
+/* A page's head: its eyebrow over its title, its actions level with the title. */
+.ranks .ph { align-items: flex-end; margin-bottom: var(--s4); }
+.ranks .ph .acts { padding: 0 0 6px; }
+.ranks .ph .label { margin-bottom: var(--s1); }
+/* The Inbox's list takes the room its title and spot ask for: sections a step closer, and the
+   inspector 16 px narrower, where its four buttons still sit on one line. */
+.ranks { --inspector: 368px; }
+.ranks .sec + .sec { margin-top: 20px; }
+
+/* A page's verdict on the spot: the one plane a page has that is not its own, a dark plane in
+   either theme. The sentence and what explains it, then the counts the page computes, each figure
+   over its label with a rule between. Words and figures, never a control; a state on it is dark's. */
+.spot { display: flex; align-items: stretch; margin-bottom: 20px; background: var(--spin-spot); color: var(--spin-spot-text); border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius-sm); }
+.spot .say { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--s4) var(--s6); }
+.spot .v { display: flex; align-items: center; gap: var(--s3); margin: 0; font: var(--spin-rank-verdict-weight) var(--spin-rank-verdict-size)/var(--spin-rank-verdict-lh) var(--spin-rank-verdict-font); letter-spacing: var(--spin-rank-verdict-tracking); }
+.spot .v .mk { width: 10px; height: 10px; } .spot .v .mk.warn { width: 9px; height: 9px; margin: 0 0.5px; }
+.spot .ex { margin: 2px 0 0 22px; color: var(--spin-spot-muted); text-wrap: pretty; }
+.spot .fig { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 112px; padding: 0 var(--s6) 0 var(--s4); border-left: 1px solid var(--spin-spot-border); }
+.spot .fig b { font: var(--spin-rank-figure-weight) var(--spin-rank-figure-size)/var(--spin-rank-figure-lh) var(--spin-rank-figure-font); letter-spacing: var(--spin-rank-figure-tracking); }
+.spot .fig .label { display: flex; align-items: center; gap: 6px; color: var(--spin-spot-muted); white-space: nowrap; }
+.spot .mk.ok { background: var(--spin-spot-success); } .spot .mk.warn { background: var(--spin-spot-warning); } .spot .mk.err { background: var(--spin-spot-error); }
+.spot .mk.idle { box-shadow: inset 0 0 0 1.5px var(--spin-spot-muted); }
+
+/* A row's state chip: the state's mark on its tint (tint.badge), its word beside it in the text's
+   colour. At rest the chip is a hairline ring, as stopped has no colour of its own. */
+.chip { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 4px; }
+.chip.ok { background: var(--spin-success-badge); } .chip.warn { background: var(--spin-warning-badge); } .chip.err { background: var(--spin-error-badge); }
+.chip.idle { box-shadow: inset 0 0 0 1px var(--spin-border); }
+.chip .mk.warn { margin: 0; }
+
+/* A filter of a list: a state's mark and its word. Two folded groups share a line. */
+.folds { display: flex; gap: var(--s8); margin-top: var(--s4); }
+.folds .sec.folded, .folds .sec.folded + .sec.folded { margin: 0; }
+.filter { display: inline-flex; align-items: center; gap: var(--s2); color: var(--spin-text); }
 </style>
 </head>
 <body>
@@ -260,6 +295,14 @@ const icons = {
 	down: '<path d="m6 9 6 6 6-6"/>',
 };
 const mk = (k) => `<i class="mk ${k}" aria-hidden="true"></i>`;
+// A row's state on a redrawn screen: its chip, the mark on its tint, and its word.
+const chip = (k, word) => `<span class="st"><span class="chip ${k}">${mk(k)}</span><span>${word}</span></span>`;
+// A page's head on a redrawn screen: its eyebrow and title, and its actions.
+const pageHead = (eyebrow, title, acts) => `<header class="ph"><div><div class="label">${eyebrow}</div><h1>${title}</h1></div><div class="acts">${acts}</div></header>`;
+// A page's verdict on the spot: its state's mark, the sentence and what explains it, and the
+// counts the page computes, each [state, figure, label].
+const spot = (k, verdict, ex, figs) => `<section class="spot" aria-label="Verdict"><div class="say"><p class="v">${mk(k)}${verdict}</p><p class="ex">${ex}</p></div>` +
+	figs.map(([fk, n, label]) => `<div class="fig"><b>${n}</b><span class="label">${mk(fk)}${label}</span></div>`).join('') + '</section>';
 const st = (k, word, why = '') => `<span class="st">${mk(k)}<span>${word}</span>${why ? `<span class="why">${why}</span>` : ''}</span>`;
 const btn = (kind, word, extra = '') => `<button class="btn ${kind}" ${extra}>${word}</button>`;
 const verb = (word, danger) => `<button class="verb${danger ? ' danger' : ''}">${word}</button>`;
@@ -290,7 +333,7 @@ const side = (current) => `<aside class="side" aria-label="Navigation">
 // what differs; the tokens every row spent are the inspector's. What a task says follows its title
 // in the same cell, as mail does, so a short title gives a long failure its width: the widest title
 // beside the widest failure in two columns leaves the inspector no room for its four buttons.
-const inboxCols = '140px minmax(0,1fr) 44px';
+const inboxCols = '152px minmax(0,1fr) 44px';
 const groups = [
 	['Needs you', [
 		['warn', 'Waiting for you', 'Migrate invoices to the new ledger', 'Approve a command', '4 min', 'sel'],
@@ -315,17 +358,18 @@ const groups = [
 const folded = new Set(['Snoozed', 'Done']);
 
 const screens = {
-	inbox: () => ({ nav: 'Inbox', split: true, html: `<div class="list">
-		<header class="ph"><div><h1>Inbox</h1>
-			<p class="verdict">${mk('warn')}8 tasks need you.<span class="ex">The oldest, Bump the kernel config, failed 1 h ago; 3 are working.</span></p></div>
-			<div class="acts">${btn('ghost', 'All tasks')}${btn('secondary', 'New task')}</div></header>
-		${groups.map(([name, rows]) => folded.has(name)
-			? `<section class="sec folded"><div class="sec-h">${glyph(icons.down)}<h2>${name}</h2><span class="n">${rows.length}</span></div></section>`
-			: `<section class="sec">${head(name, rows.length)}<div class="panel">${rows.map(([k, word, title, says, t, cls]) =>
-			row(inboxCols, [st(k, word), `<span class="ts"><span class="name">${title}</span><span class="muted trunc">${says}</span></span>`, `<span class="t">${t}</span>`], cls || '')).join('')}</div></section>`).join('')}
+	inbox: () => ({ nav: 'Inbox', split: true, ranks: true, html: `<div class="list">
+		${pageHead(`${groups.reduce((n, [, rows]) => n + rows.length, 0)} tasks`, 'Inbox', btn('ghost', 'All tasks') + btn('secondary', 'New task'))}
+		${spot('warn', '8 tasks need you.', 'The oldest, Bump the kernel config, failed 1 h ago; 3 are working.',
+			groups.filter(([name]) => !folded.has(name)).map(([name, rows]) => [{ 'Needs you': 'warn', Working: 'ok' }[name] ?? 'idle', rows.length, name]))}
+		${groups.filter(([name]) => !folded.has(name)).map(([name, rows]) =>
+			`<section class="sec">${head(name, rows.length)}<div class="panel">${rows.map(([k, word, title, says, t, cls]) =>
+			row(inboxCols, [chip(k, word), `<span class="ts"><span class="name">${title}</span><span class="muted trunc">${says}</span></span>`, `<span class="t">${t}</span>`], cls || '')).join('')}</div></section>`).join('')}
+		<div class="folds">${groups.filter(([name]) => folded.has(name)).map(([name, rows]) =>
+			`<section class="sec folded"><div class="sec-h">${glyph(icons.down)}<h2>${name}</h2><span class="n">${rows.length}</span></div></section>`).join('')}</div>
 	</div>
 	<aside class="insp" aria-label="The selected task">
-		<div class="top">${st('warn', 'Waiting for you', '')}${btn('ghost sm', 'Open its chat')}</div>
+		<div class="top">${chip('warn', 'Waiting for you')}${btn('ghost sm', 'Open its chat')}</div>
 		<div class="what"><h2>Migrate invoices to the new ledger</h2><p>payments · <span class="mono">payments-ledger</span> · <span class="mono">main</span></p></div>
 		<div class="ask">
 			<div class="lead">It asks to run a command<span>14:06:12</span></div>
@@ -346,15 +390,15 @@ const screens = {
 
 	workspaces: () => {
 		// One set of columns for both panels, so the agent's line runs down the page in one place.
-		const cols = '112px 144px minmax(0,1fr) 112px 64px 80px 112px';
-		const cells = ([k, w, name, agent, proj, runner, t, act]) => [st(k, w), `<span class="name">${name}</span>`, `<span class="trunc">${agent}</span>`, `<span>${proj}</span>`, `<span class="mono">${runner}</span>`, `<span class="t">${t}</span>`, act];
+		const cols = '136px 144px minmax(0,1fr) 104px 64px 96px 112px';
+		const cells = ([k, w, name, agent, proj, runner, t, act]) => [chip(k, w), `<span class="name">${name}</span>`, `<span class="trunc">${agent}</span>`, `<span>${proj}</span>`, `<span class="mono">${runner}</span>`, `<span class="t">${t}</span>`, act];
 		const heads = row(cols, ['<span>State</span>', '<span>Name</span>', '<span>Agent</span>', '<span>Project</span>', '<span>Runner</span>', '<span class="num">In state for</span>', '<span></span>'], 'head');
-		return { nav: 'Workspaces', html: `
-		<header class="ph"><div><h1>Workspaces</h1>
-			<p class="verdict">${mk('warn')}3 need you.<span class="ex"><span class="mono">qboot-73</span> failed, and the agents in <span class="mono">payments-ledger</span> and <span class="mono">mobile-app</span> wait for you.</span></p></div>
-			<div class="acts">${btn('ghost icon', glyph(icons.refresh), 'aria-label="Refresh"')}${btn('primary', 'New workspace')}</div></header>
+		return { nav: 'Workspaces', ranks: true, html: `
+		${pageHead('7 workspaces in 4 projects', 'Workspaces', btn('ghost icon', glyph(icons.refresh), 'aria-label="Refresh"') + btn('primary', 'New workspace'))}
+		${spot('warn', '3 need you.', '<span class="mono">qboot-73</span> failed, and the agents in <span class="mono">payments-ledger</span> and <span class="mono">mobile-app</span> wait for you.',
+			[['ok', 4, 'Running'], ['idle', 2, 'Stopped'], ['err', 1, 'Failed']])}
 		<div class="tools"><span class="input">${glyph(icons.search)}Name or image</span>
-			<span class="chip">${mk('ok')}Running <span class="n">4</span></span><span class="chip">${mk('idle')}Stopped <span class="n">2</span></span><span class="chip">${mk('err')}Failed <span class="n">1</span></span>
+			<span class="filter">${mk('ok')}Running</span><span class="filter">${mk('idle')}Stopped</span><span class="filter">${mk('err')}Failed</span>
 			<span class="grow"></span><a href="#" class="muted">Trash <span class="mono">1</span></a></div>
 		<section class="sec">${head('Needs you', 3)}<div class="panel">${heads}
 			${[
@@ -501,8 +545,10 @@ if (params.has('bare')) document.body.classList.add('bare');
 
 function draw() {
 	document.documentElement.dataset.theme = theme;
-	const { nav: current, html, split } = screens[screen]();
-	document.getElementById('frame').innerHTML = side(current) + `<main class="main${split ? ' split' : ''}">${html}</main>`;
+	const { nav: current, html, split, ranks } = screens[screen]();
+	const frame = document.getElementById('frame');
+	frame.classList.toggle('ranks', Boolean(ranks));
+	frame.innerHTML = side(current) + `<main class="main${split ? ' split' : ''}">${html}</main>`;
 	document.querySelectorAll('#screens button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.screen === screen));
 	document.querySelectorAll('#themes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === theme));
 	const url = new URL(location.href);
