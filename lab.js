@@ -31,7 +31,7 @@ export function list({ hover, selected, focus, caption } = {}) {
 	const state = (i) => [i == hover && 'is-hover', i == selected && 'is-selected', i == focus && 'is-focus'].filter(Boolean).join(' ');
 	return '<table class="grid"><thead><tr><th>State</th><th>Name</th><th>Project</th><th>Agent</th><th class="n">Memory</th><th class="n">Updated</th></tr></thead><tbody>' +
 		workspaces.map(([name, kind, word, project, agent, memory, age], i) =>
-			`<tr class="${state(i)}"><td><span class="badge ${kind}">${word}</span></td><td class="name"><a href="#${name}">${name}</a></td><td class="id">${project}</td><td class="muted">${agent}</td><td class="n">${memory}</td><td class="end"><span class="age">${age}</span><span class="acts">` +
+			`<tr class="${state(i)}"><td><span class="state-chip"><span class="chip ${kind}"><i class="mark ${kind}"></i></span><span class="word">${word}</span></span></td><td class="name"><a href="#${name}">${name}</a></td><td class="id">${project}</td><td class="muted">${agent}</td><td class="n">${memory}</td><td class="end"><span class="age">${age}</span><span class="acts">` +
 			['Agent', 'Terminal', 'Open in editor', kind === 'idle' || kind === 'err' ? 'Start' : 'Stop'].map((a) =>
 				`<span class="act${i == hover && a === caption ? ' is-hover' : ''}"><button class="btn sm ghost icon" aria-label="${a}" aria-keyshortcuts="${acts[a][0]}">${glyph(acts[a][1])}</button><span class="cap" aria-hidden="true">${a} <kbd>${acts[a][0]}</kbd></span></span>`).join('') +
 			'</span></td></tr>').join('') + '</tbody></table>';
@@ -55,14 +55,22 @@ const button = (kind, word, size = '') => `<button class="btn ${size} ${kind}">$
 // the five-second test compares it with, the same words in the same places.
 const fill = (fills, nth, rest = 'secondary') => (nth <= fills ? 'primary' : rest);
 
+// A page's verdict on the spot: the sentence, what explains it, and the list's counts by state.
+const counts = ['ok', 'busy', 'warn', 'err', 'idle'].map((k) => [k, workspaces.filter((w) => w[1] === k)]).filter(([, ws]) => ws.length);
+const spot = () => `<section class="spot" aria-label="Verdict"><div class="say"><p class="rank-verdict"><i class="mark err"></i>ci-job needs you.</p><span class="rank-body ex">Its build stopped at step 4; agent-1 waits for a host.</span></div>` +
+	counts.map(([k, ws]) => `<div class="fig"><span class="rank-figure">${ws.length}</span><span class="rank-label"><i class="mark ${k}"></i>${ws[0][2]}</span></div>`).join('') + '</section>';
+
 const settingsRow = (label, value, verb) => `<div class="row"><span class="lbl">${label}</span><span class="val">${value}</span>${verb}</div>`;
 
 // What a screen's page holds, by name. Each is { current, main }: the destination the navigation
 // marks, and the page.
 export const screens = {
-	list: ({ fills = 1 } = {}) => ({
+	// verdict draws the page's verdict on the spot under its head. The tests leave it out: they
+	// measure what is seen first, and their counts are of the page without it.
+	list: ({ fills = 1, verdict = false } = {}) => ({
 		current: 'Workspaces',
 		main: `<div class="head"><h1>Workspaces</h1><span class="ctx">6 in 3 projects</span><span class="grow"></span>${button(fill(fills, 3), 'Import')}${button(fill(fills, 2), 'New project')}${button(fill(fills, 1), 'New workspace')}</div>
+			${verdict ? spot() : ''}
 			<div class="tools"><input placeholder="Search workspaces" aria-label="Search workspaces"></div>
 			<div class="grid-wrap">${list()}</div>`,
 	}),

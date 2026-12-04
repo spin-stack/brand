@@ -13,6 +13,10 @@
 	--spin-overlay: #26334F;
 	--spin-page: #09101F;
 	--spin-raised: #1B263E;
+	--spin-spot: #1B263E;
+	--spin-spot-border: #313E5A;
+	--spin-spot-muted: #9AA7BB;
+	--spin-spot-text: #EAF0F6;
 	--spin-success: #4CC38A;
 	--spin-surface: #121A2E;
 	--spin-text: #EAF0F6;
@@ -26,6 +30,10 @@
 	--spin-control-border: #313E5A;
 	--spin-row-hover: #1B263E;
 	--spin-row-action-hover: #26334F;
+	--spin-row-selected: #174662;
+	--spin-spot-success: #4CC38A;
+	--spin-spot-warning: #E3B04B;
+	--spin-spot-error: #EE7BB0;
 	--spin-shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.4);
 	--spin-success-badge: color-mix(in srgb, var(--spin-success) 12%, transparent);
 	--spin-warning-badge: color-mix(in srgb, var(--spin-warning) 12%, transparent);
@@ -56,6 +64,10 @@
 	--spin-overlay: #FFFFFF;
 	--spin-page: #F1F4F9;
 	--spin-raised: #E0E6F1;
+	--spin-spot: #111827;
+	--spin-spot-border: #313E5A;
+	--spin-spot-muted: #9AA7BB;
+	--spin-spot-text: #EAF0F6;
 	--spin-success: #0F6844;
 	--spin-surface: #FFFFFF;
 	--spin-text: #111827;
@@ -69,6 +81,10 @@
 	--spin-control-border: #C4CCD9;
 	--spin-row-hover: #E0E6F1;
 	--spin-row-action-hover: #FFFFFF;
+	--spin-row-selected: #BDD8E6;
+	--spin-spot-success: #4CC38A;
+	--spin-spot-warning: #E3B04B;
+	--spin-spot-error: #EE7BB0;
 	--spin-shadow-overlay: 0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08);
 	--spin-success-badge: color-mix(in srgb, var(--spin-success) 12%, transparent);
 	--spin-warning-badge: color-mix(in srgb, var(--spin-warning) 12%, transparent);

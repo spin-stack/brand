@@ -158,8 +158,8 @@ func parseHSL(s string) (rgb, error) {
 	return fromHSL(h, sat/100, l/100), nil
 }
 
-// Each pair this palette holds a quiet line or a plane by fails when the palette breaks it, in
-// the theme that broke it and by its own name: a check nothing can fail holds nothing.
+// Each pair this palette holds a quiet line, a plane or the spot by fails when the palette breaks
+// it, in the theme that broke it and by its own name: a check nothing can fail holds nothing.
 func TestAQuietLineOrPlaneThatIsNotToldApartFails(t *testing.T) {
 	for _, tc := range []struct {
 		pair  string
@@ -172,6 +172,11 @@ func TestAQuietLineOrPlaneThatIsNotToldApartFails(t *testing.T) {
 		{"a row under the pointer | its panel", func(m *mode) { m.Raised = m.Surface }},
 		// The action is lifted to the surface in light and to the overlay in dark.
 		{"a row's action under the pointer | its row", func(m *mode) { m.Surface, m.Overlay = m.Raised, m.Raised }},
+		// The spot: its words read on it, its rules show on it, and a state on it is dark's.
+		{"spot_text on spot", func(m *mode) { m.SpotText = m.Spot }},
+		{"spot_muted (what explains, a label) on spot", func(m *mode) { m.SpotMuted = m.Spot }},
+		{"spot_border on spot", func(m *mode) { m.SpotBorder = m.Spot }},
+		{"dark's error on spot", func(m *mode) { m.Spot = "#EE7BB0" }},
 	} {
 		for _, theme := range []string{"dark", "light"} {
 			t.Run(theme+" "+tc.pair, func(t *testing.T) {

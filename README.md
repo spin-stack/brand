@@ -94,7 +94,8 @@ each must be seen against: `hairline` separates on the page and is held against 
 `border` is a line between two surfaces and a secondary button's outline (`--spin-control-border`,
 `--control-border`), and `border_strong` is an input's edge at 3:1. `palette.toml` says the rules
 that are behaviour: one filled action per view, a list's row as a plane under the pointer with
-its actions drawn only then, an icon alone only with its caption.
+its actions drawn only then, an icon alone only with its caption, a page's verdict on the spot - a
+dark plane in either theme, `--spin-spot-*` - and a row's state as its chip, its mark on its tint.
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
 motion.
