@@ -133,6 +133,10 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			{"control", st.control.hex()}, {"control-hover", st.controlHover.hex()},
 			{"control-border", st.outline.hex()},
 			{"row-hover", st.row.hex()}, {"row-action-hover", st.rowAction.hex()},
+			// A selected row: the accent at tint.selected over the panel its rows sit in.
+			{"row-selected", c["accent"].over(c["surface"], p.Tint.Selected).hex()},
+			// A state on the spot is dark's in either theme, since the spot is a dark plane in both.
+			{"spot-success", dark["success"].hex()}, {"spot-warning", dark["warning"].hex()}, {"spot-error", dark["error"].hex()},
 		} {
 			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v[0], v[1])
 		}
@@ -311,6 +315,14 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"control-border", hsl(st.outline)},
 			{"hairline", hsl(c["hairline"])},
 			{"row-hover", hsl(st.row)}, {"row-action-hover", hsl(st.rowAction)},
+			// A selected row: the accent at tint.selected over the card its rows sit in, with an edge
+			// in --primary; every word on it is --foreground.
+			{"row-selected", hsl(c["accent"].over(card, p.Tint.Selected))},
+			// A page's verdict on the spot, a dark plane in either theme: its words, its edge and
+			// rules, and a state on it, which is dark's.
+			{"spot", hsl(c["spot"])}, {"spot-foreground", hsl(c["spot_text"])},
+			{"spot-muted", hsl(c["spot_muted"])}, {"spot-border", hsl(c["spot_border"])},
+			{"spot-success", hsl(dark["success"])}, {"spot-warning", hsl(dark["warning"])}, {"spot-error", hsl(dark["error"])},
 			{"primary", hsl(c["accent"])}, {"primary-foreground", hsl(c["on_accent"])},
 			// The accent as a line - a link, an action written as words, the focus ring above:
 			// accent_text, held at 4.5:1 on every surface. The accent itself is a fill: light's

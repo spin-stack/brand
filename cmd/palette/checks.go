@@ -65,6 +65,11 @@ const meaningTritan = 6
 
 func holds(p palette) ([]result, error) {
 	var out []result
+	// A state on the spot is dark's, in either theme: the spot is a dark plane in both.
+	darkColors, err := colors(p.Dark)
+	if err != nil {
+		return nil, fmt.Errorf("dark: %w", err)
+	}
 	for _, m := range []struct {
 		name string
 		m    mode
@@ -120,6 +125,23 @@ func holds(p palette) ([]result, error) {
 			hold("text", "accent_text on the selected tint over "+s, c["accent_text"], sel, text)
 			hold("text", "text on the selected tint over "+s, c["text"], sel, text)
 		}
+		// A row's state chip: the state's mark on its tint, wherever a row is - its panel, under the
+		// pointer, selected. Its word is beside it on the row, in the text's colour.
+		selected := c["accent"].over(c["surface"], p.Tint.Selected)
+		for _, g := range []struct {
+			name string
+			c    rgb
+		}{{"surface", c["surface"]}, {"raised", c["raised"]}, {"the selected tint over surface", selected}} {
+			for _, st := range []string{"success", "warning", "error", "accent_text"} {
+				hold("non-text", st+" (a chip's mark) on its tint over "+g.name, c[st], c[st].over(g.c, p.Tint.Badge), nonText)
+			}
+		}
+		// The spot: its words on it, and a state on it in dark's colour.
+		hold("text", "spot_text on spot", c["spot_text"], c["spot"], bodyText)
+		hold("text", "spot_muted (what explains, a label) on spot", c["spot_muted"], c["spot"], text)
+		for _, st := range []string{"success", "warning", "error"} {
+			hold("text", "dark's "+st+" on spot", darkColors[st], c["spot"], text)
+		}
 		hold("text", "on_accent on accent", c["on_accent"], c["accent"], text)
 		hold("text", "white on destructive", white, c["destructive"], text)
 		st := controlStates(p, c, m.name == "dark")
@@ -144,6 +166,9 @@ func holds(p palette) ([]result, error) {
 		// The page alone: a hairline is quieter than border because nothing asks it to show on a
 		// surface, and nothing here says it does.
 		apart("line", "hairline on page", c["hairline"], c["page"], 0)
+		apart("edge", "spot | page", c["spot"], c["page"], 0)
+		apart("line", "spot_border on spot", c["spot_border"], c["spot"], 0)
+		apart("line", "spot_border on page", c["spot_border"], c["page"], 0)
 		for _, s := range []string{"page", "surface"} {
 			apart("state", "selected tint over "+s+" | "+s, c["accent"].over(c[s], p.Tint.Selected), c[s], 0)
 			apart("hover", "hover tint over "+s+" | "+s, c["accent"].over(c[s], p.Tint.Hover), c[s], 0)
@@ -345,6 +370,7 @@ func colors(m mode) (map[string]rgb, error) {
 		"border": m.Border, "hairline": m.Hairline, "border_strong": m.BorderStrong, "text": m.Text, "muted": m.Muted,
 		"accent": m.Accent, "accent_text": m.AccentText, "on_accent": m.OnAccent, "label": m.Label,
 		"success": m.Success, "warning": m.Warning, "error": m.Error, "destructive": m.Destructive,
+		"spot": m.Spot, "spot_text": m.SpotText, "spot_muted": m.SpotMuted, "spot_border": m.SpotBorder,
 	}
 	return parseNamed(named)
 }

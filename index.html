@@ -117,7 +117,7 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .ranks > code { font: 12px var(--spin-font-mono); color: var(--spin-muted); }
 .ranks > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .scale { grid-template-columns: 1fr; gap: 0 0; } .scale > div { margin-bottom: .6rem; } }
-.badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .5rem; }
 /* A chart as Grafana draws one, and a trace as the dashboard does: the marks at the sizes the checker holds them for. */
 .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .plots figure { margin: 0; }
@@ -320,7 +320,7 @@ D  /etc/issue</pre>
 
 <section id="dashboard">
 	<span class="label">The dashboard</span>
-	<div class="window" data-screen="list"></div>
+	<div class="window" data-screen="list" data-verdict></div>
 	<p class="muted" style="font-size:13px">A page of settings is one page that scrolls, each section <a href="#split">split</a>. The one fill on it is the Save of the row being edited, since the page has no other:</p>
 	<div class="window" data-screen="settings"></div>
 	<p class="muted" style="font-size:13px">A dialog is a view of its own, over the page behind its scrim, and its fill is its own one:</p>
@@ -416,8 +416,11 @@ D  /etc/issue</pre>
 <section class="only-full" id="states">
 	<span class="label">States</span>
 	<div class="rules">
-		<p class="muted">A state is a badge: its shape, its word in the mono, on its own tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it). The word holds 4.5:1 on its tint over the page, a surface and a raised fill; the shape tells it apart where the hue does not. The same badge in a table, a header and a toast.</p>
+		<p class="muted">A state reads as a thing, on its own tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it), drawn two ways. In a row it is a chip: its shape on its tint, its word beside it in the text's colour. The shape holds 3:1 on its tint over a panel, a row under the pointer and a selected row (<code>--spin-row-selected</code>), on which every word is in the text's colour.</p>
+		<div class="badges"><span class="state-chip"><span class="chip ok"><i class="mark ok"></i></span><span>running</span></span><span class="state-chip"><span class="chip busy"><i class="mark busy"></i></span><span>starting</span></span><span class="state-chip"><span class="chip warn"><i class="mark warn"></i></span><span>waiting for a host</span></span><span class="state-chip"><span class="chip err"><i class="mark err"></i></span><span>failed</span></span><span class="state-chip"><span class="chip idle"><i class="mark idle"></i></span><span>stopped</span></span></div>
+		<p class="muted">In a header or a toast it is a badge: its shape and its word in the mono, in its colour, on its tint. The word holds 4.5:1 on its tint over the page, a surface and a raised fill; the shape tells it apart where the hue does not.</p>
 		<div class="badges"><span class="badge ok">running</span><span class="badge busy">starting</span><span class="badge warn">waiting for a host</span><span class="badge err">failed</span><span class="badge idle">stopped</span></div>
+		<p class="muted">A page's verdict is on the spot (<code>--spin-spot</code>, <code>-text</code>, <code>-muted</code>, <code>-border</code>): one plane a page has that is not its own, so that the sentence saying whether anything needs the person is where the eye goes. It is a dark plane in either theme - raised and bordered in dark, the mark's navy in light - so a state on it is dark's (<code>--spin-spot-success</code> and the rest). Words and figures only, never a control; <a href="#dashboard">the dashboard above</a> draws one.</p>
 	</div>
 </section>
 
@@ -595,7 +598,7 @@ document.getElementById('trace').innerHTML = '<div class="legend">' + services.m
 // The workspaces, drawn twice from one fixture (lab.js): live in the dashboard's sample, and in
 // Lists with a row in each state.
 for (const el of document.querySelectorAll('[data-list]')) el.innerHTML = list(el.dataset);
-for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = app(screens[el.dataset.screen]());
+for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = app(screens[el.dataset.screen]({ verdict: 'verdict' in el.dataset }));
 // The mark's two cuts at each size, from the smallest file that is not enlarged to draw it.
 const grounds = [['spin-dark', 'page', 'dark · page'], ['spin-dark', 'surface', 'dark · surface'], ['spin-light', 'page', 'light · page'], ['spin-light', 'surface', 'light · surface']];
 const sizes = [16, 20, 32];

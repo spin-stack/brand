@@ -29,6 +29,11 @@ type mode struct {
 	Label                   string
 	Success, Warning, Error string
 	Destructive             string
+	// The spot, a page's verdict: its plane, its words, and its edge and rules.
+	Spot       string
+	SpotText   string `toml:"spot_text"`
+	SpotMuted  string `toml:"spot_muted"`
+	SpotBorder string `toml:"spot_border"`
 }
 
 type terminal struct {
