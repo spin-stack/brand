@@ -1,9 +1,11 @@
 // Shoots target.html: six screens in two themes at exactly 1440x900, into target/, and checks what
 // the destination fixes. It exits 1 on any of these, after writing every image:
-//   - a colour that is not a --spin-* token, other than the one cyan (#0A6FA3, written once);
-//   - text under 13 px other than a column head;
+//   - a colour written in the page: every colour is a --spin-* token;
+//   - text under 13 px other than the label rank (the mono, uppercase, at its size), or a column
+//     head on a screen not yet redrawn on the ranks;
 //   - two filled buttons in one view, or a fill whose label is under 4.5:1 (WCAG 2.2);
-//   - light's fill not being the cyan;
+//   - light's fill not being the cyan, #0A6FA3;
+//   - a screen redrawn on the ranks without one spot, or with two;
 //   - a pane that runs past the fold, or text a row cuts off;
 //   - a face that did not load, an image that is not 1440x900;
 //   - a switcher that does not draw the screen and theme it is clicked to.
@@ -20,7 +22,6 @@ import { extname, join, normalize } from 'node:path';
 
 const { chromium } = createRequire('/deps/')('playwright-core');
 const root = '/work';
-const cyan = '#0A6FA3';
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png' };
 const server = createServer(async (req, res) => {
 	const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
@@ -41,7 +42,7 @@ const problems = [];
 // request's number in the copy (#1532) is not a colour.
 const styles = [html.match(/<style>([\s\S]*?)<\/style>/)[1], ...[...html.matchAll(/style="([^"]*)"/g)].map((m) => m[1])].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const colours = styles.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g) ?? [];
-if (colours.join() !== cyan) problems.push(`colours that are not a token, where only ${cyan} once may be: ${colours.join(' ') || 'none'}`);
+if (colours.length) problems.push(`colours that are not a token: ${colours.join(' ')}`);
 
 // WCAG 2.2's contrast of two computed colours, rgb() as getComputedStyle writes them.
 const contrast = (a, b) => {
@@ -67,21 +68,28 @@ for (const screen of screens) {
 		const read = await page.evaluate(() => {
 			const out = [];
 			const small = new Set();
+			const ranked = document.getElementById('frame').classList.contains('ranks');
+			const label = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--spin-rank-label-size'));
 			for (const el of document.querySelectorAll('#frame *')) {
 				if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-				const size = parseFloat(getComputedStyle(el).fontSize);
-				if (size < 13 && !el.closest('.r.head')) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
+				const s = getComputedStyle(el);
+				const size = parseFloat(s.fontSize);
+				const isLabel = size === label && s.textTransform === 'uppercase' && s.fontFamily.includes('JetBrains Mono');
+				if (size < 13 && !isLabel && !(!ranked && el.closest('.r.head'))) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
 			}
+			const spots = document.querySelectorAll('#frame .spot').length;
+			if (ranked && spots !== 1) out.push(`${spots} spots, where a page has one`);
 			if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
 			const fills = [...document.querySelectorAll('#frame .btn.primary')];
 			if (fills.length > 1) out.push(`${fills.length} filled buttons`);
 			for (const pane of document.querySelectorAll('#frame .main:not(.split), #frame .list, #frame .insp, #frame .side')) {
 				if (pane.scrollHeight > pane.clientHeight + 1) out.push(`${pane.className} runs ${pane.scrollHeight - pane.clientHeight} px past the fold`);
 			}
-			for (const el of document.querySelectorAll('#frame .trunc, #frame .r > *, #frame .dr, #frame .vb .top')) {
+			for (const el of document.querySelectorAll('#frame .trunc, #frame .r > *, #frame .dr, #frame .vb .top, #frame .spot > *')) {
 				if (el.scrollWidth > el.clientWidth + 1 && !el.querySelector('.trunc')) out.push(`cut: "${el.textContent.trim().slice(0, 48)}", ${el.scrollWidth - el.clientWidth} px short`);
 			}
-			const faces = ['400 13px Inter', '500 14px Inter', '600 24px Inter', '400 13px "JetBrains Mono"'].filter((f) => !document.fonts.check(f));
+			// The faces a screen sets: a redrawn one sets its title and its labels in the mono too.
+			const faces = ['400 13px Inter', '500 14px Inter', '600 24px Inter', '400 13px "JetBrains Mono"', ...(ranked ? ['500 11px "JetBrains Mono"', '600 40px "JetBrains Mono"'] : [])].filter((f) => !document.fonts.check(f));
 			if (faces.length) out.push(`faces not loaded: ${faces.join(', ')}`);
 			const fill = fills[0] && getComputedStyle(fills[0]);
 			return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
