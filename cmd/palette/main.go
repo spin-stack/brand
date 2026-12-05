@@ -71,10 +71,12 @@ func (t terminal) colors() (map[string]rgb, error) {
 	return parseNamed(named)
 }
 
-// chart is the colours a chart draws with, one set for both modes (palette.toml says why).
+// chart is the colours a chart draws with, one set for both modes (palette.toml says why), and
+// the alphas a machine's last hour is drawn at in a dashboard's row, in the theme's roles.
 type chart struct {
 	Series                  []string
 	Good, Warning, Critical string
+	Usage                   struct{ Lent, Used float64 }
 }
 
 // chartStatuses are a threshold's steps, in the order a value climbs through them.
@@ -141,6 +143,19 @@ type rank struct {
 // ranks is a dashboard page's ranks in the order it is read: the names the outputs write them by.
 var ranks = []string{"title", "verdict", "section", "name", "body", "label", "figure"}
 
+// densities is the room a page gives, and densitySizes the sizes each sets, in the order the
+// outputs write them: every density sets every one, so a page drawn in either has each.
+var (
+	densities    = []string{"comfortable", "compact"}
+	densitySizes = []string{"inset_page", "gap_head", "gap_section", "gap", "inset_card", "inset_spot", "inset_cell", "row", "row_two", "row_item", "tile"}
+)
+
+// spaceSteps is the steps a component's parts are spaced by ([layout.space]), smallest first.
+var spaceSteps = []string{"3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl"}
+
+// movement is what moves on its own: one period in ms, and how many times it runs.
+type movement struct{ Period, Times int }
+
 type palette struct {
 	Brand map[string]string
 	Dark  mode
@@ -149,7 +164,12 @@ type palette struct {
 	Trace trace
 	// A terminal's roles and its sixteen ANSI colours, the same in either theme.
 	Terminal terminal
-	Tint     struct{ Hover, Selected, Scrim, Fill, Badge float64 }
+	Tint     struct {
+		Hover, Selected, Scrim, Fill, Badge float64
+		// The spot's grid over the spot, and a key hint's edge over a fill.
+		SpotGrid float64 `toml:"spot_grid"`
+		Kbd      float64
+	}
 	// What lifts a menu or a dialog off what is under it, per theme: a CSS box-shadow.
 	Elevation struct{ Dark, Light string }
 	Type      struct {
@@ -177,6 +197,9 @@ type palette struct {
 	Layout struct {
 		Measure, Sidebar       int
 		SidebarApp             int `toml:"sidebar_app"`
+		Bar                    int
+		SpotGrid               int `toml:"spot_grid"`
+		RadiusXs               int `toml:"radius_xs"`
 		RadiusSm               int `toml:"radius_sm"`
 		Radius                 int
 		RadiusLg               int `toml:"radius_lg"`
@@ -186,16 +209,22 @@ type palette struct {
 		WidthPage              int `toml:"width_page"`
 		WidthAside             int `toml:"width_aside"`
 		WidthPanelMin          int `toml:"width_panel_min"`
-		Row                    int
+		WidthCardMin           int `toml:"width_card_min"`
+		WidthInspector         int `toml:"width_inspector"`
+		// Each density's sizes by the names in densitySizes, and the space steps by spaceSteps.
+		Density map[string]map[string]int
+		Space   map[string]int
 	}
-	// A control's geometry: the heights of a button or an input, the icon in it, and the gap
-	// between an icon and its word.
+	// A control's geometry: the heights of a button or an input, the icon in it, the gap between
+	// an icon and its word, and a key hint's cap.
 	Controls struct {
-		Sm, Md, Lg, Icon, Gap int
+		Sm, Md, Lg, Icon, Gap, Kbd int
 	}
 	Motion struct {
 		Fast, Base, Slow, Draw int
 		Ease                   string
+		// What moves on its own: the title's cursor, and a working task's mark.
+		Blink, Breathe movement
 	}
 }
 

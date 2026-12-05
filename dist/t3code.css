@@ -76,7 +76,7 @@ html.dark:root {
 	--terminal-selection-background: #2C3A55;
 }
 html:root {
-	--radius: 6px;
+	--radius: 8px;
 	--control-radius: 6px;
 	--font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;

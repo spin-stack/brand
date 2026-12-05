@@ -50,8 +50,8 @@ func blocks(css []byte) []block {
 	return out
 }
 
-// A consumer draws a control, a row, a corner and its navigation at the palette's sizes only if
-// the file it copies says them: each output carries each size its consumer draws, as
+// A consumer draws a control, a corner, a page's frame and its navigation at the palette's sizes
+// only if the file it copies says them: each output carries each size its consumer draws, as
 // palette.toml has it.
 func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	p := readPalette(t)
@@ -59,11 +59,20 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	px := func(n int) string { return fmt.Sprintf("%dpx", n) }
 	app := map[string]string{
 		"spin-control-sm": px(p.Controls.Sm), "spin-control-md": px(p.Controls.Md), "spin-control-lg": px(p.Controls.Lg),
-		"spin-row": px(p.Layout.Row), "spin-sidebar-app": px(p.Layout.SidebarApp),
+		"spin-kbd": px(p.Controls.Kbd), "spin-sidebar-app": px(p.Layout.SidebarApp), "spin-bar": px(p.Layout.Bar),
+		"spin-radius-xs": px(p.Layout.RadiusXs), "spin-radius-sm": px(p.Layout.RadiusSm), "spin-radius": px(p.Layout.Radius),
+		"spin-width-card-min": px(p.Layout.WidthCardMin), "spin-width-inspector": px(p.Layout.WidthInspector),
+		"spin-spot-grid-size": px(p.Layout.SpotGrid),
+		"spin-blink":          fmt.Sprintf("%dms", p.Motion.Blink.Period), "spin-blink-times": fmt.Sprint(p.Motion.Blink.Times),
+		"spin-breathe": fmt.Sprintf("%dms", p.Motion.Breathe.Period), "spin-breathe-times": fmt.Sprint(p.Motion.Breathe.Times),
+	}
+	for _, k := range spaceSteps {
+		app["spin-space-"+k] = px(p.Layout.Space[k])
 	}
 	for file, want := range map[string]map[string]string{
-		"tokens.css":    merge(app, map[string]string{"spin-radius-sm": px(p.Layout.RadiusSm), "spin-sidebar": fmt.Sprintf("%drem", p.Layout.Sidebar)}),
-		"dashboard.css": merge(app, map[string]string{"radius": px(p.Layout.RadiusSm)}),
+		"tokens.css": merge(app, map[string]string{"spin-sidebar": fmt.Sprintf("%drem", p.Layout.Sidebar)}),
+		// shadcn's --radius is a card's corner, what holds things.
+		"dashboard.css": merge(app, map[string]string{"radius": px(p.Layout.Radius)}),
 		"starlight.css": {"sl-sidebar-width": fmt.Sprintf("%drem", p.Layout.Sidebar)},
 	} {
 		got := map[string]string{}
@@ -80,20 +89,145 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	}
 
 	var tokens struct {
-		Layout   map[string]int
+		Layout struct {
+			SidebarApp, Sidebar, RadiusSm, Radius int
+			Density                               map[string]map[string]int
+		}
 		Controls map[string]int
 	}
 	if err := json.Unmarshal(files["tokens.json"], &tokens); err != nil {
 		t.Fatal(err)
 	}
-	for name, want := range map[string]int{"Row": p.Layout.Row, "SidebarApp": p.Layout.SidebarApp, "Sidebar": p.Layout.Sidebar, "RadiusSm": p.Layout.RadiusSm} {
-		if tokens.Layout[name] != want {
-			t.Errorf("tokens.json: layout.%s is %d, want %d", name, tokens.Layout[name], want)
+	for name, got := range map[string][2]int{
+		"SidebarApp": {tokens.Layout.SidebarApp, p.Layout.SidebarApp}, "Sidebar": {tokens.Layout.Sidebar, p.Layout.Sidebar},
+		"RadiusSm": {tokens.Layout.RadiusSm, p.Layout.RadiusSm}, "Radius": {tokens.Layout.Radius, p.Layout.Radius},
+		"Density.comfortable.row": {tokens.Layout.Density["comfortable"]["row"], p.Layout.Density["comfortable"]["row"]},
+	} {
+		if got[0] != got[1] {
+			t.Errorf("tokens.json: layout.%s is %d, want %d", name, got[0], got[1])
 		}
 	}
-	for name, want := range map[string]int{"Sm": p.Controls.Sm, "Md": p.Controls.Md, "Lg": p.Controls.Lg} {
+	for name, want := range map[string]int{"Sm": p.Controls.Sm, "Md": p.Controls.Md, "Lg": p.Controls.Lg, "Kbd": p.Controls.Kbd} {
 		if tokens.Controls[name] != want {
 			t.Errorf("tokens.json: controls.%s is %d, want %d", name, tokens.Controls[name], want)
+		}
+	}
+}
+
+// A page drawn in either density has every size: each output that draws a dashboard carries
+// comfortable on its root and compact under its attribute, each with every size palette.toml sets.
+func TestEveryOutputCarriesBothDensities(t *testing.T) {
+	p := readPalette(t)
+	files := written(t, p)
+	for _, file := range []string{"tokens.css", "dashboard.css"} {
+		found := map[string]bool{}
+		for _, b := range blocks(files[file]) {
+			for _, name := range densities {
+				sel := fmt.Sprintf("[data-density='%s']", name)
+				if name == densities[0] {
+					sel = ":root, " + sel
+				}
+				if b.selector != sel {
+					continue
+				}
+				found[name] = true
+				for _, k := range densitySizes {
+					want := fmt.Sprintf("%dpx", p.Layout.Density[name][k])
+					if got := b.vars["spin-"+strings.ReplaceAll(k, "_", "-")]; got != want {
+						t.Errorf("%s %s: --spin-%s is %q, want %q", file, sel, k, got, want)
+					}
+				}
+			}
+		}
+		for _, name := range densities {
+			if !found[name] {
+				t.Errorf("%s has no block for %s", file, name)
+			}
+		}
+	}
+}
+
+// A density that leaves a size out, a space step that is missing, and a movement that runs for 5 s
+// or longer are refused before anything is written.
+func TestASizeLeftOutOrAMovementThatDoesNotStopIsRefused(t *testing.T) {
+	for what, tc := range map[string]struct {
+		plant func(*palette)
+		write func(palette) string
+	}{
+		"compact without its row":   {func(p *palette) { delete(p.Layout.Density["compact"], "row") }, densityBlocks},
+		"a density nothing writes":  {func(p *palette) { p.Layout.Density["roomy"] = p.Layout.Density["compact"] }, densityBlocks},
+		"a space step missing":      {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
+		"a blink for 6 s":           {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, movementVars},
+		"a breathe that never runs": {func(p *palette) { p.Motion.Breathe = movement{Period: 2000} }, movementVars},
+	} {
+		t.Run(what, func(t *testing.T) {
+			p := readPalette(t)
+			tc.plant(&p)
+			defer func() {
+				if recover() == nil {
+					t.Error("written without a complaint")
+				}
+			}()
+			tc.write(p)
+		})
+	}
+}
+
+// The spot's grid is a texture and never a rule: each of its hairlines is nearer the spot than the
+// spot's border is, in both themes, as drawn and in every view.
+func TestTheSpotsGridIsNearerTheSpotThanItsBorder(t *testing.T) {
+	p := readPalette(t)
+	dark, err := colors(p.Dark)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range []mode{p.Dark, p.Light} {
+		c, err := colors(m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		grid := spotGrid(p, c, dark)
+		for _, v := range views {
+			g := deltaE00(v.fn(grid.linear()).lab(), v.fn(c["spot"].linear()).lab())
+			b := deltaE00(v.fn(c["spot_border"].linear()).lab(), v.fn(c["spot"].linear()).lab())
+			if g == 0 || g >= b {
+				t.Errorf("spot %s, %s: the grid is ΔE00 %.1f from the spot and its border %.1f", c["spot"].hex(), v.name, g, b)
+			}
+		}
+	}
+}
+
+// Each pattern the destination draws has its colour in each output that draws a dashboard, in both
+// themes: a consumer that has no variable for one writes its own.
+func TestEveryOutputCarriesThePatternsTheDestinationDraws(t *testing.T) {
+	files := written(t, readPalette(t))
+	for _, tc := range []struct {
+		file, theme string
+		names       []string
+	}{
+		{"tokens.css", "spin-page", []string{
+			"spin-selected", "spin-spot-accent", "spin-spot-grid", "spin-kbd-fill-border", "spin-muted-badge",
+			"spin-usage-own", "spin-usage-lent", "spin-usage-used", "spin-usage-line",
+		}},
+		{"dashboard.css", "background", []string{
+			"selected", "spot-accent", "spot-grid", "kbd-fill-border", "muted-subtle",
+			"usage-own", "usage-lent", "usage-used", "usage-line",
+		}},
+	} {
+		var themes int
+		for _, b := range blocks(files[tc.file]) {
+			if b.vars[tc.theme] == "" {
+				continue
+			}
+			themes++
+			for _, name := range tc.names {
+				if b.vars[name] == "" {
+					t.Errorf("%s %s has no --%s", tc.file, b.selector, name)
+				}
+			}
+		}
+		if themes != 2 {
+			t.Errorf("%s: %d themes, want dark and light", tc.file, themes)
 		}
 	}
 }
@@ -177,6 +311,14 @@ func TestAQuietLineOrPlaneThatIsNotToldApartFails(t *testing.T) {
 		{"spot_muted (what explains, a label) on spot", func(m *mode) { m.SpotMuted = m.Spot }},
 		{"spot_border on spot", func(m *mode) { m.SpotBorder = m.Spot }},
 		{"dark's error on spot", func(m *mode) { m.Spot = "#EE7BB0" }},
+		{"dark's accent_text on spot", func(m *mode) { m.Spot = "#54CFF5" }},
+		// Selected: a plane told from its panel, and every word on it in its own colour.
+		{"the selected tint | surface", func(m *mode) { m.Accent = m.Surface }},
+		{"muted on the selected tint", func(m *mode) { m.Muted = m.Surface }},
+		{"error on the selected tint", func(m *mode) { m.Error = m.Surface }},
+		// A machine's last hour: its band shows on its panel, and its line on what it used.
+		{"what a machine is lent | its panel", func(m *mode) { m.Accent = m.Surface }},
+		{"the usage line (success) on what it used", func(m *mode) { m.Success = m.Surface }},
 	} {
 		for _, theme := range []string{"dark", "light"} {
 			t.Run(theme+" "+tc.pair, func(t *testing.T) {

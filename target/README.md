@@ -27,7 +27,7 @@ The Inbox and Workspaces are redrawn so that each page has a focal point and a r
 1. A page's type is palette.toml's six ranks and its figure (`[type].rank`, `--spin-rank-*`), each set whole from its six variables: the title in the mono at 40 px over an eyebrow in the label rank that counts what the page lists ("14 tasks", "7 workspaces in 4 projects"); the verdict at 20/600; a section's heading at 16/600; a row's name at 14/500; the body at 13/400; a figure in the mono at 24/600; the label, the mono at 11 px and 500, uppercase and tracked, for column heads, the sidebar's group and the figures' captions.
 2. The verdict is on the spot (`--spin-spot-*`): one plane a page has that is not its own, dark in either theme. It holds the verdict and what explains it, then the counts the page computes, one figure for each group or filter the page already has (the Inbox's Needs you, Working and Asleep; Workspaces' Running, Stopped and Failed). It holds no control, and a state on it is dark's colour. Workspaces' filters keep their marks and words and lose their counts, which the spot now says.
 3. A row's state is a chip: its mark on its tint (`--spin-*-badge`) with its word beside it in the text's colour. The inspector's state is the same chip.
-4. A selected row is `--spin-row-selected` with an edge in the accent, and every word on it is in the text's colour.
+4. A selected row is `--spin-selected` with a 3 px edge in the accent, and every word on it keeps its colour.
 5. The Inbox's folded groups, Snoozed and Done, share one line, and its inspector is 368 px, so that the list keeps to the fold under the taller head.
 
 ## Rerun the shooter

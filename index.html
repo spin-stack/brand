@@ -559,8 +559,8 @@ const groups = [
 		'<span class="state ok">running</span> <span class="state warn">waiting</span> <span class="state err">failed</span>'],
 	['Chart', 'Grafana\'s series, in the order they are given, and a threshold\'s statuses: the same in either theme.', [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'chart-series-' + n).concat(['chart-good', 'chart-warning', 'chart-critical']), ''],
 	['Trace', 'A trace\'s services in the dashboard, picked by a name\'s hash: this theme\'s eight.', [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'trace-service-' + n), ''],
-	['Interaction', 'A list\'s row under the pointer, a plane; and the accent over a surface: a hovered link on the site, a selected row.', ['row-hover', 'accent-hover', 'accent-selected'],
-		'<span class="sw-inline" style="background:var(--spin-accent-hover)">hovered</span><span class="sw-inline" style="background:var(--spin-accent-selected);color:var(--spin-accent-text)">selected</span>'],
+	['Interaction', 'A list\'s row under the pointer, a plane; selected, and where you are - a row, a card, the navigation\'s item - one tint with the accent beside it; and the accent over the page: a hovered link and the current page on the site.', ['row-hover', 'selected', 'accent-hover', 'accent-selected'],
+		'<span class="sw-inline" style="background:var(--spin-selected);box-shadow:inset 3px 0 0 var(--spin-accent)">selected</span><span class="sw-inline" style="background:var(--spin-accent-hover)">hovered</span><span class="sw-inline" style="background:var(--spin-accent-selected);color:var(--spin-accent-text)">current</span>'],
 ];
 function swatches() {
 	const cs = getComputedStyle(document.documentElement);

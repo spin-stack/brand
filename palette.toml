@@ -84,8 +84,13 @@ destructive = "#C4384F" # the fill of a destructive action, its label white
 # weight of a row (2026-12-04, spin-stack/brand#70). The spot is a dark plane in either theme: here
 # a step past the panels, raised, with a border; in light the mark's navy under its frost. So its
 # words are the same in both, and a state on it - a figure's mark, the verdict's - takes dark's
-# colour (--spin-spot-success and the rest). It holds words and figures, never a control: no focus
-# ring is held on it. No gradient, no grid texture: a plane and its words.
+# colour (--spin-spot-success and the rest), and its accent - its eyebrow, its grid - is dark's
+# accent_text (--spin-spot-accent). It holds words and figures, never a control: no focus ring is
+# held on it. No gradient. The one texture in the palette is here: a grid of hairlines 24 px apart
+# in the spot's accent at 4.5% (layout.spot_grid, tint.spot_grid, --spin-spot-grid), under the
+# verdict alone, because it marks the one plane a page leads with; a test holds it nearer the spot
+# than the spot's border in every view, so it is a texture and never a rule. Each segment of its
+# signal, one per thing the page counts, is that thing's state in dark's colour.
 spot = "#1B263E"
 spot_text = "#EAF0F6"   # the verdict and a figure: 7:1 on the spot
 spot_muted = "#9AA7BB"  # what explains, and a label on the spot: 4.5:1
@@ -184,6 +189,15 @@ series = [
 good = "#2F9A5C"
 warning = "#B07C00"
 critical = "#D04A9E" # magenta-leaning, as error is: a deutan tells it from good by its blue
+# A machine's last hour in a dashboard's row, as GetWorkspaceUsage gives it: one machine against its
+# own cores, never two series compared, so it is drawn in the theme's roles and not in the series.
+# Its own cores are a dashed line in muted; what it is lent above them, up to its size's ceiling, a
+# band of the accent at `lent` over the panel; what it used, an area of success at `used` under a
+# line in success. Each alpha is over whatever the row is, as a state's tint is. The checker holds
+# the line and the dashes at 3:1 on the band, and the band and the area apart from the panel.
+[chart.usage]
+lent = 0.08
+used = 0.18
 
 # A trace's services, in the dashboard: a span's bar on its row, the dot beside a service's name,
 # the lines of the span tree, and the count of a span's children, written in the colour on the page
@@ -229,29 +243,44 @@ light = [
 ]
 
 # The accent over a surface, for what is selected or hovered on the site (the current page in the
-# sidebar, a hovered link): an alpha, so one value serves every surface. The label on a tint is
-# accent_text. In dark the tint is cyan over navy; in light it is the cyan over white, a pale blue
-# (2026-12-01; the navy's was a grey, and only the label's hue said selected). The dashboard draws
-# its one primary action, its indicators and the marks that say where a person is in the accent: a
-# selected row is the accent at tint.selected over its panel (--spin-row-selected) with a 2 px edge
-# in the accent at its leading edge, the current tab and a section's place in its rail a 2 px line
-# in it (target.html). On a selected row every word is in the text's colour, which is what holds on
-# its tint; its state keeps its chip. What is under the pointer stays neutral, a plane ([layout]).
-# The scrim is the dark page behind a dialog, the only dim there is.
+# sidebar, a hovered link): an alpha, so one value serves every surface. In dark the tint is cyan
+# over navy; in light it is the cyan over white, a pale blue (2026-12-01; the navy's was a grey, and
+# only the label's hue said selected).
+#
+# Selected, and where you are, are one tint (--spin-selected, the accent at tint.selected over the
+# surface the three sit on): the selected row, the selected card and the current item of the
+# navigation. The tint is a plane, held from its surface at the hover tier, and what says "selected"
+# is the accent beside it: a row's 3 px edge at its leading side, a card's edge all round, the
+# navigation's label in accent_text at the strong weight; the current tab and a section's place in
+# its rail are a 2 px line in the accent. At 0.14 the tint is the prototype's of 2026-12-04 (light's
+# #DDEBF2 to its #DCEBF3) and every word keeps its colour on it: the text, muted, the label,
+# accent_text and the three states each hold their floor there (0.27 before it made a selected row
+# heavier than its own words, which had to turn to the text's colour). What is under the pointer
+# stays neutral, a plane ([layout]). The scrim is the dark page behind a dialog, the only dim there
+# is.
 [tint]
 hover = 0.10
-selected = 0.27      # dark's cyan over navy is close in hue: a stronger tint keeps a selection told apart
+selected = 0.14
 scrim = 0.64
 # A solid fill under the pointer: black over it at this alpha, and twice it when pressed - or white
 # over a fill that is already ink, which black would not move. The fill decides, not the theme:
 # every fill here now is lighter than ink and darkens, light's cyan included.
 fill = 0.12
-# A state's tint (running, waiting, failed), so that a state reads as a thing and not as an 8 px mark
-# or coloured words. Drawn two ways. A row's state chip: the state's mark on its tint, a tile in the
-# row's first cell, its word beside it in the text's colour - the mark holds 3:1 on it over the
-# panel, a row under the pointer and a selected row. And a badge, in a header or a toast: the
-# state's word in its colour on its tint, 4.5:1 over every surface.
+# A state's tint (running, waiting, failed, at rest), so that a state reads as a thing and not as an
+# 8 px mark or coloured words. Drawn three ways, each the state's colour at this alpha over whatever
+# is under it. A state's tile: its icon on its tint, layout.density's tile square, at the head of a
+# row that is a task. A row's state chip: the state's mark on its tint, its word beside it in the
+# text's colour. Icon and mark hold 3:1 on the tint over the panel, a row under the pointer and a
+# selected row. And a badge, in a header or a toast: the state's word in its colour on its tint,
+# 4.5:1 over every surface - which is why the tile is 12% and not the prototype's 13% of
+# 2026-12-04: at 13% light's warning on its badge over raised is 4.47:1.
 badge = 0.12
+# The spot's one texture: a grid of hairlines layout.spot_grid apart, the spot's accent at this alpha
+# over the spot ([dark] says where the spot is and why it alone has one).
+spot_grid = 0.045
+# A key hint's edge on a filled button: the fill's label at this alpha over the fill, where the
+# border a key hint has on a surface would be a grey box on the cyan.
+kbd = 0.45
 
 # Elevation: what lifts a menu, a dialog or a toast off what is under it. In light, a soft shadow
 # under a white plane. In dark, a shadow is black on near-black: under a scrim it drew a darker
@@ -269,9 +298,9 @@ dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 # commands, output, ids, an image, a state, a time - and for headings: the site's (type.display) and
 # a dashboard page's title (type.rank.title), which set Spinbox in its console's face. Mono beside
 # sans in a line of text is set at the sans' size, never smaller: an id or a state at 11 px beside a
-# 13 px name was the least legible thing on every screen. The label (type.rank.label) is the one
-# thing set under 13 px, because it is never in a line of text: uppercase and tracked, alone in its
-# cell or on its line.
+# 13 px name was the least legible thing on every screen. Two things are set under 13 px, because
+# neither is ever in a line of text: the label (type.rank.label), uppercase and tracked, alone in its
+# cell or on its line; and a key hint (controls.kbd), a key's name on its cap.
 [type]
 sans = "Geist"
 mono = "Geist Mono"
@@ -281,36 +310,39 @@ reading_size = 16       # px: the docs' body. Below 16 iOS zooms into a focused 
 dense_size = 13         # px: the dashboard's body, where a table of runners is the content
 # The dashboard's scale, by the names its Tailwind theme gives them: a step under Tailwind's own,
 # which is sized for reading an article; set a table of runners in it and it reads as shouting.
-# Each step is [size, line height] in px. 2xs is the label's alone.
-dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 32] }
+# Each step is [size, line height] in px. 2xs is the label's and a key hint's alone, 4xl a figure's.
+dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 30], "4xl" = [30, 36] }
 # A dashboard page has six ranks, and each is one size at one weight, the same on every page. Four
 # ranks from 13 to 24 px, the title 1.85 times the body, left a reader unable to tell what leads a
-# page. The operator's review of the concepts of 2026-12-04, a wider range on the same content,
-# took the range (spin-stack/brand#69):
-#   title    a page's title: the mono at the display tracking, as the site's headings are, fluid h1
-#   verdict  the one sentence a page leads with, whether anything needs the person: 2xl strong
+# page (spin-stack/brand#69). The sizes and weights are the prototype's of 2026-12-04, which the
+# operator chose as the destination, on the scale above:
+#   title    a page's title: the mono at the display tracking, as the site's headings are, fluid
+#            from 32 px on a phone to 44 on a desktop (fluid.title)
+#   verdict  the one sentence a page leads with, whether anything needs the person: 3xl strong
 #   section  a section's heading: lg strong
-#   name     a row's name: base medium
+#   name     a row's or a card's name: base strong, in the mono where the name is an id
 #   body     the rest, sm regular; muted for what explains - a page's or a section's line, a reason
-#   label    an eyebrow, a column's head, a figure's caption, a row's metadata: the mono, uppercase
-#            and tracked, 2xs medium, in the label colour, never a sentence
-# and figure, a count a page leads with: the mono at the title's weight, 3xl. Nothing on a page is
-# set larger than its title, and no rank takes another's size. Each is a face, a size - a step of
-# the scale, or a fluid heading with its leading - a weight, a tracking in em, and whether it is
-# set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
-rank.title = { face = "mono", fluid = "h1", leading = 1.15, weight = 600, tracking = -0.05 }
-rank.verdict = { face = "sans", step = "2xl", weight = 600, tracking = -0.02 }
-rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.01 }
-rank.name = { face = "sans", step = "base", weight = 500, tracking = 0 }
+#   label    an eyebrow, a column's head, a figure's caption, a count beside a heading: the mono,
+#            uppercase and tracked, 2xs strong, in the label colour, never a sentence
+# and figure, a count a page leads with: the mono at the title's weight, 4xl, set tight. Nothing on
+# a page is set larger than its title, and no rank takes another's size. Each is a face, a size - a
+# step of the scale, or a fluid heading with its leading - a weight, a tracking in em, and whether
+# it is set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
+rank.title = { face = "mono", fluid = "title", leading = 1.05, weight = 600, tracking = -0.05 }
+rank.verdict = { face = "sans", step = "3xl", weight = 600, tracking = -0.03 }
+rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.02 }
+rank.name = { face = "sans", step = "base", weight = 600, tracking = -0.01 }
 rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
-rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.09, upper = true }
-rank.figure = { face = "mono", step = "3xl", weight = 600, tracking = -0.02 }
+rank.label = { face = "mono", step = "2xs", weight = 600, tracking = 0.09, upper = true }
+rank.figure = { face = "mono", step = "4xl", weight = 600, tracking = -0.06 }
 line_height = 1.6       # reading; dense text takes 1.45
-# Weight is rank, in three steps, and fonts/ ships each face at exactly these: strong for what a
+# Weight is rank, in three steps, and fonts/ ships each face at exactly these. Strong for what a
 # page is, what it says and how it is divided - its title, its verdict, a figure, a section's
-# heading; medium for what is pressed, what heads a column and a row's name - a button, a label;
-# regular for the rest. A weight between two of them is a rank nobody tells from its neighbour, and
-# one fonts/ does not ship is drawn by the browser smearing the nearest.
+# heading - and for what a person reads first in a row, a card or a control: a name, a label, a
+# button's word, the navigation's current item. Medium for what a machine says beside them, in the
+# mono - a time, a workspace, a count, a key hint - and for a state's word on its chip. Regular for
+# the rest. A weight between two of them is a rank nobody tells from its neighbour, and one fonts/
+# does not ship is drawn by the browser smearing the nearest.
 weight_strong = 600
 weight_medium = 500
 weight_regular = 400
@@ -332,10 +364,11 @@ display = "mono"
 display_tracking = -0.05
 # Headings from a phone's width (layout.phone) to a desktop's (layout.desktop), [px there, px here]:
 # a clamp() in between, so a title neither shouts on a phone nor whispers on a monitor.
-# The display is the landing's headline alone: a page's title is h1, a step under it, so that a
+# The display is the landing's headline alone: a doc's title is h1, a step under it, so that a
 # doc's title keeps its proportion to its sections (Starlight's h1 was the display, and a title
-# towered over its h2s).
-fluid = { display = [32, 52], h1 = [28, 40], h2 = [22, 30], h3 = [18, 22], h4 = [16, 18] }
+# towered over its h2s). A dashboard page's title is title: the prototype's of 2026-12-04, a page
+# with no sections set in its rank to keep in proportion.
+fluid = { display = [32, 52], title = [32, 44], h1 = [28, 40], h2 = [22, 30], h3 = [18, 22], h4 = [16, 18] }
 # Figures in tables and meters line up: every digit the same width.
 numeric = "tabular-nums"
 # The name beside the mark, and in every header: the word the prose uses, since a lowercase mark
@@ -353,8 +386,14 @@ sidebar = 17            # rem: the docs' sidebar (Starlight's --sl-sidebar-width
 # at the dense size, each with its icon and its key, which fit in 240 px. In px, as everything the
 # app sets is: the dashboard's text does not grow with the reader's, and a column that did would.
 sidebar_app = 240       # px
-radius_sm = 6           # px: inputs, chips, code; every corner of the dashboard, dialogs included
-radius = 8              # px: the site's cards, buttons, panels
+bar = 56                # px: the bar over a dashboard page - where the person is, and its action
+spot_grid = 24          # px: the spot's grid, between two of its lines (tint.spot_grid)
+# Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
+# pressed or typed into, and what sits inside a control is squarer than the control.
+radius_xs = 4           # px: what sits in a control - a key hint, a filter's option in its group
+radius_sm = 6           # px: what is pressed or typed into - a button, an input, a chip, a state's
+                        # tile, a navigation item, code
+radius = 8              # px: what holds things - a card, a panel, the spot, a menu, a dialog
 radius_lg = 12          # px: the site's dialogs and hero figures
 target = 24             # px: the least a pointer target is (WCAG 2.2, 2.5.8)
 target_touch = 44       # px: a target on a coarse pointer (WCAG 2.5.5, Apple's HIG)
@@ -371,8 +410,8 @@ width_page = 1600       # px
 # workspace, a team, the installation - has one row of tabs, never a second under it: twelve tabs
 # in five groups were two levels of navigation inside one thing. Its settings are one page that
 # scrolls, not tabs. Each section of that page is split: its title and a line of what it governs
-# in an aside on the left, its rows on the right in a card - a hairline edge at the dashboard's one
-# corner (`radius_sm`), on the page's plane, no shadow. A row is a label, its value and one verb
+# in an aside on the left, its rows on the right in a card - a hairline edge at `radius`, on the
+# page's plane, no shadow. A row is a label, its value and one verb
 # (Rename, Change, Manage); its detail, and its editing with Save and Cancel, open inside the row,
 # never in a dialog or on another tab. A page shows one banner at most, the one that matters most,
 # with its cause and its actions. A section's rows - settings, facts read for a diagnosis, a table -
@@ -391,24 +430,70 @@ width_aside = 280       # px: a split section's aside
 # fixed tracks, so a column is at one x in every row and every panel, and a label and its value
 # sit together, never split across the width.
 width_panel_min = 560   # px
-# A list of many - workspaces, runners, snapshots - is rows of this height on the page: a list is
-# read by scanning down it, and a row that is one line of text needs a control's height and no
-# more. No rule between rows: at this height the rows' own text is the ruling, and a line under
-# each is more ink than the names. The one line a list has is under its column heads, a hairline.
+# What needs the person is a card, and only that (the prototype of 2026-12-04): its state, its
+# reason, its context and its next step, in a grid of cards each at least this wide - four across a
+# desktop's column, three where three need the person, one on a phone. Everything else is a row.
+width_card_min = 240    # px
+# The Inbox's inspector: the selected task, what it asks and its facts, beside the list.
+width_inspector = 400   # px
+# A list of many - tasks, workspaces, runners, snapshots - is rows in one panel: a list is read by
+# scanning down it. A row is as high as what it holds (layout.density): one line, a log's line or a
+# fact; two lines, a setting or a detail, a name over what it governs; or a row with its tile or its
+# last hour, a task or a workspace, its name over what it is doing. A hairline between rows, which
+# at two lines is what tells one from the next, and one under the column heads.
 # The row under the pointer, or holding the keyboard's focus, is a plane - `raised` in either
 # theme, the step past the panel a section's rows sit on (the checker holds it from the page and
-# from the surface at the hover tier) - and never an outline. A selected row is the accent at
-# tint.selected with a 2 px edge in the accent at its leading edge ([tint]), held from its panel at
-# the state tier. A row's state is its chip ([tint].badge).
+# from the surface at the hover tier) - and never an outline. A selected row is --spin-selected
+# with a 3 px edge in the accent at its leading edge ([tint]). A task's state is its tile, a
+# workspace's its chip ([tint].badge).
 #
-# A row's actions appear when the row is under the pointer or holds the focus, and are absent
-# otherwise: two or three bordered buttons on every row were what a person saw before any name. At
-# rest a row is its state, its name and its facts on one line, and the whole row opens the thing.
-# The actions are reachable by keyboard in the row's order, each `controls.sm` high. An action
-# under the pointer is lifted off its row (`surface` in light, `overlay` in dark), so it is told
-# from it. Where nothing
-# hovers - a touch screen - the actions are drawn, and the row grows to `target_touch`.
-row = 36                # px
+# A row carries its next step at rest, at the end of the row: at most one outlined button, a verb
+# written as words in accent_text, and its menu - Stop, Open in VS Code and the menu on a running
+# workspace, Start and the menu on a stopped one. Each is `controls.sm` high and reachable by
+# keyboard in the row's order, and the rest of the row opens the thing. An action under the pointer
+# is lifted off its row (`surface` in light, `overlay` in dark), so it is told from it. On a touch
+# screen the row grows to `target_touch`.
+#
+# A density is the room a page gives: comfortable for a person who visits it, compact for one who
+# lives in it all day. Each is the same set of sizes, in px, written as --spin-<name>, with "_" as
+# "-": comfortable on the root, compact under [data-density='compact']. Type does not change with
+# density: each rank is one size on every page.
+[layout.density.comfortable]
+inset_page = 32         # the page's inset, from the navigation and under the bar
+gap_head = 24           # under the page's head, over its spot
+gap_section = 32        # over a section's heading
+gap = 12                # between two cards or two panels, and under a section's heading
+inset_card = 16         # inside a card, and a panel's toolbar
+inset_spot = 24         # inside the spot
+inset_cell = 16         # a row's and a cell's inset at either end
+row = 36                # a row of one line
+row_two = 52            # a row of two lines: two 20 px lines and 6 px over and under
+row_item = 64           # a row with its tile or its last hour
+tile = 32               # a state's tile, its icon controls.icon
+[layout.density.compact]
+inset_page = 24
+gap_head = 16
+gap_section = 20
+gap = 8
+inset_card = 12
+inset_spot = 16
+inset_cell = 12
+row = 32
+row_two = 44
+row_item = 52
+tile = 24
+# The steps a component's own parts are spaced by - an icon from its word, a title from its line, a
+# card's head from its name - in px, written as --spin-space-<step>. A space no step names is a
+# number a page wrote for itself.
+[layout.space]
+"3xs" = 2
+"2xs" = 4
+xs = 6
+sm = 8
+md = 12
+lg = 16
+xl = 24
+"2xl" = 32
 
 # Controls: a button's or an input's height, small (a row's action, a toolbar), medium (a form, a
 # page's header) and large (a dialog's footer, the site); the icon in it and the gap to its word.
@@ -437,12 +522,19 @@ row = 36                # px
 # icon and a word on every row. A third party's logo as an
 # icon - an editor's, a forge's - is drawn as that party's brand terms say (its colours, its clear
 # space, unaltered), or a generic glyph is used in its place.
+#
+# A key hint: the key that does what its control does, on a cap beside the control's word - New task
+# c, Approve a, the search's ⌘K - where the key works on that page. The key's name as the key shows
+# it, in the mono at 2xs and medium, no capitals added (a is not Shift+A), on a cap `kbd` high at
+# `radius_xs` with `border` for its edge and muted for its label; on a filled button the fill's
+# label for both, its edge at tint.kbd.
 [controls]
 sm = 28
 md = 32
 lg = 36
 icon = 16
 gap = 6
+kbd = 18
 
 # Motion. A movement says what something does - a layer sealed on the one under it, a diff drawn
 # between two - or that it answered a hand; one that only decorates is left out. Each runs once:
@@ -454,3 +546,12 @@ base = 200              # ms: a card, a tab, a menu opening
 slow = 400              # ms: a section coming into view
 draw = 700              # ms: a line of a drawing being drawn
 ease = "cubic-bezier(0.2, 0.7, 0.2, 1)" # out, quick then settling: it arrives rather than bounces
+# What moves on its own, and nothing else does (the prototype of 2026-12-04): each a period in ms
+# and how many times it runs, stopping within 5 s (the generator refuses one that does not),
+# written as --spin-<name> and
+# --spin-<name>-times. The title's cursor blinks on load, so a page says it has just arrived; and the
+# mark of a working task breathes each time its step changes, which is the agent saying it did
+# something - the prototype's breathed for as long as the task worked, which WCAG 2.2.2 asks a way to
+# stop. Under reduced motion neither moves: the cursor stays, the mark is still.
+blink = { period = 1100, times = 3 }
+breathe = { period = 2000, times = 2 }

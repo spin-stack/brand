@@ -1,6 +1,6 @@
 /* Written by `task palette` from palette.toml (spin-stack/brand). Edit palette.toml, not this file. */
 :root {
-	--sl-color-accent-low: #113F57;
+	--sl-color-accent-low: #0D283C;
 	--sl-color-accent: #26BDED;
 	--sl-color-accent-high: #9FE0F6;
 	--sl-color-white: #F7F9FB;
@@ -16,7 +16,7 @@
 	--sl-color-banner-text: #EAF0F6;
 }
 :root[data-theme='light'] {
-	--sl-color-accent-low: #BDD8E6;
+	--sl-color-accent-low: #DDEBF2;
 	--sl-color-accent: #0A6FA3;
 	--sl-color-accent-high: #0A3449;
 	--sl-color-white: #0A0E17;

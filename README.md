@@ -82,25 +82,34 @@ does not ship (`cmd/palette`'s tests).
 Type and layout are tokens too: Geist and Geist Mono (`fonts/`, OFL; declared once for this
 repository's pages in `dist/fonts.css`, and a page that declares a face of its own fails
 `go test`) at three weights that
-say rank (600 a page's title, its verdict, a figure and a section's heading, 500 a button, a label
-and a row's name, 400 the rest; `--spin-weight-*`), a 16 px reading size (below it iOS zooms into a
-focused input) and 13 px for the dashboard's tables, a dashboard page's six ranks and its figure,
-each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
+say rank (600 what a page is and what a person reads first in a row, a card or a control, 500 what
+a machine says beside it in the mono, 400 the rest; `--spin-weight-*`), a 16 px reading size (below
+it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's six ranks and its
+figure, each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
 a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer (WCAG 2.2, 2.5.8 and
 2.5.5).
 Sizes are variables in every output, so that a consumer has no number of its own to drift from:
-a control's three heights (28, 32 and 36 px, `--spin-control-*`), a list's row (36 px,
-`--spin-row`), the radius, and the two sidebars, the docs' in rem (`--spin-sidebar`, and
-Starlight's `--sl-sidebar-width`) and the app's in px (`--spin-sidebar-app`). Three lines, by what
+a control's three heights (28, 32 and 36 px, `--spin-control-*`) and a key hint's cap
+(`--spin-kbd`); three corners by what they hold (`--spin-radius-xs`, `-sm` and `--spin-radius`);
+the steps a component's parts are spaced by (`--spin-space-*`); a page's frame - the bar over it
+(`--spin-bar`), the least a card is (`--spin-width-card-min`), the inspector
+(`--spin-width-inspector`); and the two sidebars, the docs' in rem (`--spin-sidebar`, and
+Starlight's `--sl-sidebar-width`) and the app's in px (`--spin-sidebar-app`). What a page gives in
+room is its density, comfortable on the root and compact under `[data-density='compact']`: its
+insets, its gaps, a row of one line, of two and with its tile, and the tile (`--spin-row`,
+`--spin-row-two`, `--spin-row-item`, `--spin-tile` and the rest). Three lines, by what
 each must be seen against: `hairline` separates on the page and is held against the page alone,
 `border` is a line between two surfaces and a secondary button's outline (`--spin-control-border`,
 `--control-border`), and `border_strong` is an input's edge at 3:1. `palette.toml` says the rules
-that are behaviour: one filled action per view, a list's row as a plane under the pointer with
-its actions drawn only then, an icon alone only with its caption, a page's verdict on the spot - a
-dark plane in either theme, `--spin-spot-*` - and a row's state as its chip, its mark on its tint.
+that are behaviour: one filled action per view; selected, and where you are, as one tint
+(`--spin-selected`) with the accent beside it; a card only for what needs the person; an icon alone
+only with its caption; a page's verdict on the spot - a dark plane in either theme, with the one
+texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its chip, its mark on its
+tint (`--spin-*-badge`); and a machine's last hour in its row (`--spin-usage-*`).
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
-motion.
+motion. Two things move on their own, each stopping within 5 s: the title's cursor
+(`--spin-blink`) and a working task's mark (`--spin-breathe`).
 
 ## Where it goes
 

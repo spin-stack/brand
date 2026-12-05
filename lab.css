@@ -87,10 +87,9 @@ kbd { font: 11px var(--spin-font-mono); color: var(--spin-muted); border: 1px so
 .grid .n { text-align: right; } .grid .id { font-family: var(--spin-font-mono); color: var(--spin-muted); }
 .grid tr { position: relative; }
 .grid tr.is-hover td, .grid tbody tr:hover td, .grid tbody tr:focus-within td { background: var(--spin-row-hover); }
-/* A selected row: the accent at tint.selected with an edge in the accent; every word on it in the
-   text's colour, which is what reads on its tint. */
-.grid tr.is-selected td { background: var(--spin-row-selected); color: var(--spin-text); } .grid tr.is-selected td:first-child { box-shadow: inset 2px 0 0 var(--spin-accent); }
-.grid tr.is-selected :is(.id, .muted) { color: var(--spin-text); }
+/* A selected row: the selected tint with a 3 px edge in the accent; every word on it keeps its
+   colour, which holds on the tint. */
+.grid tr.is-selected td { background: var(--spin-selected); } .grid tr.is-selected td:first-child { box-shadow: inset 3px 0 0 var(--spin-accent); }
 .grid-wrap { overflow-x: auto; margin-top: 1rem; }
 /* The whole row opens the thing: its name is the link, stretched over the row, and the focus ring
    is the row's. */
