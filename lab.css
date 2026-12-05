@@ -323,7 +323,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.port select { width: auto; }
 	.fields .verb { margin-left: calc(-1 * var(--spin-space-xs)); }
 
-	/* A draft, in words: New · not created yet on a thing not made, Draft · not applied on one open,
+	/* A draft, in words: New · not created yet on a thing not made, Draft · not saved on one open,
 	   and Draft on one closed. It is the person's and not yet the installation's, so it is where they
 	   are, the selected tint with its words in accent_text, and not a state's colour. */
 	.draft-says { display: inline-block; padding: var(--spin-space-2xs) var(--spin-space-sm); border-radius: var(--spin-radius-xs); background: var(--spin-selected); color: var(--spin-accent-text); white-space: nowrap; }
