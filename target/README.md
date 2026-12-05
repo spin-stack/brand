@@ -23,7 +23,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 9. Type is palette.toml's ranks (`--spin-rank-*`), each set whole. Text is 13 px or more, except the label rank and a key hint. The mono is for ids, commands, paths and clock times, and an id never breaks at its hyphens.
 10. A status is a colour and a shape. A machine's last hour is drawn in its row as GetWorkspaceUsage gives it, and what a runner holds is a meter in its state's colour.
 11. Two things move on their own, each stopping within 5 s: the title's cursor (`--spin-blink`) and a working task's mark (`--spin-breathe`). Under reduced motion nothing moves.
-12. Below `layout.tablet`, the frame is a phone. The navigation is behind its button, every section is one column, a table's row is a block, a row's value goes under its name, there are no key hints, and every control is at least `--spin-target-touch` high.
+12. A frame has four forms by its width, and nothing is cut off in any. From 1440 px, the width the images are drawn at, it is everything. Below that, a table leaves out its wide columns: a workspace's Where, which its own page says. Below `layout.desktop` (1280), the navigation is behind its button and a table's row is a block. Below `layout.tablet` (768), the frame is a phone: every section is one column, a row's value goes under its name, there are no key hints, and every control is at least `--spin-target-touch` high.
 13. The views are what the dashboard has. The Inbox has its tasks, All clear, Loading and an Inbox that did not load. Workspaces has one list, or by project.
 
 ### Departures from the prototype, and why
@@ -39,6 +39,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 - **Nothing is cut off.** A table's agent cell wraps to two lines rather than ending in an ellipsis.
 - **Sizes are tokens.** The corners are `--spin-radius-*` (4, 6, 8) where the prototype had 7 and 9, the spaces are `--spin-space-*`, and the sidebar is `--spin-sidebar-app` (240).
 - **The mark is Spinbox's** (`logos/mark-clear-256.png`), not a stand-in. Icons are Lucide's own drawings at its stroke of 2.
+- **Every width holds.** The prototype is drawn at 1440 px; at 1280, with the navigation beside it, the workspaces' table ran 100 px past its panel and cut off each row's next step. Below 1440 Where is left out, and below `layout.desktop` the navigation goes behind its button and a table's rows become blocks.
 - **Added:** the phone's menu button and touch targets; a "By project" toggle in the table's tools, so the view is reachable from the page; the Loading and did-not-load views; and the inspector's four answers on two rows (approve or deny, then snooze or done), which do not fit one at 400 px. Trash is a button and not an underlined link.
 - **Dropped:** the version line under the person's name in the navigation.
 
@@ -60,11 +61,11 @@ The first run installs `playwright-core` into `$DEPS`. The run prints one line p
 - a view without one spot, or with two;
 - a card outside "Needs you", or one without its next step;
 - two filled buttons in one view, a filled button whose label is under 4.5:1, or a light fill that is not the cyan;
-- text cut off, or text, a control or a drawing that runs past its box or the page's edge;
+- text cut off, or text, a control or a drawing that runs past its box or the page's edge, at either width or at 1280 and 768 px, which are checked and not drawn;
 - a machine's last hour drawn at another width than `--spin-usage-width`;
 - text in neither of the palette's faces, a face that did not load, or a weight `fonts/` does not ship, on any screen or on the other pages this repository publishes;
 - anything that moves other than the title's cursor and a working task's mark, either of them running 5 s or longer, or either moving under reduced motion;
 - a viewer that does not draw the screen, the width and the theme that a person clicks;
 - a screen of `five-seconds.html` or `recognition.html`, each opened with `?show=`, that fails a rule above for a view - in the recognition test's grey, all but the cyan and the faces, which it takes away - or a recognition screen with "spin" in its text or the mark in it.
 
-Open `target.html` in a browser to switch screen, view, width and theme by hand. `?screen=workspaces&state=project&width=phone&theme=dark` opens one directly.
+Open `target.html` in a browser to switch screen, view, width and theme by hand. `?screen=workspaces&state=project&width=phone&theme=dark` opens one directly, and `width=1024` draws the frame at any width in px.

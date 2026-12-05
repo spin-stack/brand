@@ -282,13 +282,33 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.use .said { display: flex; flex-direction: column; }
 	.use .said b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 
-	/* A phone (layout.phone, under layout.tablet): the navigation behind its button, every section
-	   one column, a table's row as a block, and no key hints, since a phone has no keys. */
-	@container app (width < 768px) {
+	/* Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
+	   as a block. A column of navigation beside a table of six columns needs a desktop: on a tablet
+	   or a small laptop the two cut the table off at its end, where a row's next step is. */
+	@container app (width < 1280px) {
 		.shell { grid-template-columns: minmax(0, 1fr); }
-		.side, .crumb .desk, kbd, .sec-note, .rail { display: none; }
-		.bar { padding: 0 var(--spin-space-lg); }
+		.side { display: none; }
 		.bar .menu { display: inline-flex; }
+		.table thead { display: none; }
+		.table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
+		.table tbody tr + tr { border-top: 1px solid var(--spin-hairline); }
+		.table tbody tr.sub { padding-top: 0; border-top: 0; }
+		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child) { width: auto; height: auto; padding: 0; border: 0; }
+		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
+		.table td.use:has(.none) { display: none; }
+		.actions { justify-content: flex-start; }
+	}
+	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws
+	   a desktop at. Between layout.desktop and that, the navigation is beside the page, and the
+	   workspaces' six columns fit beside it only without Where, which a workspace's page says. */
+	@container app (width < 1440px) {
+		.table .wide { display: none; }
+	}
+	/* A phone (layout.phone, under layout.tablet): every section one column, a row's value under its
+	   name, and no key hints, since a phone has no keys. */
+	@container app (width < 768px) {
+		.crumb .desk, kbd, .sec-note, .rail { display: none; }
+		.bar { padding: 0 var(--spin-space-lg); }
 		.btn, .seg button, .verb, .tabs a { min-height: var(--spin-target-touch); }
 		.btn.icon { width: var(--spin-target-touch); }
 		.content { padding: var(--spin-space-xl) var(--spin-space-lg) calc(2 * var(--spin-space-xl)); }
@@ -303,14 +323,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.row2 { flex-wrap: wrap; gap: var(--spin-space-2xs) var(--spin-space-lg); }
 		.row2 .k { flex-basis: 100%; }
 		.row2 .v { justify-content: flex-start; }
-		.table thead { display: none; }
-		.table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
-		.table tbody tr + tr { border-top: 1px solid var(--spin-hairline); }
-		.table tbody tr.sub { padding-top: 0; border-top: 0; }
-		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child) { width: auto; height: auto; padding: 0; border: 0; }
-		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
-		.table td.desk, .table td.use:has(.none) { display: none; }
-		.actions { justify-content: flex-start; }
+		.table td.desk { display: none; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.head h1 .cur, .item.live .tile::after { animation: none; }

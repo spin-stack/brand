@@ -17,7 +17,7 @@
 //   - a screen of the five-second or the recognition test that is not held to the above, or a
 //     recognition screen that names the product in a word or shows its mark.
 // Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view;
-// an image is as tall as its page.
+// an image is as tall as its page. Each is held, and not drawn, at 1280 and 768 px too.
 // Run it in Playwright's image, from the repository's root:
 //
 //   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
@@ -220,6 +220,20 @@ for (const [screen, state, width] of views) {
 		if (w !== px) problems.push(`${name}.png is ${w} px wide, not ${px}`);
 		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
 	}
+}
+// Between the two widths an image is drawn at, a frame is held to the same and drawn nowhere: at the
+// narrowest of each form, layout.desktop's 1280, where the navigation is beside the page and a table
+// leaves out its wide columns, and layout.tablet's 768, where the navigation is behind its button
+// and a table's row is a block. The workspaces' table ran 100 px past its panel at 1280 until it did.
+for (const px of [1280, 768]) {
+	await page.setViewportSize({ width: px, height: 900 });
+	const before = problems.length;
+	for (const screen of screens) {
+		await open(`screen=${screen}&width=${px}&theme=light`);
+		const { out } = await page.evaluate(read, '#frame');
+		problems.push(...out.map((f) => `${screen} at ${px} px: ${f}`));
+	}
+	console.log(`${px} px: ${problems.length > before ? `${problems.length - before} problems` : `the ${screens.length} screens hold`}, none drawn`);
 }
 // What moves when motion is not reduced: the title's cursor and a working task's mark, each by the
 // name [motion] gives it, and each done within 5 s.
