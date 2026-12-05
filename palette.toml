@@ -261,18 +261,20 @@ badge = 0.12
 light = "0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08)"
 dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 
-# Type. Inter and JetBrains Mono, the faces of the direction the team picked on prototypes of real
-# dashboard screens (2026-11-22, spin-stack/brand#46), served by the site that uses them from
-# fonts/: a sans for reading and the app's sections, and a mono for what a machine says - commands,
-# output, ids, an image, a state, a time - and for headings: the site's (type.display) and a
-# dashboard page's title (type.rank.title), which set Spinbox in its console's face. Mono beside
+# Type. Geist and Geist Mono, which the operator chose on 2026-12-04 over the faces before them,
+# comparing four pairings on the Inbox and Workspaces of the prototype of that day
+# (spin-stack/brand#76): one family in two widths, so a name and its id beside it read as one voice.
+# Served by the site that uses them from fonts/, and declared once for this repository's pages in
+# dist/fonts.css: a sans for reading and the app's sections, and a mono for what a machine says -
+# commands, output, ids, an image, a state, a time - and for headings: the site's (type.display) and
+# a dashboard page's title (type.rank.title), which set Spinbox in its console's face. Mono beside
 # sans in a line of text is set at the sans' size, never smaller: an id or a state at 11 px beside a
 # 13 px name was the least legible thing on every screen. The label (type.rank.label) is the one
 # thing set under 13 px, because it is never in a line of text: uppercase and tracked, alone in its
 # cell or on its line.
 [type]
-sans = "Inter"
-mono = "JetBrains Mono"
+sans = "Geist"
+mono = "Geist Mono"
 fallback_sans = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 fallback_mono = "ui-monospace, 'SF Mono', Menlo, monospace"
 reading_size = 16       # px: the docs' body. Below 16 iOS zooms into a focused input
@@ -296,12 +298,12 @@ dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22],
 # set larger than its title, and no rank takes another's size. Each is a face, a size - a step of
 # the scale, or a fluid heading with its leading - a weight, a tracking in em, and whether it is
 # set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
-rank.title = { face = "mono", fluid = "h1", leading = 1.15, weight = 600, tracking = -0.035 }
+rank.title = { face = "mono", fluid = "h1", leading = 1.15, weight = 600, tracking = -0.05 }
 rank.verdict = { face = "sans", step = "2xl", weight = 600, tracking = -0.02 }
 rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.01 }
 rank.name = { face = "sans", step = "base", weight = 500, tracking = 0 }
 rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
-rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.08, upper = true }
+rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.09, upper = true }
 rank.figure = { face = "mono", step = "3xl", weight = 600, tracking = -0.02 }
 line_height = 1.6       # reading; dense text takes 1.45
 # Weight is rank, in three steps, and fonts/ ships each face at exactly these: strong for what a
@@ -319,8 +321,15 @@ heading = "sans"        # the face of the app's headings, and the laboratory's
 # blind council (November, 16 of 20 verdicts) took the mono headings as what made the site read as
 # Spinbox's and not a template; what a reviewer of the laboratory read as a terminal was a 52 px
 # mono with its own wide spacing. So the mono, at the display tracking, and its word gaps closed.
+#
+# The tracking is measured on Geist Mono (2026-12-04). Its advance is the 0.6 em of the mono before
+# it, but its glyphs fill more of it - a lowercase letter 0.502 em of ink to 0.485, a capital 0.512
+# to 0.482 - so at one tracking its letters sit closer, and its x-height is lower (0.547 em to
+# 0.563). The display and the title take -0.05 em, the prototype's of that day: 0.048 em between
+# two lowercase letters, a word and not a row of cells. The label, capitals at 11 px, takes 0.09 em,
+# and keeps 0.178 em between two of them.
 display = "mono"
-display_tracking = -0.035
+display_tracking = -0.05
 # Headings from a phone's width (layout.phone) to a desktop's (layout.desktop), [px there, px here]:
 # a clamp() in between, so a title neither shouts on a phone nor whispers on a monitor.
 # The display is the landing's headline alone: a page's title is h1, a step under it, so that a

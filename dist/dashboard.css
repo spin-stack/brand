@@ -149,8 +149,8 @@
 	--terminal-bright-cyan: #5FE3D6;
 	--terminal-bright-white: #FFFFFF;
 	--spin-wordmark: "Spinbox";
-	--spin-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--spin-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--spin-font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--spin-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 	--spin-text-2xs: 11px;
 	--spin-text-2xs-lh: 16px;
 	--spin-text-xs: 12px;
@@ -174,7 +174,7 @@
 	--spin-rank-title-size: clamp(1.75rem, 1.421rem + 1.348vw, 2.5rem);
 	--spin-rank-title-lh: 1.15;
 	--spin-rank-title-weight: 600;
-	--spin-rank-title-tracking: -0.035em;
+	--spin-rank-title-tracking: -0.05em;
 	--spin-rank-title-case: none;
 	--spin-rank-verdict-font: var(--spin-font-sans);
 	--spin-rank-verdict-size: 20px;
@@ -204,7 +204,7 @@
 	--spin-rank-label-size: 11px;
 	--spin-rank-label-lh: 16px;
 	--spin-rank-label-weight: 500;
-	--spin-rank-label-tracking: 0.08em;
+	--spin-rank-label-tracking: 0.09em;
 	--spin-rank-label-case: uppercase;
 	--spin-rank-figure-font: var(--spin-font-mono);
 	--spin-rank-figure-size: 24px;

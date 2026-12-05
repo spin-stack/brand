@@ -8,8 +8,8 @@
 #   name      what a consumer's versions.yaml calls this repository
 #   scopes    the npm scopes whose packages are this repository's to pin: the faces. A scope is
 #             the whole name before a package's slash, so both are listed: a consumer that
-#             installs @fontsource-variable/inter, the Inter a fork comes with, is told it is no
-#             package brand pins only because that scope is here.
+#             installs a variable face, as a fork may come with, is told it is no package brand
+#             pins only because that scope is here.
 #
 # Of each consumer:
 #
@@ -81,13 +81,9 @@ packages = "package.json"
 # what it leaves). The copy sits beside the fork's theme, apps/web/src/index.css, and the fork's
 # entry imports it.
 #
-# Its faces are the packages versions.yaml pins, as every consumer's are: the static
-# @fontsource/inter and @fontsource/jetbrains-mono, in place of the @fontsource-variable/inter the
-# fork comes with. The variable package's family is "Inter Variable", a name no output writes, so
-# the copy beside it draws in the system's fallback; and the dashboard around the frame draws the
-# static files, so the two would be one face from two files. What the variable face gives up is
-# small: the conversation asks for 400, 500 and 600, which fonts/ ships, and for 700 in a
-# message's bold, which the browser then draws at 600.
+# Its faces are the packages versions.yaml pins, as every consumer's are: @fontsource/geist and
+# @fontsource/geist-mono, the static files the dashboard around the frame draws too. A message's
+# bold asks for 700, which fonts/ does not ship, and the browser draws at 600.
 [[consumer]]
 name = "agent client"
 repo = "spin-stack/t3code"

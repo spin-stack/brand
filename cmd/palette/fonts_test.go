@@ -9,8 +9,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-
-	"github.com/BurntSushi/toml"
 )
 
 const root = "../.."
@@ -19,10 +17,9 @@ const root = "../.."
 // subset at each weight the palette gives a rank, named as @fontsource names them, and the
 // face's licence.
 func shipped(p palette, face string) []string {
-	slug := strings.ReplaceAll(strings.ToLower(face), " ", "-")
 	files := []string{"LICENSE-" + strings.ReplaceAll(face, " ", "-") + ".txt"}
-	for _, w := range []int{p.Type.WeightRegular, p.Type.WeightMedium, p.Type.WeightStrong, p.Type.HeadingWeight} {
-		if f := fmt.Sprintf("%s-latin-%d-normal.woff2", slug, w); !slices.Contains(files, f) {
+	for _, w := range append(weights(p), p.Type.HeadingWeight) {
+		if f := faceFile(face, w); !slices.Contains(files, f) {
 			files = append(files, f)
 		}
 	}
@@ -33,18 +30,8 @@ func shipped(p palette, face string) []string {
 // failing: the page loads, in another face. So every font stack dist/ writes leads with a face
 // whose files are in fonts/, at every weight the palette ranks, and fonts/ holds no other face.
 func TestEveryFaceAnOutputNamesIsShipped(t *testing.T) {
-	var p palette
-	if _, err := toml.DecodeFile(filepath.Join(root, "palette.toml"), &p); err != nil {
-		t.Fatal(err)
-	}
-	results, err := holds(p)
-	if err != nil {
-		t.Fatal(err)
-	}
-	files, err := outputs(p, results)
-	if err != nil {
-		t.Fatal(err)
-	}
+	p := readPalette(t)
+	files := written(t, p)
 
 	named := map[string][]string{}
 	stack := regexp.MustCompile(`--[a-z-]*font[a-z-]*:\s*([^;]+);`)
@@ -95,37 +82,75 @@ func TestEveryFaceAnOutputNamesIsShipped(t *testing.T) {
 	}
 }
 
-// The pages this repository publishes draw the palette's faces from fonts/: an @font-face whose
-// family is not the palette's, or whose file is not there, leaves that page in a fallback.
-func TestThePagesLoadThePalettesFaces(t *testing.T) {
-	var p palette
-	if _, err := toml.DecodeFile(filepath.Join(root, "palette.toml"), &p); err != nil {
-		t.Fatal(err)
+// dist/fonts.css declares the palette's two faces at each weight fonts/ ships, each from its own
+// file there: a rule whose file is missing, or a face at a weight it does not declare, leaves the
+// pages that link it drawing that weight in a fallback.
+func TestTheFacesSheetDeclaresEachShippedFile(t *testing.T) {
+	p := readPalette(t)
+	css := string(written(t, p)["fonts.css"])
+	rule := regexp.MustCompile(`@font-face \{ font-family: '([^']+)'; src: url\(\.\./fonts/([^)]+)\) format\('woff2'\); font-weight: (\d+);`)
+	declared := map[string]bool{}
+	for _, m := range rule.FindAllStringSubmatch(css, -1) {
+		family, file, weight := m[1], m[2], m[3]
+		declared[family+" "+weight] = true
+		if family != p.Type.Sans && family != p.Type.Mono {
+			t.Errorf("fonts.css declares %q, which is neither of the palette's faces", family)
+		}
+		if _, err := os.Stat(filepath.Join(root, "fonts", file)); err != nil {
+			t.Errorf("fonts.css gives %q at %s the file %s, which fonts/ has not", family, weight, file)
+		}
 	}
-	rule := regexp.MustCompile(`@font-face \{ font-family: '([^']+)'; src: url\(([^)]+)\)[^}]*font-weight: (\d+); \}`)
-	for _, page := range []string{"index.html", "screens.html", "five-seconds.html", "recognition.html", "target.html"} {
-		raw, err := os.ReadFile(filepath.Join(root, page))
+	for _, face := range []string{p.Type.Sans, p.Type.Mono} {
+		for _, w := range weights(p) {
+			if !declared[fmt.Sprintf("%s %d", face, w)] {
+				t.Errorf("fonts.css does not declare %q at %d", face, w)
+			}
+		}
+	}
+	if n := strings.Count(css, "@font-face"); n != len(declared) {
+		t.Errorf("fonts.css has %d @font-face rules and %d the test reads: it no longer reads how they are written", n, len(declared))
+	}
+}
+
+// The faces are declared once, in dist/fonts.css. Every page this repository publishes that draws
+// in the palette - it links dist/tokens.css - links fonts.css too, and no page and no stylesheet
+// of its own declares a face: a page that did would draw a face fonts.css does not, or the same
+// face from another file, and change apart from the rest.
+func TestEveryPageTakesTheFacesFromTheOneSheet(t *testing.T) {
+	var pages, sheets []string
+	for _, pattern := range []string{"*.html", "*/*.html", "*.css", "*/*.css"} {
+		found, err := filepath.Glob(filepath.Join(root, pattern))
 		if err != nil {
 			t.Fatal(err)
 		}
-		loaded := map[string]bool{}
-		for _, m := range rule.FindAllStringSubmatch(string(raw), -1) {
-			family, src, weight := m[1], m[2], m[3]
-			loaded[family] = true
-			if family != p.Type.Sans && family != p.Type.Mono {
-				t.Errorf("%s loads %q, which is neither of the palette's faces", page, family)
-			}
-			if _, err := os.Stat(filepath.Join(root, filepath.Dir(page), src)); err != nil {
-				t.Errorf("%s loads %s, which is not there", page, src)
-			}
-			if want := fmt.Sprintf("%s-latin-%s-normal.woff2", strings.ReplaceAll(strings.ToLower(family), " ", "-"), weight); filepath.Base(src) != want {
-				t.Errorf("%s gives %q at %s the file %s, not %s", page, family, weight, filepath.Base(src), want)
+		for _, f := range found {
+			rel, _ := filepath.Rel(root, f)
+			switch {
+			case strings.HasPrefix(rel, "dist/"):
+			case strings.HasSuffix(rel, ".html"):
+				pages = append(pages, rel)
+			default:
+				sheets = append(sheets, rel)
 			}
 		}
-		for _, face := range []string{p.Type.Sans, p.Type.Mono} {
-			if !loaded[face] {
-				t.Errorf("%s has no @font-face for %q", page, face)
-			}
+	}
+	if !slices.Contains(pages, "target.html") || !slices.Contains(sheets, "lab.css") {
+		t.Fatalf("pages %v and sheets %v: the test no longer finds what it holds", pages, sheets)
+	}
+	links := func(page, file string, raw []byte) bool {
+		href, _ := filepath.Rel(filepath.Dir(page), file)
+		return strings.Contains(string(raw), `<link rel="stylesheet" href="`+href+`">`)
+	}
+	for _, f := range append(pages, sheets...) {
+		raw, err := os.ReadFile(filepath.Join(root, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(raw), "@font-face") {
+			t.Errorf("%s declares a face of its own: link dist/fonts.css instead", f)
+		}
+		if strings.HasSuffix(f, ".html") && links(f, "dist/tokens.css", raw) && !links(f, "dist/fonts.css", raw) {
+			t.Errorf("%s draws in the palette and does not link dist/fonts.css", f)
 		}
 	}
 }

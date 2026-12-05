@@ -17,7 +17,7 @@ The decisions below are what the images hold; git has how each was reached.
 	- The Inbox's verdict names the oldest task, "Bump the kernel config, failed 1 h ago".
 	- The Overview's fleet does not say "0 serving" beside a green capacity line. Runners says "1 takes work: builder, degraded, none healthy". Capacity is amber: 4 GB free, so a 16 GB workspace no longer fits.
 	- No failure reason is cut off. The Inbox's rows carry no token count, since the inspector has it. A task's message follows its title in the same cell, so the kernel panic reads in full.
-5. One filled button per view. A status is a colour and a shape. Mono for ids, commands and clock times. `--spin-*` tokens only. Inter and JetBrains Mono from `fonts/`.
+5. One filled button per view. A status is a colour and a shape. Mono for ids, commands and clock times. `--spin-*` tokens only. The faces are Geist and Geist Mono since 2026-12-04, declared once in `dist/fonts.css`.
 6. The workspace page, Settings, the Overview and Runners keep four ranks of type (24/600, 16/600, 14/500 and 13/400 muted) on a grey page with white panels, until the Inbox and Workspaces below are judged.
 
 ## Decisions, 2026-12-04
@@ -49,7 +49,8 @@ The first run installs `playwright-core` into `$DEPS`. The run prints one line p
 - two filled buttons in one view;
 - a filled button whose label is under 4.5:1, or a light fill that is not the cyan;
 - a pane that runs past the fold, or text that a row cuts off;
-- a face that did not load, the mono's title and label among them on a screen on the ranks, or an image that is not 1440x900;
+- text in neither of the palette's faces, a face that did not load, or a weight `fonts/` does not ship, on any screen or on the other pages this repository publishes;
+- an image that is not 1440x900;
 - a viewer that does not draw the screen and theme that a person clicks.
 
 Open `target.html` in a browser to switch screen and theme by hand. `?screen=workspace&theme=dark` opens one directly.

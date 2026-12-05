@@ -42,6 +42,7 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	files["starlight.css"] = []byte(starlightCSS(p, dark, light))
 	files["dashboard.css"] = []byte(dashboardCSS(p, dark, light))
 	files["t3code.css"] = []byte(t3codeCSS(p, dark, light, term))
+	files["fonts.css"] = []byte(fontsCSS(p))
 	files["perception.js"] = []byte(perceptionJS(results))
 	files["simulate.svg"] = []byte(simulateSVG())
 	return files, nil
@@ -500,6 +501,32 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 	// frame's ground has to be the page around it.
 	b.WriteString("\t--surface-grain: none;\n")
 	b.WriteString("}\n")
+	return b.String()
+}
+
+// faceFile is the file fonts/ holds for a face at a weight: the latin subset, named as @fontsource
+// names it ("Geist Mono" at 500 is geist-mono-latin-500-normal.woff2).
+func faceFile(face string, weight int) string {
+	return fmt.Sprintf("%s-latin-%d-normal.woff2", strings.ReplaceAll(strings.ToLower(face), " ", "-"), weight)
+}
+
+// weights is the weights fonts/ ships each face at: the three a weight says (type.weight_*).
+func weights(p palette) []int {
+	return []int{p.Type.WeightRegular, p.Type.WeightMedium, p.Type.WeightStrong}
+}
+
+// fontsCSS is the palette's two faces at each weight they are shipped at, as @font-face rules for
+// this repository's pages, which link it and declare no face of their own: the six pages that each
+// wrote these rules by hand were six places a face could change in one and not the others. A
+// consumer installs the same files from @fontsource, which declares them for it.
+func fontsCSS(p palette) string {
+	var b strings.Builder
+	b.WriteString(header)
+	for _, face := range []string{p.Type.Sans, p.Type.Mono} {
+		for _, w := range weights(p) {
+			fmt.Fprintf(&b, "@font-face { font-family: '%s'; src: url(../fonts/%s) format('woff2'); font-weight: %d; font-style: normal; }\n", face, faceFile(face, w), w)
+		}
+	}
 	return b.String()
 }
 

@@ -1,7 +1,7 @@
 /* The laboratory's components, one definition for every page that draws them: index.html, the
    five-second test and the recognition test. A test page that drew its own button would measure
    its own button. Everything here is drawn from dist/tokens.css: a color that is not a token is a
-   bug. Each page declares its own @font-face, which cmd/palette's tests read. */
+   bug. The faces are dist/fonts.css's, which every page links: none declares its own. */
 
 /* A state as a badge: its shape and word on its tint (--spin-*-badge), the same in a table, a
    header and a toast. Stopped has no colour of its own: a hollow ring, the muted ink. */
@@ -184,9 +184,11 @@ kbd { font: 11px var(--spin-font-mono); color: var(--spin-muted); border: 1px so
 	.app .btn { min-height: var(--spin-target-touch); }
 }
 
-/* Which cut of the mark a theme shows, and secondary text: what every page here leans on. */
+/* Which cut of the mark a theme shows, secondary text, and bold at the strong weight, since fonts/
+   ships no 700 and a browser asked for one draws the nearest: what every page here leans on. */
 :root[data-theme='light'] .on-dark, :root:not([data-theme='light']) .on-light { display: none !important; }
 .muted { color: var(--spin-muted); }
+b, strong { font-weight: var(--spin-weight-strong); }
 
 /* A test page: a sheet that says what to do or asks its question, and a stage that shows one
    screen and nothing else. A sheet has no filled button: the first fill a person meets is the one
