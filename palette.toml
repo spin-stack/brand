@@ -430,18 +430,20 @@ width_page = 1600       # px
 # in five groups were two levels of navigation inside one thing. Its settings are one page that
 # scrolls, not tabs, its sections listed in a rail beside them. A setting is a row of two lines, its
 # name over what it governs, with its value and what changes it at its end (Copy, Change, Delete);
-# its detail, and its editing with Save and Cancel, open inside the row, never in a dialog or on
-# another tab. A section's rows - settings, facts read for a diagnosis, a table -
-# sit in one panel under the section's heading, so a section is a block the eye finds before it
+# its detail, and its editing - its fields, what the edit means, Discard and Save - open inside the
+# row, never in a dialog or on another tab (2026-12-05, spin-stack/brand#87). A section's rows -
+# settings, facts read for a diagnosis, a table - sit in one panel under the section's heading, so
+# a section is a block the eye finds before it
 # reads a word (2026-11-30: a heading and a hairline over rows on the page's own plane read as one
 # long undivided list). Above them a page's verdict is on the spot ([dark]), the one plane that is
 # not the page's: the page, its panels and its spot (2026-12-04; two planes left nothing a focal
 # point). One panel per
 # section, never a panel per row nor a panel inside a panel. On a phone the rail is left out.
 width_aside = 280       # px: the rail beside a page's sections
-# A thing with its own identity and its single action - a network policy, a resource preset, a
-# forge's app - is a panel of its own: its name, its state, its action and its menu head its rows.
-# A list of many is a table, never a panel per row. Panels tile
+# A thing with its own identity and its single action - a resource preset, a forge's app - is a
+# panel of its own: its name, its state, its action and its menu head its rows. A list of many is
+# rows in one panel or a table, never a panel per row: the fleet's network policies are rows, each
+# opening its editor under it (2026-12-05). Panels tile
 # across the column, each at least this wide: at 1600 px two rules tables side by side, where one stretched to the
 # column's width put a port 1000 px from its destination (2026-11-08). In the column a table has
 # fixed tracks, so a column is at one x in every row and every panel, and a label and its value
@@ -517,13 +519,15 @@ xl = 24
 # 44 px on a coarse pointer is layout.target_touch. These are the heights every consumer draws:
 # each output carries them as variables, and a consumer that writes its own number has drifted.
 #
-# One filled action per view: the accent's fill, or the destructive's in a confirmation. A second
-# action on the same view is a secondary button, a third a ghost or an entry in a menu. Dark's
-# accent is the mark's cyan, the brightest thing on a navy page: two of them and neither is the
-# action, and either can be read before the page's title (spin-stack/brand#46). Light's, the cyan
+# One filled action per view: the accent's fill. A second action on the same view is a secondary
+# button, a third a ghost or an entry in a menu. Dark's accent is the mark's cyan, the brightest
+# thing on a navy page: two of them and neither is the action, and either can be read before the
+# page's title (spin-stack/brand#46). Light's, the cyan
 # deepened since 2026-12-01, is the one saturated fill on a grey page and keeps the same rule. A
-# dialog is a view of its own, since the scrim takes the page behind it away. A row being edited is
-# not: its Save is filled only where the page has no other fill.
+# verb that acts in place - Save, Create, a confirmation's verb - is outlined, since several may be
+# open at once, and one that takes something away is outlined in the error colour (2026-12-05,
+# spin-stack/brand#87). The console's one dialog, that the session ended, is a view of its own,
+# since the scrim takes the page behind it away.
 #
 # A secondary button is outlined with `border`, not `border_strong`: its word says it is a button,
 # at 7:1, and WCAG 1.4.11 asks 3:1 only of what is needed to find a control. Drawn with the input's
