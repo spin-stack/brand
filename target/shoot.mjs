@@ -5,17 +5,17 @@
 //   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
 //   - two filled buttons in one view, or a fill whose label is under 4.5:1 (WCAG 2.2), or light's
 //     fill not being the cyan, #0A6FA3;
-//   - a redrawn view without one spot, or with two;
+//   - a view without one spot, or with two;
 //   - a card outside a Needs you section, or one without its next step;
 //   - text cut off, or text, a control or a drawing run past its box or the page's edge;
+//   - a machine's last hour drawn at another width than --spin-usage-width;
 //   - text in neither of the palette's faces, a face that did not load or a weight fonts/ does not
 //     ship, here or on the other pages this repository publishes;
 //   - anything that moves but the title's cursor and a working task's mark, either of them running
 //     for 5 s or longer, or either moving when reduced motion is asked for;
-//   - a screen drawn on 2026-12-01 whose pane runs past the fold, or whose image is not 1440x900;
 //   - a viewer that does not draw the screen, the width and the theme a person clicks.
-// The Inbox and Workspaces are drawn whole, at 1440 and 390 px wide, in each view; their images are
-// as tall as the page.
+// Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view;
+// an image is as tall as its page.
 // Run it in Playwright's image, from the repository's root:
 //
 //   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
@@ -100,12 +100,11 @@ const faces = async (scope) => {
 	return out;
 };
 
-// What every view holds, run in the page: its text sizes, its one fill, and, on a redrawn view, its
-// one spot, its cards and that nothing is cut off.
+// What every view holds, run in the page: its text sizes, its one fill, its one spot, its cards and
+// that nothing is cut off.
 const read = () => {
 	const out = [];
 	const frame = document.getElementById('frame');
-	const redrawn = frame.classList.contains('app');
 	const root = getComputedStyle(document.documentElement);
 	const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
 	const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
@@ -117,21 +116,18 @@ const read = () => {
 		const s = getComputedStyle(el);
 		const size = parseFloat(s.fontSize);
 		const inMono = first(s.fontFamily) === mono && size === label;
-		const allowed = (inMono && s.textTransform === 'uppercase') || (inMono && el.closest('kbd')) || (!redrawn && el.closest('.r.head'));
+		const allowed = (inMono && s.textTransform === 'uppercase') || (inMono && el.closest('kbd'));
 		if (size < 13 && !allowed) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
 	}
 	if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
 	const fills = [...frame.querySelectorAll('.btn.primary')].filter((b) => b.getClientRects().length);
 	if (fills.length > 1) out.push(`${fills.length} filled buttons: ${fills.map((b) => b.textContent.trim()).join(', ')}`);
 	const fill = fills[0] && getComputedStyle(fills[0]);
-	if (!redrawn) {
-		for (const pane of frame.querySelectorAll('.main, .side')) {
-			if (pane.scrollHeight > pane.clientHeight + 1) out.push(`${pane.className} runs ${pane.scrollHeight - pane.clientHeight} px past the fold`);
-		}
-		for (const el of frame.querySelectorAll('.trunc, .r > *, .dr, .vb .top')) {
-			if (el.scrollWidth > el.clientWidth + 1 && !el.querySelector('.trunc')) out.push(`cut: "${el.textContent.trim().slice(0, 48)}", ${el.scrollWidth - el.clientWidth} px short`);
-		}
-		return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
+	// A machine's last hour is drawn at the size its tokens give, which a rule for icons once took.
+	const usage = parseFloat(root.getPropertyValue('--spin-usage-width'));
+	for (const s of frame.querySelectorAll('svg.spark')) {
+		const w = s.getBoundingClientRect().width;
+		if (s.getClientRects().length && Math.abs(w - usage) > 0.5) out.push(`a last hour is ${w} px wide, not --spin-usage-width's ${usage}`);
 	}
 	const spots = frame.querySelectorAll('.spot').length;
 	if (spots !== 1) out.push(`${spots} spots, where a page has one`);
@@ -196,20 +192,20 @@ const fillLine = (name, theme, fill) => {
 	return `, its fill's label ${ratio.toFixed(2)}:1`;
 };
 
-// The Inbox and Workspaces, redrawn: each view at each width, drawn at its end state, as reduced
-// motion asks for it. Its first view is the one its screen opens on.
+// Each screen at each width, and the Inbox's and Workspaces' other views at a desktop's, drawn at its
+// end state, as reduced motion asks for it. A screen's first view is the one it opens on.
+const screens = ['inbox', 'workspaces', 'workspace', 'settings', 'admin-overview', 'admin-runners'];
 const views = [
-	['inbox', 'needs', 'desktop'], ['inbox', 'needs', 'phone'], ['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'],
-	['workspaces', 'list', 'desktop'], ['workspaces', 'list', 'phone'], ['workspaces', 'project', 'desktop'],
+	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
+	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'],
 ];
-const opens = { inbox: 'needs', workspaces: 'list' };
 await page.emulateMedia({ reducedMotion: 'reduce' });
 for (const [screen, state, width] of views) {
 	const px = width === 'phone' ? 390 : 1440;
 	await page.setViewportSize({ width: px, height: 900 });
 	for (const theme of ['light', 'dark']) {
-		const name = [screen, state === opens[screen] ? '' : state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
-		await open(`screen=${screen}&state=${state}&width=${width}&theme=${theme}`);
+		const name = [screen, state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
+		await open(`screen=${screen}&width=${width}&theme=${theme}${state ? `&state=${state}` : ''}`);
 		const { out, fill } = await page.evaluate(read);
 		out.push(...(await page.evaluate(faces, '#frame')));
 		const still = await page.evaluate(motion);
@@ -225,8 +221,8 @@ for (const [screen, state, width] of views) {
 // name [motion] gives it, and each done within 5 s.
 await page.emulateMedia({ reducedMotion: 'no-preference' });
 await page.setViewportSize({ width: 1440, height: 900 });
-for (const [screen, state] of [['inbox', 'needs'], ['workspaces', 'list']]) {
-	await open(`screen=${screen}&state=${state}&theme=light`);
+for (const screen of screens) {
+	await open(`screen=${screen}&theme=light`);
 	const moving = await page.evaluate(motion);
 	for (const m of moving) {
 		if (!['spin-blink', 'spin-breathe'].includes(m.name)) problems.push(`${screen}: ${m.name} moves, and [motion] names only spin-blink and spin-breathe`);
@@ -238,24 +234,8 @@ for (const [screen, state] of [['inbox', 'needs'], ['workspaces', 'list']]) {
 	console.log(`${screen}: moves ${[...names].join(' and ')}`);
 }
 
-// The four screens of 2026-12-01: a 1440x900 desktop each.
-await page.emulateMedia({ reducedMotion: 'reduce' });
-for (const screen of ['workspace', 'settings', 'admin-overview', 'admin-runners']) {
-	for (const theme of ['light', 'dark']) {
-		const name = `${screen}.${theme}`;
-		await open(`screen=${screen}&theme=${theme}`);
-		const { out, fill } = await page.evaluate(read);
-		out.push(...(await page.evaluate(faces, '#frame')));
-		problems.push(...out.map((f) => `${name}: ${f}`));
-		const png = await page.screenshot({ path: join(root, 'target', `${name}.png`) });
-		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
-		if (w !== 1440 || h !== 900) problems.push(`${name}.png is ${w}x${h}`);
-		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
-	}
-}
-
 // The viewer's control: a click on a screen, a width and a theme draws that screen at that width in
-// that theme, and the screens of 2026-12-01 still draw.
+// that theme, and another screen keeps them.
 await page.setViewportSize({ width: 1600, height: 1000 });
 await page.goto('http://127.0.0.1:4331/target.html');
 await page.waitForSelector('body[data-ready="1"]');
@@ -265,8 +245,8 @@ await page.click('button[data-theme="dark"]');
 const drawn = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.getElementById('frame').getBoundingClientRect().width, document.documentElement.dataset.theme]);
 if (drawn.join() !== 'Workspaces_,390,dark') problems.push(`the viewer drew ${drawn.join(', ')}, not Workspaces at 390 px in dark`);
 await page.click('button[data-screen="admin-runners"]');
-const runners = await page.evaluate(() => document.querySelector('#frame h1').textContent);
-if (runners !== 'Runners') problems.push(`the viewer drew ${runners}, not Runners`);
+const runners = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.getElementById('frame').getBoundingClientRect().width, document.documentElement.dataset.theme]);
+if (runners.join() !== 'Runners_,390,dark') problems.push(`the viewer drew ${runners.join(', ')}, not Runners at 390 px in dark`);
 // The other pages this repository publishes draw in the same faces from the same sheet.
 for (const other of ['index.html', 'five-seconds.html', 'recognition.html', 'screens.html']) {
 	await page.goto(`http://127.0.0.1:4331/${other}`, { waitUntil: 'load' });
