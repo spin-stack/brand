@@ -44,7 +44,7 @@ func TestEveryOutputCarriesThePagesRanks(t *testing.T) {
 // refused before anything is written.
 func TestARankOffTheScaleOrTheShippedWeightsIsRefused(t *testing.T) {
 	for what, plant := range map[string]func(*rank){
-		"a step the scale has not":     func(r *rank) { r.Step = "4xl" },
+		"a step the scale has not":     func(r *rank) { r.Step = "5xl" },
 		"a step and a fluid heading":   func(r *rank) { r.Fluid, r.Leading = "h2", 1.2 },
 		"a weight fonts/ doesn't ship": func(r *rank) { r.Weight = 700 },
 		"a face that is neither":       func(r *rank) { r.Face = "serif" },

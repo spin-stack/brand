@@ -116,10 +116,9 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .r { display: grid; align-items: center; column-gap: var(--s4); height: var(--spin-row); padding: 0 var(--s3); white-space: nowrap; }
 .r > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .r:hover { background: var(--spin-row-hover); }
-/* A selected row: the accent at tint.selected over its panel and an edge in the accent; every word
-   on it in the text's colour, which is what reads on the tint. */
-.r.sel { background: var(--spin-row-selected); box-shadow: inset 2px 0 0 var(--spin-accent); }
-.r.sel :is(.muted, .t, .err-t, .link) { color: var(--spin-text); }
+/* A selected row: the selected tint with a 3 px edge in the accent; every word on it keeps its
+   colour, which holds on the tint. */
+.r.sel { background: var(--spin-selected); box-shadow: inset 3px 0 0 var(--spin-accent); }
 .r.head { height: var(--spin-control-md); border-bottom: 1px solid var(--spin-hairline); font-size: 12px; font-weight: 500; color: var(--spin-muted); }
 .r.head:hover { background: none; }
 /* How long, in the sans's tabular figures; a clock's time, in the mono. */

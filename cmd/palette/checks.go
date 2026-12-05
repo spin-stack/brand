@@ -121,27 +121,40 @@ func holds(p palette) ([]result, error) {
 		}
 		for _, s := range []string{"page", "surface"} {
 			hold("text", "label on "+s, c["label"], c[s], text)
-			sel := c["accent"].over(c[s], p.Tint.Selected)
-			hold("text", "accent_text on the selected tint over "+s, c["accent_text"], sel, text)
-			hold("text", "text on the selected tint over "+s, c["text"], sel, text)
 		}
-		// A row's state chip: the state's mark on its tint, wherever a row is - its panel, under the
-		// pointer, selected. Its word is beside it on the row, in the text's colour.
-		selected := c["accent"].over(c["surface"], p.Tint.Selected)
+		// Selected, and where you are: every word keeps its colour on the tint, so nothing on a
+		// selected row, a selected card or the navigation's current item turns to another.
+		selected := selectedTint(p, c)
+		hold("text", "text on the selected tint", c["text"], selected, bodyText)
+		for _, k := range []string{"muted", "label", "accent_text", "success", "warning", "error"} {
+			hold("text", k+" on the selected tint", c[k], selected, text)
+		}
+		// What says selected is the accent beside the tint: a row's leading edge, a card's edge.
+		hold("non-text", "the accent (a selection's edge) on the selected tint", c["accent"], selected, nonText)
+		hold("non-text", "the accent (a selected card's edge) on surface", c["accent"], c["surface"], nonText)
+		// A state's tile and a row's state chip: the state's icon or mark on its tint, wherever a row
+		// is - its panel, under the pointer, selected - and at rest, muted's. Its word is beside it
+		// on the row, in the text's colour.
 		for _, g := range []struct {
 			name string
 			c    rgb
-		}{{"surface", c["surface"]}, {"raised", c["raised"]}, {"the selected tint over surface", selected}} {
-			for _, st := range []string{"success", "warning", "error", "accent_text"} {
-				hold("non-text", st+" (a chip's mark) on its tint over "+g.name, c[st], c[st].over(g.c, p.Tint.Badge), nonText)
+		}{{"surface", c["surface"]}, {"raised", c["raised"]}, {"the selected tint", selected}} {
+			for _, st := range []string{"success", "warning", "error", "accent_text", "muted"} {
+				hold("non-text", st+" (a tile's icon, a chip's mark) on its tint over "+g.name, c[st], c[st].over(g.c, p.Tint.Badge), nonText)
 			}
 		}
-		// The spot: its words on it, and a state on it in dark's colour.
+		// The spot: its words on it, and a state and its accent on it in dark's colour.
 		hold("text", "spot_text on spot", c["spot_text"], c["spot"], bodyText)
 		hold("text", "spot_muted (what explains, a label) on spot", c["spot_muted"], c["spot"], text)
-		for _, st := range []string{"success", "warning", "error"} {
+		for _, st := range []string{"success", "warning", "error", "accent_text"} {
 			hold("text", "dark's "+st+" on spot", darkColors[st], c["spot"], text)
 		}
+		// A machine's last hour: its line and its own cores' dashes on what it used and what it is
+		// lent, and on the panel.
+		lent, used := usageBands(p, c)
+		hold("non-text", "the usage line (success) on what it used", c["success"], used, nonText)
+		hold("non-text", "its own cores' dashes (muted) on what it is lent", c["muted"], lent, nonText)
+		hold("non-text", "its own cores' dashes (muted) on surface", c["muted"], c["surface"], nonText)
 		hold("text", "on_accent on accent", c["on_accent"], c["accent"], text)
 		hold("text", "white on destructive", white, c["destructive"], text)
 		st := controlStates(p, c, m.name == "dark")
@@ -169,10 +182,16 @@ func holds(p palette) ([]result, error) {
 		apart("edge", "spot | page", c["spot"], c["page"], 0)
 		apart("line", "spot_border on spot", c["spot_border"], c["spot"], 0)
 		apart("line", "spot_border on page", c["spot_border"], c["page"], 0)
+		// The selected tint is a plane, told from what it sits on as a step under the pointer is;
+		// the accent at its edge is what is told apart as selected.
 		for _, s := range []string{"page", "surface"} {
-			apart("state", "selected tint over "+s+" | "+s, c["accent"].over(c[s], p.Tint.Selected), c[s], 0)
+			apart("hover", "the selected tint | "+s, selected, c[s], 0)
 			apart("hover", "hover tint over "+s+" | "+s, c["accent"].over(c[s], p.Tint.Hover), c[s], 0)
 		}
+		apart("state", "the accent (a selection's edge) | the selected tint", c["accent"], selected, 0)
+		apart("line", "a key hint's edge on a fill | the fill", kbdOnFill(p, c), c["accent"], 0)
+		apart("edge", "what a machine is lent | its panel", lent, c["surface"], 0)
+		apart("edge", "what a machine used | its panel", used, c["surface"], 0)
 		apart("hover", "accent under the pointer | accent", st.accentHover, c["accent"], 0)
 		apart("hover", "destructive under the pointer | destructive", st.destructiveHover, c["destructive"], 0)
 		apart("hover", "secondary under the pointer | secondary", st.controlHover, st.control, 0)

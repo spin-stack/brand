@@ -129,14 +129,15 @@ func TestTheAgentClientsColoursAreThePalettes(t *testing.T) {
 			}
 		}
 	}
-	radius := fmt.Sprintf("%dpx", a.p.Layout.RadiusSm)
+	// The dashboard's corners: what holds things, and what is pressed or typed into.
+	corners := map[string]string{"radius": fmt.Sprintf("%dpx", a.p.Layout.Radius), "control-radius": fmt.Sprintf("%dpx", a.p.Layout.RadiusSm)}
 	for name, value := range a.shared {
 		ref, isRef := strings.CutPrefix(value, "var(--")
 		ref = strings.TrimSuffix(ref, ")")
 		switch {
-		case name == "radius" || name == "control-radius":
-			if value != radius {
-				t.Errorf("--%s is %s, and the dashboard's corner (layout.radius_sm) is %s", name, value, radius)
+		case corners[name] != "":
+			if value != corners[name] {
+				t.Errorf("--%s is %s, and the dashboard's is %s", name, value, corners[name])
 			}
 		case name == "font-sans" || name == "font-mono":
 			// TestEveryFaceAnOutputNamesIsShipped holds the face each leads with.

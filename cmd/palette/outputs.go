@@ -134,18 +134,28 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			{"control", st.control.hex()}, {"control-hover", st.controlHover.hex()},
 			{"control-border", st.outline.hex()},
 			{"row-hover", st.row.hex()}, {"row-action-hover", st.rowAction.hex()},
-			// A selected row: the accent at tint.selected over the panel its rows sit in.
-			{"row-selected", c["accent"].over(c["surface"], p.Tint.Selected).hex()},
-			// A state on the spot is dark's in either theme, since the spot is a dark plane in both.
+			// Selected, and where you are: the accent at tint.selected over the surface a row, a
+			// card and the navigation sit on.
+			{"selected", selectedTint(p, c).hex()},
+			// A state on the spot is dark's in either theme, since the spot is a dark plane in both,
+			// and so is its accent - its eyebrow, and its grid's hairlines over it.
 			{"spot-success", dark["success"].hex()}, {"spot-warning", dark["warning"].hex()}, {"spot-error", dark["error"].hex()},
+			{"spot-accent", dark["accent_text"].hex()}, {"spot-grid", spotGrid(p, c, dark).hex()},
+			// A key hint's edge on a filled button.
+			{"kbd-fill-border", kbdOnFill(p, c).hex()},
+			// A machine's last hour: its own cores' dashes and the line of what it used.
+			{"usage-own", c["muted"].hex()}, {"usage-line", c["success"].hex()},
 		} {
 			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v[0], v[1])
 		}
 		fmt.Fprintf(&b, "\t--spin-shadow-overlay: %s;\n", shadow)
-		// A state's badge: its colour at tint.badge over whatever is under it.
-		for _, k := range []string{"success", "warning", "error", "accent-text"} {
+		// A state's badge, chip and tile: its colour at tint.badge over whatever is under it.
+		for _, k := range []string{"success", "warning", "error", "accent-text", "muted"} {
 			fmt.Fprintf(&b, "\t--spin-%s-badge: color-mix(in srgb, var(--spin-%s) %g%%, transparent);\n", k, k, p.Tint.Badge*100)
 		}
+		// What a machine was lent, and the area of what it used, over whatever its row is.
+		fmt.Fprintf(&b, "\t--spin-usage-lent: color-mix(in srgb, var(--spin-accent) %g%%, transparent);\n", p.Chart.Usage.Lent*100)
+		fmt.Fprintf(&b, "\t--spin-usage-used: color-mix(in srgb, var(--spin-success) %g%%, transparent);\n", p.Chart.Usage.Used*100)
 		fmt.Fprintf(&b, "\t--spin-accent-hover: %s;\n", c["accent"].over(c["page"], p.Tint.Hover).hex())
 		fmt.Fprintf(&b, "\t--spin-accent-selected: %s;\n", c["accent"].over(c["page"], p.Tint.Selected).hex())
 		b.WriteString(serviceVars(p, "spin-trace-service", isDark))
@@ -182,17 +192,17 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-measure: %dch;\n\t--spin-sidebar: %drem;\n", p.Layout.Measure, p.Layout.Sidebar)
 	b.WriteString(appSizeVars(p))
-	fmt.Fprintf(&b, "\t--spin-radius-sm: %dpx;\n\t--spin-radius: %dpx;\n\t--spin-radius-lg: %dpx;\n", p.Layout.RadiusSm, p.Layout.Radius, p.Layout.RadiusLg)
+	b.WriteString(radiusVars(p))
+	fmt.Fprintf(&b, "\t--spin-radius-lg: %dpx;\n", p.Layout.RadiusLg)
 	fmt.Fprintf(&b, "\t--spin-target: %dpx;\n\t--spin-target-touch: %dpx;\n", p.Layout.Target, p.Layout.TargetTouch)
-	fmt.Fprintf(&b, "\t--spin-control-sm: %dpx;\n\t--spin-control-md: %dpx;\n\t--spin-control-lg: %dpx;\n", p.Controls.Sm, p.Controls.Md, p.Controls.Lg)
-	fmt.Fprintf(&b, "\t--spin-control-icon: %dpx;\n\t--spin-control-gap: %dpx;\n", p.Controls.Icon, p.Controls.Gap)
-	fmt.Fprintf(&b, "\t--spin-width-page: %dpx;\n", p.Layout.WidthPage)
-	fmt.Fprintf(&b, "\t--spin-width-panel-min: %dpx;\n", p.Layout.WidthPanelMin)
-	fmt.Fprintf(&b, "\t--spin-width-aside: %dpx;\n", p.Layout.WidthAside)
+	b.WriteString(controlVars(p))
+	b.WriteString(spaceVars(p))
 	fmt.Fprintf(&b, "\t--spin-duration-fast: %dms;\n\t--spin-duration: %dms;\n", p.Motion.Fast, p.Motion.Base)
 	fmt.Fprintf(&b, "\t--spin-duration-slow: %dms;\n\t--spin-duration-draw: %dms;\n", p.Motion.Slow, p.Motion.Draw)
 	fmt.Fprintf(&b, "\t--spin-ease: %s;\n", p.Motion.Ease)
+	b.WriteString(movementVars(p))
 	b.WriteString("}\n")
+	b.WriteString(densityBlocks(p))
 	return b.String()
 }
 
@@ -297,6 +307,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		// that a selected item in the sidebar did not show.
 		neutral := c["raised"]
 		st := controlStates(p, c, isDark)
+		lent, used := usageBands(p, c)
 		// muted is raised in both themes: it is the dashboard's selected navigation, and on light's
 		// surface the current page all but vanished (the dashboard's round 1). A secondary
 		// button's fill is controlStates'.
@@ -316,14 +327,21 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"control-border", hsl(st.outline)},
 			{"hairline", hsl(c["hairline"])},
 			{"row-hover", hsl(st.row)}, {"row-action-hover", hsl(st.rowAction)},
-			// A selected row: the accent at tint.selected over the card its rows sit in, with an edge
-			// in --primary; every word on it is --foreground.
-			{"row-selected", hsl(c["accent"].over(card, p.Tint.Selected))},
+			// Selected, and where you are: the accent at tint.selected over the card a row sits in,
+			// which is also a card's and the navigation's ground. The accent beside it says selected
+			// (--primary: a row's leading edge, a card's edge); every word keeps its colour on it.
+			{"selected", hsl(selectedTint(p, c))},
 			// A page's verdict on the spot, a dark plane in either theme: its words, its edge and
-			// rules, and a state on it, which is dark's.
+			// rules, a state on it and its accent - the eyebrow, the grid - which are dark's.
 			{"spot", hsl(c["spot"])}, {"spot-foreground", hsl(c["spot_text"])},
 			{"spot-muted", hsl(c["spot_muted"])}, {"spot-border", hsl(c["spot_border"])},
 			{"spot-success", hsl(dark["success"])}, {"spot-warning", hsl(dark["warning"])}, {"spot-error", hsl(dark["error"])},
+			{"spot-accent", hsl(dark["accent_text"])}, {"spot-grid", hsl(spotGrid(p, c, dark))},
+			// A key hint's edge on a filled button; on a surface it is --border.
+			{"kbd-fill-border", hsl(kbdOnFill(p, c))},
+			// A machine's last hour over the card its row is on: its own cores' dashes, the band of
+			// what it is lent, the area of what it used and its line.
+			{"usage-own", hsl(c["muted"])}, {"usage-lent", hsl(lent)}, {"usage-used", hsl(used)}, {"usage-line", hsl(c["success"])},
 			{"primary", hsl(c["accent"])}, {"primary-foreground", hsl(c["on_accent"])},
 			// The accent as a line - a link, an action written as words, the focus ring above:
 			// accent_text, held at 4.5:1 on every surface. The accent itself is a fill: light's
@@ -336,10 +354,12 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"accent", hsl(neutral)}, {"accent-foreground", hsl(c["text"])},
 			{"destructive", hsl(c["destructive"])}, {"destructive-foreground", hsl(on(c["destructive"]))},
 			{"error", hsl(c["error"])}, {"label", hsl(c["label"])},
-			// A badge's fill: the state at tint.badge over the card it sits on.
+			// A badge's, a chip's and a tile's fill: the state at tint.badge over the card it sits
+			// on; at rest, muted's.
 			{"success-subtle", hsl(c["success"].over(card, p.Tint.Badge))},
 			{"warning-subtle", hsl(c["warning"].over(card, p.Tint.Badge))},
 			{"error-subtle", hsl(c["error"].over(card, p.Tint.Badge))},
+			{"muted-subtle", hsl(c["muted"].over(card, p.Tint.Badge))},
 			{"success", hsl(c["success"])}, {"success-foreground", hsl(on(c["success"]))},
 			{"warning", hsl(c["warning"])}, {"warning-foreground", hsl(on(c["warning"]))},
 		}
@@ -359,20 +379,14 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	block(":root", light, false)
 	block(".dark", dark, true)
 
-	// What does not change with the theme. The dashboard is dense - tables of runners and
-	// workspaces - and square enough that a table reads as one: every corner is the small radius.
-	// Its theme (dashboard/src/styles/globals.css) maps Tailwind's names onto these.
+	// What does not change with the theme. Its theme (dashboard/src/styles/globals.css) maps
+	// Tailwind's names onto these. --radius is shadcn's, a card's corner; a control's and what sits
+	// in one are their own (layout's corners by what they hold).
 	b.WriteString(":root {\n")
-	fmt.Fprintf(&b, "\t--radius: %gpx;\n", float64(p.Layout.RadiusSm))
-	fmt.Fprintf(&b, "\t--spin-control-sm: %dpx;\n\t--spin-control-md: %dpx;\n\t--spin-control-lg: %dpx;\n", p.Controls.Sm, p.Controls.Md, p.Controls.Lg)
-	fmt.Fprintf(&b, "\t--spin-control-icon: %dpx;\n\t--spin-control-gap: %dpx;\n", p.Controls.Icon, p.Controls.Gap)
+	fmt.Fprintf(&b, "\t--radius: %dpx;\n", p.Layout.Radius)
+	b.WriteString(radiusVars(p))
+	b.WriteString(controlVars(p))
 	b.WriteString(appSizeVars(p))
-	// How wide a page may grow (the dashboard's page-width.ts reads it).
-	fmt.Fprintf(&b, "\t--spin-width-page: %dpx;\n", p.Layout.WidthPage)
-	// The least a panel is as panels tile across the column (layout.width_panel_min).
-	fmt.Fprintf(&b, "\t--spin-width-panel-min: %dpx;\n", p.Layout.WidthPanelMin)
-	// A split section's aside, its title and what it governs (layout.width_aside).
-	fmt.Fprintf(&b, "\t--spin-width-aside: %dpx;\n", p.Layout.WidthAside)
 	// The dim behind a dialog: the dark page, in either theme, at the palette's scrim - a neutral
 	// dim, not the mark's navy, which tinted everything behind a dialog blue.
 	dim := dark["page"]
@@ -383,7 +397,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	// The word the sidebar writes beside the mark: the app's catalog audit holds its text to this.
 	fmt.Fprintf(&b, "\t--spin-wordmark: %q;\n", p.Type.Wordmark)
 	fmt.Fprintf(&b, "\t--spin-font-sans: '%s', %s;\n\t--spin-font-mono: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans, p.Type.Mono, p.Type.FallbackMono)
-	for _, k := range []string{"2xs", "xs", "sm", "base", "lg", "xl", "2xl", "3xl"} {
+	for _, k := range []string{"2xs", "xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl"} {
 		step, ok := p.Type.DenseScale[k]
 		if !ok {
 			panic("palette.toml's dense_scale has no " + k)
@@ -397,7 +411,10 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	fmt.Fprintf(&b, "\t--spin-numeric: %s;\n", p.Type.Numeric)
 	fmt.Fprintf(&b, "\t--spin-duration-fast: %dms;\n\t--spin-duration: %dms;\n", p.Motion.Fast, p.Motion.Base)
 	fmt.Fprintf(&b, "\t--spin-duration-slow: %dms;\n\t--spin-ease: %s;\n", p.Motion.Slow, p.Motion.Ease)
+	b.WriteString(movementVars(p))
+	b.WriteString(spaceVars(p))
 	b.WriteString("}\n")
+	b.WriteString(densityBlocks(p))
 	return b.String()
 }
 
@@ -487,11 +504,12 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 	block("html:root", light, false)
 	block("html.dark:root", dark, true)
 
-	// What does not change with the theme. The client is a part of the dashboard, so its corner is
-	// the dashboard's: the fork adds 4, 8 and 12 px to --radius for its larger corners, in its
-	// own theme, and those stay that much rounder.
+	// What does not change with the theme. The client is a part of the dashboard, so its corners are
+	// the dashboard's: --radius what holds things, as the dashboard's --radius is, and
+	// --control-radius what is pressed or typed into. The fork adds 4, 8 and 12 px to --radius for
+	// its larger corners, in its own theme, and those stay that much rounder.
 	b.WriteString("html:root {\n")
-	fmt.Fprintf(&b, "\t--radius: %dpx;\n\t--control-radius: %dpx;\n", p.Layout.RadiusSm, p.Layout.RadiusSm)
+	fmt.Fprintf(&b, "\t--radius: %dpx;\n\t--control-radius: %dpx;\n", p.Layout.Radius, p.Layout.RadiusSm)
 	fmt.Fprintf(&b, "\t--font-sans: '%s', %s;\n\t--font-mono: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans, p.Type.Mono, p.Type.FallbackMono)
 	// A diff's counts, which the fork writes in Tailwind's green and red. By name and under the
 	// themes' rank, so that the fork's blue and orange scheme (:root[data-diff-color-scheme])
@@ -530,10 +548,108 @@ func fontsCSS(p palette) string {
 	return b.String()
 }
 
-// appSizeVars is the app's sizes that are not a control's: a list's row and the navigation's
-// width. A size a consumer has no variable for is one it writes itself, and then it drifts.
+// appSizeVars is the app's sizes that do not change with its density: the navigation's width, the
+// bar over a page, how wide a page, a panel, a card, the inspector and a split section's aside may
+// be, and the spot's grid. A size a consumer has no variable for is one it writes itself, and then
+// it drifts.
 func appSizeVars(p palette) string {
-	return fmt.Sprintf("\t--spin-row: %dpx;\n\t--spin-sidebar-app: %dpx;\n", p.Layout.Row, p.Layout.SidebarApp)
+	var b strings.Builder
+	for _, v := range []struct {
+		name string
+		px   int
+	}{
+		{"sidebar-app", p.Layout.SidebarApp}, {"bar", p.Layout.Bar},
+		// How wide a page may grow: the dashboard's page-width.ts reads it.
+		{"width-page", p.Layout.WidthPage},
+		// The least a panel or a card is as they tile across the column.
+		{"width-panel-min", p.Layout.WidthPanelMin}, {"width-card-min", p.Layout.WidthCardMin},
+		{"width-inspector", p.Layout.WidthInspector}, {"width-aside", p.Layout.WidthAside},
+		{"spot-grid-size", p.Layout.SpotGrid},
+	} {
+		fmt.Fprintf(&b, "\t--spin-%s: %dpx;\n", v.name, v.px)
+	}
+	return b.String()
+}
+
+// controlVars is a control's geometry ([controls]): its three heights, its icon, the gap from its
+// icon to its word, and a key hint's cap.
+func controlVars(p palette) string {
+	return fmt.Sprintf("\t--spin-control-sm: %dpx;\n\t--spin-control-md: %dpx;\n\t--spin-control-lg: %dpx;\n"+
+		"\t--spin-control-icon: %dpx;\n\t--spin-control-gap: %dpx;\n\t--spin-kbd: %dpx;\n",
+		p.Controls.Sm, p.Controls.Md, p.Controls.Lg, p.Controls.Icon, p.Controls.Gap, p.Controls.Kbd)
+}
+
+// radiusVars is the dashboard's corners by what they hold: what sits in a control, what is pressed
+// or typed into, and what holds things.
+func radiusVars(p palette) string {
+	return fmt.Sprintf("\t--spin-radius-xs: %dpx;\n\t--spin-radius-sm: %dpx;\n\t--spin-radius: %dpx;\n",
+		p.Layout.RadiusXs, p.Layout.RadiusSm, p.Layout.Radius)
+}
+
+// spaceVars is the steps a component's parts are spaced by ([layout.space]) as --spin-space-<step>.
+// A step palette.toml leaves out, or one it adds that nothing writes, panics.
+func spaceVars(p palette) string {
+	if len(p.Layout.Space) != len(spaceSteps) {
+		panic(fmt.Sprintf("palette.toml's layout.space has %d steps, and the outputs write %v", len(p.Layout.Space), spaceSteps))
+	}
+	var b strings.Builder
+	for _, k := range spaceSteps {
+		v, ok := p.Layout.Space[k]
+		if !ok {
+			panic("palette.toml's layout.space has no " + k)
+		}
+		fmt.Fprintf(&b, "\t--spin-space-%s: %dpx;\n", k, v)
+	}
+	return b.String()
+}
+
+// densityBlocks is each density's sizes as --spin-<size>: comfortable on the root and under
+// [data-density='comfortable'], compact under [data-density='compact'], which comes after it and so
+// wins where both match. A density that leaves a size out, or sets one nothing writes, panics.
+func densityBlocks(p palette) string {
+	if len(p.Layout.Density) != len(densities) {
+		panic(fmt.Sprintf("palette.toml's layout.density has %d densities, and the outputs write %v", len(p.Layout.Density), densities))
+	}
+	var b strings.Builder
+	for i, name := range densities {
+		sizes, ok := p.Layout.Density[name]
+		if !ok {
+			panic("palette.toml's layout.density has no " + name)
+		}
+		if len(sizes) != len(densitySizes) {
+			panic(fmt.Sprintf("palette.toml's layout.density.%s sets %d sizes, and the outputs write %v", name, len(sizes), densitySizes))
+		}
+		sel := fmt.Sprintf("[data-density='%s']", name)
+		if i == 0 {
+			sel = ":root, " + sel
+		}
+		fmt.Fprintf(&b, "%s {\n", sel)
+		for _, k := range densitySizes {
+			v, ok := sizes[k]
+			if !ok {
+				panic("palette.toml's layout.density." + name + " has no " + k)
+			}
+			fmt.Fprintf(&b, "\t--spin-%s: %dpx;\n", strings.ReplaceAll(k, "_", "-"), v)
+		}
+		b.WriteString("}\n")
+	}
+	return b.String()
+}
+
+// movementVars is what moves on its own ([motion]): each one's period and how many times it runs.
+// One that runs for 5 s or longer panics: WCAG 2.2.2 asks a way to stop it, and nothing here has one.
+func movementVars(p palette) string {
+	var b strings.Builder
+	for _, m := range []struct {
+		name string
+		m    movement
+	}{{"blink", p.Motion.Blink}, {"breathe", p.Motion.Breathe}} {
+		if m.m.Period <= 0 || m.m.Times <= 0 || m.m.Period*m.m.Times >= 5000 {
+			panic(fmt.Sprintf("palette.toml's motion.%s runs %d times of %d ms: each thing that moves on its own stops within 5 s", m.name, m.m.Times, m.m.Period))
+		}
+		fmt.Fprintf(&b, "\t--spin-%s: %dms;\n\t--spin-%s-times: %d;\n", m.name, m.m.Period, m.name, m.m.Times)
+	}
+	return b.String()
 }
 
 // rankVars is a dashboard page's ranks of type ([type].rank) as --spin-rank-<rank>-<property>, the
