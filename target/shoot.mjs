@@ -1,16 +1,21 @@
-// Shoots target.html: six screens in two themes at exactly 1440x900, into target/, and checks what
-// the destination fixes. It exits 1 on any of these, after writing every image:
+// Shoots target.html into target/ and checks what the destination fixes. It exits 1 on any of these,
+// after writing every image:
 //   - a colour written in the page: every colour is a --spin-* token;
-//   - text under 13 px other than the label rank (the mono, uppercase, at its size), or a column
-//     head on a screen not yet redrawn on the ranks;
-//   - two filled buttons in one view, or a fill whose label is under 4.5:1 (WCAG 2.2);
-//   - light's fill not being the cyan, #0A6FA3;
-//   - a screen redrawn on the ranks without one spot, or with two;
-//   - a pane that runs past the fold, or text a row cuts off;
+//   - a --spin-* token dist/tokens.css does not declare;
+//   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
+//   - two filled buttons in one view, or a fill whose label is under 4.5:1 (WCAG 2.2), or light's
+//     fill not being the cyan, #0A6FA3;
+//   - a redrawn view without one spot, or with two;
+//   - a card outside a Needs you section, or one without its next step;
+//   - text cut off, or text, a control or a drawing run past its box or the page's edge;
 //   - text in neither of the palette's faces, a face that did not load or a weight fonts/ does not
 //     ship, here or on the other pages this repository publishes;
-//   - an image that is not 1440x900;
-//   - a switcher that does not draw the screen and theme it is clicked to.
+//   - anything that moves but the title's cursor and a working task's mark, either of them running
+//     for 5 s or longer, or either moving when reduced motion is asked for;
+//   - a screen drawn on 2026-12-01 whose pane runs past the fold, or whose image is not 1440x900;
+//   - a viewer that does not draw the screen, the width and the theme a person clicks.
+// The Inbox and Workspaces are drawn whole, at 1440 and 390 px wide, in each view; their images are
+// as tall as the page.
 // Run it in Playwright's image, from the repository's root:
 //
 //   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
@@ -37,6 +42,7 @@ const server = createServer(async (req, res) => {
 	}
 });
 await new Promise((r) => server.listen(4331, '127.0.0.1', r));
+const at = (query) => `http://127.0.0.1:4331/target.html?${query}&bare`;
 
 const html = await readFile(join(root, 'target.html'), 'utf8');
 const problems = [];
@@ -45,6 +51,10 @@ const problems = [];
 const styles = [html.match(/<style>([\s\S]*?)<\/style>/)[1], ...[...html.matchAll(/style="([^"]*)"/g)].map((m) => m[1])].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const colours = styles.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g) ?? [];
 if (colours.length) problems.push(`colours that are not a token: ${colours.join(' ')}`);
+// A token the palette does not make draws nothing, and nothing says so.
+const tokens = await readFile(join(root, 'dist/tokens.css'), 'utf8');
+const unknown = [...new Set([...html.matchAll(/var\((--spin-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !tokens.includes(`${v}:`));
+if (unknown.length) problems.push(`tokens dist/tokens.css does not declare: ${unknown.join(' ')}`);
 
 // WCAG 2.2's contrast of two computed colours, rgb() as getComputedStyle writes them.
 const contrast = (a, b) => {
@@ -90,66 +100,173 @@ const faces = async (scope) => {
 	return out;
 };
 
-const screens = ['inbox', 'workspaces', 'workspace', 'settings', 'admin-overview', 'admin-runners'];
+// What every view holds, run in the page: its text sizes, its one fill, and, on a redrawn view, its
+// one spot, its cards and that nothing is cut off.
+const read = () => {
+	const out = [];
+	const frame = document.getElementById('frame');
+	const redrawn = frame.classList.contains('app');
+	const root = getComputedStyle(document.documentElement);
+	const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
+	const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+	const mono = first(root.getPropertyValue('--spin-font-mono'));
+	const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+	const small = new Set();
+	for (const el of frame.querySelectorAll('*')) {
+		if (!own(el) || !el.getClientRects().length) continue;
+		const s = getComputedStyle(el);
+		const size = parseFloat(s.fontSize);
+		const inMono = first(s.fontFamily) === mono && size === label;
+		const allowed = (inMono && s.textTransform === 'uppercase') || (inMono && el.closest('kbd')) || (!redrawn && el.closest('.r.head'));
+		if (size < 13 && !allowed) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
+	}
+	if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
+	const fills = [...frame.querySelectorAll('.btn.primary')].filter((b) => b.getClientRects().length);
+	if (fills.length > 1) out.push(`${fills.length} filled buttons: ${fills.map((b) => b.textContent.trim()).join(', ')}`);
+	const fill = fills[0] && getComputedStyle(fills[0]);
+	if (!redrawn) {
+		for (const pane of frame.querySelectorAll('.main, .side')) {
+			if (pane.scrollHeight > pane.clientHeight + 1) out.push(`${pane.className} runs ${pane.scrollHeight - pane.clientHeight} px past the fold`);
+		}
+		for (const el of frame.querySelectorAll('.trunc, .r > *, .dr, .vb .top')) {
+			if (el.scrollWidth > el.clientWidth + 1 && !el.querySelector('.trunc')) out.push(`cut: "${el.textContent.trim().slice(0, 48)}", ${el.scrollWidth - el.clientWidth} px short`);
+		}
+		return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
+	}
+	const spots = frame.querySelectorAll('.spot').length;
+	if (spots !== 1) out.push(`${spots} spots, where a page has one`);
+	// A card is what needs the person: in the cards under a Needs you heading, with its next step - a
+	// link that goes there or a button that answers - unless it is the shape of one still loading.
+	for (const card of frame.querySelectorAll('.card')) {
+		const heading = card.closest('.cards')?.previousElementSibling?.querySelector('h2')?.textContent.trim();
+		const name = card.querySelector('h3')?.textContent.trim() ?? 'a card';
+		if (heading !== 'Needs you') out.push(`"${name}" is a card under ${heading ? `"${heading}"` : 'no heading'}, where a card is what needs the person`);
+		if (!card.closest('[aria-busy]') && !card.querySelector('.foot :is(a.go, button)')) out.push(`"${name}" has no next step`);
+	}
+	// Nothing is cut off: no text clipped by its box, and none drawn past the box it is in, or past
+	// the page's edge.
+	if (frame.scrollWidth > frame.clientWidth + 1) out.push(`the page is ${frame.scrollWidth - frame.clientWidth} px wider than its frame`);
+	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .item, .fact, .seg, .input';
+	for (const el of frame.querySelectorAll('*')) {
+		if (!own(el) || !el.getClientRects().length) continue;
+		const s = getComputedStyle(el);
+		const text = el.textContent.trim().slice(0, 48);
+		if (s.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1) out.push(`cut: "${text}", ${el.scrollWidth - el.clientWidth} px short`);
+		const box = el.parentElement.closest(boxes);
+		if (!box) continue;
+		const b = box.getBoundingClientRect();
+		for (const n of el.childNodes) {
+			if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+			const range = document.createRange();
+			range.selectNodeContents(n);
+			const r = range.getBoundingClientRect();
+			if (r.right > b.right + 1 || r.left < b.left - 1) out.push(`past its box: "${text}" runs ${Math.round(Math.max(r.right - b.right, b.left - r.left))} px out of its ${box.className || box.tagName}`);
+		}
+	}
+	// A control or a drawing has no text of its own to be cut: it is cut when its box clips it, which
+	// a panel's rounded corner does to whatever runs past its edge.
+	for (const el of frame.querySelectorAll('.btn, .verb, .chip, .tile, kbd, .spark, .signal')) {
+		if (!el.getClientRects().length) continue;
+		const box = el.parentElement.closest('.card, .panel, .spot, .side, .bar') ?? frame;
+		const [r, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
+		const name = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || el.className.baseVal || el.className;
+		if (r.right > b.right + 1 || r.left < b.left - 1) out.push(`past its box: "${name}" runs ${Math.round(Math.max(r.right - b.right, b.left - r.left))} px out of its ${box.className || box.tagName}`);
+	}
+	return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
+};
+
+// What moves on the page, run in the page: each animation's name, how long it runs, and how often.
+const motion = () => document.getAnimations().map((a) => {
+	const t = a.effect.getComputedTiming();
+	return { name: a.animationName ?? a.constructor.name, duration: t.duration, iterations: t.iterations };
+});
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-for (const screen of screens) {
+const open = async (query) => {
+	await page.goto(at(query));
+	await page.waitForSelector('body[data-ready="1"]');
+};
+const fillLine = (name, theme, fill) => {
+	if (!fill) return '';
+	const ratio = contrast(fill.bg, fill.fg);
+	if (ratio < 4.5) problems.push(`${name}: the fill's label is ${ratio.toFixed(2)}:1`);
+	if (theme === 'light' && fill.bg !== 'rgb(10, 111, 163)') problems.push(`${name}: the fill is ${fill.bg}, not the cyan`);
+	return `, its fill's label ${ratio.toFixed(2)}:1`;
+};
+
+// The Inbox and Workspaces, redrawn: each view at each width, drawn at its end state, as reduced
+// motion asks for it. Its first view is the one its screen opens on.
+const views = [
+	['inbox', 'needs', 'desktop'], ['inbox', 'needs', 'phone'], ['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'],
+	['workspaces', 'list', 'desktop'], ['workspaces', 'list', 'phone'], ['workspaces', 'project', 'desktop'],
+];
+const opens = { inbox: 'needs', workspaces: 'list' };
+await page.emulateMedia({ reducedMotion: 'reduce' });
+for (const [screen, state, width] of views) {
+	const px = width === 'phone' ? 390 : 1440;
+	await page.setViewportSize({ width: px, height: 900 });
 	for (const theme of ['light', 'dark']) {
-		await page.goto(`http://127.0.0.1:4331/target.html?screen=${screen}&theme=${theme}&bare`);
-		await page.waitForSelector('body[data-ready="1"]');
-		const read = await page.evaluate(() => {
-			const out = [];
-			const small = new Set();
-			const ranked = document.getElementById('frame').classList.contains('ranks');
-			const root = getComputedStyle(document.documentElement);
-			const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
-			const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
-			const mono = first(root.getPropertyValue('--spin-font-mono'));
-			for (const el of document.querySelectorAll('#frame *')) {
-				if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-				const s = getComputedStyle(el);
-				const size = parseFloat(s.fontSize);
-				const isLabel = size === label && s.textTransform === 'uppercase' && first(s.fontFamily) === mono;
-				if (size < 13 && !isLabel && !(!ranked && el.closest('.r.head'))) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
-			}
-			const spots = document.querySelectorAll('#frame .spot').length;
-			if (ranked && spots !== 1) out.push(`${spots} spots, where a page has one`);
-			if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
-			const fills = [...document.querySelectorAll('#frame .btn.primary')];
-			if (fills.length > 1) out.push(`${fills.length} filled buttons`);
-			for (const pane of document.querySelectorAll('#frame .main:not(.split), #frame .list, #frame .insp, #frame .side')) {
-				if (pane.scrollHeight > pane.clientHeight + 1) out.push(`${pane.className} runs ${pane.scrollHeight - pane.clientHeight} px past the fold`);
-			}
-			for (const el of document.querySelectorAll('#frame .trunc, #frame .r > *, #frame .dr, #frame .vb .top, #frame .spot > *')) {
-				if (el.scrollWidth > el.clientWidth + 1 && !el.querySelector('.trunc')) out.push(`cut: "${el.textContent.trim().slice(0, 48)}", ${el.scrollWidth - el.clientWidth} px short`);
-			}
-			const fill = fills[0] && getComputedStyle(fills[0]);
-			return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
-		});
-		read.out.push(...(await page.evaluate(faces, '#frame')));
-		problems.push(...read.out.map((f) => `${screen}.${theme}: ${f}`));
-		const png = await page.screenshot({ path: join(root, 'target', `${screen}.${theme}.png`) });
+		const name = [screen, state === opens[screen] ? '' : state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
+		await open(`screen=${screen}&state=${state}&width=${width}&theme=${theme}`);
+		const { out, fill } = await page.evaluate(read);
+		out.push(...(await page.evaluate(faces, '#frame')));
+		const still = await page.evaluate(motion);
+		if (still.length) out.push(`moves under reduced motion: ${still.map((m) => m.name).join(', ')}`);
+		problems.push(...out.map((f) => `${name}: ${f}`));
+		const png = await page.screenshot({ path: join(root, 'target', `${name}.png`), fullPage: true });
 		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
-		if (w !== 1440 || h !== 900) problems.push(`${screen}.${theme}.png is ${w}x${h}`);
-		let line = `target/${screen}.${theme}.png ${w}x${h}`;
-		if (read.fill) {
-			const ratio = contrast(read.fill.bg, read.fill.fg);
-			line += `, its fill's label ${ratio.toFixed(2)}:1 (${read.fill.fg} on ${read.fill.bg})`;
-			if (ratio < 4.5) problems.push(`${screen}.${theme}: the fill's label is ${ratio.toFixed(2)}:1`);
-			if (theme === 'light' && read.fill.bg !== 'rgb(10, 111, 163)') problems.push(`${screen}.light: the fill is ${read.fill.bg}, not the cyan`);
-		}
-		console.log(line);
+		if (w !== px) problems.push(`${name}.png is ${w} px wide, not ${px}`);
+		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
 	}
 }
-// The viewer's control: a click on a screen and on a theme draws that screen in that theme.
+// What moves when motion is not reduced: the title's cursor and a working task's mark, each by the
+// name [motion] gives it, and each done within 5 s.
+await page.emulateMedia({ reducedMotion: 'no-preference' });
+await page.setViewportSize({ width: 1440, height: 900 });
+for (const [screen, state] of [['inbox', 'needs'], ['workspaces', 'list']]) {
+	await open(`screen=${screen}&state=${state}&theme=light`);
+	const moving = await page.evaluate(motion);
+	for (const m of moving) {
+		if (!['spin-blink', 'spin-breathe'].includes(m.name)) problems.push(`${screen}: ${m.name} moves, and [motion] names only spin-blink and spin-breathe`);
+		else if (!(m.duration * m.iterations < 5000)) problems.push(`${screen}: ${m.name} runs ${m.iterations} times of ${m.duration} ms, 5 s or longer`);
+	}
+	const names = new Set(moving.map((m) => m.name));
+	const want = screen === 'inbox' ? ['spin-blink', 'spin-breathe'] : ['spin-blink'];
+	for (const n of want) if (!names.has(n)) problems.push(`${screen}: ${n} does not run`);
+	console.log(`${screen}: moves ${[...names].join(' and ')}`);
+}
+
+// The four screens of 2026-12-01: a 1440x900 desktop each.
+await page.emulateMedia({ reducedMotion: 'reduce' });
+for (const screen of ['workspace', 'settings', 'admin-overview', 'admin-runners']) {
+	for (const theme of ['light', 'dark']) {
+		const name = `${screen}.${theme}`;
+		await open(`screen=${screen}&theme=${theme}`);
+		const { out, fill } = await page.evaluate(read);
+		out.push(...(await page.evaluate(faces, '#frame')));
+		problems.push(...out.map((f) => `${name}: ${f}`));
+		const png = await page.screenshot({ path: join(root, 'target', `${name}.png`) });
+		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+		if (w !== 1440 || h !== 900) problems.push(`${name}.png is ${w}x${h}`);
+		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
+	}
+}
+
+// The viewer's control: a click on a screen, a width and a theme draws that screen at that width in
+// that theme, and the screens of 2026-12-01 still draw.
 await page.setViewportSize({ width: 1600, height: 1000 });
 await page.goto('http://127.0.0.1:4331/target.html');
 await page.waitForSelector('body[data-ready="1"]');
-await page.click('button[data-screen="admin-runners"]');
+await page.click('button[data-screen="workspaces"]');
+await page.click('button[data-width="phone"]');
 await page.click('button[data-theme="dark"]');
-const drawn = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.documentElement.dataset.theme]);
-if (drawn.join() !== 'Runners,dark') problems.push(`the switcher drew ${drawn.join(' in ')}, not Runners in dark`);
+const drawn = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.getElementById('frame').getBoundingClientRect().width, document.documentElement.dataset.theme]);
+if (drawn.join() !== 'Workspaces_,390,dark') problems.push(`the viewer drew ${drawn.join(', ')}, not Workspaces at 390 px in dark`);
+await page.click('button[data-screen="admin-runners"]');
+const runners = await page.evaluate(() => document.querySelector('#frame h1').textContent);
+if (runners !== 'Runners') problems.push(`the viewer drew ${runners}, not Runners`);
 // The other pages this repository publishes draw in the same faces from the same sheet.
 for (const other of ['index.html', 'five-seconds.html', 'recognition.html', 'screens.html']) {
 	await page.goto(`http://127.0.0.1:4331/${other}`, { waitUntil: 'load' });
