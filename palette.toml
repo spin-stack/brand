@@ -416,8 +416,9 @@ radius_lg = 12          # px: the site's dialogs and hero figures
 target = 24             # px: the least a pointer target is (WCAG 2.2, 2.5.8)
 target_touch = 44       # px: a target on a coarse pointer (WCAG 2.5.5, Apple's HIG)
 phone = 390             # px: the narrow width every page is drawn at, in index.html and the target
-tablet = 768
-desktop = 1280
+tablet = 768            # px: under it, the console's frame is a phone (target/README.md, 12)
+desktop = 1280          # px: under it, the console's navigation is behind its button and a table's
+                        # row is a block; the headings reach their size here (fluid.*)
 # How wide a page grows: every page but an explorer is one column of this width, centred, so a
 # page keeps its edges where the one before it had them. Three widths by what a page showed
 # moved the title and the primary action between pages; the user read that as a bug

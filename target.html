@@ -41,12 +41,13 @@ body { background: var(--spin-page); color: var(--spin-text); font: var(--spin-r
 import { screens, shell } from './lab.js';
 
 // The viewer: a screen, its view, a width and a theme, each in the address, so a link opens it.
-// The two widths an image is drawn at: a desktop's, and a phone's (layout.phone).
+// The two widths an image is drawn at: a desktop's, and a phone's (layout.phone). A width in px is
+// any other, for a look at the frame between the two.
 const widths = { desktop: ['Desktop', '1440px'], phone: ['Phone', '390px'] };
 const params = new URLSearchParams(location.search);
 let screen = params.get('screen') in screens ? params.get('screen') : 'inbox';
 let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
-let width = params.get('width') === 'phone' ? 'phone' : 'desktop';
+let width = params.get('width') in widths || /^\d+$/.test(params.get('width')) ? params.get('width') : 'desktop';
 let state = params.get('state');
 if (params.has('bare')) document.body.classList.add('bare');
 
@@ -56,7 +57,7 @@ function draw() {
 	const views = page.states ?? [];
 	if (!views.some(([s]) => s === state)) state = views[0]?.[0] ?? null;
 	const frame = document.getElementById('frame');
-	frame.style.width = widths[width][1];
+	frame.style.width = widths[width]?.[1] ?? `${width}px`;
 	frame.innerHTML = shell(page, page.draw(state), theme);
 	const states = document.getElementById('states');
 	states.hidden = !views.length;

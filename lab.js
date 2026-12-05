@@ -219,7 +219,7 @@ export const wsRow = (w, byProject) => `<tr>
 	<td><span class="st-for"><span class="chip ${w.k}">${mark(w.k)}${w.state}</span><span class="said">${w.t}</span></span></td>
 	<td class="wrap span">${w.agent}</td>
 	<td class="use span">${useCell(w)}</td>
-	<td class="where desk">${byProject ? '' : `<span>${w.proj || '<span class="muted">Not on a project</span>'}</span>`}<span class="said">${w.run || 'not placed'}</span></td>
+	<td class="where wide">${byProject ? '' : `<span>${w.proj || '<span class="muted">Not on a project</span>'}</span>`}<span class="said">${w.run || 'not placed'}</span></td>
 	<td><div class="actions">${w.acts}${more(w.name)}</div></td>
 </tr>`;
 
@@ -250,7 +250,7 @@ function workspaces(state) {
 		+ `<section class="panel"><div class="tools"><span class="input">${icon('search')}Name or image${kbd('f')}</span>
 			<div><div class="seg" role="group" aria-label="Filter workspaces">${filters.map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>
 			${btn('ghost sm', 'By project', '', ` aria-pressed="${byProject}" data-state="${byProject ? 'list' : 'project'}"`)}</div></div>
-			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${rows}</tbody></table></section>`;
+			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h, h === 'Where' ? 'wide' : '')).join('')}</tr></thead><tbody>${rows}</tbody></table></section>`;
 }
 
 // A log of what happened, newest first: its clock time, what it happened to, and what.
