@@ -549,9 +549,9 @@ func fontsCSS(p palette) string {
 }
 
 // appSizeVars is the app's sizes that do not change with its density: the navigation's width, the
-// bar over a page, how wide a page, a panel, a card, the inspector, a split section's aside, a
-// fact's label and a search field may be, the spot's grid and signal, a state's mark and a
-// machine's last hour. A size a consumer has no variable for is one it writes itself, and then it
+// bar over a page, how wide a page, a panel, a card, the inspector, the rail beside a page's
+// sections, a fact's label and a search field may be, the spot's grid and signal, a state's mark and
+// a machine's last hour. A size a consumer has no variable for is one it writes itself, and then it
 // drifts.
 func appSizeVars(p palette) string {
 	var b strings.Builder

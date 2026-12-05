@@ -101,7 +101,7 @@ spot_border = "#313E5A" # its edge on the page, and the rule between its verdict
 # action is the one saturated fill on it. Until 2026-12-01 the action was the navy, the text's own
 # ink; the cyan is what the console's destination draws (target.html, spin-stack/brand#67). The
 # accent says "the action" or "selected" by being a fill or a mark - a solid button, a selected
-# row's bar, the current tab's underline - and not by being coloured words. What is drawn as words
+# row's bar, a selected card's edge - and not by being coloured words. What is drawn as words
 # in the accent's hue - a link, an action written as words, the focus ring - is accent_text, the
 # cyan darkened further: the accent as text is 4.39:1 on raised and 3.7:1 on its own selected tint.
 # The tints (tint.hover, tint.selected) are this cyan over the surface, a pale blue, with
@@ -252,12 +252,12 @@ light = [
 # only the label's hue said selected).
 #
 # Selected, and where you are, are one tint (--spin-selected, the accent at tint.selected over the
-# surface they sit on): the selected row and the current item of the navigation. The tint is a
-# plane, held from its surface at the hover tier, and what says "selected" is the accent beside it:
-# a row's 3 px edge at its leading side, the navigation's label in accent_text at the strong weight.
-# A selected card is its edge in the accent, 2 px all round, on its own surface: a card is already a
-# plane of its own. The current tab and a section's place in its rail are a 2 px line in the
-# accent. At 0.14 the tint is the prototype's of 2026-12-04 (light's
+# surface they sit on): the selected row, the current item of the navigation, a page's current tab
+# and a section's place in the rail beside it. The tint is a plane, held from its surface at the
+# hover tier, and what says "selected" is the accent beside it: a row's 3 px edge at its leading
+# side; the label of a navigation item, a tab or a place in accent_text at the strong weight. A
+# selected card is its edge in the accent, 2 px all round, on its own surface: a card is already a
+# plane of its own. At 0.14 the tint is the prototype's of 2026-12-04 (light's
 # #DDEBF2 to its #DCEBF3) and every word keeps its colour on it: the text, muted, the label,
 # accent_text and the three states each hold their floor there (0.27 before it made a selected row
 # heavier than its own words, which had to turn to the text's colour). What is under the pointer
@@ -426,22 +426,20 @@ width_page = 1600       # px
 # What a page is made of, inside that column (the flat pattern, 2026-11-18). An object - a
 # workspace, a team, the installation - has one row of tabs, never a second under it: twelve tabs
 # in five groups were two levels of navigation inside one thing. Its settings are one page that
-# scrolls, not tabs. Each section of that page is split: its title and a line of what it governs
-# in an aside on the left, its rows on the right in a card - a hairline edge at `radius`, on the
-# page's plane, no shadow. A row is a label, its value and one verb
-# (Rename, Change, Manage); its detail, and its editing with Save and Cancel, open inside the row,
-# never in a dialog or on another tab. A page shows one banner at most, the one that matters most,
-# with its cause and its actions. A section's rows - settings, facts read for a diagnosis, a table -
+# scrolls, not tabs, its sections listed in a rail beside them. A setting is a row of two lines, its
+# name over what it governs, with its value and what changes it at its end (Copy, Change, Delete);
+# its detail, and its editing with Save and Cancel, open inside the row, never in a dialog or on
+# another tab. A section's rows - settings, facts read for a diagnosis, a table -
 # sit in one panel under the section's heading, so a section is a block the eye finds before it
 # reads a word (2026-11-30: a heading and a hairline over rows on the page's own plane read as one
 # long undivided list). Above them a page's verdict is on the spot ([dark]), the one plane that is
 # not the page's: the page, its panels and its spot (2026-12-04; two planes left nothing a focal
 # point). One panel per
-# section, never a panel per row nor a panel inside a panel. On a phone the aside goes over its card.
-width_aside = 280       # px: a split section's aside
+# section, never a panel per row nor a panel inside a panel. On a phone the rail is left out.
+width_aside = 280       # px: the rail beside a page's sections
 # A thing with its own identity and its single action - a network policy, a resource preset, a
-# forge's app - is a panel: an edge in `border`, its header (name, state, the action and its menu) on
-# `surface`, its body on the page. A list of many is a table, never a panel per row. Panels tile
+# forge's app - is a panel of its own: its name, its state, its action and its menu head its rows.
+# A list of many is a table, never a panel per row. Panels tile
 # across the column, each at least this wide: at 1600 px two rules tables side by side, where one stretched to the
 # column's width put a port 1000 px from its destination (2026-11-08). In the column a table has
 # fixed tracks, so a column is at one x in every row and every panel, and a label and its value
@@ -531,14 +529,12 @@ xl = 24
 # checker holds the outline from the page and from `surface` at the line floor.
 #
 # One rule for words and icons: the primary action is words alone. An icon goes alone where there
-# is no room for words - a toolbar, a row's actions - and only with a caption: its name and its
-# key, shown at once when the pointer or the focus reaches it, never after a delay. An icon whose
-# caption waits is a guess. A caption covers nothing a person reads: a row's is in the row itself,
-# to the left of its actions, in room the row's last column keeps for it - above its action it
-# covered the age of the row above - and a toolbar's is over the margin above the toolbar. Never an
-# icon and a word on every row. A third party's logo as an
-# icon - an editor's, a forge's - is drawn as that party's brand terms say (its colours, its clear
-# space, unaltered), or a generic glyph is used in its place.
+# is no room for words - a toolbar, a row's menu - and only with a caption: its name and its key,
+# shown at once when the pointer or the focus reaches it, never after a delay. An icon whose
+# caption waits is a guess. A caption covers nothing a person reads. Never an icon and a word on
+# every row: a row's next step is words ([layout]). A third party's logo as an icon - an editor's,
+# a forge's - is drawn as that party's brand terms say (its colours, its clear space, unaltered), or
+# a generic glyph is used in its place.
 #
 # A key hint: the key that does what its control does, on a cap beside the control's word - New task
 # c, Approve a, the search's ⌘K - where the key works on that page. The key's name as the key shows
