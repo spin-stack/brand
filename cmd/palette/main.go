@@ -76,7 +76,10 @@ func (t terminal) colors() (map[string]rgb, error) {
 type chart struct {
 	Series                  []string
 	Good, Warning, Critical string
-	Usage                   struct{ Lent, Used float64 }
+	Usage                   struct {
+		Lent, Used    float64
+		Width, Height int
+	}
 }
 
 // chartStatuses are a threshold's steps, in the order a value climbs through them.
@@ -199,6 +202,11 @@ type palette struct {
 		SidebarApp             int `toml:"sidebar_app"`
 		Bar                    int
 		SpotGrid               int `toml:"spot_grid"`
+		Signal                 [2]int
+		WidthFigure            int `toml:"width_figure"`
+		Mark                   int
+		WidthKey               int `toml:"width_key"`
+		WidthSearch            int `toml:"width_search"`
 		RadiusXs               int `toml:"radius_xs"`
 		RadiusSm               int `toml:"radius_sm"`
 		Radius                 int

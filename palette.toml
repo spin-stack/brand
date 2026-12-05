@@ -194,10 +194,14 @@ critical = "#D04A9E" # magenta-leaning, as error is: a deutan tells it from good
 # Its own cores are a dashed line in muted; what it is lent above them, up to its size's ceiling, a
 # band of the accent at `lent` over the panel; what it used, an area of success at `used` under a
 # line in success. Each alpha is over whatever the row is, as a state's tint is. The checker holds
-# the line and the dashes at 3:1 on the band, and the band and the area apart from the panel.
+# the line and the dashes at 3:1 on the band, and the band and the area apart from the panel. It is
+# drawn `width` by `height` px (--spin-usage-width, --spin-usage-height), its own cores' line at the
+# height they are of its ceiling, beside its figures.
 [chart.usage]
 lent = 0.08
 used = 0.18
+width = 84
+height = 30
 
 # A trace's services, in the dashboard: a span's bar on its row, the dot beside a service's name,
 # the lines of the span tree, and the count of a span's children, written in the colour on the page
@@ -248,11 +252,12 @@ light = [
 # only the label's hue said selected).
 #
 # Selected, and where you are, are one tint (--spin-selected, the accent at tint.selected over the
-# surface the three sit on): the selected row, the selected card and the current item of the
-# navigation. The tint is a plane, held from its surface at the hover tier, and what says "selected"
-# is the accent beside it: a row's 3 px edge at its leading side, a card's edge all round, the
-# navigation's label in accent_text at the strong weight; the current tab and a section's place in
-# its rail are a 2 px line in the accent. At 0.14 the tint is the prototype's of 2026-12-04 (light's
+# surface they sit on): the selected row and the current item of the navigation. The tint is a
+# plane, held from its surface at the hover tier, and what says "selected" is the accent beside it:
+# a row's 3 px edge at its leading side, the navigation's label in accent_text at the strong weight.
+# A selected card is its edge in the accent, 2 px all round, on its own surface: a card is already a
+# plane of its own. The current tab and a section's place in its rail are a 2 px line in the
+# accent. At 0.14 the tint is the prototype's of 2026-12-04 (light's
 # #DDEBF2 to its #DCEBF3) and every word keeps its colour on it: the text, muted, the label,
 # accent_text and the three states each hold their floor there (0.27 before it made a selected row
 # heavier than its own words, which had to turn to the text's colour). What is under the pointer
@@ -388,6 +393,18 @@ sidebar = 17            # rem: the docs' sidebar (Starlight's --sl-sidebar-width
 sidebar_app = 240       # px
 bar = 56                # px: the bar over a dashboard page - where the person is, and its action
 spot_grid = 24          # px: the spot's grid, between two of its lines (tint.spot_grid)
+# The spot's signal: one segment per thing the page counts, in that thing's state, [width, height]
+# in px, rounded at half its height; and the least width of each figure beside it.
+signal = [36, 5]
+width_figure = 118      # px
+# A state's mark: the shape beside its word - a filled circle fine, a ring at rest, a diamond wanting
+# a look, a square failed - this many px across (the diamond a px less, so its points do not reach
+# past the circle's edge).
+mark = 8                # px
+# What a fact's label takes, a column of its own so the values start at one x (the inspector's
+# facts); and a list's search field in its panel's toolbar.
+width_key = 96          # px
+width_search = 240      # px
 # Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
 # pressed or typed into, and what sits inside a control is squarer than the control.
 radius_xs = 4           # px: what sits in a control - a key hint, a filter's option in its group
