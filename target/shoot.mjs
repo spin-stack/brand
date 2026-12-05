@@ -284,7 +284,10 @@ const motion = () => document.getAnimations().map((a) => {
 });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+// Drawn at 2x, the density the operator's screen and most of the team's are: a 1x image shown on
+// one is enlarged and its type reads soft, which is the image's fault and not the face's.
+const scale = 2;
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale });
 page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
 const open = async (query) => {
 	await page.goto(at(query));
@@ -321,7 +324,7 @@ for (const [screen, state, width] of views) {
 		problems.push(...out.map((f) => `${name}: ${f}`));
 		const png = await page.screenshot({ path: join(root, 'target', `${name}.png`), fullPage: true });
 		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
-		if (w !== px) problems.push(`${name}.png is ${w} px wide, not ${px}`);
+		if (w !== px * scale) problems.push(`${name}.png is ${w} px wide, not ${px * scale}`);
 		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
 	}
 }
