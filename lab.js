@@ -279,7 +279,7 @@ export const log = (events) => `<section class="panel"><table class="table log">
 const values = (e) => ({ ...e.confirmed, ...e.draft });
 const and = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 // What a draft says, in words: the row says it while its editor is open and while it is closed.
-const draftSays = (e, kind) => `<span class="draft-says rank-label">${e.made ? `New · not ${kind.made} yet` : 'Draft<span class="open-only"> · not applied</span>'}</span>`;
+const draftSays = (e, kind) => `<span class="draft-says rank-label">${e.made ? `New · not ${kind.made} yet` : 'Draft<span class="open-only"> · not saved</span>'}</span>`;
 
 // A field: its label, its control, what it takes, and, when the server refused it, the server's
 // words under the control it names. In a conflict the server's value stands beside the draft's.

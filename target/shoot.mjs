@@ -18,7 +18,7 @@
 //     recognition screen that names the product in a word or shows its mark;
 //   - a dialog on any screen but the console's sign-out, the one that says the session ended;
 //   - a draft that does not say so in words: New · not created yet on a thing not made, Draft ·
-//     not applied on an open editor, Draft and Resume on a closed one, and on a form page that a
+//     not saved on an open editor, Draft and Resume on a closed one, and on a form page that a
 //     reload discards it;
 //   - an edit drawn otherwise than its phase: saving whose button does not say so and takes a
 //     second press, failed without the server's words at each field it names, a summary of them
@@ -237,7 +237,7 @@ const surfaces = (scope) => {
 		if (row.classList.contains('draft-row')) {
 			if (!made.test(said)) out.push(`the draft row ${name} says "${said}", not that it is new and not made yet`);
 		} else if (seen(editor)) {
-			if (said !== 'Draft · not applied' || verb !== 'Close') out.push(`${name} is open, and says "${said}" with ${verb}, not Draft · not applied with Close`);
+			if (said !== 'Draft · not saved' || verb !== 'Close') out.push(`${name} is open, and says "${said}" with ${verb}, not Draft · not saved with Close`);
 		} else if (row.hasAttribute('data-draft')) {
 			if (said !== 'Draft' || verb !== 'Resume') out.push(`${name} holds a draft, closed, and says "${said}" with ${verb}, not Draft with Resume`);
 		} else if (said || verb !== 'Edit') out.push(`${name} holds no draft, and says "${said}" with ${verb}, not nothing with Edit`);
