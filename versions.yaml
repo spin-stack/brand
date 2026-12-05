@@ -29,3 +29,16 @@
     are this package's files/ and LICENSE, unchanged: the mono (type.mono), which is also the
     site's display face, a dashboard page's title and the lockup's wordmark, all at 600. Unpacked
     from what `versions fetch geist-mono` writes and copied, as the sans is.
+
+- name: lucide-static
+  kind: download
+  source: https://registry.npmjs.org/lucide-static/-/lucide-static-{version}.tgz
+  version: 1.87.0
+  pin: 6f3b4261f3471489ad24d24e742cae04c0f1826ff1e7542fc6845f76f9d57c35
+  track: page https://registry.npmjs.org/lucide-static/latest
+  note: >-
+    icons/lucide.js holds the inside of this package's icons/<name>.svg for each icon the target
+    draws, unchanged, and icons/LICENSE-Lucide.txt is its LICENSE (ISC, and MIT for the icons it
+    took from Feather). The dashboard draws the same icons from lucide-react, the same set, which it
+    asks for at ^1.78; this is the newest release in that range. Unpacked from what `versions
+    fetch lucide-static` writes; a bump copies each icon again.

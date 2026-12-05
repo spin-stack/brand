@@ -8,18 +8,30 @@
 <link rel="stylesheet" href="dist/fonts.css">
 <link rel="stylesheet" href="dist/tokens.css">
 <style>
-/* The console's destination. Every colour, radius and named size is a --spin-* token: the one
-   filled action per view and the marks that say "selected" are --spin-accent, which in light is
-   the mark's cyan deepened. tokens.css has no spacing scale, so the padding steps are declared
-   once here. */
-:root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --inspector: 384px; }
-
+/* The console's destination. Every colour, radius and named size is a --spin-* token. */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--spin-page); color: var(--spin-text); font: 400 var(--spin-text-dense)/20px var(--spin-font-sans); font-variant-numeric: var(--spin-numeric); -webkit-font-smoothing: antialiased; }
+body { background: var(--spin-page); color: var(--spin-text); font: var(--spin-rank-body-weight) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-rank-body-font); font-variant-numeric: var(--spin-numeric); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
+
+/* The viewer: what this page is for, drawn in the terminal's black so it belongs to neither theme. */
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-sm) var(--spin-space-lg); padding: var(--spin-space-sm) var(--spin-space-lg); background: var(--spin-terminal-background); color: var(--spin-terminal-foreground); border-bottom: 1px solid var(--spin-terminal-black); }
+.hud b { font: var(--spin-weight-strong) var(--spin-rank-body-size) var(--spin-font-mono); margin-right: var(--spin-space-sm); }
+.hud .set { display: inline-flex; gap: var(--spin-space-2xs); }
+.hud .set[hidden] { display: none; }
+.hud button { height: var(--spin-control-sm); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-terminal-bright-black); border-radius: var(--spin-radius-sm); background: transparent; color: var(--spin-terminal-foreground); cursor: pointer; }
+.hud button[aria-pressed=true] { background: var(--spin-terminal-foreground); color: var(--spin-terminal-background); border-color: var(--spin-terminal-foreground); }
+.hud .grow { flex: 1; }
+.stage { padding: var(--spin-space-xl); overflow: auto; }
+#frame { box-shadow: 0 0 0 1px var(--spin-border); }
+.bare .hud { display: none; } .bare .stage { padding: 0; } .bare #frame { box-shadow: none; }
+
+/* The workspace page, Settings, the Overview and Runners, as they were drawn on 2026-12-01, in a
+   1440 by 900 desktop. */
+@scope (.frame) {
+:scope { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; width: 1440px; height: 900px; overflow: hidden; display: grid; grid-template-columns: var(--spin-sidebar-app) minmax(0, 1fr); background: var(--spin-page); }
 .mono { font-family: var(--spin-font-mono); }
 .muted { color: var(--spin-muted); }
 .link { color: var(--spin-accent-text); }
@@ -27,20 +39,6 @@ a { color: inherit; text-decoration: none; }
 .err-t { color: var(--spin-error); }
 .trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .grow { flex: 1; }
-
-/* The viewer: what this page is for, drawn in the terminal's black so it belongs to neither theme. */
-.hud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); padding: var(--s2) var(--s4); background: var(--spin-terminal-background); color: var(--spin-terminal-foreground); border-bottom: 1px solid var(--spin-terminal-black); }
-.hud b { font: 600 13px var(--spin-font-mono); margin-right: var(--s2); }
-.hud .set { display: inline-flex; gap: var(--s1); }
-.hud button { height: var(--spin-control-sm); padding: 0 var(--s3); border: 1px solid var(--spin-terminal-bright-black); border-radius: var(--spin-radius-sm); background: transparent; color: var(--spin-terminal-foreground); cursor: pointer; font-size: 13px; }
-.hud button[aria-pressed=true] { background: var(--spin-terminal-foreground); color: var(--spin-terminal-background); border-color: var(--spin-terminal-foreground); }
-.stage { padding: var(--s6); overflow: auto; }
-.bare .hud { display: none; } .bare .stage { padding: 0; }
-
-/* The frame: a desktop, 1440 by 900, the navigation on the surface and the page on the page. */
-.frame { width: 1440px; height: 900px; overflow: hidden; display: grid; grid-template-columns: var(--spin-sidebar-app) minmax(0, 1fr); background: var(--spin-page); box-shadow: 0 0 0 1px var(--spin-border); }
-.bare .frame { box-shadow: none; }
-
 .side { display: flex; flex-direction: column; min-height: 0; background: var(--spin-surface); border-right: 1px solid var(--spin-border); padding: 0 var(--s2) var(--s2); }
 .side .brand { display: flex; align-items: center; gap: var(--s2); height: 52px; padding: 0 var(--s2); font: 600 15px var(--spin-font-mono); }
 .side .brand img { width: 20px; height: 20px; }
@@ -57,18 +55,10 @@ a { color: inherit; text-decoration: none; }
 .side .who i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--spin-raised); font: 500 13px var(--spin-font-sans); font-style: normal; flex: none; }
 .side .who div { min-width: 0; line-height: 18px; }
 .side .ver { padding: 0 var(--s2); font: 13px var(--spin-font-mono); color: var(--spin-muted); }
-
 .main { min-width: 0; min-height: 0; overflow: auto; padding: var(--s6) var(--s8) var(--s6); }
-.main.split { display: grid; grid-template-columns: minmax(0, 1fr) var(--inspector); padding: 0; overflow: hidden; }
-.main.split > .list { overflow: auto; padding: var(--s6) var(--s6) var(--s6) var(--s8); }
-
-/* The four ranks: a title, a section, a row's name, and what explains. */
 h1 { margin: 0; font: var(--spin-heading-weight) 24px/32px var(--spin-font-heading); letter-spacing: var(--spin-heading-tracking); }
 h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-heading); letter-spacing: -0.01em; }
 .name { font-size: 14px; font-weight: 500; }
-
-/* A page's head: its title, then its verdict - the one line that says whether it is fine - and
-   on the right its actions, the one fill among them. */
 .ph { display: flex; align-items: flex-start; gap: var(--s4); margin-bottom: var(--s6); }
 .ph > div:first-child { min-width: 0; flex: 1; }
 .ph .acts { display: flex; align-items: center; gap: var(--s2); padding-top: 2px; }
@@ -76,9 +66,6 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .ctx { margin: var(--s1) 0 0; color: var(--spin-muted); }
 .verdict { display: flex; align-items: center; gap: var(--s2); margin: var(--s1) 0 0; font-size: 14px; font-weight: 500; }
 .verdict .ex { font-size: 13px; font-weight: 400; color: var(--spin-muted); }
-
-/* A status is its colour and its shape beside its word: a filled circle is fine, a ring at rest,
-   a diamond wants a look, a square has failed. */
 .mk { display: inline-block; width: 8px; height: 8px; flex: none; }
 .mk.ok { border-radius: 50%; background: var(--spin-success); }
 .mk.idle { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--spin-muted); }
@@ -86,8 +73,6 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .mk.err { border-radius: 1px; background: var(--spin-error); }
 .st { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; min-width: 0; }
 .st .why { color: var(--spin-muted); overflow: hidden; text-overflow: ellipsis; }
-
-/* Buttons: one fill per view, a second action outlined, the rest a word. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-control-gap); height: var(--spin-control-md); padding: 0 var(--s3); border-radius: var(--spin-radius-sm); border: 1px solid transparent; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--spin-duration-fast) var(--spin-ease); }
 .btn.sm { height: var(--spin-control-sm); padding: 0 10px; }
 .btn.primary { background: var(--spin-accent); color: var(--spin-on-accent); }
@@ -97,47 +82,26 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .btn.ghost { background: transparent; color: var(--spin-muted); }
 .btn.ghost:hover { background: var(--spin-row-hover); color: var(--spin-text); }
 .btn.icon { width: var(--spin-control-md); padding: 0; }
-/* A row's one verb: a word in the row's own line, lifted off the row under the pointer. A row that
-   needs the person carries its answer as an outlined button instead, so it reads as the next step. */
 .verb { justify-self: end; display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--s2); margin-right: calc(-1 * var(--s2)); border-radius: var(--spin-radius-sm); border: 0; background: transparent; color: var(--spin-muted); font-weight: 500; white-space: nowrap; cursor: pointer; }
 .r:hover .verb, .dr:hover .verb { color: var(--spin-text); }
 .verb:hover { background: var(--spin-row-action-hover); }
 .verb.danger:hover { color: var(--spin-error); }
 .r > .btn { justify-self: end; }
-
-/* A section is a heading over one panel; the panel is the surface on the page. */
 .sec + .sec { margin-top: var(--s6); }
 .sec-h { display: flex; align-items: center; gap: var(--s2); min-height: var(--spin-control-md); margin-bottom: var(--s2); }
 .sec-h .n { color: var(--spin-muted); }
 .sec-h + .ex { margin: calc(-1 * var(--s2)) 0 var(--s2); color: var(--spin-muted); }
 .panel { background: var(--spin-surface); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius-sm); overflow: hidden; }
-
-/* A row of a long list: one line, --spin-row high, no rule between rows. */
 .r { display: grid; align-items: center; column-gap: var(--s4); height: var(--spin-row); padding: 0 var(--s3); white-space: nowrap; }
 .r > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .r:hover { background: var(--spin-row-hover); }
-/* A selected row: the selected tint with a 3 px edge in the accent; every word on it keeps its
-   colour, which holds on the tint. */
-.r.sel { background: var(--spin-selected); box-shadow: inset 3px 0 0 var(--spin-accent); }
 .r.head { height: var(--spin-control-md); border-bottom: 1px solid var(--spin-hairline); font-size: 12px; font-weight: 500; color: var(--spin-muted); }
 .r.head:hover { background: none; }
-/* How long, in the sans's tabular figures; a clock's time, in the mono. */
 .r .t { color: var(--spin-muted); text-align: right; }
 .clock { font-family: var(--spin-font-mono); color: var(--spin-muted); }
 .r .num { text-align: right; }
-.r .ts { display: flex; align-items: baseline; gap: var(--s3); }
-.r .ts > .name { flex: none; }
-/* A panel of facts read at a glance (the Inbox's inspector, a problem's cause and impact): a label
-   and its value on one line, ruled by the hairline since its values are not a column. */
 .facts .r + .r { border-top: 1px solid var(--spin-hairline); }
 .facts .r > :first-child { color: var(--spin-muted); }
-/* A folded group: its heading and its count, the chevron that opens it. */
-.sec.folded .sec-h { color: var(--spin-muted); margin-bottom: 0; }
-.sec.folded .sec-h svg { transform: rotate(-90deg); margin-left: -2px; }
-.sec.folded + .sec.folded { margin-top: var(--s2); }
-
-/* A settings or a detail row: its name, over one muted line of what it governs or why, and on the
-   right its value or its control. Two 20 px lines and 6 px above and below: 52 px. */
 .dr { display: flex; align-items: center; gap: var(--s6); min-height: 52px; padding: 6px var(--s4); }
 .dr + .dr { border-top: 1px solid var(--spin-hairline); }
 .dr .k { flex: 1; min-width: 0; }
@@ -146,62 +110,27 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .dr .k > span { color: var(--spin-muted); }
 .dr .v { flex: none; display: flex; align-items: center; gap: var(--s3); }
 .dr .fig { min-width: 88px; text-align: right; }
-/* A row's verb keeps a slot of its own, so a panel's values end on one line whether or not their
-   row has a verb. */
 .dr .verb { min-width: 80px; justify-content: flex-end; }
 :not(.vb) > .dr > .v:not(:has(.verb))::after { content: ''; width: 72px; }
-
-/* A workspace's verdict: one sentence on whether it is fine, then each thing that wants the person
-   on a line of its own, with the button that answers it beside it. */
 .vb { margin-bottom: var(--s6); }
 .vb .top { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s4); }
 .vb .top > .mk { margin-top: 8px; }
 .vb .top p { margin: 0; color: var(--spin-muted); }
 .vb .top .clock { margin-left: auto; padding-top: 2px; }
 .vb .dr { gap: var(--s3); padding-left: 36px; border-top: 1px solid var(--spin-hairline); }
-
-/* A meter: what is held of what is offered, a hairline track and the text's ink. */
 .meter { display: inline-block; width: 56px; height: 4px; border-radius: 2px; background: var(--spin-raised); vertical-align: middle; margin-right: var(--s2); position: relative; overflow: hidden; }
 .meter i { position: absolute; inset: 0 auto 0 0; background: var(--spin-text); border-radius: 2px; }
 .meter.warn i { background: var(--spin-warning); }
 .dr .meter { width: 120px; margin-right: 0; }
-
-/* Tabs: one row, an object's. */
 .tabs { display: flex; gap: var(--s6); margin: calc(-1 * var(--s2)) 0 var(--s6); border-bottom: 1px solid var(--spin-hairline); }
 .tabs a { display: inline-flex; align-items: center; gap: 6px; height: var(--spin-control-lg); margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--spin-muted); }
 .tabs a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--spin-accent); }
 .tabs a .n { color: var(--spin-muted); font-weight: 400; }
-
-.tools { display: flex; align-items: center; gap: var(--s4); margin: calc(-1 * var(--s2)) 0 var(--s6); }
-.input { display: inline-flex; align-items: center; gap: var(--s2); width: 280px; height: var(--spin-control-md); padding: 0 10px; background: var(--spin-control); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); color: var(--spin-muted); }
-
-/* A terminal is black in either theme. */
-.term { margin: 0; padding: 10px var(--s3); background: var(--spin-terminal-background); color: var(--spin-terminal-foreground); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); font: 13px/20px var(--spin-font-mono); white-space: pre-wrap; }
-.term .p { color: var(--spin-terminal-bright-black); }
-
-/* The Inbox's inspector: the selected task, its request and its actions, full height on the surface. */
-.insp { display: flex; flex-direction: column; min-height: 0; overflow: auto; background: var(--spin-surface); border-left: 1px solid var(--spin-border); }
-.insp > * { padding: 0 var(--s6); }
-.insp .top { display: flex; align-items: center; justify-content: space-between; height: 52px; border-bottom: 1px solid var(--spin-hairline); }
-.insp .what { padding-top: var(--s4); }
-.insp .what p { margin: 2px 0 0; color: var(--spin-muted); }
-.insp .ask { padding-top: var(--s6); }
-.insp .ask .lead { display: flex; justify-content: space-between; margin-bottom: var(--s2); font-size: 14px; font-weight: 500; }
-.insp .ask .lead span { font: 13px var(--spin-font-mono); font-weight: 400; color: var(--spin-muted); }
-.insp .ask .where { margin: var(--s2) 0 0; color: var(--spin-muted); }
-.insp .do { display: flex; align-items: center; gap: var(--s2); padding-top: var(--s4); padding-bottom: var(--s6); border-bottom: 1px solid var(--spin-hairline); }
-.insp .facts { padding: var(--s2) var(--s6) var(--s6); }
-.insp .facts .r { padding: 0; grid-template-columns: 96px minmax(0, 1fr) auto; }
-.insp .facts .r:hover { background: none; }
-.insp .facts h2 { margin: var(--s4) 0 var(--s1); }
-
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: var(--s6); align-items: start; }
 .rail { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
 .rail .head { margin-bottom: var(--s2); color: var(--spin-muted); font-weight: 500; }
 .rail a { display: flex; align-items: center; height: var(--spin-control-sm); padding-left: var(--s3); border-left: 2px solid var(--spin-hairline); color: var(--spin-muted); }
 .rail a.cur { color: var(--spin-text); font-weight: 500; border-color: var(--spin-accent); }
-
-/* An incident: the problem's head with what answers it, then cause, impact, evidence. */
 .prob .ph2 { display: flex; align-items: center; gap: var(--s3); height: 48px; padding: 0 var(--s3); border-bottom: 1px solid var(--spin-hairline); }
 .prob .ph2 .name { font-family: var(--spin-font-mono); font-size: 14px; }
 .prob + .prob { margin-top: var(--s3); }
@@ -209,353 +138,723 @@ h2 { margin: 0; font: var(--spin-heading-weight) 16px/24px var(--spin-font-headi
 .ev { display: flex; gap: var(--s4); }
 .sub { color: var(--spin-muted); }
 .nest { display: inline-flex; align-items: center; gap: var(--s2); padding-left: var(--s6); }
+}
 
-/* The Inbox and Workspaces, redrawn on the ranks and the spot of 2026-12-04 (palette.toml's
-   [type].rank and spot): the frame takes .ranks. The other four screens keep the ranks of
-   2026-12-01 until the operator has judged these two. Each rank is set whole from its six
-   variables. */
-.ranks h1 { font: var(--spin-rank-title-weight) var(--spin-rank-title-size)/var(--spin-rank-title-lh) var(--spin-rank-title-font); letter-spacing: var(--spin-rank-title-tracking); text-transform: var(--spin-rank-title-case); }
-.ranks h2 { font: var(--spin-rank-section-weight) var(--spin-rank-section-size)/var(--spin-rank-section-lh) var(--spin-rank-section-font); letter-spacing: var(--spin-rank-section-tracking); text-transform: var(--spin-rank-section-case); }
-.ranks .name { font: var(--spin-rank-name-weight) var(--spin-rank-name-size)/var(--spin-rank-name-lh) var(--spin-rank-name-font); letter-spacing: var(--spin-rank-name-tracking); text-transform: var(--spin-rank-name-case); }
-.label, .ranks .r.head, .ranks .side .group { font: var(--spin-rank-label-weight) var(--spin-rank-label-size)/var(--spin-rank-label-lh) var(--spin-rank-label-font); letter-spacing: var(--spin-rank-label-tracking); text-transform: var(--spin-rank-label-case); color: var(--spin-label); }
-.ranks .side .group { margin: var(--s6) var(--s2) var(--s2); }
-.ranks .r.head { height: var(--spin-control-md); }
-/* A page's head: its eyebrow over its title, its actions level with the title. */
-.ranks .ph { align-items: flex-end; margin-bottom: var(--s4); }
-.ranks .ph .acts { padding: 0 0 6px; }
-.ranks .ph .label { margin-bottom: var(--s1); }
-/* The Inbox's list takes the room its title and spot ask for: sections a step closer, and the
-   inspector 16 px narrower, where its four buttons still sit on one line. */
-.ranks { --inspector: 368px; }
-.ranks .sec + .sec { margin-top: 20px; }
+/* The console as the prototype of 2026-12-04 draws it: the navigation, a bar over the page with
+   where the person is and the page's one way to make something, and the page. A page leads with
+   its verdict on the spot; what needs the person is a card with its next step; everything else is
+   a row. The frame is a container, so a 390 px frame is drawn as a phone in a desktop's window. */
+@scope (.app) {
+:scope { container: app / inline-size; background: var(--spin-page); }
+.shell { display: grid; grid-template-columns: var(--spin-sidebar-app) minmax(0, 1fr); min-height: 100vh; }
+svg { width: var(--spin-control-icon); height: var(--spin-control-icon); flex: none; }
+.mono { font-family: var(--spin-font-mono); }
+.muted { color: var(--spin-muted); }
+.link { color: var(--spin-accent-text); }
+.err-t { color: var(--spin-error); }
 
-/* A page's verdict on the spot: the one plane a page has that is not its own, a dark plane in
-   either theme. The sentence and what explains it, then the counts the page computes, each figure
-   over its label with a rule between. Words and figures, never a control; a state on it is dark's. */
-.spot { display: flex; align-items: stretch; margin-bottom: 20px; background: var(--spin-spot); color: var(--spin-spot-text); border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius-sm); }
-.spot .say { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--s4) var(--s6); }
-.spot .v { display: flex; align-items: center; gap: var(--s3); margin: 0; font: var(--spin-rank-verdict-weight) var(--spin-rank-verdict-size)/var(--spin-rank-verdict-lh) var(--spin-rank-verdict-font); letter-spacing: var(--spin-rank-verdict-tracking); }
-.spot .v .mk { width: 10px; height: 10px; } .spot .v .mk.warn { width: 9px; height: 9px; margin: 0 0.5px; }
-.spot .ex { margin: 2px 0 0 22px; color: var(--spin-spot-muted); text-wrap: pretty; }
-.spot .fig { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 112px; padding: 0 var(--s6) 0 var(--s4); border-left: 1px solid var(--spin-spot-border); }
-.spot .fig b { font: var(--spin-rank-figure-weight) var(--spin-rank-figure-size)/var(--spin-rank-figure-lh) var(--spin-rank-figure-font); letter-spacing: var(--spin-rank-figure-tracking); }
-.spot .fig .label { display: flex; align-items: center; gap: 6px; color: var(--spin-spot-muted); white-space: nowrap; }
-.spot .mk.ok { background: var(--spin-spot-success); } .spot .mk.warn { background: var(--spin-spot-warning); } .spot .mk.err { background: var(--spin-spot-error); }
-.spot .mk.idle { box-shadow: inset 0 0 0 1.5px var(--spin-spot-muted); }
+/* The ranks of type, each set whole from its six variables. */
+.rank-title { font: var(--spin-rank-title-weight) var(--spin-rank-title-size)/var(--spin-rank-title-lh) var(--spin-rank-title-font); letter-spacing: var(--spin-rank-title-tracking); text-transform: var(--spin-rank-title-case); }
+.rank-verdict { font: var(--spin-rank-verdict-weight) var(--spin-rank-verdict-size)/var(--spin-rank-verdict-lh) var(--spin-rank-verdict-font); letter-spacing: var(--spin-rank-verdict-tracking); text-transform: var(--spin-rank-verdict-case); }
+.rank-section { font: var(--spin-rank-section-weight) var(--spin-rank-section-size)/var(--spin-rank-section-lh) var(--spin-rank-section-font); letter-spacing: var(--spin-rank-section-tracking); text-transform: var(--spin-rank-section-case); }
+.rank-name { font: var(--spin-rank-name-weight) var(--spin-rank-name-size)/var(--spin-rank-name-lh) var(--spin-rank-name-font); letter-spacing: var(--spin-rank-name-tracking); text-transform: var(--spin-rank-name-case); }
+.rank-name.mono { font-family: var(--spin-font-mono); }
+.rank-label { font: var(--spin-rank-label-weight) var(--spin-rank-label-size)/var(--spin-rank-label-lh) var(--spin-rank-label-font); letter-spacing: var(--spin-rank-label-tracking); text-transform: var(--spin-rank-label-case); color: var(--spin-label); }
+.rank-figure { font: var(--spin-rank-figure-weight) var(--spin-rank-figure-size)/var(--spin-rank-figure-lh) var(--spin-rank-figure-font); letter-spacing: var(--spin-rank-figure-tracking); text-transform: var(--spin-rank-figure-case); }
+/* What a machine says beside a name - a time, a workspace, a count - in the mono at the body's
+   size and the medium weight. */
+.said { font: var(--spin-weight-medium) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-font-mono); color: var(--spin-muted); white-space: nowrap; }
 
-/* A row's state chip: the state's mark on its tint (tint.badge), its word beside it in the text's
-   colour. At rest the chip is a hairline ring, as stopped has no colour of its own. */
-.chip { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 4px; }
-.chip.ok { background: var(--spin-success-badge); } .chip.warn { background: var(--spin-warning-badge); } .chip.err { background: var(--spin-error-badge); }
-.chip.idle { box-shadow: inset 0 0 0 1px var(--spin-border); }
-.chip .mk.warn { margin: 0; }
+/* A state is its colour and its shape beside its word: a filled circle fine, a ring at rest, a
+   diamond wanting a look, a square failed. Its tint is its colour at tint.badge, under a tile or a
+   chip. */
+.ok { --c: var(--spin-success); --tint: var(--spin-success-badge); }
+.warn { --c: var(--spin-warning); --tint: var(--spin-warning-badge); }
+.err { --c: var(--spin-error); --tint: var(--spin-error-badge); }
+.idle { --c: var(--spin-muted); --tint: var(--spin-muted-badge); }
+.mark { display: inline-block; width: var(--spin-mark); height: var(--spin-mark); flex: none; border-radius: 50%; background: var(--c); }
+.mark.warn { width: calc(var(--spin-mark) - 1px); height: calc(var(--spin-mark) - 1px); margin: 0 0.5px; border-radius: 1px; transform: rotate(45deg); }
+.mark.err { border-radius: 1px; }
+.mark.idle { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
 
-/* A filter of a list: a state's mark and its word. Two folded groups share a line. */
-.folds { display: flex; gap: var(--s8); margin-top: var(--s4); }
-.folds .sec.folded, .folds .sec.folded + .sec.folded { margin: 0; }
-.filter { display: inline-flex; align-items: center; gap: var(--s2); color: var(--spin-text); }
+/* A key hint: the key that does what its control does, on a cap. */
+kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); height: var(--spin-kbd); padding: 0 var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-xs); background: var(--spin-surface); color: var(--spin-muted); font: var(--spin-weight-medium) var(--spin-rank-label-size)/1 var(--spin-font-mono); }
+
+/* Buttons: one fill per view, the rest outlined, a word, or an icon with its label. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-control); color: var(--spin-text); font-weight: var(--spin-weight-strong); white-space: nowrap; cursor: pointer; transition: background-color var(--spin-duration-fast) var(--spin-ease); }
+.btn:hover { background: var(--spin-control-hover); }
+.btn.primary { border-color: var(--spin-accent); background: var(--spin-accent); color: var(--spin-on-accent); }
+.btn.primary:hover { background: var(--spin-accent-fill-hover); }
+.btn.primary kbd { border-color: var(--spin-kbd-fill-border); background: none; color: inherit; }
+.btn.ghost { border-color: transparent; background: none; color: var(--spin-muted); }
+.btn.ghost:hover { background: var(--spin-row-hover); color: var(--spin-text); }
+.btn.sm { height: var(--spin-control-sm); padding: 0 var(--spin-space-sm); }
+.btn.icon { width: var(--spin-control-md); padding: 0; }
+.btn.icon.sm { width: var(--spin-control-sm); }
+/* A row's verb: a word in accent_text, lifted off its row under the pointer. */
+.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; cursor: pointer; }
+.verb:hover { background: var(--spin-row-action-hover); }
+/* A next step written as words, with the arrow that says it goes somewhere. */
+.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; }
+
+/* The navigation, on the surface. */
+.side { display: flex; flex-direction: column; gap: var(--spin-space-xl); padding: var(--spin-space-xl) var(--spin-space-md); background: var(--spin-surface); border-right: 1px solid var(--spin-hairline); }
+.brand { display: flex; align-items: center; gap: var(--spin-space-sm); padding: 0 var(--spin-space-sm); }
+.brand img { width: var(--spin-control-sm); height: var(--spin-control-sm); }
+.search { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-page); color: var(--spin-muted); cursor: pointer; }
+.search kbd { margin-left: auto; }
+.nav { display: flex; flex-direction: column; gap: var(--spin-space-3xs); }
+.nav > .rank-label { padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
+.nav a { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); color: var(--spin-muted); }
+.nav a:hover { background: var(--spin-row-hover); color: var(--spin-text); }
+.nav a[aria-current] { background: var(--spin-selected); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+.nav .n { display: inline-flex; align-items: center; gap: var(--spin-space-xs); margin-left: auto; color: var(--spin-text); }
+.side .foot { display: flex; flex-direction: column; gap: var(--spin-space-md); margin-top: auto; }
+.who { display: flex; align-items: center; gap: var(--spin-space-sm); padding: var(--spin-space-md) var(--spin-space-sm) 0; border-top: 1px solid var(--spin-hairline); }
+.who .avatar { display: grid; place-items: center; width: var(--spin-control-sm); height: var(--spin-control-sm); flex: none; border-radius: 50%; background: var(--spin-raised); color: var(--spin-text); }
+.who b { display: block; font-weight: var(--spin-weight-strong); }
+.who span:not(.avatar) { display: block; color: var(--spin-muted); }
+
+/* The bar over a page: where the person is, the theme, and the page's one way to make something. */
+.main { min-width: 0; }
+.bar { display: flex; align-items: center; gap: var(--spin-space-md); height: var(--spin-bar); padding: 0 var(--spin-inset-page); border-bottom: 1px solid var(--spin-hairline); }
+.bar .menu { display: none; }
+.crumb { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; color: var(--spin-muted); }
+.crumb b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
+.bar .acts { display: flex; align-items: center; gap: var(--spin-space-sm); margin-left: auto; }
+.content { max-width: var(--spin-width-page); margin: 0 auto; padding: var(--spin-inset-page) var(--spin-inset-page) calc(2 * var(--spin-inset-page)); }
+
+/* A page's head: what it counts, its title with the cursor that says it has just arrived, its
+   line, and on the right what it does besides making something. */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spin-space-lg); margin-bottom: var(--spin-gap-head); }
+.head h1 { margin: var(--spin-space-sm) 0; }
+.head h1 .cur { color: var(--spin-accent); animation: spin-blink var(--spin-blink) steps(1) var(--spin-blink-times); }
+.head p { margin: 0; color: var(--spin-muted); }
+.head .acts { display: flex; align-items: center; gap: var(--spin-space-sm); }
+@keyframes spin-blink { 50% { opacity: 0; } }
+
+/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its own,
+   with the one texture in the palette. It holds words and figures, never a control. */
+.spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background: var(--spin-spot); color: var(--spin-spot-text); }
+.spot .ok { --c: var(--spin-spot-success); } .spot .warn { --c: var(--spin-spot-warning); } .spot .err { --c: var(--spin-spot-error); } .spot .idle { --c: var(--spin-spot-muted); }
+.spot.failed { border-color: var(--spin-spot-error); }
+.spot .say { padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
+.spot .eyebrow { display: flex; align-items: center; gap: var(--spin-space-sm); color: var(--spin-spot-accent); }
+.spot .eyebrow.ok, .spot .eyebrow.err { color: var(--c); }
+.spot h2 { margin: var(--spin-space-md) 0 var(--spin-space-xs); }
+.spot p { max-width: var(--spin-measure); margin: 0; color: var(--spin-spot-muted); }
+.spot p b { color: var(--spin-spot-text); font-weight: var(--spin-weight-medium); white-space: nowrap; }
+.signal { display: flex; flex-wrap: wrap; gap: var(--spin-space-2xs); margin-top: var(--spin-space-xl); }
+.signal i { width: var(--spin-signal-width); height: var(--spin-signal-height); border-radius: calc(var(--spin-signal-height) / 2); background: var(--c); }
+.figs { display: flex; border-left: 1px solid var(--spin-spot-border); }
+.fig { display: flex; flex-direction: column; justify-content: space-between; gap: var(--spin-space-lg); min-width: var(--spin-width-figure); padding: var(--spin-inset-spot) var(--spin-space-lg); }
+.fig + .fig { border-left: 1px solid var(--spin-spot-border); }
+.fig b { color: var(--c); }
+.fig.idle b { color: var(--spin-spot-text); }
+.fig .rank-label { display: flex; align-items: center; gap: var(--spin-space-xs); color: var(--spin-spot-muted); }
+.skel { display: block; border-radius: var(--spin-radius-xs); background: var(--spin-raised); }
+.spot .skel { background: var(--spin-spot-border); }
+
+/* A section: its heading, how many it holds, and on the right what orders it. */
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spin-space-md); margin: var(--spin-gap-section) 0 var(--spin-gap); }
+.sec-head > div { display: flex; align-items: baseline; gap: var(--spin-space-sm); }
+.sec-head h2 { margin: 0; }
+
+/* What needs the person, and only that, is a card: its state and how long, what it is, its reason,
+   and its next step beside where it is. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--spin-width-card-min), 1fr)); gap: var(--spin-gap); }
+.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); }
+.card[aria-current] { border-color: var(--spin-accent); box-shadow: inset 0 0 0 1px var(--spin-accent); }
+.card .top { display: flex; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); }
+.badge { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
+.badge.rank-label { color: var(--c); }
+.card h3 { margin: var(--spin-space-md) 0 var(--spin-space-2xs); }
+.card p { flex: 1; margin: 0; color: var(--spin-muted); }
+.card p b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
+.card p.why { color: var(--spin-error); }
+.card .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); margin-top: var(--spin-space-md); padding-top: var(--spin-space-md); border-top: 1px solid var(--spin-hairline); }
+.card .foot .acts { display: flex; align-items: center; gap: var(--spin-space-xs); margin-left: auto; }
+.card .foot .acts:only-child { margin-left: 0; }
+.empty { display: flex; align-items: flex-start; gap: var(--spin-space-lg); padding: var(--spin-inset-spot); border: 1px dashed var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-surface); }
+.empty h3 { margin: 0 0 var(--spin-space-2xs); }
+.empty p { margin: 0; color: var(--spin-muted); }
+
+/* A list and the inspector of what is selected in it. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) var(--spin-width-inspector); gap: var(--spin-gap); align-items: start; }
+.panel { overflow: hidden; border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-md); padding: var(--spin-space-sm) var(--spin-space-md); border-bottom: 1px solid var(--spin-hairline); }
+.tools > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-sm); }
+/* A filter of a list: its options in a group, the one in force lifted onto the surface. */
+.seg { display: flex; gap: var(--spin-space-3xs); padding: var(--spin-space-2xs); border-radius: var(--spin-radius-sm); background: var(--spin-page); }
+.seg button { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-control-sm); padding: 0 var(--spin-space-md); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--spin-surface); color: var(--spin-text); font-weight: var(--spin-weight-strong); box-shadow: 0 0 0 1px var(--spin-hairline); }
+.btn[aria-pressed=true] { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
+.input { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: var(--spin-width-search); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-surface); color: var(--spin-muted); }
+.input kbd { margin-left: auto; }
+
+/* A task: its state's tile, its name over what it is doing and where. A working task's mark
+   breathes when its step changes, and not otherwise. */
+.item { display: flex; align-items: flex-start; gap: var(--spin-space-md); min-height: var(--spin-row-item); padding: var(--spin-space-md) var(--spin-inset-cell); }
+.item + .item { border-top: 1px solid var(--spin-hairline); }
+.item:hover { background: var(--spin-row-hover); }
+.item[aria-current] { background: var(--spin-selected); box-shadow: inset 3px 0 0 var(--spin-accent); }
+.tile { position: relative; display: grid; place-items: center; width: var(--spin-tile); height: var(--spin-tile); flex: none; border-radius: var(--spin-radius-sm); background: var(--tint); color: var(--c); }
+.item.live .tile::after { content: ''; position: absolute; top: -2px; right: -2px; width: var(--spin-mark); height: var(--spin-mark); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--spin-surface); animation: spin-breathe var(--spin-breathe) ease-in-out var(--spin-breathe-times); }
+@keyframes spin-breathe { 50% { box-shadow: 0 0 0 2px var(--spin-surface), 0 0 0 5px color-mix(in srgb, var(--c) 35%, transparent); } }
+.item .body { flex: 1; min-width: 0; }
+.item .line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spin-space-md); }
+.item .sub { display: block; margin-top: var(--spin-space-3xs); color: var(--spin-muted); }
+.item .sub b { color: var(--c); font-weight: var(--spin-weight-strong); }
+.item .said.where { display: block; margin-top: var(--spin-space-2xs); color: var(--spin-label); }
+.fold { display: flex; align-items: center; gap: var(--spin-space-sm); width: 100%; padding: var(--spin-space-md) var(--spin-inset-cell); border: 0; border-top: 1px solid var(--spin-hairline); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-strong); text-align: left; cursor: pointer; }
+
+/* The inspector: the selected task, what it asks, what answers it, and its facts. */
+.insp-top { display: flex; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); min-height: var(--spin-row-two); padding: 0 var(--spin-inset-card); border-bottom: 1px solid var(--spin-hairline); }
+.insp-task { padding: var(--spin-space-xl) var(--spin-inset-card); }
+.insp-task h3 { margin: var(--spin-space-sm) 0 var(--spin-space-2xs); }
+.insp-task .said { display: block; }
+.ask { margin-top: var(--spin-space-xl); }
+.ask .lead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--spin-space-sm); }
+.term { margin: 0; padding: var(--spin-space-md) var(--spin-space-lg); border-radius: var(--spin-radius-sm); background: var(--spin-terminal-background); color: var(--spin-terminal-foreground); font: var(--spin-weight-regular) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-font-mono); white-space: pre; overflow-x: auto; }
+.term .p { color: var(--spin-terminal-yellow); }
+.note { margin: var(--spin-space-sm) 0 0; color: var(--spin-muted); }
+.insp-task .acts { display: flex; flex-wrap: wrap; gap: var(--spin-space-sm); margin-top: var(--spin-space-lg); }
+/* An answer: approve or deny on one row, then put it off or call it done. */
+.insp-task .acts.answer { display: grid; grid-template-columns: 1fr 1fr; }
+.facts { padding: var(--spin-space-lg) var(--spin-inset-card) var(--spin-space-xs); border-top: 1px solid var(--spin-hairline); }
+.fact { display: grid; grid-template-columns: var(--spin-width-key) minmax(0, 1fr) auto; gap: var(--spin-space-md); align-items: baseline; padding: var(--spin-space-sm) 0; }
+.fact + .fact { border-top: 1px solid var(--spin-hairline); }
+.fact > span:first-child { color: var(--spin-muted); }
+
+/* A table of many: its heads in the label rank, a hairline between rows, a row's next step at its
+   end - at most one outlined button, a verb in accent_text, and its menu. */
+.table { width: 100%; border-collapse: collapse; }
+.table th { padding: var(--spin-space-sm); border-bottom: 1px solid var(--spin-hairline); text-align: left; white-space: nowrap; }
+.table td { height: var(--spin-row-item); padding: var(--spin-space-xs) var(--spin-space-sm); vertical-align: middle; white-space: nowrap; }
+.table :is(th, td):first-child { padding-left: var(--spin-space-md); }
+.table :is(th, td):last-child { padding-right: var(--spin-space-md); }
+.table tbody tr + tr td { border-top: 1px solid var(--spin-hairline); }
+.table tbody tr:not(.group):hover td { background: var(--spin-row-hover); }
+.table td.agent { white-space: normal; text-wrap: pretty; }
+.table tr.group td { height: auto; padding: var(--spin-space-sm) var(--spin-space-md); background: var(--spin-page); }
+.table tr.group span { margin-left: var(--spin-space-sm); color: var(--spin-muted); }
+.chip { display: inline-flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-sm); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); background: var(--tint); font-weight: var(--spin-weight-medium); white-space: nowrap; }
+.st-for { display: inline-flex; align-items: center; gap: var(--spin-space-sm); }
+.where span { display: block; }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--spin-space-xs); }
+/* A machine's last hour, as GetWorkspaceUsage gives it: its own cores dashed, what it is lent above
+   them, what it used, and the figures beside it. */
+.use { display: flex; align-items: center; gap: var(--spin-space-sm); }
+.spark { display: block; width: var(--spin-usage-width); height: var(--spin-usage-height); overflow: visible; }
+.spark .lent { fill: var(--spin-usage-lent); }
+.spark .own { stroke: var(--spin-usage-own); stroke-width: 1; stroke-dasharray: 2 3; }
+.spark .area { fill: var(--spin-usage-used); }
+.spark .line { fill: none; stroke: var(--spin-usage-line); stroke-width: 1.5; }
+.spark .now { fill: var(--spin-usage-line); }
+.use .said { display: flex; flex-direction: column; }
+.use .said b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
+
+/* A phone (layout.phone, under layout.tablet): the navigation behind its button, every section one
+   column, a table's row as a block, and no key hints, since a phone has no keys. */
+@container app (width < 768px) {
+	.shell { grid-template-columns: minmax(0, 1fr); }
+	.side, .crumb .desk, kbd, .sec-note { display: none; }
+	.bar { padding: 0 var(--spin-space-lg); }
+	.bar .menu { display: inline-flex; }
+	.btn, .seg button, .verb { min-height: var(--spin-target-touch); }
+	.btn.icon { width: var(--spin-target-touch); }
+	.content { padding: var(--spin-space-xl) var(--spin-space-lg) calc(2 * var(--spin-space-xl)); }
+	.head { flex-direction: column; align-items: flex-start; }
+	.spot { grid-template-columns: minmax(0, 1fr); }
+	.figs { border-top: 1px solid var(--spin-spot-border); border-left: 0; }
+	.fig { flex: 1; gap: var(--spin-space-sm); min-width: 0; padding: var(--spin-space-md) var(--spin-space-lg); }
+	.split { grid-template-columns: minmax(0, 1fr); }
+	.tools { flex-direction: column; align-items: stretch; }
+	.input { min-width: 0; }
+	.table thead { display: none; }
+	.table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
+	.table tbody tr + tr { border-top: 1px solid var(--spin-hairline); }
+	.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child) { height: auto; padding: 0; border: 0; }
+	.table td.agent, .table td.use, .table td:last-child, .table tr.group td { grid-column: 1 / -1; min-width: 0; }
+	.table td.where, .table td.use:has(.none) { display: none; }
+	.actions { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.head h1 .cur, .item.live .tile::after { animation: none; }
+}
+}
 </style>
 </head>
 <body>
-<div class="hud" role="toolbar" aria-label="Screen and theme">
+<div class="hud" role="toolbar" aria-label="Screen, view, width and theme">
 	<b>Target</b>
 	<span class="set" id="screens"></span>
+	<span class="set" id="states"></span>
 	<span class="grow"></span>
+	<span class="set" id="widths"></span>
 	<span class="set" id="themes"></span>
 </div>
-<div class="stage"><div class="frame" id="frame"></div></div>
+<div class="stage"><div id="frame"></div></div>
 
 <script type="module">
-const glyph = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const icons = {
-	search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-	inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-	workspaces: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-	projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-	teams: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',
-	overview: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-	runners: '<rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/>',
-	network: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-	storage: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-	metrics: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
-	runbooks: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
-	history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-	people: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="m16 11 2 2 4-4"/>',
-	installation: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
-	settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
-	more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
-	refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
-	down: '<path d="m6 9 6 6 6-6"/>',
-};
-const mk = (k) => `<i class="mk ${k}" aria-hidden="true"></i>`;
-// A row's state on a redrawn screen: its chip, the mark on its tint, and its word.
-const chip = (k, word) => `<span class="st"><span class="chip ${k}">${mk(k)}</span><span>${word}</span></span>`;
-// A page's head on a redrawn screen: its eyebrow and title, and its actions.
-const pageHead = (eyebrow, title, acts) => `<header class="ph"><div><div class="label">${eyebrow}</div><h1>${title}</h1></div><div class="acts">${acts}</div></header>`;
-// A page's verdict on the spot: its state's mark, the sentence and what explains it, and the
-// counts the page computes, each [state, figure, label].
-const spot = (k, verdict, ex, figs) => `<section class="spot" aria-label="Verdict"><div class="say"><p class="v">${mk(k)}${verdict}</p><p class="ex">${ex}</p></div>` +
-	figs.map(([fk, n, label]) => `<div class="fig"><b>${n}</b><span class="label">${mk(fk)}${label}</span></div>`).join('') + '</section>';
-const st = (k, word, why = '') => `<span class="st">${mk(k)}<span>${word}</span>${why ? `<span class="why">${why}</span>` : ''}</span>`;
-const btn = (kind, word, extra = '') => `<button class="btn ${kind}" ${extra}>${word}</button>`;
-const verb = (word, danger) => `<button class="verb${danger ? ' danger' : ''}">${word}</button>`;
-const row = (cols, cells, cls = '') => `<div class="r ${cls}" style="grid-template-columns:${cols}">${cells.join('')}</div>`;
-const head = (title, n, right = '') => `<div class="sec-h"><h2>${title}</h2>${n !== undefined ? `<span class="n">${n}</span>` : ''}<span class="grow"></span>${right}</div>`;
-const fact = (label, value, act = '') => `<div class="r"><span>${label}</span><span class="trunc">${value}</span>${act ? verb(act) : '<span></span>'}</div>`;
-// A settings or detail row: its name over what it governs or why, its value or control on the right.
-const dr = (name, why, value = '') => `<div class="dr"><div class="k"><b class="trunc">${name}</b><span class="trunc">${why}</span></div><div class="v">${value}</div></div>`;
+import { icon } from './icons/lucide.js';
+
+// The workspace page, Settings, the Overview and Runners, as they were drawn on 2026-12-01.
+const old = (() => {
+	const glyph = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+	const icons = {
+		search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+		inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+		workspaces: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+		projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+		teams: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',
+		overview: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+		runners: '<rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+		network: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+		storage: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+		metrics: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+		runbooks: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+		history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		people: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="m16 11 2 2 4-4"/>',
+		installation: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+		settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+		more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+		refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+		down: '<path d="m6 9 6 6 6-6"/>',
+	};
+	const mk = (k) => `<i class="mk ${k}" aria-hidden="true"></i>`;
+	const st = (k, word, why = '') => `<span class="st">${mk(k)}<span>${word}</span>${why ? `<span class="why">${why}</span>` : ''}</span>`;
+	const btn = (kind, word, extra = '') => `<button class="btn ${kind}" ${extra}>${word}</button>`;
+	const verb = (word, danger) => `<button class="verb${danger ? ' danger' : ''}">${word}</button>`;
+	const row = (cols, cells, cls = '') => `<div class="r ${cls}" style="grid-template-columns:${cols}">${cells.join('')}</div>`;
+	const head = (title, n, right = '') => `<div class="sec-h"><h2>${title}</h2>${n !== undefined ? `<span class="n">${n}</span>` : ''}<span class="grow"></span>${right}</div>`;
+	const dr = (name, why, value = '') => `<div class="dr"><div class="k"><b class="trunc">${name}</b><span class="trunc">${why}</span></div><div class="v">${value}</div></div>`;
+	const nav = [
+		[null, [['Inbox', 'inbox', `${mk('warn')}8`], ['Workspaces', 'workspaces'], ['Projects', 'projects'], ['Teams', 'teams']]],
+		['Administration', [['Overview', 'overview', `${mk('warn')}2`], ['Runners', 'runners'], ['Network', 'network'], ['Storage', 'storage'], ['Metrics', 'metrics'], ['Runbooks', 'runbooks'], ['What happened', 'history'], ['People and access', 'people'], ['Installation', 'installation']]],
+	];
+	const side = (current) => `<aside class="side" aria-label="Navigation">
+		<div class="brand"><img src="logos/mark-clear-256.png" alt=""><span>Spinbox</span></div>
+		<div class="search">${glyph(icons.search)}<span>Search</span><span>⌘K</span></div>
+		<nav>${nav.map(([group, items]) => (group ? `<div class="group">${group}</div>` : '') + items.map(([name, ic, n]) =>
+			`<a href="#" class="${name === current ? 'cur' : ''}">${glyph(icons[ic])}${name}${n ? `<span class="n">${n}</span>` : ''}</a>`).join('')).join('')}</nav>
+		<div class="foot">
+			<a href="#" class="${current === 'Settings' ? 'cur' : ''}">${glyph(icons.settings)}Settings</a>
+			<div class="who"><i>EA</i><div><div>E2E Admin</div><div class="muted">admin@e2e.test</div></div></div>
+			<div class="ver trunc">v20261125.01-547-g5c1e0a7</div>
+		</div>
+	</aside>`;
+	const screens = {
+		workspace: () => ({ nav: 'Workspaces', html: `
+			<header class="ph"><div><div class="crumb"><a href="#">Workspaces</a><span>/</span></div><h1>payments-refunds</h1>
+				<p class="ctx">payments · <span class="mono">main</span> · on <span class="mono">builder</span> · 2 CPU · 4 GB</p></div>
+				<div class="acts">${btn('secondary', 'Stop')}${btn('primary', 'Open in VS Code')}${btn('ghost icon', glyph(icons.more), 'aria-label="More actions"')}</div></header>
+			<nav class="tabs"><a href="#" class="cur">Overview</a><a href="#">Terminal</a><a href="#">Logs</a><a href="#">History</a><a href="#">Settings</a></nav>
+			<section class="panel vb" aria-label="Verdict">
+				<div class="top">${mk('warn')}<div class="grow"><h2>Running for 26 min, and two things want you</h2><p>Neither stops it.</p></div><span class="clock">checked 14:10:02</span></div>
+				<div class="dr">${mk('warn')}<div class="k"><b class="trunc"><span class="mono">registry.npmjs.org</span> was refused in the last hour</b><span class="trunc">Its network allows github and goproxy, and neither reaches npm</span></div><div class="v">${btn('secondary sm', 'Allow npm')}</div></div>
+				<div class="dr">${mk('ok')}<div class="k"><b class="trunc">Its agent finished Add idempotency keys to refunds</b><span class="trunc">12 min ago · <span class="link">#1532</span> +182 −47, checks passing, waiting for your review</span></div><div class="v">${btn('secondary sm', 'Open #1532')}</div></div>
+			</section>
+			<div class="two"><div>
+				<section class="sec">${head('Where it runs')}<div class="panel">
+					${dr('Runner', 'Its host, of the class default: an <span class="mono">m7i.4xlarge</span> in <span class="mono">us-east-1a</span>', `<span class="mono">builder</span>${verb('Open')}`)}
+					${dr('Network', 'What it may reach; everything else is refused', `<span class="mono">github, goproxy</span>${verb('Change')}`)}
+					${dr('Ports', 'Reached by anyone signed in to this installation', `<span class="mono">8080</span>${verb('Open 8080')}`)}
+					${dr('From your computer', 'A shell in it, from your terminal', `<span class="mono">spin ssh payments-refunds</span>${verb('Copy')}`)}
+				</div></section>
+				<section class="sec">${head('Resources')}<div class="panel">
+					${dr('CPU', 'Holds 2 cores, and may borrow up to 4', `<span class="meter"><i style="width:20%"></i></span><span class="fig">0.4 of 2</span>${verb('Resize')}`)}
+					${dr('Memory', 'Holds 4 GB; what it does not use stays its own', '<span class="meter"><i style="width:33%"></i></span><span class="fig">1.3 of 4 GB</span>')}
+					${dr('Disk', 'Volume <span class="mono">3f9a2c1e</span>, published 2 min ago', '<span class="meter"><i style="width:31%"></i></span><span class="fig">6.1 of 20 GB</span>')}
+				</div></section>
+			</div><div>
+				<section class="sec">${head('Its agent')}<div class="panel">
+					${dr('Add idempotency keys to refunds', `${mk('ok')} Finished 12 min ago`, verb('Open'))}
+					${dr('Branch', 'The head of <span class="link">#1532</span>', '<span class="mono">agent/refund-keys</span>')}
+				</div></section>
+				<section class="sec">${head('Recent', undefined, '<a href="#" class="link">All history</a>')}<div class="panel">
+					${[['14:03', '<span class="warn-t">Refused <span class="mono">registry.npmjs.org</span></span>'], ['13:58', 'Its agent finished and opened <span class="link">#1532</span>'], ['13:44', 'Workspace started'], ['13:43', 'Resumed from a snapshot\'s memory'], ['13:20', 'Suspended after nobody used it'], ['11:36', 'Created on <span class="mono">builder</span>']]
+						.map(([t, what]) => row('48px minmax(0,1fr)', [`<span class="clock">${t}</span>`, `<span>${what}</span>`])).join('')}
+				</div></section>
+			</div></div>` }),
+
+		settings: () => {
+			const key = (name, why, v) => dr(name, why, verb(v, true));
+			return { nav: 'Settings', html: `
+			<header class="ph"><div><h1>Settings</h1>
+				<p class="verdict">${mk('warn')}One API key runs out today.<span class="ex"><span class="mono">session into payments-refunds</span> stops working at 18:40.</span></p></div></header>
+			<div class="two" style="grid-template-columns:minmax(0,1fr) 200px;gap:48px"><div>
+				<section class="sec">${head('Profile')}<div class="panel">
+					${dr('Name', 'From your identity provider, which is where it is changed', 'E2E Admin')}
+					${dr('Email', 'Where this installation writes to you', 'admin@e2e.test')}
+					${dr('ID', 'What the API and the audit log call you', `<span class="mono">e2e00000-0000-7000-8000-000000000001</span>${verb('Copy')}`)}
+				</div></section>
+				<section class="sec">${head('SSH keys', 2, btn('secondary sm', 'Add key'))}<p class="ex">Each logs in as you, to every workspace you own or are a guest of.</p><div class="panel">
+					${key('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF…k4zmiRrE1g</span> · added Dec 1 · never runs out', 'Delete')}
+					${key('Browser terminal', '<span class="mono">SHA256:Xq3nT8vbKc2L…n4oRk6iVtY</span> · added today · runs out in 11 h', 'Delete')}
+				</div></section>
+				<section class="sec">${head('Passkeys', 1, btn('secondary sm', 'Add a passkey'))}<p class="ex">A passkey proves it is you before an SSH key, another passkey or a guest is added.</p><div class="panel">
+					${key('e2e', 'Platform authenticator · added Dec 1 · used today', 'Delete')}
+				</div></section>
+				<section class="sec">${head('API keys', 2, btn('secondary sm', 'Create key'))}<p class="ex">A key logs a script, a CI job or an agent in as you, with only the scopes it names. <span class="mono">spin login --token-stdin</span> reads one.</p><div class="panel">
+					${key('session into payments-refunds', '<span class="mono">sk_uV1odjP1…</span> · workspace:read and 5 more · <span class="warn-t">runs out today at 18:40</span>', 'Revoke')}
+					${key('ci deploy', '<span class="mono">sk_9fQm2Lx7…</span> · workspace:read, project:read · runs out Mar 1, 2027', 'Revoke')}
+				</div></section>
+			</div>
+			<nav class="rail" aria-label="On this page"><div class="head">On this page</div><a href="#" class="cur">Profile</a><a href="#">SSH keys</a><a href="#">Passkeys</a><a href="#">API keys</a></nav>
+			</div>` };
+		},
+
+		'admin-overview': () => ({ nav: 'Overview', html: `
+			<header class="ph"><div><h1>Overview</h1>
+				<p class="verdict">${mk('warn')}<span>Workspaces start, but only on <span class="mono">builder</span>, which is degraded.</span><span class="ex">2 problems, worst first. Checked 4 s ago.</span></p></div>
+				<div class="acts">${btn('ghost icon', glyph(icons.refresh), 'aria-label="Check again"')}</div></header>
+			<section class="sec">${head('Problems', 2)}
+				<div class="panel prob">
+					<div class="ph2">${mk('warn')}<span class="name">builder</span><span>Degraded</span><span class="muted">“Clock kept in time” fails · since 14 s ago</span><span class="grow"></span>${btn('secondary', 'Cordon or drain')}${btn('primary', 'Ask for a root shell')}</div>
+					<div class="facts">
+						<div class="r"><span>Cause</span><span class="trunc">Its clock may be 690.5 ms off its time source, more than 100 ms: what runs on it may not run as it should.</span></div>
+						<div class="r"><span>Impact</span><span class="trunc">4 running and 1 at rest with its disk only there: <span class="mono">payments-ledger</span>, <span class="mono">payments-refunds</span>, <span class="mono">webhooks</span>, <span class="mono">ranking-model</span>, <span class="mono">mobile-app</span></span></div>
+						<div class="r"><span>Evidence</span><span class="ev"><a href="#" class="link">The runner's page</a><a href="#" class="link">Its logs</a><a href="#" class="link">Its traces</a><a href="#" class="link">Runbook: Get a root shell on a runner</a></span></div>
+					</div>
+				</div>
+				<div class="panel prob">
+					<div class="ph2">${mk('err')}<span class="name">e2e-host-a.local, e2e-host-b.local</span><span>Not connected</span><span class="muted">last heard 6 min 46 s ago</span><span class="grow"></span>${btn('secondary', 'Cordon both')}</div>
+					<div class="facts">
+						<div class="r"><span>Cause</span><span class="trunc">Their command streams are down: they can be told nothing, so nothing on them starts or stops until they are back.</span></div>
+						<div class="r"><span>Impact</span><span class="trunc">No workspace is on them, and <span class="mono">builder</span> is the only runner taking work: 10 of 16 CPU and 28 of 32 GB are held.</span></div>
+						<div class="r"><span>Evidence</span><span class="ev"><a href="#" class="link">Their pages</a><a href="#" class="link">Their logs</a><a href="#" class="link">Runbook: A host stopped reporting</a></span></div>
+					</div>
+				</div>
+			</section>
+			<section class="sec">${head('The fleet')}<div class="panel">
+				${[
+					['Runners', st('warn', '1 degraded, 2 not connected'), '1 takes work: <span class="mono">builder</span>, degraded <span class="muted">· none healthy</span>', 'Runners'],
+					['Capacity', st('warn', 'Little room, on one runner'), '<span class="meter warn"><i style="width:88%"></i></span>28 of 32 GB · 10 of 16 CPU held <span class="muted">· 4 GB free, so a 16 GB workspace no longer fits</span>', ''],
+					['Workspaces', st('ok', 'None waiting for a runner'), '4 running, 2 stopped, 1 failed', 'Workspaces'],
+					['Runner versions', st('ok', 'All on one release'), '<span class="mono">v20261125.01</span>', ''],
+					['Services', st('ok', 'Fine'), '<span class="muted">Database, log store, jobs, config file</span>', ''],
+				].map(([label, s, detail, v]) => row('152px 220px minmax(0,1fr) 96px', [`<span class="name">${label}</span>`, s, `<span class="trunc">${detail}</span>`, v ? verb(v) : '<span></span>'])).join('')}
+			</div></section>` }),
+
+		'admin-runners': () => {
+			const cols = '236px 180px 228px 88px 112px 80px 76px';
+			return { nav: 'Runners', html: `
+			<header class="ph"><div><h1>Runners</h1>
+				<p class="verdict">${mk('warn')}3 runners need you: 1 degraded, 2 not connected.<span class="ex">Only <span class="mono">builder</span> takes work, and it is degraded: 4 GB free.</span></p></div>
+				<div class="acts">${btn('ghost icon', glyph(icons.refresh), 'aria-label="Refresh"')}${btn('primary', 'Add a runner')}</div></header>
+			<nav class="tabs"><a href="#" class="cur">Runners <span class="n">3</span></a><a href="#">Registration tokens <span class="n">0</span></a><a href="#">Versions</a></nav>
+			<section class="sec"><div class="panel">
+				${row(cols, ['<span>Status</span>', '<span>Runner</span>', '<span>Held / offered</span>', '<span class="num">Workspaces</span>', '<span>Version</span>', '<span class="num">Heard from</span>', '<span></span>'], 'head')}
+				${row(cols, [st('warn', 'Degraded', '“Clock kept in time” fails'), '<span><span class="name mono">builder</span> <span class="muted">default</span></span>', '<span><span class="meter warn"><i style="width:88%"></i></span>10/16 CPU · 28/32 GB</span>', '<span class="num">5</span>', '<span class="mono">v20261125.01</span>', '<span class="t">10 s</span>', btn('secondary sm', 'Drain')])}
+				<div class="sub">${[
+					['ok', 'payments-ledger', '2 CPU · 4 GB'], ['ok', 'payments-refunds', '2 CPU · 4 GB'], ['ok', 'webhooks', '2 CPU · 4 GB'], ['ok', 'ranking-model', '4 CPU · 16 GB'], ['idle', 'mobile-app', 'Its disk only, at rest'],
+				].map(([k, name, held]) => row(cols, ['<span></span>', `<span class="nest">${mk(k)}<span class="mono">${name}</span></span>`, `<span>${held}</span>`, '<span></span>', '<span></span>', '<span></span>', '<span></span>'])).join('')}</div>
+				${row(cols, [st('err', 'Not connected', 'Silent 6 min 46 s'), '<span class="name mono">e2e-host-a.local</span>', '<span><span class="meter"><i style="width:0"></i></span>0/16 CPU · 0/32 GB</span>', '<span class="num">0</span>', '<span class="mono">v20261125.01</span>', '<span class="t">6 min</span>', btn('secondary sm', 'Cordon')])}
+				${row(cols, [st('err', 'Not connected', 'Silent 6 min 46 s'), '<span class="name mono">e2e-host-b.local</span>', '<span><span class="meter"><i style="width:0"></i></span>0/16 CPU · 0/32 GB</span>', '<span class="num">0</span>', '<span class="mono">v20261125.01</span>', '<span class="t">6 min</span>', btn('secondary sm', 'Cordon')])}
+			</div></section>
+			<section class="sec">${head('What changed', undefined, '<a href="#" class="link">What happened</a>')}<div class="panel">
+				${[
+					['14:22:51', 'builder', '<span class="warn-t">“Clock kept in time” started failing</span>: 690.5 ms off its time source'],
+					['14:16:05', 'e2e-host-b.local', 'Stopped reporting: its command stream closed'],
+					['14:16:04', 'e2e-host-a.local', 'Stopped reporting: its command stream closed'],
+					['09:12:40', 'builder', 'Registered on release <span class="mono">v20261125.01</span>'],
+				].map(([t, who, what]) => row('80px 160px minmax(0,1fr)', [`<span class="clock">${t}</span>`, `<span class="mono">${who}</span>`, `<span class="trunc">${what}</span>`])).join('')}
+			</div></section>` };
+		},
+	};
+	return { side, screens };
+})();
+
+// The console as the prototype of 2026-12-04 draws it.
+const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
+const kbd = (key) => `<kbd>${key}</kbd>`;
+const btn = (kind, word, key = '', attrs = '') => `<button class="btn ${kind}"${attrs}>${word}${key ? kbd(key) : ''}</button>`;
+const more = (what) => `<button class="btn ghost icon sm" aria-label="More for ${what}">${icon('ellipsis')}</button>`;
+const label = (text, cls = '') => `<span class="rank-label ${cls}">${text}</span>`;
+const badge = (k, word) => `<span class="badge rank-label ${k}">${mark(k)}${word}</span>`;
+// A path in the mono, which may break after a slash and nowhere else.
+const path = (p) => `<span class="mono">${p.replaceAll('/', '/<wbr>')}</span>`;
+const sectionHead = (title, n, note) => `<div class="sec-head"><div><h2 class="rank-section">${title}</h2>${n ? label(n) : ''}</div>${note ? label(note, 'sec-note') : ''}</div>`;
 
 // The navigation: the person's work, then the installation's, since this person administers it.
 const nav = [
-	[null, [['Inbox', 'inbox', `${mk('warn')}8`], ['Workspaces', 'workspaces'], ['Projects', 'projects'], ['Teams', 'teams']]],
-	['Administration', [['Overview', 'overview', `${mk('warn')}2`], ['Runners', 'runners'], ['Network', 'network'], ['Storage', 'storage'], ['Metrics', 'metrics'], ['Runbooks', 'runbooks'], ['What happened', 'history'], ['People and access', 'people'], ['Installation', 'installation']]],
+	['Your work', [['Inbox', 'inbox', 8], ['Workspaces', 'monitor'], ['Projects', 'folder-git-2'], ['Teams', 'users']]],
+	['Administration', [['Overview', 'activity', 2], ['Runners', 'server'], ['Network', 'globe'], ['Storage', 'database'], ['Metrics', 'chart-no-axes-combined'], ['Runbooks', 'book-open'], ['What happened', 'history'], ['People and access', 'key-round'], ['Installation', 'sliders-horizontal']]],
 ];
-const side = (current) => `<aside class="side" aria-label="Navigation">
-	<div class="brand"><img src="logos/mark-clear-256.png" alt=""><span>Spinbox</span></div>
-	<div class="search">${glyph(icons.search)}<span>Search</span><span>⌘K</span></div>
-	<nav>${nav.map(([group, items]) => (group ? `<div class="group">${group}</div>` : '') + items.map(([name, icon, n]) =>
-		`<a href="#" class="${name === current ? 'cur' : ''}">${glyph(icons[icon])}${name}${n ? `<span class="n">${n}</span>` : ''}</a>`).join('')).join('')}</nav>
-	<div class="foot">
-		<a href="#" class="${current === 'Settings' ? 'cur' : ''}">${glyph(icons.settings)}Settings</a>
-		<div class="who"><i>EA</i><div><div>E2E Admin</div><div class="muted">admin@e2e.test</div></div></div>
-		<div class="ver trunc">v20261125.01-547-g5c1e0a7</div>
-	</div>
-</aside>`;
+const shell = (current, create, page, theme) => `<div class="shell">
+	<aside class="side" aria-label="Navigation">
+		<div class="brand"><img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span></div>
+		<button class="search">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
+		${nav.map(([group, items]) => `<nav class="nav" aria-label="${group}">${label(group)}${items.map(([name, ic, n]) =>
+			`<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`).join('')}</nav>`).join('')}
+		<div class="foot">
+			<nav class="nav" aria-label="You"><a href="#">${icon('settings-2')}Settings</a></nav>
+			<div class="who"><span class="avatar rank-label">EA</span><div><b>E2E Admin</b><span>admin@e2e.test</span></div></div>
+		</div>
+	</aside>
+	<main class="main">
+		<header class="bar">
+			<button class="btn ghost icon menu" aria-label="Open the navigation">${icon('menu')}</button>
+			<div class="crumb"><span class="desk">Your work</span><span class="desk">${icon('chevron-right')}</span><b>${current}</b></div>
+			<div class="acts">${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}${create}</div>
+		</header>
+		<div class="content">${page}</div>
+	</main>
+</div>`;
 
-// The Inbox's rows, as lib/inbox.ts groups them and the e2e fixture fills every kind. A row says
-// what differs; the tokens every row spent are the inspector's. What a task says follows its title
-// in the same cell, as mail does, so a short title gives a long failure its width: the widest title
-// beside the widest failure in two columns leaves the inspector no room for its four buttons.
-const inboxCols = '152px minmax(0,1fr) 44px';
-const groups = [
-	['Needs you', [
-		['warn', 'Waiting for you', 'Migrate invoices to the new ledger', 'Approve a command', '4 min', 'sel'],
-		['warn', 'Waiting for you', 'Fix the login screen', 'Approve a command · its workspace is asleep', '3 min'],
-		['err', 'Workspace failed', 'Bump the kernel config', '<span class="err-t">Its machine\'s kernel panicked, which ended the machine.</span>', '1 h'],
-		['err', 'Run failed', 'Rotate signing keys', '<span class="err-t">Its model\'s provider failed: overloaded</span>', '30 min'],
-		['err', 'Not sent', 'Write the changelog', '<span class="err-t">It cannot be sent as it is: write it again</span>', '40 min'],
-		['warn', 'Quiet', 'Train the ranking model', 'No activity for 25 min', '25 min'],
-		['ok', 'Finished', 'Add idempotency keys', '<span class="link">#1532</span> +182 −47 · checks passing', '12 min'],
-		['idle', 'Run stopped', 'Drop the legacy signer', 'In <span class="mono">payments-ledger</span>', '20 min'],
-	]],
-	['Working', [
-		['warn', 'Starting', 'Document the buttons', 'Placing a workspace', '1 min'],
-		['ok', 'Working', 'Refactor webhook retries', 'Editing <span class="mono">internal/webhooks/retry.go</span>', '1 min'],
-		['ok', 'Running a command', 'Rebuild the index', 'For 4 min', '4 min'],
-	]],
-	['Asleep', [['idle', 'Asleep', 'Profile the boot', 'In <span class="mono">vmutils</span>', '1 min']]],
-	['Snoozed', [['idle', 'Snoozed', 'Bump the runner image', 'Until Tue 02:10', 'in 2 h']]],
-	['Done', [['idle', 'Done', 'Pin vmutils', 'In <span class="mono">vmutils</span>', '5 min']]],
+// A page's head: what it counts over its title, its line, and what it does besides make something.
+const pageHead = (eyebrow, title, line, acts) => `<header class="head"><div>${label(eyebrow)}<h1 class="rank-title">${title}<span class="cur" aria-hidden="true">_</span></h1><p>${line}</p></div><div class="acts">${acts}</div></header>`;
+
+// A page's verdict on the spot: what it is about, the sentence, what explains it, a segment per
+// thing the page counts, and the counts beside it, each [state, figure, label].
+const spot = ({ eyebrow: [ek, et], verdict, ex, signal = [], figs = [], failed }) => `<section class="spot${failed ? ' failed' : ''}" aria-label="Verdict">
+	<div class="say"><div class="eyebrow rank-label ${ek === 'warn' ? '' : ek}">${mark(ek)}${et}</div><h2 class="rank-verdict">${verdict}</h2><p>${ex}</p>
+	${signal.length ? `<div class="signal" aria-hidden="true">${signal.map((k) => `<i class="${k}"></i>`).join('')}</div>` : ''}</div>
+	${figs.length ? `<div class="figs">${figs.map(([k, n, what]) => `<div class="fig ${k}"><b class="rank-figure">${n}</b><span class="rank-label">${mark(k)}${what}</span></div>`).join('')}</div>` : ''}
+</section>`;
+const skel = (width, height = 'var(--spin-rank-body-lh)', style = '') => `<span class="skel" style="width:${width};height:${height};${style}"></span>`;
+
+// The Inbox's tasks, as lib/inbox.ts groups them and the e2e fixture fills every kind. What needs
+// the person is a card; the rest are rows, each with what its agent is doing as task.step and
+// last_activity_at say it.
+const needs = [
+	{ id: 'migrate', k: 'warn', word: 'Waiting for you', title: 'Migrate invoices to the new ledger', says: 'Asks to run a command before it goes on.', ws: 'payments-ledger', t: '4 min', go: 'Review request', asks: true },
+	{ id: 'login', k: 'warn', word: 'Waiting for you', title: 'Fix the login screen', says: 'Asks to run a command. Its workspace is asleep.', ws: 'mobile-app', t: '3 min', go: 'Wake and review', asks: true },
+	{ id: 'kernel', k: 'err', word: 'Workspace failed', title: 'Bump the kernel config', says: 'Its machine\'s kernel panicked, which ended the machine.', why: true, ws: 'qboot-73', t: '1 h', go: 'See the failure' },
+	{ id: 'keys', k: 'err', word: 'Run failed', title: 'Rotate signing keys', says: 'Its model\'s provider failed: overloaded.', why: true, ws: 'payments-ledger', t: '30 min', go: 'Run again' },
+	{ id: 'changelog', k: 'err', word: 'Not sent', title: 'Write the changelog', says: 'It cannot be sent as it is: write it again.', why: true, ws: 'webhooks', t: '40 min', go: 'Edit the task' },
+	{ id: 'ranking', k: 'warn', word: 'Quiet', title: 'Train the ranking model', says: 'No activity for 25 min.', ws: 'ranking-model', t: '25 min', go: 'Open its chat' },
+	{ id: 'idem', k: 'ok', word: 'Finished', title: 'Add idempotency keys', says: '<span class="link">#1532</span> +182 −47 · checks passing.', ws: 'payments-refunds', t: '12 min', go: 'Open the PR' },
+	{ id: 'signer', k: 'idle', word: 'Run stopped', title: 'Drop the legacy signer', says: 'Stopped in <span class="mono">payments-ledger</span>.', ws: 'payments-ledger', t: '20 min', go: 'Open its chat' },
+];
+const rest = [
+	{ id: 'docs', k: 'warn', group: 'Working', icon: 'rocket', word: 'Starting', title: 'Document the buttons', step: 'Placing a workspace', ws: null, t: '1 min', live: true },
+	{ id: 'retry', k: 'ok', group: 'Working', icon: 'loader', word: 'Working', title: 'Refactor webhook retries', step: `Editing ${path('internal/webhooks/retry.go')}`, ago: '3 s ago', ws: 'webhooks', proj: 'platform', t: '1 min', live: true },
+	{ id: 'index', k: 'ok', group: 'Working', icon: 'terminal', word: 'Running a command', title: 'Rebuild the index', step: '<span class="mono">task index:rebuild</span>', ago: '41 s ago', ws: 'ranking-model', proj: 'search', t: '4 min', live: true },
+	{ id: 'boot', k: 'idle', group: 'Asleep', icon: 'moon', word: 'Asleep', title: 'Profile the boot', step: 'In <span class="mono">vmutils</span>', ws: 'vmutils', t: '1 min' },
 ];
 // lib/inbox.ts folds these two until they are opened.
-const folded = new Set(['Snoozed', 'Done']);
+const folded = [['Snoozed', 1], ['Done', 1]];
+const step = (r) => `${r.step}${r.ago ? ` <span class="said">· ${r.ago}</span>` : ''}`;
 
-const screens = {
-	inbox: () => ({ nav: 'Inbox', split: true, ranks: true, html: `<div class="list">
-		${pageHead(`${groups.reduce((n, [, rows]) => n + rows.length, 0)} tasks`, 'Inbox', btn('ghost', 'All tasks') + btn('secondary', 'New task'))}
-		${spot('warn', '8 tasks need you.', 'The oldest, Bump the kernel config, failed 1 h ago; 3 are working.',
-			groups.filter(([name]) => !folded.has(name)).map(([name, rows]) => [{ 'Needs you': 'warn', Working: 'ok' }[name] ?? 'idle', rows.length, name]))}
-		${groups.filter(([name]) => !folded.has(name)).map(([name, rows]) =>
-			`<section class="sec">${head(name, rows.length)}<div class="panel">${rows.map(([k, word, title, says, t, cls]) =>
-			row(inboxCols, [chip(k, word), `<span class="ts"><span class="name">${title}</span><span class="muted trunc">${says}</span></span>`, `<span class="t">${t}</span>`], cls || '')).join('')}</div></section>`).join('')}
-		<div class="folds">${groups.filter(([name]) => folded.has(name)).map(([name, rows]) =>
-			`<section class="sec folded"><div class="sec-h">${glyph(icons.down)}<h2>${name}</h2><span class="n">${rows.length}</span></div></section>`).join('')}</div>
-	</div>
-	<aside class="insp" aria-label="The selected task">
-		<div class="top">${chip('warn', 'Waiting for you')}${btn('ghost sm', 'Open its chat')}</div>
-		<div class="what"><h2>Migrate invoices to the new ledger</h2><p>payments · <span class="mono">payments-ledger</span> · <span class="mono">main</span></p></div>
-		<div class="ask">
-			<div class="lead">It asks to run a command<span>14:06:12</span></div>
+const card = (n, selected) => `<article class="card ${n.k}"${selected ? ' aria-current="true"' : ''}>
+	<div class="top">${badge(n.k, n.word)}<span class="said">${n.t}</span></div>
+	<h3 class="rank-name">${n.title}</h3><p class="${n.why ? 'why' : ''}">${n.says}</p>
+	<div class="foot">${selected && n.asks
+		? `<span class="acts">${btn('sm', 'Approve', 'a')}${btn('sm', 'Deny', 'd')}</span>`
+		: `<a href="#" class="go">${n.go}${icon('arrow-right')}</a><span class="said">${n.ws}</span>`}</div>
+</article>`;
+const item = (r, selected) => `<div class="item ${r.k}${r.live ? ' live' : ''}"${selected ? ' aria-current="true"' : ''}>
+	<span class="tile">${icon(r.icon)}</span>
+	<span class="body"><span class="line"><span class="rank-name">${r.title}</span><span class="said">${r.t}</span></span>
+	<span class="sub"><b>${r.word}</b> · ${step(r)}</span><span class="said where">${r.ws ?? 'No workspace yet'}</span></span>
+</div>`;
+const fact = (key, value, act = '') => `<div class="fact"><span>${key}</span><span>${value}</span>${act ? `<a href="#" class="verb">${act}</a>` : '<span></span>'}</div>`;
+
+// The inspector: the selected task, what it asks and what answers it, and its workspace's facts.
+function inspector(id) {
+	if (id === 'migrate') return `<aside class="panel" aria-label="The selected task">
+		<div class="insp-top">${badge('warn', 'Waiting for you')}${btn('ghost sm', 'Open its chat', 'Enter')}</div>
+		<div class="insp-task">${label('Task')}<h3 class="rank-section">Migrate invoices to the new ledger</h3><span class="said">payments · payments-ledger · main</span>
+			<div class="ask"><div class="lead">${label('It asks to run')}<span class="said">14:06:12</span></div>
 <pre class="term"><span class="p">$</span> go run ./cmd/migrate -apply \\
     -from invoices_v1 \\
     -to ledger_entries -batch 500</pre>
-			<p class="where">In <span class="mono">/workspace/payments</span>, as the agent. Nothing runs until you answer.</p>
-		</div>
-		<div class="do">${btn('primary', 'Approve')}${btn('secondary', 'Deny')}<span class="grow"></span>${btn('ghost', `Snooze ${glyph(icons.down)}`)}${btn('ghost', 'Done')}</div>
-		<div class="facts"><h2>Its workspace</h2>
-			${fact('Workspace', `<span class="st">${mk('warn')}<span class="mono">payments-ledger</span></span>`, 'Open')}
+			<p class="note">In <span class="mono">/workspace/payments</span>, as the agent. Nothing runs until you answer.</p></div>
+			<div class="acts answer">${btn('primary', 'Approve', 'a')}${btn('', 'Deny', 'd')}${btn('ghost', 'Snooze', 'h')}${btn('ghost', 'Done', 'e')}</div></div>
+		<div class="facts">${label('Its workspace')}
+			${fact('Workspace', '<span class="mono">payments-ledger</span>', 'Open')}
 			${fact('Branch', '<span class="mono">main</span>')}
 			${fact('Network', '<span class="mono">github, goproxy</span>', 'Change')}
-			${fact('Tokens', '12.4K <span class="muted">9.0K in · 3.4K out</span>')}
-			${fact('Asked', '<span class="mono">14:06</span> <span class="muted">· started 1 h 30 min ago</span>')}
-		</div>
-	</aside>` }),
+			${fact('Tokens', '12.4K <span class="muted">· 9.0K in · 3.4K out</span>')}
+			${fact('Asked', '<span class="mono">14:06</span> <span class="muted">· started 1 h 30 min ago</span>')}</div>
+	</aside>`;
+	const r = rest.find((x) => x.id === id);
+	return `<aside class="panel" aria-label="The selected task">
+		<div class="insp-top">${badge(r.k, r.word)}<span class="said">${r.t}</span></div>
+		<div class="insp-task">${label('Task')}<h3 class="rank-section">${r.title}</h3><span class="said">${r.proj} · ${r.ws} · main</span>
+			<p class="note">${step(r)}</p>
+			<div class="acts">${btn('primary', 'Open its chat', 'Enter')}${btn('ghost', 'Snooze', 'h')}${btn('ghost', 'Done', 'e')}</div></div>
+		<div class="facts">${label('Its workspace')}
+			${fact('Workspace', `<span class="mono">${r.ws}</span>`, 'Open')}
+			${fact('Branch', '<span class="mono">agent/webhook-retries</span>')}
+			${fact('Network', '<span class="mono">github, goproxy</span>', 'Change')}
+			${fact('Tokens', '48.1K <span class="muted">· 41.0K in · 7.1K out</span>')}
+			${fact('Started', '<span class="mono">14:09</span> <span class="muted">· 1 min ago</span>')}</div>
+	</aside>`;
+}
 
-	workspaces: () => {
-		// One set of columns for both panels, so the agent's line runs down the page in one place.
-		const cols = '136px 144px minmax(0,1fr) 104px 64px 96px 112px';
-		const cells = ([k, w, name, agent, proj, runner, t, act]) => [chip(k, w), `<span class="name">${name}</span>`, `<span class="trunc">${agent}</span>`, `<span>${proj}</span>`, `<span class="mono">${runner}</span>`, `<span class="t">${t}</span>`, act];
-		const heads = row(cols, ['<span>State</span>', '<span>Name</span>', '<span>Agent</span>', '<span>Project</span>', '<span>Runner</span>', '<span class="num">In state for</span>', '<span></span>'], 'head');
-		return { nav: 'Workspaces', ranks: true, html: `
-		${pageHead('7 workspaces in 4 projects', 'Workspaces', btn('ghost icon', glyph(icons.refresh), 'aria-label="Refresh"') + btn('primary', 'New workspace'))}
-		${spot('warn', '3 need you.', '<span class="mono">qboot-73</span> failed, and the agents in <span class="mono">payments-ledger</span> and <span class="mono">mobile-app</span> wait for you.',
-			[['ok', 4, 'Running'], ['idle', 2, 'Stopped'], ['err', 1, 'Failed']])}
-		<div class="tools"><span class="input">${glyph(icons.search)}Name or image</span>
-			<span class="filter">${mk('ok')}Running</span><span class="filter">${mk('idle')}Stopped</span><span class="filter">${mk('err')}Failed</span>
-			<span class="grow"></span><a href="#" class="muted">Trash <span class="mono">1</span></a></div>
-		<section class="sec">${head('Needs you', 3)}<div class="panel">${heads}
-			${[
-				['err', 'Failed', 'qboot-73', '<span class="err-t">Its machine\'s kernel panicked, which ended the machine.</span>', 'platform', 'builder', '1 h', btn('secondary sm', 'Start again')],
-				['warn', 'Agent waiting', 'payments-ledger', 'Asks you to approve a command <span class="muted">· Migrate invoices</span>', 'payments', 'builder', '4 min', btn('secondary sm', 'Open request')],
-				['idle', 'Stopped', 'mobile-app', 'Asleep; asks you to approve a command', 'mobile', 'builder', '2 h 59 min', btn('secondary sm', 'Wake')],
-			].map((r) => row(cols, cells(r))).join('')}
-		</div></section>
-		<section class="sec">${head('Others', 4)}<div class="panel">${heads}
-			${[
-				['ok', 'Running', 'payments-refunds', 'Finished <span class="muted">· Add idempotency keys to refunds</span>', 'payments', 'builder', '26 min', verb('Open')],
-				['ok', 'Running', 'webhooks', 'Editing <span class="mono">internal/webhooks/retry.go</span>', 'platform', 'builder', '1 h 12 min', verb('Open')],
-				['ok', 'Running', 'ranking-model', 'Quiet for 25 min <span class="muted">· Train the ranking model</span>', 'search', 'builder', '3 h 4 min', verb('Open')],
-				['idle', 'Stopped', 'vmutils', 'Done <span class="muted">· Pin vmutils</span>', '<span class="muted">Not on a project</span>', '<span class="muted">—</span>', '2 days', verb('Start')],
-			].map((r) => row(cols, cells(r))).join('')}
-		</div></section>` };
-	},
+function inbox(state) {
+	const loading = state === 'loading';
+	const all = [...needs, ...rest];
+	const head = pageHead(loading || state === 'error' ? 'Your agents' : 'Your agents / 14 tasks', 'Inbox',
+		'Where your agents wait for you, and what they are doing meanwhile.', state === 'error' ? btn('primary', 'Try again') : btn('ghost', 'All tasks'));
+	const later = ['idle', 'idle'];
+	if (state === 'error') return head + spot({ eyebrow: ['err', 'The Inbox did not load'], verdict: 'The control plane did not answer.', failed: true,
+		ex: 'Your tasks are unchanged, and nothing was approved or denied. Spinbox retries on its own when the connection is back.' });
+	const verdict = loading
+		? `<section class="spot" aria-label="Verdict" aria-busy="true"><div class="say">${skel('30%', 'var(--spin-rank-label-lh)')}${skel('60%', 'var(--spin-rank-verdict-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('40%')}</div>
+			<div class="figs">${`<div class="fig">${skel('40%', 'var(--spin-rank-figure-lh)')}${skel('70%', 'var(--spin-rank-label-lh)')}</div>`.repeat(3)}</div></section>`
+		: state === 'clear'
+			? spot({ eyebrow: ['ok', 'All clear'], verdict: 'Nothing needs you.', ex: '3 agents are working. The last answer you gave was 4 min ago.',
+				signal: [...rest.map((r) => r.k), ...later], figs: [['idle', 0, 'Needs you'], ['ok', 3, 'Working'], ['idle', 3, 'Asleep, later']] })
+			: spot({ eyebrow: ['warn', '8 tasks need you'], verdict: 'Two agents wait for an answer. Three runs failed.',
+				ex: 'The oldest, <b>Bump the kernel config</b>, failed 1 h ago. 3 are working.',
+				signal: [...all.map((r) => r.k), ...later], figs: [['warn', 8, 'Needs you'], ['ok', 3, 'Working'], ['idle', 3, 'Asleep, later']] });
+	const selected = state === 'clear' ? 'retry' : 'migrate';
+	const cards = loading
+		? `<div class="cards" aria-busy="true">${`<div class="card">${skel('50%', 'var(--spin-rank-label-lh)')}${skel('85%', 'var(--spin-rank-name-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('95%')}${skel('60%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-2xs)')}</div>`.repeat(4)}</div>`
+		: state === 'clear'
+			? `<div class="empty"><span class="tile ok">${icon('check')}</span><div><h3 class="rank-name">No question, failure or finished run</h3><p>A task that asks you anything, fails or finishes lands here first. The three working ones are below.</p></div></div>`
+			: `<div class="cards">${needs.map((n) => card(n, n.id === selected)).join('')}</div>`;
+	const list = loading
+		? `<section class="panel" aria-label="Tasks" aria-busy="true">${`<div class="item"><span class="tile idle"></span><span class="body">${skel('45%', 'var(--spin-rank-name-lh)')}${skel('70%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-3xs)')}</span></div>`.repeat(4)}</section>`
+		: `<section class="panel" aria-label="Tasks">
+			<div class="tools"><div class="seg" role="group" aria-label="Filter tasks">${[['All', 4], ['Working', 3], ['Asleep', 1]].map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>${label('4 tasks')}</div>
+			${rest.map((r) => item(r, r.id === selected)).join('')}
+			${folded.map(([w, n]) => `<button class="fold">${icon('chevron-right')}${w} ${label(n)}</button>`).join('')}
+		</section>`;
+	const insp = loading
+		? `<aside class="panel" aria-label="The selected task" aria-busy="true"><div class="insp-top">${skel('120px', 'var(--spin-rank-label-lh)')}</div><div class="insp-task">${skel('80%', 'var(--spin-rank-section-lh)')}${skel('50%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-xs)')}</div></aside>`
+		: inspector(selected);
+	return head + verdict
+		+ sectionHead('Needs you', loading ? '' : state === 'clear' ? '0 tasks' : '8 tasks', 'Oldest decision first') + cards
+		+ sectionHead('Everything else', loading ? '' : '6 tasks', 'Select a task to inspect') + `<div class="split">${list}${insp}</div>`;
+}
 
-	workspace: () => ({ nav: 'Workspaces', html: `
-		<header class="ph"><div><div class="crumb"><a href="#">Workspaces</a><span>/</span></div><h1>payments-refunds</h1>
-			<p class="ctx">payments · <span class="mono">main</span> · on <span class="mono">builder</span> · 2 CPU · 4 GB</p></div>
-			<div class="acts">${btn('secondary', 'Stop')}${btn('primary', 'Open in VS Code')}${btn('ghost icon', glyph(icons.more), 'aria-label="More actions"')}</div></header>
-		<nav class="tabs"><a href="#" class="cur">Overview</a><a href="#">Terminal</a><a href="#">Logs</a><a href="#">History</a><a href="#">Settings</a></nav>
-		<section class="panel vb" aria-label="Verdict">
-			<div class="top">${mk('warn')}<div class="grow"><h2>Running for 26 min, and two things want you</h2><p>Neither stops it.</p></div><span class="clock">checked 14:10:02</span></div>
-			<div class="dr">${mk('warn')}<div class="k"><b class="trunc"><span class="mono">registry.npmjs.org</span> was refused in the last hour</b><span class="trunc">Its network allows github and goproxy, and neither reaches npm</span></div><div class="v">${btn('secondary sm', 'Allow npm')}</div></div>
-			<div class="dr">${mk('ok')}<div class="k"><b class="trunc">Its agent finished Add idempotency keys to refunds</b><span class="trunc">12 min ago · <span class="link">#1532</span> +182 −47, checks passing, waiting for your review</span></div><div class="v">${btn('secondary sm', 'Open #1532')}</div></div>
-		</section>
-		<div class="two"><div>
-			<section class="sec">${head('Where it runs')}<div class="panel">
-				${dr('Runner', 'Its host, of the class default: an <span class="mono">m7i.4xlarge</span> in <span class="mono">us-east-1a</span>', `<span class="mono">builder</span>${verb('Open')}`)}
-				${dr('Network', 'What it may reach; everything else is refused', `<span class="mono">github, goproxy</span>${verb('Change')}`)}
-				${dr('Ports', 'Reached by anyone signed in to this installation', `<span class="mono">8080</span>${verb('Open 8080')}`)}
-				${dr('From your computer', 'A shell in it, from your terminal', `<span class="mono">spin ssh payments-refunds</span>${verb('Copy')}`)}
-			</div></section>
-			<section class="sec">${head('Resources')}<div class="panel">
-				${dr('CPU', 'Holds 2 cores, and may borrow up to 4', `<span class="meter"><i style="width:20%"></i></span><span class="fig">0.4 of 2</span>${verb('Resize')}`)}
-				${dr('Memory', 'Holds 4 GB; what it does not use stays its own', '<span class="meter"><i style="width:33%"></i></span><span class="fig">1.3 of 4 GB</span>')}
-				${dr('Disk', 'Volume <span class="mono">3f9a2c1e</span>, published 2 min ago', '<span class="meter"><i style="width:31%"></i></span><span class="fig">6.1 of 20 GB</span>')}
-			</div></section>
-		</div><div>
-			<section class="sec">${head('Its agent')}<div class="panel">
-				${dr('Add idempotency keys to refunds', `${mk('ok')} Finished 12 min ago`, verb('Open'))}
-				${dr('Branch', 'The head of <span class="link">#1532</span>', '<span class="mono">agent/refund-keys</span>')}
-			</div></section>
-			<section class="sec">${head('Recent', undefined, '<a href="#" class="link">All history</a>')}<div class="panel">
-				${[['14:03', '<span class="warn-t">Refused <span class="mono">registry.npmjs.org</span></span>'], ['13:58', 'Its agent finished and opened <span class="link">#1532</span>'], ['13:44', 'Workspace started'], ['13:43', 'Resumed from a snapshot\'s memory'], ['13:20', 'Suspended after nobody used it'], ['11:36', 'Created on <span class="mono">builder</span>']]
-					.map(([t, what]) => row('48px minmax(0,1fr)', [`<span class="clock">${t}</span>`, `<span>${what}</span>`])).join('')}
-			</div></section>
-		</div></div>` }),
+// Workspaces, each row as the list reads it, and the last hour GetWorkspaceUsage returns, made the
+// same on every load from a seed, as the prototype makes its own.
+const series = (seed, base, amp, burst) => {
+	let x = seed;
+	return Array.from({ length: 60 }, (_, i) => {
+		x = (x * 9301 + 49297) % 233280;
+		const b = burst && i > burst[0] && i < burst[1] ? burst[2] : 0;
+		return Math.max(0.05, base + amp * (x / 233280 - 0.5) + b);
+	});
+};
+const wss = [
+	{ name: 'qboot-73', k: 'err', state: 'Failed', proj: 'platform', run: 'builder', t: '1 h', agent: '<span class="err-t">Its machine\'s kernel panicked, which ended the machine.</span>', acts: btn('sm', 'Start again'),
+		needs: { word: 'Failed', says: 'Its machine\'s kernel panicked, which ended the machine.', why: true, where: 'platform · builder' } },
+	{ name: 'payments-ledger', k: 'warn', state: 'Agent waiting', proj: 'payments', run: 'builder', t: '4 min', agent: 'Asks you to approve a command', use: { own: 2, max: 4, s: series(7, 0.35, 0.25), mem: [2.1, 4] }, acts: btn('sm', 'Open request'),
+		needs: { word: 'Agent waiting', says: 'Asks you to approve a command, for <b>Migrate invoices to the new ledger</b>.', where: 'payments · builder' } },
+	{ name: 'mobile-app', k: 'idle', state: 'Stopped', proj: 'mobile', run: 'builder', t: '2 h 59 min', agent: 'Asleep; asks you to approve a command', acts: btn('sm', 'Wake'),
+		needs: { k: 'warn', word: 'Agent waiting', says: 'Asleep, and its agent asks you to approve a command. Wake it to answer.', where: 'mobile · builder' } },
+	{ name: 'payments-refunds', k: 'ok', state: 'Running', proj: 'payments', run: 'builder', t: '26 min', agent: 'Finished <span class="muted">· Add idempotency keys to refunds</span>', use: { own: 2, max: 4, s: series(3, 0.2, 0.15), mem: [1.4, 4] }, acts: `<button class="verb">Stop</button>${btn('sm', 'Open in VS Code')}` },
+	{ name: 'webhooks', k: 'ok', state: 'Running', proj: 'platform', run: 'builder', t: '1 h 12 min', agent: step(rest[1]), use: { own: 2, max: 4, s: series(11, 1.2, 0.6, [38, 52, 1.4]), mem: [3.3, 4] }, acts: `<button class="verb">Stop</button>${btn('sm', 'Open in VS Code')}` },
+	{ name: 'ranking-model', k: 'ok', state: 'Running', proj: 'search', run: 'builder', t: '3 h 4 min', agent: `Running a command ${step(rest[2])}`, use: { own: 4, max: 8, s: series(5, 3.1, 1.2, [20, 60, 2.6]), mem: [13.2, 16] }, acts: `<button class="verb">Stop</button>${btn('sm', 'Open in VS Code')}` },
+	{ name: 'vmutils', k: 'idle', state: 'Stopped', proj: '', run: '', t: '2 days', agent: 'Done <span class="muted">· Pin vmutils</span>', acts: btn('sm', 'Start') },
+];
+function spark({ own, max, s }) {
+	const css = getComputedStyle(document.documentElement);
+	const [W, H] = ['--spin-usage-width', '--spin-usage-height'].map((v) => parseFloat(css.getPropertyValue(v)));
+	const y = (v) => H - (v / max) * H;
+	const line = s.map((v, i) => `${i ? 'L' : 'M'}${((i * W) / (s.length - 1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+	const now = s[s.length - 1];
+	return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="CPU over the last hour, now ${now.toFixed(1)} of ${own} cores${s.some((v) => v > own) ? ', lent more at times' : ''}">
+		<rect class="lent" x="0" y="0" width="${W}" height="${y(own)}"/><line class="own" x1="0" x2="${W}" y1="${y(own)}" y2="${y(own)}"/>
+		<path class="area" d="${line} L${W} ${H} L0 ${H} Z"/><path class="line" d="${line}"/><circle class="now" cx="${W}" cy="${y(now)}" r="2"/></svg>`;
+}
+const useCell = (w) => {
+	if (!w.use) return '<span class="muted none" aria-label="Not running">—</span>';
+	const now = w.use.s[w.use.s.length - 1];
+	return `<div class="use">${spark(w.use)}<span class="said"><span><b>${now.toFixed(1)}</b>/${w.use.own} cores${now > w.use.own ? ' <span class="link">+lent</span>' : ''}</span><span>${w.use.mem[0]}/${w.use.mem[1]} GB</span></span></div>`;
+};
+const wsRow = (w, byProject) => `<tr>
+	<td><span class="rank-name mono">${w.name}</span></td>
+	<td><span class="st-for"><span class="chip ${w.k}">${mark(w.k)}${w.state}</span><span class="said">${w.t}</span></span></td>
+	<td class="agent">${w.agent}</td>
+	<td class="use">${useCell(w)}</td>
+	<td class="where">${byProject ? '' : `<span>${w.proj || '<span class="muted">Not on a project</span>'}</span>`}<span class="said">${w.run || 'not placed'}</span></td>
+	<td><div class="actions">${w.acts}${more(w.name)}</div></td>
+</tr>`;
 
-	settings: () => {
-		const key = (name, why, v) => dr(name, why, verb(v, true));
-		return { nav: 'Settings', html: `
-		<header class="ph"><div><h1>Settings</h1>
-			<p class="verdict">${mk('warn')}One API key runs out today.<span class="ex"><span class="mono">session into payments-refunds</span> stops working at 18:40.</span></p></div></header>
-		<div class="two" style="grid-template-columns:minmax(0,1fr) 200px;gap:48px"><div>
-			<section class="sec">${head('Profile')}<div class="panel">
-				${dr('Name', 'From your identity provider, which is where it is changed', 'E2E Admin')}
-				${dr('Email', 'Where this installation writes to you', 'admin@e2e.test')}
-				${dr('ID', 'What the API and the audit log call you', `<span class="mono">e2e00000-0000-7000-8000-000000000001</span>${verb('Copy')}`)}
-			</div></section>
-			<section class="sec">${head('SSH keys', 2, btn('secondary sm', 'Add key'))}<p class="ex">Each logs in as you, to every workspace you own or are a guest of.</p><div class="panel">
-				${key('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF…k4zmiRrE1g</span> · added Dec 1 · never runs out', 'Delete')}
-				${key('Browser terminal', '<span class="mono">SHA256:Xq3nT8vbKc2L…n4oRk6iVtY</span> · added today · runs out in 11 h', 'Delete')}
-			</div></section>
-			<section class="sec">${head('Passkeys', 1, btn('secondary sm', 'Add a passkey'))}<p class="ex">A passkey proves it is you before an SSH key, another passkey or a guest is added.</p><div class="panel">
-				${key('e2e', 'Platform authenticator · added Dec 1 · used today', 'Delete')}
-			</div></section>
-			<section class="sec">${head('API keys', 2, btn('secondary sm', 'Create key'))}<p class="ex">A key logs a script, a CI job or an agent in as you, with only the scopes it names. <span class="mono">spin login --token-stdin</span> reads one.</p><div class="panel">
-				${key('session into payments-refunds', '<span class="mono">sk_uV1odjP1…</span> · workspace:read and 5 more · <span class="warn-t">runs out today at 18:40</span>', 'Revoke')}
-				${key('ci deploy', '<span class="mono">sk_9fQm2Lx7…</span> · workspace:read, project:read · runs out Mar 1, 2027', 'Revoke')}
-			</div></section>
-		</div>
-		<nav class="rail" aria-label="On this page"><div class="head">On this page</div><a href="#" class="cur">Profile</a><a href="#">SSH keys</a><a href="#">Passkeys</a><a href="#">API keys</a></nav>
-		</div>` };
-	},
+function workspaces(state) {
+	const byProject = state === 'project';
+	const others = wss.filter((w) => !w.needs);
+	const shown = byProject ? wss : others;
+	const count = (k) => shown.filter((w) => w.k === k || (k === 'ok' && w.k === 'warn')).length;
+	let rows;
+	if (byProject) {
+		const by = Map.groupBy(wss, (w) => w.proj);
+		const keys = [...by.keys()].sort((a, b) => (a === '' ? 1 : b === '' ? -1 : by.get(b).length - by.get(a).length || a.localeCompare(b)));
+		rows = keys.map((p) => {
+			const ws = by.get(p), need = ws.filter((w) => w.needs).length;
+			return `<tr class="group"><td colspan="6" class="rank-label">${p || 'Not on a project'}<span>${ws.length} ${ws.length === 1 ? 'workspace' : 'workspaces'}${need ? ` · ${need} ${need === 1 ? 'needs' : 'need'} you` : ''}</span></td></tr>${ws.map((w) => wsRow(w, true)).join('')}`;
+		}).join('');
+	} else rows = others.map((w) => wsRow(w, false)).join('');
+	const filters = [['All', shown.length], [`${mark('ok')}Running`, count('ok')], [`${mark('idle')}Stopped`, count('idle')], ...(byProject ? [[`${mark('err')}Failed`, count('err')]] : [])];
+	return pageHead('Your machines / 7 workspaces in 4 projects', 'Workspaces', 'Each one a virtual machine of its own, and what runs in it.',
+		btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"') + btn('ghost', 'Trash <span class="mono">1</span>'))
+		+ spot({ eyebrow: ['warn', '3 workspaces need you'], verdict: '<span class="mono">qboot-73</span> failed. Two agents wait for you.',
+			ex: 'The agents in <b class="mono">payments-ledger</b> and <b class="mono">mobile-app</b> ask to run a command; <b class="mono">mobile-app</b> is asleep.',
+			signal: wss.map((w) => w.k), figs: [['ok', 4, 'Running'], ['idle', 2, 'Stopped'], ['err', 1, 'Failed']] })
+		+ sectionHead('Needs you', '3 workspaces', 'The next move is yours')
+		+ `<div class="cards">${wss.filter((w) => w.needs).map((w) => { const n = w.needs, k = n.k ?? w.k; return `<article class="card ${k}">
+			<div class="top">${badge(k, n.word)}<span class="said">${w.t}</span></div>
+			<h3 class="rank-name mono">${w.name}</h3><p class="${n.why ? 'why' : ''}">${n.says}</p>
+			<div class="foot"><span class="said">${n.where}</span><span class="acts">${more(w.name)}${w.acts}</span></div></article>`; }).join('')}</div>`
+		+ sectionHead(byProject ? 'All workspaces' : 'Others', byProject ? '7 in 4 projects' : '4 workspaces', byProject ? 'By project' : 'Running and at rest')
+		+ `<section class="panel"><div class="tools"><span class="input">${icon('search')}Name or image${kbd('f')}</span>
+			<div><div class="seg" role="group" aria-label="Filter workspaces">${filters.map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>
+			${btn('ghost sm', 'By project', '', ` aria-pressed="${byProject}" data-state="${byProject ? 'list' : 'project'}"`)}</div></div>
+			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => `<th class="rank-label">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></section>`;
+}
 
-	'admin-overview': () => ({ nav: 'Overview', html: `
-		<header class="ph"><div><h1>Overview</h1>
-			<p class="verdict">${mk('warn')}<span>Workspaces start, but only on <span class="mono">builder</span>, which is degraded.</span><span class="ex">2 problems, worst first. Checked 4 s ago.</span></p></div>
-			<div class="acts">${btn('ghost icon', glyph(icons.refresh), 'aria-label="Check again"')}</div></header>
-		<section class="sec">${head('Problems', 2)}
-			<div class="panel prob">
-				<div class="ph2">${mk('warn')}<span class="name">builder</span><span>Degraded</span><span class="muted">“Clock kept in time” fails · since 14 s ago</span><span class="grow"></span>${btn('secondary', 'Cordon or drain')}${btn('primary', 'Ask for a root shell')}</div>
-				<div class="facts">
-					<div class="r"><span>Cause</span><span class="trunc">Its clock may be 690.5 ms off its time source, more than 100 ms: what runs on it may not run as it should.</span></div>
-					<div class="r"><span>Impact</span><span class="trunc">4 running and 1 at rest with its disk only there: <span class="mono">payments-ledger</span>, <span class="mono">payments-refunds</span>, <span class="mono">webhooks</span>, <span class="mono">ranking-model</span>, <span class="mono">mobile-app</span></span></div>
-					<div class="r"><span>Evidence</span><span class="ev"><a href="#" class="link">The runner's page</a><a href="#" class="link">Its logs</a><a href="#" class="link">Its traces</a><a href="#" class="link">Runbook: Get a root shell on a runner</a></span></div>
-				</div>
-			</div>
-			<div class="panel prob">
-				<div class="ph2">${mk('err')}<span class="name">e2e-host-a.local, e2e-host-b.local</span><span>Not connected</span><span class="muted">last heard 6 min 46 s ago</span><span class="grow"></span>${btn('secondary', 'Cordon both')}</div>
-				<div class="facts">
-					<div class="r"><span>Cause</span><span class="trunc">Their command streams are down: they can be told nothing, so nothing on them starts or stops until they are back.</span></div>
-					<div class="r"><span>Impact</span><span class="trunc">No workspace is on them, and <span class="mono">builder</span> is the only runner taking work: 10 of 16 CPU and 28 of 32 GB are held.</span></div>
-					<div class="r"><span>Evidence</span><span class="ev"><a href="#" class="link">Their pages</a><a href="#" class="link">Their logs</a><a href="#" class="link">Runbook: A host stopped reporting</a></span></div>
-				</div>
-			</div>
-		</section>
-		<section class="sec">${head('The fleet')}<div class="panel">
-			${[
-				['Runners', st('warn', '1 degraded, 2 not connected'), '1 takes work: <span class="mono">builder</span>, degraded <span class="muted">· none healthy</span>', 'Runners'],
-				['Capacity', st('warn', 'Little room, on one runner'), '<span class="meter warn"><i style="width:88%"></i></span>28 of 32 GB · 10 of 16 CPU held <span class="muted">· 4 GB free, so a 16 GB workspace no longer fits</span>', ''],
-				['Workspaces', st('ok', 'None waiting for a runner'), '4 running, 2 stopped, 1 failed', 'Workspaces'],
-				['Runner versions', st('ok', 'All on one release'), '<span class="mono">v20261125.01</span>', ''],
-				['Services', st('ok', 'Fine'), '<span class="muted">Database, log store, jobs, config file</span>', ''],
-			].map(([label, s, detail, v]) => row('152px 220px minmax(0,1fr) 96px', [`<span class="name">${label}</span>`, s, `<span class="trunc">${detail}</span>`, v ? verb(v) : '<span></span>'])).join('')}
-		</div></section>` }),
-
-	'admin-runners': () => {
-		const cols = '236px 180px 228px 88px 112px 80px 76px';
-		return { nav: 'Runners', html: `
-		<header class="ph"><div><h1>Runners</h1>
-			<p class="verdict">${mk('warn')}3 runners need you: 1 degraded, 2 not connected.<span class="ex">Only <span class="mono">builder</span> takes work, and it is degraded: 4 GB free.</span></p></div>
-			<div class="acts">${btn('ghost icon', glyph(icons.refresh), 'aria-label="Refresh"')}${btn('primary', 'Add a runner')}</div></header>
-		<nav class="tabs"><a href="#" class="cur">Runners <span class="n">3</span></a><a href="#">Registration tokens <span class="n">0</span></a><a href="#">Versions</a></nav>
-		<section class="sec"><div class="panel">
-			${row(cols, ['<span>Status</span>', '<span>Runner</span>', '<span>Held / offered</span>', '<span class="num">Workspaces</span>', '<span>Version</span>', '<span class="num">Heard from</span>', '<span></span>'], 'head')}
-			${row(cols, [st('warn', 'Degraded', '“Clock kept in time” fails'), '<span><span class="name mono">builder</span> <span class="muted">default</span></span>', '<span><span class="meter warn"><i style="width:88%"></i></span>10/16 CPU · 28/32 GB</span>', '<span class="num">5</span>', '<span class="mono">v20261125.01</span>', '<span class="t">10 s</span>', btn('secondary sm', 'Drain')])}
-			<div class="sub">${[
-				['ok', 'payments-ledger', '2 CPU · 4 GB'], ['ok', 'payments-refunds', '2 CPU · 4 GB'], ['ok', 'webhooks', '2 CPU · 4 GB'], ['ok', 'ranking-model', '4 CPU · 16 GB'], ['idle', 'mobile-app', 'Its disk only, at rest'],
-			].map(([k, name, held]) => row(cols, ['<span></span>', `<span class="nest">${mk(k)}<span class="mono">${name}</span></span>`, `<span>${held}</span>`, '<span></span>', '<span></span>', '<span></span>', '<span></span>'])).join('')}</div>
-			${row(cols, [st('err', 'Not connected', 'Silent 6 min 46 s'), '<span class="name mono">e2e-host-a.local</span>', '<span><span class="meter"><i style="width:0"></i></span>0/16 CPU · 0/32 GB</span>', '<span class="num">0</span>', '<span class="mono">v20261125.01</span>', '<span class="t">6 min</span>', btn('secondary sm', 'Cordon')])}
-			${row(cols, [st('err', 'Not connected', 'Silent 6 min 46 s'), '<span class="name mono">e2e-host-b.local</span>', '<span><span class="meter"><i style="width:0"></i></span>0/16 CPU · 0/32 GB</span>', '<span class="num">0</span>', '<span class="mono">v20261125.01</span>', '<span class="t">6 min</span>', btn('secondary sm', 'Cordon')])}
-		</div></section>
-		<section class="sec">${head('What changed', undefined, '<a href="#" class="link">What happened</a>')}<div class="panel">
-			${[
-				['14:22:51', 'builder', '<span class="warn-t">“Clock kept in time” started failing</span>: 690.5 ms off its time source'],
-				['14:16:05', 'e2e-host-b.local', 'Stopped reporting: its command stream closed'],
-				['14:16:04', 'e2e-host-a.local', 'Stopped reporting: its command stream closed'],
-				['09:12:40', 'builder', 'Registered on release <span class="mono">v20261125.01</span>'],
-			].map(([t, who, what]) => row('80px 160px minmax(0,1fr)', [`<span class="clock">${t}</span>`, `<span class="mono">${who}</span>`, `<span class="trunc">${what}</span>`])).join('')}
-		</div></section>` };
-	},
+const app = {
+	inbox: { nav: 'Inbox', create: btn('', 'New task', 'c'), draw: inbox, states: [['needs', 'Needs you'], ['clear', 'All clear'], ['loading', 'Loading'], ['error', 'Error']] },
+	workspaces: { nav: 'Workspaces', create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project']] },
 };
 
+// The viewer: a screen, its view, a width and a theme, each in the address, so a link opens it.
 const order = ['inbox', 'workspaces', 'workspace', 'settings', 'admin-overview', 'admin-runners'];
 const names = { inbox: 'Inbox', workspaces: 'Workspaces', workspace: 'Workspace', settings: 'Settings', 'admin-overview': 'Admin overview', 'admin-runners': 'Admin runners' };
+// The two widths an image is drawn at: a desktop's, and a phone's (layout.phone).
+const widths = { desktop: ['Desktop', '1440px'], phone: ['Phone', '390px'] };
 const params = new URLSearchParams(location.search);
 let screen = order.includes(params.get('screen')) ? params.get('screen') : 'inbox';
 let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+let width = params.get('width') === 'phone' ? 'phone' : 'desktop';
+let state = params.get('state');
 if (params.has('bare')) document.body.classList.add('bare');
 
 function draw() {
 	document.documentElement.dataset.theme = theme;
-	const { nav: current, html, split, ranks } = screens[screen]();
 	const frame = document.getElementById('frame');
-	frame.classList.toggle('ranks', Boolean(ranks));
-	frame.innerHTML = side(current) + `<main class="main${split ? ' split' : ''}">${html}</main>`;
+	const page = app[screen];
+	if (page && !page.states.some(([s]) => s === state)) state = page.states[0][0];
+	if (page) {
+		frame.className = 'app';
+		frame.style.width = widths[width][1];
+		frame.innerHTML = shell(page.nav, page.create, page.draw(state), theme);
+	} else {
+		const { nav: current, html } = old.screens[screen]();
+		frame.className = 'frame';
+		frame.style.width = '';
+		frame.innerHTML = old.side(current) + `<main class="main">${html}</main>`;
+	}
+	const states = document.getElementById('states');
+	states.hidden = !page;
+	states.innerHTML = page ? page.states.map(([s, w]) => `<button data-state="${s}" aria-pressed="${s === state}">${w}</button>`).join('') : '';
+	document.getElementById('widths').hidden = !page;
 	document.querySelectorAll('#screens button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.screen === screen));
+	document.querySelectorAll('#widths button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.width === width));
 	document.querySelectorAll('#themes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === theme));
 	const url = new URL(location.href);
-	url.searchParams.set('screen', screen);
-	url.searchParams.set('theme', theme);
+	for (const [k, v] of Object.entries({ screen, theme, width: page ? width : null, state: page ? state : null })) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
 	history.replaceState(null, '', url);
 }
 document.getElementById('screens').innerHTML = order.map((s) => `<button data-screen="${s}">${names[s]}</button>`).join('');
+document.getElementById('widths').innerHTML = Object.entries(widths).map(([w, [name]]) => `<button data-width="${w}">${name}</button>`).join('');
 document.getElementById('themes').innerHTML = ['light', 'dark'].map((t) => `<button data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
-document.querySelector('.hud').addEventListener('click', (e) => {
+document.body.addEventListener('click', (e) => {
 	const b = e.target.closest('button');
 	if (!b) return;
 	if (b.dataset.screen) screen = b.dataset.screen;
+	if (b.dataset.state) state = b.dataset.state;
+	if (b.dataset.width) width = b.dataset.width;
 	if (b.dataset.theme) theme = b.dataset.theme;
+	if ('toggleTheme' in b.dataset) theme = theme === 'dark' ? 'light' : 'dark';
 	draw();
 });
 draw();
