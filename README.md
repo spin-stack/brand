@@ -6,22 +6,25 @@ variables), the agent client the dashboard frames (the T3 Code fork's variables)
 else (`dist/tokens.json`).
 
 **[See it](https://spin-stack.github.io/brand/)**: `index.html` is the laboratory.
-It draws the site's landing and a docs page, the dashboard's workspaces with their states, a
-dialog and a toast; where the app as it is is shown; the mark's guide -
-sizes, clear space, the lockup, the grounds it goes on and what it is not; the type scale in both
-faces and the three weights; the palette by what each color is for; and the same page at a
-phone's and a tablet's width - in dark or light and through protanopia, deuteranopia or
-tritanopia, with every pair the palette is held to.
+It draws the site's landing and a docs page; the console's Workspaces and Inbox; where the app as
+it is is shown; the mark's guide - sizes, clear space, the lockup, the grounds it goes on and what
+it is not; the type scale in both faces, a dashboard page's ranks and the three weights; the
+console's buttons in each state, its states, rows and cards; the palette by what each color is
+for; and the same page at a phone's and a tablet's width - in dark or light and through
+protanopia, deuteranopia or tritanopia, with every pair the palette is held to.
 
-Two pages beside it are tests a team runs by opening them, with nothing to install and nothing
-sent anywhere: each counts its answers in the browser it is opened in.
+[`target.html`](https://spin-stack.github.io/brand/target.html) is the console's destination:
+six screens every migration of the dashboard is measured against (`target/README.md`). Two pages
+beside it are tests a team runs by opening them, with nothing to install and nothing sent
+anywhere: each counts its answers in the browser it is opened in.
 [`five-seconds.html`](https://spin-stack.github.io/brand/five-seconds.html) is the check
-`palette.toml` names for dark's cyan fill: the workspace list or a settings page for five
-seconds, with one filled button or with three, then "what did you see first?".
-[`recognition.html`](https://spin-stack.github.io/brand/recognition.html) shows three screens
-with the mark and the name taken out, in the brand and in the grey of the same lightness with a
-system font, and asks whose product it is and which you would work in all day. `lab.css` and
-`lab.js` are the components and the screens the three pages share.
+`palette.toml` names for a page's verdict: the destination's Workspaces for five seconds, in dark
+or in light, then "what did you see first?" - the panel with its verdict, or its one filled
+button. [`recognition.html`](https://spin-stack.github.io/brand/recognition.html) shows the
+destination's Inbox, Workspaces and Overview with the mark and the name taken out, in the brand
+and in the grey of the same lightness with a system font, and asks whose product it is and which
+you would work in all day. `lab.css` and `lab.js` are the console every one of these pages draws:
+its components, inside an element of class `app`, and its screens.
 
 | Source | What it makes |
 |---|---|

@@ -38,8 +38,9 @@ frost = "#EAF0F6"  # the mark's top disk; text on navy
 # (spin-stack/brand#46). The finding it sets aside stands: a bright cyan fill is the loudest thing
 # on a dark page and can out-rank the page's title, which is why the accent was once a deeper blue
 # under a white label. What holds the cyan in its place now is use, not value: one filled action
-# per view, and the rest quiet (a secondary button, a link, a menu). The laboratory's five-second
-# test (spin-stack/brand#45) is the check that a page's title is still read first. On the website
+# per view, and the rest quiet (an outlined button, a link, a menu). The laboratory's five-second
+# test (spin-stack/brand#45) is the check that a page's verdict, on the spot, is still read before
+# its one fill. On the website
 # the hero draws a disk in brand.cyan: a cyan call to action beside it competes with the drawing,
 # and that page is looked at when it takes this palette.
 [dark]
@@ -414,7 +415,7 @@ radius = 8              # px: what holds things - a card, a panel, the spot, a m
 radius_lg = 12          # px: the site's dialogs and hero figures
 target = 24             # px: the least a pointer target is (WCAG 2.2, 2.5.8)
 target_touch = 44       # px: a target on a coarse pointer (WCAG 2.5.5, Apple's HIG)
-phone = 390             # px: the narrow width every page is drawn at in preview.html
+phone = 390             # px: the narrow width every page is drawn at, in index.html and the target
 tablet = 768
 desktop = 1280
 # How wide a page grows: every page but an explorer is one column of this width, centred, so a

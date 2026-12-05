@@ -13,7 +13,9 @@
 //     ship, here or on the other pages this repository publishes;
 //   - anything that moves but the title's cursor and a working task's mark, either of them running
 //     for 5 s or longer, or either moving when reduced motion is asked for;
-//   - a viewer that does not draw the screen, the width and the theme a person clicks.
+//   - a viewer that does not draw the screen, the width and the theme a person clicks;
+//   - a screen of the five-second or the recognition test that is not held to the above, or a
+//     recognition screen that names the product in a word or shows its mark.
 // Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view;
 // an image is as tall as its page.
 // Run it in Playwright's image, from the repository's root:
@@ -44,16 +46,17 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(4331, '127.0.0.1', r));
 const at = (query) => `http://127.0.0.1:4331/target.html?${query}&bare`;
 
-const html = await readFile(join(root, 'target.html'), 'utf8');
+// What draws the console: the viewer, and the components and screens every page shares.
+const [html, css, js] = await Promise.all(['target.html', 'lab.css', 'lab.js'].map((f) => readFile(join(root, f), 'utf8')));
 const problems = [];
-// Colour is written where styles are: the stylesheet and style attributes, comments aside. A pull
+// Colour is written where styles are: the stylesheets and style attributes, comments aside. A pull
 // request's number in the copy (#1532) is not a colour.
-const styles = [html.match(/<style>([\s\S]*?)<\/style>/)[1], ...[...html.matchAll(/style="([^"]*)"/g)].map((m) => m[1])].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const styles = [html.match(/<style>([\s\S]*?)<\/style>/)[1], css, ...[...(html + js).matchAll(/style="([^"]*)"/g)].map((m) => m[1])].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const colours = styles.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g) ?? [];
 if (colours.length) problems.push(`colours that are not a token: ${colours.join(' ')}`);
 // A token the palette does not make draws nothing, and nothing says so.
 const tokens = await readFile(join(root, 'dist/tokens.css'), 'utf8');
-const unknown = [...new Set([...html.matchAll(/var\((--spin-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !tokens.includes(`${v}:`));
+const unknown = [...new Set([...(html + css + js).matchAll(/var\((--spin-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !tokens.includes(`${v}:`));
 if (unknown.length) problems.push(`tokens dist/tokens.css does not declare: ${unknown.join(' ')}`);
 
 // WCAG 2.2's contrast of two computed colours, rgb() as getComputedStyle writes them.
@@ -100,12 +103,13 @@ const faces = async (scope) => {
 	return out;
 };
 
-// What every view holds, run in the page: its text sizes, its one fill, its one spot, its cards and
-// that nothing is cut off.
-const read = () => {
+// What every view holds, run in the page on the console's frame: its text sizes, its one fill, its
+// one spot, its cards and that nothing is cut off. The tokens are the frame's, which are the
+// root's but in the recognition test's grey, which gives the frame faces of its own.
+const read = (scope) => {
 	const out = [];
-	const frame = document.getElementById('frame');
-	const root = getComputedStyle(document.documentElement);
+	const frame = document.querySelector(scope);
+	const root = getComputedStyle(frame);
 	const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
 	const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
 	const mono = first(root.getPropertyValue('--spin-font-mono'));
@@ -206,7 +210,7 @@ for (const [screen, state, width] of views) {
 	for (const theme of ['light', 'dark']) {
 		const name = [screen, state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
 		await open(`screen=${screen}&width=${width}&theme=${theme}${state ? `&state=${state}` : ''}`);
-		const { out, fill } = await page.evaluate(read);
+		const { out, fill } = await page.evaluate(read, '#frame');
 		out.push(...(await page.evaluate(faces, '#frame')));
 		const still = await page.evaluate(motion);
 		if (still.length) out.push(`moves under reduced motion: ${still.map((m) => m.name).join(', ')}`);
@@ -254,6 +258,31 @@ for (const other of ['index.html', 'five-seconds.html', 'recognition.html', 'scr
 	const out = await page.evaluate(faces, 'body');
 	problems.push(...out.map((f) => `${other}: ${f}`));
 	console.log(`${other}: ${out.length ? `${out.length} problems with its faces` : 'every text in the palette\'s faces, each loaded'}`);
+}
+// The tests draw the target's screens: the five-second test Workspaces in either theme, and the
+// recognition test three screens without the mark or the name, in the brand and in grey. Each is
+// held to what a view of the target is, and the recognition test's to naming nothing of the
+// product in a word or a picture: the answer it counts as naming it is one with "spin" in it.
+// In grey a screen keeps every rule but the cyan and the faces, which are what it takes away.
+const tests = [
+	...['dark', 'light'].map((theme) => [`five-seconds.html?show=${theme}`, theme, true]),
+	...['inbox', 'workspaces', 'admin-overview'].flatMap((screen) => ['dark', 'light'].flatMap((mode) => ['brand', 'neutral'].map((drawing) =>
+		[`recognition.html?show=${screen}&drawing=${drawing}&mode=${mode}`, mode, drawing === 'brand']))),
+];
+for (const [url, theme, branded] of tests) {
+	await page.goto(`http://127.0.0.1:4331/${url}`, { waitUntil: 'load' });
+	await page.evaluate(() => document.fonts.ready);
+	const { out, fill } = await page.evaluate(read, '.view .app');
+	if (branded) {
+		out.push(...(await page.evaluate(faces, '.view')));
+		fillLine(url, theme, fill);
+	}
+	if (url.startsWith('recognition')) out.push(...(await page.evaluate(() => {
+		const view = document.querySelector('.view');
+		return [...(view.textContent.match(/\S*spin\S*/gi) ?? []).map((w) => `names the product: "${w}"`), ...[...view.querySelectorAll('img')].map((img) => `shows ${img.getAttribute('src')}`)];
+	})));
+	problems.push(...out.map((f) => `${url}: ${f}`));
+	console.log(`${url}: ${out.length ? `${out.length} problems` : `the target's screen${branded ? ', in the palette\'s faces' : ', in grey'}`}`);
 }
 await browser.close();
 server.close();
