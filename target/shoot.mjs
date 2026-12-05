@@ -15,9 +15,26 @@
 //     for 5 s or longer, or either moving when reduced motion is asked for;
 //   - a viewer that does not draw the screen, the width and the theme a person clicks;
 //   - a screen of the five-second or the recognition test that is not held to the above, or a
-//     recognition screen that names the product in a word or shows its mark.
-// Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view;
-// an image is as tall as its page. Each is held, and not drawn, at 1280 and 768 px too.
+//     recognition screen that names the product in a word or shows its mark;
+//   - a dialog on any screen but the console's sign-out, the one that says the session ended;
+//   - a draft that does not say so in words: New · not created yet on a thing not made, Draft ·
+//     not applied on an open editor, Draft and Resume on a closed one, and on a form page that a
+//     reload discards it;
+//   - an edit drawn otherwise than its phase: saving whose button does not say so and takes a
+//     second press, failed without the server's words at each field it names, a summary of them
+//     when there are several, and the focus on the first, conflict without the server's value
+//     beside the draft and Review;
+//   - a confirmation at none of the three levels, or not holding what its level asks: none said
+//     in its row as its result, consequences with what it touches and Cancel beside its verb,
+//     typed-name with its verb waiting for the exact name and the safer thing named; an
+//     irreversible and wide verb (revoke a runner, delete a team, force-delete, delete all) at
+//     another level; or a level drawn on no screen;
+//   - a verb with aria-expanded that does not open what it controls with the focus on its first
+//     field, whose Tab is trapped in what it opened, or whose Discard or Cancel does not close it
+//     and give the focus back to it, the row saying what is saved again.
+// Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view at
+// 1440; an image is as tall as its page. Network, whose views are the phases of an edit, and a new
+// project are drawn in each view at both widths. Each is held, and not drawn, at 1280 and 768 px.
 // Run it in Playwright's image, from the repository's root:
 //
 //   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
@@ -113,7 +130,8 @@ const read = (scope) => {
 	const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
 	const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
 	const mono = first(root.getPropertyValue('--spin-font-mono'));
-	const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+	// A field's own text is drawn inside its control, and a range over it measures nothing.
+	const own = (el) => !el.matches('textarea, select, option') && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 	const small = new Set();
 	for (const el of frame.querySelectorAll('*')) {
 		if (!own(el) || !el.getClientRects().length) continue;
@@ -135,6 +153,11 @@ const read = (scope) => {
 	}
 	const spots = frame.querySelectorAll('.spot').length;
 	if (spots !== 1) out.push(`${spots} spots, where a page has one`);
+	// An action happens where its object is: the one dialog is the console's sign-out, which says
+	// the session ended and cannot be dismissed.
+	for (const d of frame.querySelectorAll('dialog, [role=dialog], [role=alertdialog], [aria-modal]')) {
+		if (d.getAttribute('aria-label') !== 'Your session ended') out.push(`a dialog, "${(d.getAttribute('aria-label') || d.textContent).trim().slice(0, 32)}": an action happens where its object is`);
+	}
 	// A card is what needs the person: in the cards under a Needs you heading, with its next step - a
 	// link that goes there or a button that answers - unless it is the shape of one still loading.
 	for (const card of frame.querySelectorAll('.card')) {
@@ -146,7 +169,7 @@ const read = (scope) => {
 	// Nothing is cut off: no text clipped by its box, and none drawn past the box it is in, or past
 	// the page's edge.
 	if (frame.scrollWidth > frame.clientWidth + 1) out.push(`the page is ${frame.scrollWidth - frame.clientWidth} px wider than its frame`);
-	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .item, .fact, .seg, .input';
+	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .item, .fact, .seg, .input, .field, .editor, .row-confirm, .disclosure';
 	for (const el of frame.querySelectorAll('*')) {
 		if (!own(el) || !el.getClientRects().length) continue;
 		const s = getComputedStyle(el);
@@ -165,7 +188,7 @@ const read = (scope) => {
 	}
 	// A control or a drawing has no text of its own to be cut: it is cut when its box clips it, which
 	// a panel's rounded corner does to whatever runs past its edge.
-	for (const el of frame.querySelectorAll('.btn, .verb, .chip, .tile, kbd, .spark, .signal')) {
+	for (const el of frame.querySelectorAll('.btn, .verb, .chip, .tile, kbd, .spark, .signal, input, select, textarea')) {
 		if (!el.getClientRects().length) continue;
 		const box = el.parentElement.closest('.card, .panel, .spot, .side, .bar') ?? frame;
 		const [r, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
@@ -173,6 +196,85 @@ const read = (scope) => {
 		if (r.right > b.right + 1 || r.left < b.left - 1) out.push(`past its box: "${name}" runs ${Math.round(Math.max(r.right - b.right, b.left - r.left))} px out of its ${box.className || box.tagName}`);
 	}
 	return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
+};
+
+// What the surfaces hold in a view, run in the page: a draft says so in words, each edit is drawn
+// as its phase says, and each confirmation holds what its level asks.
+const surfaces = (scope) => {
+	const out = [];
+	const frame = document.querySelector(scope);
+	const seen = (el) => !!el && el.getClientRects().length > 0;
+	// What a person reads of it, as written: the words it draws, and not those its styles hide.
+	const text = (el) => {
+		let s = '';
+		const walk = el && document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+		for (let n = walk?.nextNode(); n; n = walk.nextNode()) if (n.parentElement.getClientRects().length) s += n.textContent;
+		return s.replace(/\s+/g, ' ').trim();
+	};
+	const made = /^New · not [a-z]+ yet$/;
+	// A refusal: each field it names is invalid and described by the server's words, several are
+	// listed over them in their order, each a link to its field, and the focus is on the first.
+	const refused = (scope, name) => {
+		const bad = [...scope.querySelectorAll('[aria-invalid=true]')];
+		if (!bad.length) return [`${name} failed, and no field says where`];
+		const o = [];
+		for (const f of bad) {
+			const words = (f.getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)).find((el) => el?.matches('.error'));
+			if (!seen(words) || !text(words)) o.push(`${name}: a field it refused has none of the server's words at it`);
+		}
+		const links = [...scope.querySelectorAll('.error-summary a')].map((a) => a.getAttribute('href').slice(1));
+		if (bad.length > 1 && links.join() !== bad.map((f) => f.id).join()) o.push(`${name}: ${bad.length} fields refused, and the summary over them lists ${links.length ? links.join(', ') : 'none'}`);
+		if (document.activeElement !== bad[0]) o.push(`${name}: the focus is on ${document.activeElement.id || document.activeElement.tagName}, not the first field refused`);
+		return o;
+	};
+	for (const row of frame.querySelectorAll('.row-editor')) {
+		if (!seen(row)) continue;
+		const name = `"${text(row.querySelector(':scope > .row2 .k b'))}"`;
+		const editor = row.querySelector(':scope > .editor');
+		const says = row.querySelector(':scope > .row2 .draft-says');
+		const said = seen(says) ? text(says) : '';
+		const verb = text(row.querySelector(':scope > .row2 [aria-controls]'));
+		if (row.classList.contains('draft-row')) {
+			if (!made.test(said)) out.push(`the draft row ${name} says "${said}", not that it is new and not made yet`);
+		} else if (seen(editor)) {
+			if (said !== 'Draft · not applied' || verb !== 'Close') out.push(`${name} is open, and says "${said}" with ${verb}, not Draft · not applied with Close`);
+		} else if (row.hasAttribute('data-draft')) {
+			if (said !== 'Draft' || verb !== 'Resume') out.push(`${name} holds a draft, closed, and says "${said}" with ${verb}, not Draft with Resume`);
+		} else if (said || verb !== 'Edit') out.push(`${name} holds no draft, and says "${said}" with ${verb}, not nothing with Edit`);
+		if (!seen(editor)) continue;
+		const send = editor.querySelector('.edit-foot .acts .btn:last-child');
+		const phase = row.dataset.phase;
+		if (phase === 'saving' && !(send.getAttribute('aria-disabled') === 'true' && /…$/.test(text(send)))) out.push(`${name} is saving, and its button says "${text(send)}" and takes a second press`);
+		if (phase === 'conflict' && (text(send) !== 'Review' || !seen(editor.querySelector('.theirs')))) out.push(`${name} is in conflict without the server's value beside its draft, and Review`);
+		if (phase === 'failed') out.push(...refused(editor, name));
+	}
+	for (const form of frame.querySelectorAll('.form-page')) {
+		const name = `"${text(form.querySelector('h1')).replace(/_$/, '')}"`;
+		if (!made.test(text(form.querySelector('.head .draft-says')))) out.push(`${name} does not say that it is new and not made yet`);
+		if (!/reload/.test(text(form.querySelector('.form-foot .says')))) out.push(`${name} does not say that a reload discards its draft`);
+		if (form.querySelector('[aria-invalid=true]') || form.querySelector('.error-summary')) out.push(...refused(form, name));
+	}
+	for (const c of frame.querySelectorAll('.row-confirm')) {
+		if (!seen(c)) continue;
+		const level = c.dataset.level;
+		const verb = c.querySelector('[data-confirm]');
+		const ask = `"${text(c.querySelector('h3') ?? c).slice(0, 40)}"`;
+		if (level === 'none') {
+			if (c.getAttribute('role') !== 'status' || verb || c.querySelector('input')) out.push(`${ask} ran at once, and is not said in its row as its result`);
+			continue;
+		}
+		if (!['consequences', 'typed-name'].includes(level)) {
+			out.push(`${ask} is a confirmation at no level: "${level}"`);
+			continue;
+		}
+		if (!text(c.querySelector('.kv dd')) || !c.querySelector('[data-close]') || !verb) out.push(`${ask} does not say what it touches, or has no Cancel beside its verb`);
+		if (level === 'typed-name') {
+			const input = c.querySelector('input[data-name]');
+			if (!input || !verb?.disabled) out.push(`${ask} asks for no name, or its verb does not wait for it`);
+			if (!text(c.querySelector('.instead'))) out.push(`${ask} does not name the safer thing`);
+		} else if (/^(Revoke|Delete team|Force delete|Delete all)/.test(text(verb))) out.push(`${ask} is irreversible and wide, and does not wait for the name`);
+	}
+	return out;
 };
 
 // What moves on the page, run in the page: each animation's name, how long it runs, and how often.
@@ -198,10 +300,11 @@ const fillLine = (name, theme, fill) => {
 
 // Each screen at each width, and the Inbox's and Workspaces' other views at a desktop's, drawn at its
 // end state, as reduced motion asks for it. A screen's first view is the one it opens on.
-const screens = ['inbox', 'workspaces', 'workspace', 'settings', 'admin-overview', 'admin-runners'];
+const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'],
+	...[['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 await page.emulateMedia({ reducedMotion: 'reduce' });
 for (const [screen, state, width] of views) {
@@ -211,6 +314,7 @@ for (const [screen, state, width] of views) {
 		const name = [screen, state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
 		await open(`screen=${screen}&width=${width}&theme=${theme}${state ? `&state=${state}` : ''}`);
 		const { out, fill } = await page.evaluate(read, '#frame');
+		out.push(...(await page.evaluate(surfaces, '#frame')));
 		out.push(...(await page.evaluate(faces, '#frame')));
 		const still = await page.evaluate(motion);
 		if (still.length) out.push(`moves under reduced motion: ${still.map((m) => m.name).join(', ')}`);
@@ -235,6 +339,62 @@ for (const px of [1280, 768]) {
 	}
 	console.log(`${px} px: ${problems.length > before ? `${problems.length - before} problems` : `the ${screens.length} screens hold`}, none drawn`);
 }
+// What a hand does to the surfaces, on each screen as it opens: a typed-name confirmation's verb
+// waits for the exact name; a verb with aria-expanded opens what it controls in place with the
+// focus on its first field, or keeps the focus where it has none; Tab from the last thing in what it
+// opened leaves it; and Discard or Cancel, or the verb where there is neither, closes it and gives
+// the focus back to the verb, a row then saying what is saved. And each level is drawn somewhere.
+await page.setViewportSize({ width: 1440, height: 900 });
+const levels = new Set();
+for (const screen of screens) {
+	await open(`screen=${screen}&theme=light`);
+	const before = problems.length;
+	for (const level of await page.$$eval('#frame .row-confirm', (cs) => cs.map((c) => c.dataset.level))) levels.add(level);
+	for (const name of await page.$$eval('#frame .row-confirm[data-level=typed-name] input[data-name]', (is) => is.map((i) => i.dataset.name))) {
+		const field = `#frame input[data-name="${name}"]`;
+		const waits = () => page.$eval(field, (i) => i.closest('.row-confirm').querySelector('[data-confirm]').disabled);
+		await page.fill(field, name.slice(0, -1));
+		if (!(await waits())) problems.push(`${screen}: the verb that wants "${name}" runs for "${name.slice(0, -1)}"`);
+		await page.fill(field, name);
+		if (await waits()) problems.push(`${screen}: the verb that wants "${name}" still waits once it is typed`);
+		await page.fill(field, '');
+	}
+	const ids = await page.$$eval('#frame [aria-controls][aria-expanded]', (vs) => vs.filter((v) => v.getClientRects().length).map((v) => v.getAttribute('aria-controls')));
+	for (const id of ids) {
+		const verb = `#frame [aria-controls="${id}"]`;
+		const now = () => page.evaluate(([v, id]) => {
+			const b = document.querySelector(v), region = document.getElementById(id), at = document.activeElement;
+			const first = region.querySelector('input, select, textarea');
+			const row = region.closest('.row-editor');
+			return { open: b.getAttribute('aria-expanded') === 'true', shown: region.getClientRects().length > 0, field: !!first,
+				focus: at === b ? 'the verb' : at === first ? 'its first field' : region.contains(at) ? 'inside it' : `${at.tagName.toLowerCase()} "${(at.textContent || at.getAttribute('aria-label') || '').trim().slice(0, 24)}"`,
+				name: b.textContent.trim() || b.getAttribute('aria-label'), word: b.textContent.trim(), editor: !!row && !b.hasAttribute('data-make'),
+				drafted: !!row && !row.classList.contains('draft-row') && (row.querySelector(':scope > .row2 .draft-says')?.getClientRects().length ?? 0) > 0 };
+		}, [verb, id]);
+		const close = async (s) => {
+			const cancel = await page.$(`#${id} [data-close]:not([disabled])`);
+			await (cancel ? cancel.click() : page.click(verb));
+			const after = await now();
+			if (after.open || after.shown || after.focus !== 'the verb') problems.push(`${screen}: closing what "${s.name}" opened leaves it ${after.shown ? 'shown' : 'hidden'}, the focus on ${after.focus}`);
+			if (cancel && after.editor && (after.drafted || after.word !== 'Edit')) problems.push(`${screen}: Discard on "${s.name}" leaves its row ${after.drafted ? 'saying Draft' : `with ${after.word}`}, not saying what is saved with Edit`);
+		};
+		let s = await now();
+		if (s.open) await close(s);
+		await page.click(verb);
+		s = await now();
+		const want = s.field ? 'its first field' : 'the verb';
+		if (!s.open || !s.shown) problems.push(`${screen}: pressing "${s.name}" does not open what it controls`);
+		else if (s.focus !== want) problems.push(`${screen}: pressing "${s.name}" puts the focus on ${s.focus}, not ${want}`);
+		await page.evaluate((id) => [...document.getElementById(id).querySelectorAll('a[href], button:not([disabled]), input, select, textarea')].filter((el) => el.getClientRects().length).at(-1)?.focus(), id);
+		await page.keyboard.press('Tab');
+		const tab = await now();
+		if (tab.focus === 'inside it' || tab.focus === 'its first field') problems.push(`${screen}: Tab from the end of what "${s.name}" opened stays in it`);
+		await close(s);
+	}
+	console.log(`${screen}: ${ids.length ? `${ids.length} surfaces opened and closed in place` : 'opens nothing in place'}${problems.length > before ? `, ${problems.length - before} problems` : ''}`);
+}
+for (const level of ['none', 'consequences', 'typed-name']) if (!levels.has(level)) problems.push(`no screen draws a confirmation at the level ${level}`);
+
 // What moves when motion is not reduced: the title's cursor and a working task's mark, each by the
 // name [motion] gives it, and each done within 5 s.
 await page.emulateMedia({ reducedMotion: 'no-preference' });

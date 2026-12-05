@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="lab.css">
 <style>
-/* The console's destination: the six screens, drawn by lab.js in lab.css's components, and the
-   viewer that switches between them. Every colour, radius and named size is a --spin-* token. */
+/* The console's destination: its screens, drawn by lab.js in lab.css's components, and the viewer
+   that switches between them. Every colour, radius and named size is a --spin-* token. */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--spin-page); color: var(--spin-text); font: var(--spin-rank-body-weight) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-rank-body-font); }
@@ -38,7 +38,7 @@ body { background: var(--spin-page); color: var(--spin-text); font: var(--spin-r
 <div class="canvas"><div id="frame" class="app"></div></div>
 
 <script type="module">
-import { screens, shell } from './lab.js';
+import { behave, screens, shell } from './lab.js';
 
 // The viewer: a screen, its view, a width and a theme, each in the address, so a link opens it.
 // The two widths an image is drawn at: a desktop's, and a phone's (layout.phone). A width in px is
@@ -59,6 +59,8 @@ function draw() {
 	const frame = document.getElementById('frame');
 	frame.style.width = widths[width]?.[1] ?? `${width}px`;
 	frame.innerHTML = shell(page, page.draw(state), theme);
+	// Where the view puts the focus: the first field a refusal names.
+	frame.querySelector('[autofocus]')?.focus({ preventScroll: true });
 	const states = document.getElementById('states');
 	states.hidden = !views.length;
 	states.innerHTML = views.map(([s, w]) => `<button data-state="${s}" aria-pressed="${s === state}">${w}</button>`).join('');
@@ -72,9 +74,12 @@ function draw() {
 document.getElementById('screens').innerHTML = Object.entries(screens).map(([s, { name }]) => `<button data-screen="${s}">${name}</button>`).join('');
 document.getElementById('widths').innerHTML = Object.entries(widths).map(([w, [name]]) => `<button data-width="${w}">${name}</button>`).join('');
 document.getElementById('themes').innerHTML = ['light', 'dark'].map((t) => `<button data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+// A click on the viewer, or on a control in the screen that switches its view or its theme, draws
+// it again; any other control in the screen does what lab.js's behave says, in place.
+behave(document.getElementById('frame'));
 document.body.addEventListener('click', (e) => {
 	const b = e.target.closest('button');
-	if (!b) return;
+	if (!b || !['screen', 'state', 'width', 'theme', 'toggleTheme'].some((k) => k in b.dataset)) return;
 	if (b.dataset.screen) screen = b.dataset.screen;
 	if (b.dataset.state) state = b.dataset.state;
 	if (b.dataset.width) width = b.dataset.width;

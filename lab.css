@@ -7,6 +7,11 @@
    for what is outside it. A button and a key hint are one component inside and out, on the site
    and on a test's sheet. Every colour is a --spin-* token, and the faces are dist/fonts.css's. */
 
+/* What the browser draws itself, a checkbox's box, a select's arrow, a scrollbar, in the theme: a
+   dark page with a white box in it is a control from another page. */
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+
 /* A key hint: the key that does what its control does, on a cap. */
 kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); height: var(--spin-kbd); padding: 0 var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-xs); background: var(--spin-surface); color: var(--spin-muted); font: var(--spin-weight-medium) var(--spin-rank-label-size)/1 var(--spin-font-mono); }
 
@@ -79,6 +84,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; cursor: pointer; }
 	.verb:is(:hover, .is-hover) { background: var(--spin-row-action-hover); }
 	.verb.danger:is(:hover, .is-hover) { color: var(--spin-error); }
+	.verb:disabled { opacity: .45; cursor: not-allowed; background: none; }
 	/* A next step written as words, with the arrow that says it goes somewhere. */
 	.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; }
 
@@ -281,6 +287,110 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.spark .now { fill: var(--spin-usage-line); }
 	.use .said { display: flex; flex-direction: column; }
 	.use .said b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
+	/* A job's last runs, a state's mark each, oldest first. */
+	.runs { display: inline-flex; gap: var(--spin-space-3xs); }
+
+	/* An action happens where its object is (target/README.md, 14 to 18): editing in the row, a
+	   draft row, a form page, a confirmation in the row and help beside its field. What a surface
+	   opens is closed by hidden, which no display of its own outweighs. */
+	& [hidden] { display: none !important; }
+	& code { font-family: var(--spin-font-mono); }
+
+	/* A field: its label at the strong weight, its control with the input's edge (border_strong, at
+	   3:1), what it takes in muted, and the server's words in error, with its square, under the
+	   control it names. What names a machine's thing - an address, a port, a slug - is in the mono. */
+	.fields { display: flex; flex-direction: column; gap: var(--spin-space-lg); }
+	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spin-space-lg); align-items: start; }
+	.field { display: flex; flex-direction: column; gap: var(--spin-space-2xs); min-width: 0; margin: 0; padding: 0; border: 0; }
+	.field > :is(label, legend) { padding: 0; font-weight: var(--spin-weight-strong); }
+	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-surface); color: var(--spin-text); font: inherit; }
+	& textarea { display: block; padding: var(--spin-space-xs) var(--spin-space-md); font-family: var(--spin-font-mono); white-space: pre-wrap; resize: vertical; }
+	& input.mono { font-family: var(--spin-font-mono); }
+	& :is(input, select, textarea):focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 1px; }
+	/* A value held while its save is in flight: muted, as a value that cannot change just now. */
+	& :is(input, textarea)[readonly], & :is(input, select):disabled { color: var(--spin-muted); }
+	& [aria-invalid=true] { border-color: var(--spin-error); }
+	& input:is([type=checkbox], [type=radio]) { width: var(--spin-space-lg); height: var(--spin-space-lg); margin: var(--spin-space-3xs) 0 0; flex: none; accent-color: var(--spin-accent); }
+	.field .hint { margin: 0; color: var(--spin-muted); }
+	.field .error { display: flex; align-items: baseline; gap: var(--spin-space-xs); margin: 0; color: var(--spin-error); }
+	.field .error .mark { transform: translateY(-1px); }
+	.field.check { flex-direction: row; gap: var(--spin-space-sm); }
+	.choice { display: flex; gap: var(--spin-space-sm); padding: var(--spin-space-xs) 0; cursor: pointer; }
+	.choice b { display: block; }
+	.choice span span { display: block; color: var(--spin-muted); }
+	.ports { display: flex; flex-direction: column; gap: var(--spin-space-xs); }
+	.port { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--spin-space-xs); align-items: center; }
+	.port select { width: auto; }
+	.fields .verb { margin-left: calc(-1 * var(--spin-space-xs)); }
+
+	/* A draft, in words: New · not created yet on a thing not made, Draft · not applied on one open,
+	   and Draft on one closed. It is the person's and not yet the installation's, so it is where they
+	   are, the selected tint with its words in accent_text, and not a state's colour. */
+	.draft-says { display: inline-block; padding: var(--spin-space-2xs) var(--spin-space-sm); border-radius: var(--spin-radius-xs); background: var(--spin-selected); color: var(--spin-accent-text); white-space: nowrap; }
+	.row-editor:not([data-draft]) > .row2 .draft-says, .row-editor:has(> .editor[hidden]) .open-only { display: none; }
+	/* A row's verb and its menu wrap as one, so a menu is never alone on a line. */
+	.row-editor .verbs { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
+
+	/* Editing in the row: the row stays as it was, the name in sight, and opens under it into its
+	   editor. What a row opens - an editor, a confirmation - is the page's plane inside the panel,
+	   with the 3 px edge in the accent a selected row has. An editor's fields, then what the draft
+	   means, then on one line what saving does, Discard and the one button that sends, outlined:
+	   several may be open at once, and the page keeps its one fill. */
+	:is(.row2, .row-editor) + .row-editor, .row-editor + .row2 { border-top: 1px solid var(--spin-hairline); }
+	.editor { display: flex; flex-direction: column; gap: var(--spin-space-lg); margin: 0 var(--spin-inset-cell) var(--spin-inset-cell); padding: var(--spin-inset-card); border-radius: 0 var(--spin-radius-sm) var(--spin-radius-sm) 0; background: var(--spin-page); box-shadow: inset 3px 0 0 var(--spin-accent); }
+	.meaning { display: flex; flex-direction: column; gap: var(--spin-space-2xs); max-width: var(--spin-measure); margin: 0; }
+	.edit-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spin-space-sm) var(--spin-space-lg); padding-top: var(--spin-space-md); border-top: 1px solid var(--spin-hairline); }
+	.edit-foot .says { flex: 1 1 0; min-width: 0; margin: 0; color: var(--spin-muted); }
+	.edit-foot .acts { display: flex; gap: var(--spin-space-sm); }
+	/* What the server said of the draft, over its fields: the fields it refused, each a link to it,
+	   or that the object changed after the draft was taken. A 3 px edge in its state's colour. */
+	.error-summary, .conflict-says { display: flex; flex-direction: column; gap: var(--spin-space-2xs); padding: var(--spin-space-sm) var(--spin-space-md); border-radius: 0 var(--spin-radius-sm) var(--spin-radius-sm) 0; background: var(--spin-surface); box-shadow: inset 3px 0 0 var(--c); }
+	.error-summary { --c: var(--spin-error); }
+	.conflict-says { --c: var(--spin-warning); }
+	:is(.error-summary, .conflict-says) b { display: flex; align-items: center; gap: var(--spin-space-sm); }
+	.conflict-says span { color: var(--spin-muted); }
+	.error-summary ul { margin: 0; padding-left: var(--spin-space-xl); }
+	.error-summary a { color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); text-decoration: underline; text-underline-offset: .2em; }
+	/* In a conflict, the server's value beside the draft's, on the warning's tint. */
+	.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spin-space-sm); align-items: start; }
+	.theirs { display: flex; flex-direction: column; gap: var(--spin-space-2xs); padding: var(--spin-space-xs) var(--spin-space-md); border-radius: var(--spin-radius-sm); background: var(--spin-warning-badge); }
+	.yours { display: flex; flex-direction: column; gap: var(--spin-space-2xs); padding-top: var(--spin-space-xs); }
+	.mono-lines { display: flex; flex-direction: column; }
+
+	/* A form page: its way back to its list over its head, its sections beside the rail that lists
+	   them, each section's fields in its panel, the summary of what Create makes on the spot, and
+	   the line that says how long its draft is kept beside Create, the page's one fill. */
+	.back { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); margin-bottom: var(--spin-space-lg); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+	.form-page .head .acts { align-self: flex-start; }
+	.form-page section > .panel { padding: var(--spin-inset-card); }
+	.form-foot { margin-top: var(--spin-gap); }
+
+	/* A confirmation, under the row it acts on, on the page's plane with the accent's edge: what it
+	   does, what it touches, and Cancel beside its verb. Typed-name's verb is outlined in error and
+	   waits for the name; the safer thing is named over the name's field. None is the row's result,
+	   said in a line with what undoes it. */
+	.row-confirm { display: flex; flex-direction: column; gap: var(--spin-space-md); padding: var(--spin-inset-card); border-radius: 0 var(--spin-radius-sm) var(--spin-radius-sm) 0; background: var(--spin-page); box-shadow: inset 3px 0 0 var(--spin-accent); white-space: normal; }
+	.row-confirm h3 { margin: 0; }
+	.row-confirm > p { max-width: var(--spin-measure); margin: 0; color: var(--spin-muted); }
+	.row-confirm .kv { margin: 0; }
+	.row-confirm .instead { color: var(--spin-text); }
+	.row-confirm .instead .verb { margin-left: var(--spin-space-2xs); }
+	.row-confirm .field { max-width: var(--spin-width-panel-min); }
+	.row-confirm[data-level=none] { display: block; padding: 0; background: none; box-shadow: none; }
+	.row-confirm[data-level=none] .mark { margin-right: var(--spin-space-sm); vertical-align: 1px; }
+	.row-confirm[data-level=none] .verb { margin-left: var(--spin-space-xs); }
+	.btn.danger { border-color: var(--spin-error); color: var(--spin-error); }
+
+	/* Help beside its control: under the search it explains, on the page's plane, between the search
+	   and what it found, which stay. */
+	.disclosure { display: flex; flex-direction: column; gap: var(--spin-space-lg); padding: var(--spin-inset-card); border-bottom: 1px solid var(--spin-hairline); background: var(--spin-page); }
+	.disclosure > p { max-width: var(--spin-measure); margin: 0; }
+	.help-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spin-space-lg) var(--spin-space-xl); }
+	.help-cols dl { margin: var(--spin-space-sm) 0 0; }
+	.help-cols dd { margin: 0 0 var(--spin-space-sm); color: var(--spin-muted); }
+	.tools.query { flex-wrap: nowrap; }
+	.tools.query > input { flex: 1; }
+	.tools.query select { width: auto; }
 
 	/* Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
 	   as a block. A column of navigation beside a table of six columns needs a desktop: on a tablet
@@ -324,6 +434,15 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.row2 .k { flex-basis: 100%; }
 		.row2 .v { justify-content: flex-start; }
 		.table td.desk { display: none; }
+		/* A form on a phone: its fields one over another, each a finger high, at 16 px, under which
+		   a phone zooms into a field it focuses, and its buttons across the foot under what it says. */
+		.pair, .vs, .help-cols { grid-template-columns: minmax(0, 1fr); }
+		& :is(input:not([type=checkbox], [type=radio]), select, textarea) { min-height: var(--spin-target-touch); font-size: var(--spin-text-reading); }
+		.editor { margin: 0 var(--spin-space-sm) var(--spin-space-sm); padding: var(--spin-space-md); }
+		.edit-foot .says { flex-basis: 100%; }
+		.edit-foot .acts { flex: 1; }
+		.edit-foot .acts .btn { flex: 1; }
+		.tools.query > div > select { flex: 1; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.head h1 .cur, .item.live .tile::after { animation: none; }
