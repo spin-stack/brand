@@ -1,6 +1,6 @@
 # The console's destination
 
-`target.html` draws six screens of Spinbox's console in light and dark, each whole, at a desktop's 1440 px and a phone's 390 px: the Inbox, Workspaces, a workspace, Settings, the Overview and Runners, and the Inbox's and Workspaces' other views. They are the destination. Every later migration of spin's dashboard is measured against these images, and a screen is done when it matches its image.
+`target.html` draws six screens of Spinbox's console in light and dark, each whole, at a desktop's 1440 px and a phone's 390 px: the Inbox, Workspaces, a workspace, Settings, the Overview and Runners, and the Inbox's and Workspaces' other views. They are the destination. Every later migration of spin's dashboard is measured against these images, and a screen is done when it matches its image. The console is `lab.css` and `lab.js`, which the laboratory and its two tests draw too; `target.html` is the viewer.
 
 The decisions below are what the images hold; git has how each was reached.
 
@@ -64,6 +64,7 @@ The first run installs `playwright-core` into `$DEPS`. The run prints one line p
 - a machine's last hour drawn at another width than `--spin-usage-width`;
 - text in neither of the palette's faces, a face that did not load, or a weight `fonts/` does not ship, on any screen or on the other pages this repository publishes;
 - anything that moves other than the title's cursor and a working task's mark, either of them running 5 s or longer, or either moving under reduced motion;
-- a viewer that does not draw the screen, the width and the theme that a person clicks.
+- a viewer that does not draw the screen, the width and the theme that a person clicks;
+- a screen of `five-seconds.html` or `recognition.html`, each opened with `?show=`, that fails a rule above for a view - in the recognition test's grey, all but the cyan and the faces, which it takes away - or a recognition screen with "spin" in its text or the mark in it.
 
 Open `target.html` in a browser to switch screen, view, width and theme by hand. `?screen=workspaces&state=project&width=phone&theme=dark` opens one directly.

@@ -9,26 +9,24 @@
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="lab.css">
 <style>
-/* Everything below is drawn from dist/tokens.css: a color here that is not a token is a bug. The
-   components the test pages draw too - a button, a badge, a list, a card, the app's frame - are in
-   lab.css. */
+/* Everything below is drawn from dist/tokens.css: a color here that is not a token is a bug. What
+   this page draws of the console - a screen, a row, a card, a button in each state - is lab.css's
+   and lab.js's, inside an element of class app; the laboratory's own rules for an element stop at
+   that frame, so the console looks here as it does in the target. */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--spin-page); color: var(--spin-text); font: var(--spin-text-reading)/var(--spin-line-height) var(--spin-font-sans); }
 .see-protan { filter: url(#protan); } .see-deutan { filter: url(#deutan); } .see-tritan { filter: url(#tritan); }
-.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .75rem 1.25rem; background: var(--spin-surface); border-bottom: 1px solid var(--spin-border); font: 500 13px var(--spin-font-mono); }
-.bar label { display: inline-flex; gap: .4rem; align-items: center; color: var(--spin-muted); }
-.bar select, .bar button { font: inherit; color: var(--spin-text); background: var(--spin-raised); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); min-height: var(--spin-target); padding: 0 .5rem; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-h1, h2, h3 { font-family: var(--spin-font-heading); font-weight: var(--spin-heading-weight); letter-spacing: var(--spin-heading-tracking); color: var(--spin-text); }
+.inner { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+:is(h1, h2, h3):not(:where(.app *)) { font-family: var(--spin-font-heading); font-weight: var(--spin-heading-weight); letter-spacing: var(--spin-heading-tracking); color: var(--spin-text); }
 .label { font: 600 13px/1.4 var(--spin-font-sans); color: var(--spin-label); }
-section { margin-top: 3rem; }
+section:not(:where(.app *)) { margin-top: 3rem; }
 section > .label { display: block; border-top: 1px solid var(--spin-hairline); padding-top: 1.5rem; margin-bottom: 1rem; }
-a { color: var(--spin-accent-text); text-underline-offset: .2em; }
+a:not(:where(.app *)) { color: var(--spin-accent-text); text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
 
 /* The masthead: what this page is, and the view's controls. */
 .masthead { background: var(--spin-surface); border-bottom: 1px solid var(--spin-border); }
-.masthead .wrap { padding-block: 1.5rem 1.25rem; }
+.masthead .inner { padding-block: 1.5rem 1.25rem; }
 .masthead h1 { font-size: var(--spin-text-h1); margin: .75rem 0 .25rem; }
 .masthead p { margin: 0 0 1rem; max-width: 60rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
@@ -40,7 +38,7 @@ a { color: var(--spin-accent-text); text-underline-offset: .2em; }
 
 /* The index: every section a click away, while the page scrolls. */
 .index { position: sticky; top: 0; z-index: 4; background: color-mix(in srgb, var(--spin-page) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--spin-border); }
-.index .wrap { display: flex; gap: .25rem 1rem; padding-block: .5rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.index .inner { display: flex; gap: .25rem 1rem; padding-block: .5rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .index a { font: 500 12px var(--spin-font-mono); color: var(--spin-muted); text-decoration: none; padding: .35rem .15rem; }
 .index a:hover { color: var(--spin-accent-text); }
 .index a[href="#in-use"], .index a[href="#decisions"], .index a[href="#checks"] { color: var(--spin-label); margin-left: .5rem; }
@@ -76,26 +74,10 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .marks .on { display: grid; grid-template-columns: 3rem repeat(3, 1fr); gap: 14px 8px; align-items: center; justify-items: center; padding: 14px 12px; border: 1px solid var(--spin-border); border-radius: var(--spin-radius); font: 11px var(--spin-font-mono); color: var(--spin-muted); }
 .marks .on > span:nth-child(4n+1) { justify-self: start; }
 .marks .tile { border-radius: 22%; }
-/* A terminal on each theme's page, whatever theme this page is in. */
+/* The console in each theme, whatever theme this page is in: each ground is its frame. */
 .screens-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
 .screens-pair figure { margin: 0; min-width: 0; }
-.screens-pair .on { background: var(--spin-page); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); padding: 1rem 1.25rem 1.25rem; font: var(--spin-text-dense)/1.45 var(--spin-font-sans); }
-.screens-pair .on .head { display: flex; align-items: center; gap: 10px; margin-bottom: .75rem; }
-.screens-pair .on b { font: var(--spin-weight-strong) 16px var(--spin-font-mono); }
-/* Light's tints three ways, each a piece of the site in light: its banner, and its sidebar with
-   the current page and a link under the pointer. --from is the colour the tint is made of, over
-   the surface at [tint]'s shares - color-mix in srgb is the checker's own arithmetic. */
-.tints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
-.tints figure { margin: 0; min-width: 0; }
-.tints .on { background: var(--spin-page); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); overflow: hidden; font-size: 14px; }
-.tints .ban { padding: .5rem .75rem; text-align: center; font-size: 13px; background: color-mix(in srgb, var(--from) 22%, var(--spin-surface)); border-bottom: 1px solid var(--spin-border); }
-.tints nav { background: var(--spin-surface); padding: .75rem; }
-.tints nav a { display: block; color: var(--spin-text); text-decoration: none; padding: .3rem .6rem; border-radius: var(--spin-radius-sm); }
-.tints nav a.hovered { background: color-mix(in srgb, var(--from) 10%, var(--spin-surface)); }
-.tints nav a.current { background: color-mix(in srgb, var(--from) 27%, var(--spin-surface)); color: var(--spin-accent-text); font-weight: 600; }
-.tints dl { margin: .5rem 0 0; font: 12px/1.5 var(--spin-font-mono); color: var(--spin-muted); display: grid; grid-template-columns: auto 1fr; gap: 0 .75rem; }
-.tints dd { margin: 0; color: var(--spin-text); }
-
+.screens-pair .app { border: 1px solid var(--spin-border); border-radius: var(--spin-radius); padding: 1rem 1.25rem 1.25rem; }
 
 .specimen { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
 .specimen > figure { margin: 0; border: 1px solid var(--spin-border); border-radius: var(--spin-radius); padding: 1rem; background: var(--spin-surface); }
@@ -107,11 +89,23 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .scale .d { font-family: var(--spin-font-display); font-weight: var(--spin-heading-weight); letter-spacing: var(--spin-display-tracking); word-spacing: -0.12em; }
 .scale .m { font-family: var(--spin-font-mono); }
 /* The ranks, each beside what the browser set it at. */
-.ranks { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 1rem; align-items: baseline; }
-.ranks > code { font: 12px var(--spin-font-mono); color: var(--spin-muted); }
-.ranks > div { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .scale { grid-template-columns: 1fr; gap: 0 0; } .scale > div { margin-bottom: .6rem; } }
-.badges { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .5rem; }
+.type-ranks { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .6rem 1rem; align-items: baseline; }
+.type-ranks > code { font: 12px var(--spin-font-mono); color: var(--spin-muted); }
+.type-ranks > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .scale, .type-ranks { grid-template-columns: 1fr; gap: 0 0; } .scale > div, .type-ranks > div { margin-bottom: .6rem; } }
+/* A specimen of the console: lab.css's components on the page, a figure's caption under each. */
+.console { padding: 1.25rem; border: 1px solid var(--spin-border); border-radius: var(--spin-radius-lg); }
+.console + .console, .console + p { margin-top: 1rem; }
+.console figure { margin: 0; min-width: 0; }
+.console figcaption { margin-top: .5rem; }
+.console .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; align-items: start; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.strip + .strip { margin-top: 1rem; }
+.matrix { display: grid; grid-template-columns: 7rem repeat(5, auto); gap: .75rem 1rem; padding: 4px; align-items: center; justify-content: start; overflow-x: auto; }
+.matrix .cap { font: 12px var(--spin-font-mono); color: var(--spin-muted); }
+.matrix b.cap { font-weight: 500; }
+.term-panel { padding: 1rem; }
+.term-panel .top { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
 /* A chart as Grafana draws one, and a trace as the dashboard does: the marks at the sizes the checker holds them for. */
 .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .plots figure { margin: 0; }
@@ -121,19 +115,19 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .plot .legend.foot { border-bottom: 0; border-top: 1px solid var(--spin-hairline); }
 .plot .key::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--c); }
 .plot .key.line::before { width: 12px; height: 2px; border-radius: 0; vertical-align: middle; }
-.span { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; height: 28px; padding: 0 .75rem; }
-.span.is-selected { background: var(--spin-raised); }
-.span .name { display: flex; align-items: center; gap: 6px; align-self: stretch; white-space: nowrap; overflow: hidden; }
-.span .rail { align-self: stretch; width: 1px; margin: 0 7px; background: var(--c); flex: none; }
-.span .count, .span .leaf { flex: none; box-sizing: border-box; }
-.span .count { min-width: 16px; height: 16px; padding: 0 3px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c); border-radius: 4px; font: 11px/1 var(--spin-font-mono); color: var(--c); background: var(--spin-page); }
-.span .count.closed { background: var(--c); color: var(--spin-page); }
-.span .leaf { width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: var(--c); }
-.span b { font-weight: var(--spin-weight-medium); }
-.span .op { color: var(--spin-muted); font-family: var(--spin-font-mono); overflow: hidden; text-overflow: ellipsis; }
-.span .lane { position: relative; height: 16px; }
-.span .dur { position: absolute; top: 5px; height: 6px; min-width: 2px; border-radius: 3px; background: var(--c); }
-.span .dur.failed { outline: 1px solid var(--spin-error); outline-offset: 1px; }
+.trace-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; height: 28px; padding: 0 .75rem; }
+.trace-row.is-selected { background: var(--spin-raised); }
+.trace-row .name { display: flex; align-items: center; gap: 6px; align-self: stretch; white-space: nowrap; overflow: hidden; }
+.trace-row .rail { align-self: stretch; width: 1px; margin: 0 7px; background: var(--c); flex: none; }
+.trace-row .count, .trace-row .leaf { flex: none; box-sizing: border-box; }
+.trace-row .count { min-width: 16px; height: 16px; padding: 0 3px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c); border-radius: 4px; font: 11px/1 var(--spin-font-mono); color: var(--c); background: var(--spin-page); }
+.trace-row .count.closed { background: var(--c); color: var(--spin-page); }
+.trace-row .leaf { width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: var(--c); }
+.trace-row b { font-weight: var(--spin-weight-medium); }
+.trace-row .op { color: var(--spin-muted); font-family: var(--spin-font-mono); overflow: hidden; text-overflow: ellipsis; }
+.trace-row .lane { position: relative; height: 16px; }
+.trace-row .dur { position: absolute; top: 5px; height: 6px; min-width: 2px; border-radius: 3px; background: var(--c); }
+.trace-row .dur.failed { outline: 1px solid var(--spin-error); outline-offset: 1px; }
 /* Fields: the input's edge at 3:1 (border-strong), the focus ring in accent-text, an error in its
    colour with its message under it, a hint in muted. 16 px on a touch screen (iOS zooms below). */
 .field { display: grid; gap: 6px; margin-top: .75rem; }
@@ -148,10 +142,12 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 @media (pointer: coarse) { .field input { font-size: 16px; height: var(--spin-target-touch); } }
 
 /* The palette, by what each color is for */
-.group { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: 1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--spin-hairline); }
-.group h3 { font-size: 14px; margin: 0 0 .25rem; } .group p { margin: 0; font-size: 13px; }
-.group .example { margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: 14px; }
-
+.role-group { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: 1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--spin-hairline); }
+.role-group h3 { font-size: 14px; margin: 0 0 .25rem; } .role-group p { margin: 0; font-size: 13px; }
+.role-group .example { margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: 14px; }
+/* The console's frame measures its width from where it is put, not from what it holds: in a row of
+   examples it takes the row. */
+.role-group .example > .app { flex-basis: 100%; }
 
 /* The docs' contents on a narrow screen: a disclosure where the side column was. */
 .otp { display: none; margin-bottom: 1rem; border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); background: var(--spin-raised); }
@@ -159,7 +155,7 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .otp a { display: block; padding: .5rem .8rem; border-top: 1px solid var(--spin-border); text-decoration: none; }
 
 /* Swatches */
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; align-content: start; }
 .sw { border: 1px solid var(--spin-border); border-radius: var(--spin-radius); overflow: hidden; background: var(--spin-raised); }
 .sw i { display: block; height: 56px; }
 .sw b, .sw code { display: block; padding: .3rem .6rem; font: 12px var(--spin-font-mono); }
@@ -177,14 +173,7 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .hero { display: grid; gap: 2rem; padding: 3rem 2rem; grid-template-columns: 7fr 5fr; align-items: center; }
 .hero h1 { font-size: var(--spin-text-display); line-height: 1.08; margin: .5rem 0 1rem; text-wrap: balance; }
 .hero img { width: 100%; max-width: 20rem; justify-self: center; border-radius: 22%; }
-.tip { position: relative; display: inline-flex; }
-.tip > span { position: absolute; bottom: calc(100% + 6px); left: 0; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 12px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-overlay); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); padding: 3px 8px; box-shadow: var(--spin-shadow-overlay); }
-.matrix { display: grid; grid-template-columns: 7rem repeat(5, auto); gap: .75rem 1rem; padding: 4px; align-items: center; justify-content: start; font: 12px var(--spin-font-mono); color: var(--spin-muted); overflow-x: auto; }
-.matrix > b { font-weight: 500; }
-.uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-.use { margin: 0; border: 1px solid var(--spin-border); border-radius: var(--spin-radius); padding: 1rem; background: var(--spin-surface); }
-.use .row { margin-top: .6rem; align-items: center; gap: .5rem; }
-.use figcaption { padding: 0; }
+.hero .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
 .doc { display: grid; grid-template-columns: var(--spin-sidebar) 1fr 15rem; border-top: 1px solid var(--spin-border); }
 .doc nav { background: var(--spin-surface); padding: 1rem; font-size: 14px; border-right: 1px solid var(--spin-border); }
 .doc nav a { display: block; color: var(--spin-text); text-decoration: none; padding: .3rem .6rem; border-radius: var(--spin-radius-sm); min-height: var(--spin-target); }
@@ -192,33 +181,18 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
 .doc nav a.current { background: var(--spin-accent-selected); color: var(--spin-accent-text); font-weight: 600; }
 .doc article { padding: 2rem; max-width: calc(var(--spin-measure) + 4rem); }
 .doc aside { padding: 1rem; font-size: 13px; border-left: 1px solid var(--spin-border); color: var(--spin-muted); }
-pre { background: var(--spin-raised); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); padding: .9rem 1rem; overflow-x: auto; font: 14px/1.55 var(--spin-font-mono); color: var(--spin-text); }
+pre:not(:where(.app *)) { background: var(--spin-raised); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); padding: .9rem 1rem; overflow-x: auto; font: 14px/1.55 var(--spin-font-mono); color: var(--spin-text); }
 code { font-family: var(--spin-font-mono); }
 p code { white-space: nowrap; }
 p code, td code { background: var(--spin-raised); border: 1px solid var(--spin-border); border-radius: 4px; padding: 0 .3em; font-size: .9em; }
 .aside { border-left: 3px solid var(--spin-warning); background: var(--spin-raised); padding: .75rem 1rem; border-radius: var(--spin-radius-sm); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: var(--spin-numeric); }
-th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--spin-border); }
-th { color: var(--spin-muted); font-weight: 500; }
+table:not(:where(.app *)) { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: var(--spin-numeric); }
+:is(th, td):not(:where(.app *)) { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--spin-border); }
+th:not(:where(.app *)) { color: var(--spin-muted); font-weight: 500; }
 
-/* The dashboard: the app's frame (lab.css) in a window on this page. */
+/* The dashboard: a screen of the console in a window on this page. */
 .window { border: 1px solid var(--spin-border); border-radius: var(--spin-radius-lg); overflow: hidden; }
-.state { display: inline-flex; align-items: center; gap: .4rem; font: 400 1em var(--spin-font-mono); }
-.state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.state.ok { color: var(--spin-success); } .state.warn { color: var(--spin-warning); } .state.err { color: var(--spin-error); } .state.idle { color: var(--spin-muted); }
-.state.warn::before { border-radius: 1px; transform: rotate(45deg); } .state.err::before { border-radius: 0; }
-.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--spin-width-panel-min)), 1fr)); gap: 1rem; }
-.panel { background: var(--spin-page); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-sm); overflow: hidden; }
-.panel header { display: flex; align-items: center; gap: .6rem; padding: .5rem .75rem; background: var(--spin-surface); border-bottom: 1px solid var(--spin-border); font-size: 13px; }
-.panel header b { font: 600 14px var(--spin-font-mono); }
-.panel header .grow { flex: 1; }
-.panel .grid { table-layout: fixed; }
-.panel .grid td, .panel .grid th { white-space: normal; }
-.panel .grid tr:last-child td { border-bottom: 0; }
-.panel .grid .id { color: var(--spin-text); }
-.dialog { background: var(--spin-overlay); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-lg); padding: 1.25rem; max-width: 26rem; box-shadow: var(--spin-shadow-overlay); }
-.toast { display: inline-flex; gap: .6rem; align-items: center; background: var(--spin-overlay); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); padding: .6rem .9rem; box-shadow: var(--spin-shadow-overlay); }
-.row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; margin-top: 1rem; }
+.window + p, p + .window { margin-top: 1rem; }
 
 /* Widths */
 .frames { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-start; }
@@ -244,21 +218,24 @@ th { color: var(--spin-muted); font-weight: 500; }
 	.hero { padding: 2rem 1rem; } .doc article { padding: 1.25rem 1rem; }
 	.hero { gap: 1rem; padding: 1.5rem 1rem; } .hero h1 { font-size: 1.6rem; margin-top: .25rem; } .hero img { max-width: 6.5rem; }
 	.part { margin-top: 2.5rem; } .part .num { font-size: 1.5rem; }
-	.wrap { padding-inline: 1rem; } table { font-size: 13px; }
+	.inner { padding-inline: 1rem; } table:not(:where(.app *)) { font-size: 13px; }
 	.site header .search { display: none; }
-	.btn { min-height: var(--spin-target-touch); }
+	.hero .btn { min-height: var(--spin-target-touch); }
 	.otp { display: block; }
-	.guide, .group { grid-template-columns: 1fr; }
+	.guide, .role-group { grid-template-columns: 1fr; }
 	.controls select { min-height: var(--spin-target-touch); }
+	.console { padding: 1rem; }
+	/* A token's name breaks where it must rather than run the page past the phone. */
+	p code { white-space: normal; overflow-wrap: anywhere; }
 }
-body.embed .bar, body.embed .only-full { display: none; }
-body.embed .wrap { padding-top: 0; }
+body.embed .only-full { display: none; }
+body.embed .inner { padding-top: 0; }
 </style>
 </head>
 <body>
 <div id="filters"></div>
 <header class="masthead only-full">
-	<div class="wrap">
+	<div class="inner">
 		<div class="lockup"><img class="on-dark" src="logos/mark-dark-256.png" alt=""><img class="on-light" src="logos/mark-clear-256.png" alt=""><span>Spinbox</span></div>
 		<h1>Spinbox brand system</h1>
 		<p class="muted">One palette, one mark and one type for the site, the dashboard and everything else that draws Spinbox - each color checked here, and copied from here by each of them. This page is the laboratory; the product is at <a href="https://docs.spinbox.dev/">the website</a>.</p>
@@ -269,13 +246,13 @@ body.embed .wrap { padding-top: 0; }
 	</div>
 </header>
 <nav class="index only-full" aria-label="On this page">
-	<div class="wrap">
+	<div class="inner">
 		<a href="#in-use">1 · In use</a><a href="#site">Site</a><a href="#dashboard">Dashboard</a><a href="#app">App</a>
-		<a href="#decisions">2 · Decisions</a><a href="#mark">Mark</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#states">States</a><a href="#fields">Fields</a><a href="#tables">Lists</a><a href="#panels">Panels</a><a href="#split">Settings</a><a href="#terminal">Terminal</a><a href="#plots">Charts and traces</a><a href="#palette-section">Palette</a>
-		<a href="#checks">3 · Checks</a><a href="#widths">Widths</a><a href="#perception">Perception</a><a href="#open-tints">Open: light's tints</a><a href="five-seconds.html">Five seconds →</a><a href="recognition.html">Recognition →</a><a href="screens.html">Every screen →</a>
+		<a href="#decisions">2 · Decisions</a><a href="#mark">Mark</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#states">States</a><a href="#fields">Fields</a><a href="#rows">Rows</a><a href="#cards">Cards</a><a href="#compositions">Compositions</a><a href="#terminal">Terminal</a><a href="#plots">Charts and traces</a><a href="#palette-section">Palette</a>
+		<a href="#checks">3 · Checks</a><a href="#widths">Widths</a><a href="#perception">Perception</a><a href="target.html">The target →</a><a href="five-seconds.html">Five seconds →</a><a href="recognition.html">Recognition →</a><a href="screens.html">Every screen →</a>
 	</div>
 </nav>
-<div class="wrap" id="page">
+<div class="inner" id="page">
 
 <div class="part only-full" id="in-use"><span class="num">1</span><div><h2>In use</h2><p class="muted">Sample screens drawn from the tokens. The words, rows and names in them are fixtures, there to show the palette at work: nothing in them is a decision.</p></div></div>
 
@@ -289,7 +266,7 @@ body.embed .wrap { padding-top: 0; }
 				<span class="label">spin-stack · self-hosted sandboxes</span>
 				<h1>A virtual machine per workspace. A snapshot before, a diff after.</h1>
 				<p class="muted">Sandboxes for people and agents that run in your own AWS account.</p>
-				<p style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn lg primary" href="#">Evaluate</a><a class="btn lg secondary" href="#">Install on AWS</a></p>
+				<p class="acts"><a class="btn lg primary" href="#">Evaluate</a><a class="btn lg" href="#">Install on AWS</a></p>
 			</div>
 			<img class="on-dark" src="logos/mark-dark-512.png" alt=""><img class="on-light" src="logos/mark-clear-512.png" alt="">
 		</div>
@@ -314,14 +291,9 @@ D  /etc/issue</pre>
 
 <section id="dashboard">
 	<span class="label">The dashboard</span>
-	<div class="window" data-screen="list" data-verdict></div>
-	<p class="muted" style="font-size:13px">A page of settings is one page that scrolls, each section <a href="#split">split</a>. The one fill on it is the Save of the row being edited, since the page has no other:</p>
-	<div class="window" data-screen="settings"></div>
-	<p class="muted" style="font-size:13px">A dialog is a view of its own, over the page behind its scrim, and its fill is its own one:</p>
-	<div class="row">
-		<div class="dialog"><h3 style="margin-top:0">Delete agent-1?</h3><p class="muted">It goes to the trash with its disk; you can undelete it until its days are up.</p><div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn secondary">Cancel</button><button class="btn danger">Delete</button></div></div>
-		<div class="toast"><span class="state ok">done</span> Snapshot <code>clean</code> published</div>
-	</div>
+	<p class="muted">Workspaces and the Inbox as the console's destination draws them, from the same <code>lab.css</code> and <code>lab.js</code> as <a href="target.html">the target</a>, which has all six screens in both themes at a desktop's and a phone's width. Each leads with its verdict on the spot; what needs the person is a card; everything else is a row.</p>
+	<div class="window"><div class="app" data-screen="workspaces"></div></div>
+	<div class="window"><div class="app" data-screen="inbox"></div></div>
 </section>
 
 <section class="only-full" id="app">
@@ -361,11 +333,10 @@ D  /etc/issue</pre>
 	</div>
 </section>
 
-
 <section class="only-full" id="type">
 	<span class="label">Type</span>
-	<p class="muted">Geist for what a person reads and Geist Mono for what a machine says, the mono at the sans' size beside it in a line of text. The site's headings and a dashboard page's title are the mono at the display tracking; the app's sections are the sans.</p>
-	<p class="muted">A dashboard page has six ranks and a figure, each one size at one weight, the same on every page (<code>[type].rank</code>, written as <code>--spin-rank-&lt;rank&gt;-{font,size,lh,weight,tracking,case}</code>): the title, the verdict a page leads with, a section, a row's name, the body, and the label - the one thing under 13 px, uppercase and tracked, never a sentence. Here in each theme, whichever this page is in; each caption is what the browser set.</p>
+	<p class="muted">Geist for what a person reads and Geist Mono for what a machine says - an id, a command, a path, a clock time - the mono at the sans' size beside it in a line of text. The site's headings and a dashboard page's title are the mono at the display tracking; the app's sections are the sans.</p>
+	<p class="muted">A dashboard page has six ranks and a figure, each one size at one weight, the same on every page (<code>[type].rank</code>, written as <code>--spin-rank-&lt;rank&gt;-{font,size,lh,weight,tracking,case}</code>): the title, the verdict a page leads with, a section, a row's or a card's name, the body, and the label - with a key hint the one thing under 13 px, uppercase and tracked, never a sentence - and the figure a page counts on its spot. Here in each theme, whichever this page is in; each caption is what the browser set.</p>
 	<div class="screens-pair" id="ranks"></div>
 	<div class="scale">
 		<span>display · mono</span><div class="d" style="font-size:var(--spin-text-display)">A virtual machine per workspace</div>
@@ -374,12 +345,12 @@ D  /etc/issue</pre>
 		<span>h3</span><div class="h" style="font-size:var(--spin-text-h3)">Seeing what changed</div>
 		<span>h4</span><div class="h" style="font-size:var(--spin-text-h4)">With memory</div>
 		<span>reading · 16 px</span><div style="font-size:var(--spin-text-reading);line-height:var(--spin-line-height)">A snapshot is a point in a workspace's life that you can come back to: <span class="m">spin snapshot create demo</span></div>
-		<span>dense · 13 px</span><div style="font-size:var(--spin-text-dense);line-height:1.45">agent-1 on <span class="m">runner-a1</span>, <span class="m">running</span> since <span class="m">14:02:11</span>, 4 CPU and 8.0 GB</div>
+		<span>dense · 13 px</span><div style="font-size:var(--spin-text-dense);line-height:1.45">payments-refunds on <span class="m">builder</span>, running since <span class="m">14:02:11</span>, with 2 cores and 4 GB of its own</div>
 	</div>
 	<p class="muted">Weight is rank, and each face ships at these three and no other.</p>
 	<div class="scale">
-		<span>strong · 600</span><div style="font-weight:var(--spin-weight-strong)">A page's title, a row's name <span class="m">agent-1</span></div>
-		<span>medium · 500</span><div style="font-weight:var(--spin-weight-medium)">A button, a table's header <span class="m">New workspace</span></div>
+		<span>strong · 600</span><div style="font-weight:var(--spin-weight-strong)">A page's title, a row's name, a button's word <span class="m">payments-ledger</span></div>
+		<span>medium · 500</span><div style="font-weight:var(--spin-weight-medium)">What a machine says beside a name, a state's word on its chip <span class="m">4 min · builder</span></div>
 		<span>regular · 400</span><div style="font-weight:var(--spin-weight-regular)">Everything else <span class="m">ghcr.io/spin-stack/spinbox/sandbox:v20261014.01</span></div>
 	</div>
 </section>
@@ -387,34 +358,18 @@ D  /etc/issue</pre>
 <section class="only-full" id="buttons">
 	<span class="label">Buttons</span>
 	<div class="rules">
-		<p class="muted">One filled action per view, in the accent and in words alone: the mark's cyan under a navy label in dark, the mark's navy under a white one in light. The cyan fill is the loudest thing on a dark page, so a second one on a view takes the first one's meaning: a second action is a secondary button, a third a ghost or an entry in a menu. A secondary button is outlined with the border (<code>--spin-control-border</code>), not with an input's 3:1 edge: its word says it is a button. An icon goes alone where there is no room for words - a toolbar, <a href="#tables">a row's actions</a> - and only with a caption that shows at once with its name and its key, drawn where it covers nothing a person reads: a row's in the row itself, beside its actions, and a toolbar's over the margin above it; never an icon and a word on every row. A third party's logo as an icon is drawn as its owner's brand terms say, so this page draws none: its editor is a generic glyph. What destroys is in the destructive fill, in a confirmation, after Cancel. The table under this is one button in each of its states, the one place on this page a fill repeats. Every state here is a token (<code>--spin-accent-fill-hover</code>, <code>--spin-control</code>, …) that <code>task palette</code> derives and holds: the label at 4.5:1 on its fill under the pointer and pressed (<code>on-accent</code> on the accent, white on the destructive), a hover told from rest. A fill that is already ink, light's navy, lightens under the pointer; the others darken. The focus ring is <code>accent-text</code>, the cyan's hue in either theme.</p>
-		<div class="matrix">
-			<span></span><span>rest</span><span>hover</span><span>pressed</span><span>focus</span><span>disabled</span>
-			<b>primary</b><span><button class="btn primary ">Open terminal</button></span><span><button class="btn primary is-hover">Open terminal</button></span><span><button class="btn primary is-active">Open terminal</button></span><span><button class="btn primary is-focus">Open terminal</button></span><span><button class="btn primary" disabled>Open terminal</button></span>
-			<b>secondary</b><span><button class="btn secondary ">Stop</button></span><span><button class="btn secondary is-hover">Stop</button></span><span><button class="btn secondary is-active">Stop</button></span><span><button class="btn secondary is-focus">Stop</button></span><span><button class="btn secondary" disabled>Stop</button></span>
-			<b>ghost</b><span><button class="btn ghost ">Cancel</button></span><span><button class="btn ghost is-hover">Cancel</button></span><span><button class="btn ghost is-active">Cancel</button></span><span><button class="btn ghost is-focus">Cancel</button></span><span><button class="btn ghost" disabled>Cancel</button></span>
-			<b>destructive</b><span><button class="btn danger ">Delete</button></span><span><button class="btn danger is-hover">Delete</button></span><span><button class="btn danger is-active">Delete</button></span><span><button class="btn danger is-focus">Delete</button></span><span><button class="btn danger" disabled>Delete</button></span>
-		</div>
-		<h3>Sizes</h3>
-		<div class="row" style="align-items:center;gap:.5rem"><button class="btn sm secondary">Small · 28</button><button class="btn secondary">Medium · 32</button><button class="btn lg secondary">Large · 36</button><span class="muted" style="font-size:13px">A row and a toolbar take small; a page's header medium; a dialog's footer and the site large. 44 on a touch screen.</span></div>
-		<div class="uses">
-			<figure class="use"><figcaption>A page's header</figcaption><div class="row"><button class="btn secondary">Stop</button><button class="btn primary">Open terminal</button><button class="btn ghost icon" aria-label="More actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div></figure>
-			<figure class="use"><figcaption>Beside an input: the outline and the 3:1 edge</figcaption><div class="row field" style="display:flex;flex-wrap:nowrap"><input class="mono" value="ssh api@spinbox" aria-label="SSH command" style="flex:1;min-width:0"><button class="btn secondary">Copy</button></div></figure>
-			<figure class="use"><figcaption>A toolbar, icons alone, the caption of the one under the pointer</figcaption><div class="row" style="padding-top:2rem"><span class="tip"><button class="btn ghost icon" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button><span>Refresh <kbd>R</kbd></span></span><button class="btn ghost icon" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></figure>
-			<figure class="use"><figcaption>A dialog's footer</figcaption><div class="row" style="justify-content:flex-end"><button class="btn lg secondary">Cancel</button><button class="btn lg danger">Delete</button></div></figure>
-		</div>
+		<p class="muted">One filled action per view, in the accent and in words, with its key beside the word where the key works: the mark's cyan under a navy label in dark, the cyan deepened under a white one in light. Every other action is outlined, in the border (<code>--spin-control-border</code>) and not an input's 3:1 edge: its word says it is a button. A ghost is quieter still, for what a view offers beside its action. A row's next step is at its end, at rest: at most one outlined button, a verb written in <code>accent-text</code>, and its menu; a verb that takes something away turns to error under the pointer. An icon goes alone only where there is no room for words, with its label, and never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after Cancel. Each state below is a token that <code>task palette</code> derives and holds (<code>--spin-accent-fill-hover</code>, <code>--spin-control-hover</code>, …): the label at 4.5:1 on its fill under the pointer and pressed, a hover told from rest. The focus ring is <code>accent-text</code>, the cyan's hue in either theme.</p>
+		<div class="console app" id="button-states"></div>
+		<div class="console app" id="button-uses"></div>
+		<p class="muted" style="font-size:13px">Small (28) in a row, a card's foot and a toolbar; medium (32) in a page's head and its bar; large (36) on the site and in a dialog's footer; 44 on a touch screen, where a phone draws every control.</p>
 	</div>
 </section>
-
 
 <section class="only-full" id="states">
 	<span class="label">States</span>
 	<div class="rules">
-		<p class="muted">A state reads as a thing, on its own tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it), drawn two ways. In a row it is a chip: its shape on its tint, its word beside it in the text's colour. The shape holds 3:1 on its tint over a panel, a row under the pointer and a selected row (<code>--spin-row-selected</code>), on which every word is in the text's colour.</p>
-		<div class="badges"><span class="state-chip"><span class="chip ok"><i class="mark ok"></i></span><span>running</span></span><span class="state-chip"><span class="chip busy"><i class="mark busy"></i></span><span>starting</span></span><span class="state-chip"><span class="chip warn"><i class="mark warn"></i></span><span>waiting for a host</span></span><span class="state-chip"><span class="chip err"><i class="mark err"></i></span><span>failed</span></span><span class="state-chip"><span class="chip idle"><i class="mark idle"></i></span><span>stopped</span></span></div>
-		<p class="muted">In a header or a toast it is a badge: its shape and its word in the mono, in its colour, on its tint. The word holds 4.5:1 on its tint over the page, a surface and a raised fill; the shape tells it apart where the hue does not.</p>
-		<div class="badges"><span class="badge ok">running</span><span class="badge busy">starting</span><span class="badge warn">waiting for a host</span><span class="badge err">failed</span><span class="badge idle">stopped</span></div>
-		<p class="muted">A page's verdict is on the spot (<code>--spin-spot</code>, <code>-text</code>, <code>-muted</code>, <code>-border</code>): one plane a page has that is not its own, so that the sentence saying whether anything needs the person is where the eye goes. It is a dark plane in either theme - raised and bordered in dark, the mark's navy in light - so a state on it is dark's (<code>--spin-spot-success</code> and the rest). Words and figures only, never a control; <a href="#dashboard">the dashboard above</a> draws one.</p>
+		<p class="muted">A state is its colour and its shape, never its hue alone: a filled circle is fine, a diamond wants a look, a square has failed, a ring is at rest. It is drawn on its tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it) three ways: a task's tile, its icon on the tint at the head of its row; a workspace's or a runner's chip, its mark on the tint and its word beside it; and a card's badge, its mark and its word in the label rank, in its colour. The shape holds 3:1 on its tint over a panel, a row under the pointer and a selected row. On the spot a state takes dark's colour in either theme (<code>--spin-spot-success</code> and the rest), since the spot is dark in either; <a href="#dashboard">the dashboard above</a> draws it.</p>
+		<div class="console app" id="state-forms"></div>
 	</div>
 </section>
 
@@ -422,46 +377,24 @@ D  /etc/issue</pre>
 	<span class="label">Fields</span>
 	<div class="specimen">
 		<figure><div class="field"><label for="f1">Name</label><input id="f1" placeholder="my-workspace"><small>Lowercase, digits and dashes.</small></div><div class="field"><label for="f2">Image</label><input id="f2" class="mono is-hover" value="ghcr.io/spin-stack/spinbox/sandbox:v20261014.01"></div></figure>
-		<figure><div class="field"><label for="f3">Description</label><input id="f3" class="is-focus" value="clean"><small>Focused: the ring and the edge in accent-text.</small></div><div class="field"><label for="f4">Type agent-1 to confirm</label><input id="f4" class="mono" aria-invalid="true" value="agent"><small class="err">The name does not match agent-1.</small></div></figure>
+		<figure><div class="field"><label for="f3">Description</label><input id="f3" class="is-focus" value="clean"><small>Focused: the ring and the edge in accent-text.</small></div><div class="field"><label for="f4">Type payments-ledger to confirm</label><input id="f4" class="mono" aria-invalid="true" value="payments"><small class="err">The name does not match payments-ledger.</small></div></figure>
 		<figure><div class="field"><label for="f5">Region</label><input id="f5" value="us-east-1" disabled><small>Disabled: set by the installation.</small></div><p class="muted" style="font-size:13px;margin:.75rem 0 0">An input's edge is <code>border-strong</code>, 3:1 on the page (WCAG 1.4.11); 16 px on a touch screen, since iOS zooms into anything smaller.</p></figure>
 	</div>
 </section>
 
-<section class="only-full" id="tables">
-	<span class="label">Lists</span>
-	<div class="grid-wrap" data-list data-hover="1" data-caption="Terminal" data-selected="2" data-focus="4"></div>
-	<p class="muted" style="font-size:13px">A list of many is a table on the page, its rows <code>--spin-row</code> high (36 px) with no rule between them: the one line is a hairline under the column heads. Headers in the label rank, the mono uppercase and tracked in the label colour; a row's name in the mono at the strong weight; figures right-aligned in tabular digits (<code>--spin-numeric</code>). The row under the pointer or holding the focus is a plane, <code>--spin-row-hover</code>, and its actions are drawn only then, where its age was: icons alone, each with a caption that shows at once with its name and its key. The caption is in the row, to the left of the actions, in room the last column keeps for it: above its action it covered the age of the row above. Here agent-1 is under the pointer with the pointer on Terminal, ci-job is selected and docs holds the keyboard's focus; the same list <a href="#dashboard">in the dashboard above</a> answers a real pointer. The whole row opens the workspace. On a touch screen, where nothing hovers, the actions are drawn and a row is 44 px; on a phone a table scrolls inside its frame, the page does not.</p>
-</section>
-
-<section class="only-full" id="panels">
-	<span class="label">Panels</span>
+<section class="only-full" id="rows">
+	<span class="label">Rows</span>
 	<div class="rules">
-		<p class="muted">A section of facts is a heading and its rows, and a section of settings is <a href="#split">split</a>; a thing with its own identity and its single action is a panel. An edge in the border at the dashboard's one corner, <code>--spin-radius-sm</code>, its header - the name in the mono, its state, the one action and <code>⋯</code> - on <code>surface</code>, its body on the page, no shadow: it does not float. Panels tile across the column, none narrower than <code>--spin-width-panel-min</code>; inside one, a table has fixed tracks, so a column is at one x in every panel. A list of many is a table, never a panel per row.</p>
-		<div class="panels">
-			<article class="panel">
-				<header><b>web</b><span class="state warn">pending</span><span class="grow"></span><button class="btn sm secondary">Edit</button><button class="btn sm ghost icon" aria-label="More actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header>
-				<table class="grid"><colgroup><col style="width:65%"><col></colgroup><thead><tr><th>Destinations</th><th>Ports</th></tr></thead><tbody><tr><td class="muted">Any address</td><td class="id">80/tcp, 443/tcp</td></tr><tr><td class="id">github.com</td><td class="id">443/tcp</td></tr></tbody></table>
-			</article>
-			<article class="panel">
-				<header><b>ping</b><span class="state ok">enforced on 2 runners</span><span class="grow"></span><button class="btn sm secondary">Edit</button><button class="btn sm ghost icon" aria-label="More actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header>
-				<table class="grid"><colgroup><col style="width:65%"><col></colgroup><thead><tr><th>Destinations</th><th>Ports</th></tr></thead><tbody><tr><td class="muted">Any address</td><td class="id">ping</td></tr></tbody></table>
-			</article>
-		</div>
+		<p class="muted">Everything that does not need the person is a row, as high as what it holds (<code>--spin-row</code>, <code>--spin-row-two</code>, <code>--spin-row-item</code>), a hairline between two, in one panel per section: a task with its state's tile, its name over what it is doing and where; a workspace with its chip and its last hour as GetWorkspaceUsage gives it, its own cores dashed and what it is lent above them; a setting or a fact as its name over the line that says what it governs, with its value and what changes it at its end; an event as its clock time and what happened. A row's next step is at its end, at rest, and the rest of the row opens the thing. The row under the pointer is a plane (<code>--spin-row-hover</code>), never an outline; the selected one is <code>--spin-selected</code> with a 3 px edge in the accent. On a phone a table's row is a block, and its value goes under its name.</p>
+		<div class="console app" id="row-kinds"></div>
 	</div>
 </section>
 
-<section class="only-full" id="split">
-	<span class="label">Split sections</span>
+<section class="only-full" id="cards">
+	<span class="label">Cards</span>
 	<div class="rules">
-		<p class="muted">A page of settings is one page that scrolls, never tabs. Each section is split: its title and what it governs in an aside <code>--spin-width-aside</code> wide, its rows in a card - an edge in <code>--spin-hairline</code> at <code>--spin-radius-sm</code>, on the page, no shadow. A row is its label, its value and one verb; its editing opens inside the row, with Save disabled until something changes. On a phone the aside goes over the card. The whole page is <a href="#dashboard">in the dashboard above</a>.</p>
-		<div class="split">
-			<div><h3>Network</h3><p class="muted">What it may reach. Its runner applies a change at once.</p></div>
-			<div class="card">
-				<div class="row"><span class="lbl">Policies</span><span class="val"><span class="id">github</span> <span class="muted">· github.com, ghcr.io</span></span><button class="btn sm ghost">Change</button></div>
-				<div class="row editing"><span class="lbl">Size</span><span class="val">2 CPU · 4 GB</span><span class="acts"><button class="btn sm secondary">Cancel</button><button class="btn sm primary" disabled>Save</button></span></div>
-				<div class="row"><span class="lbl">Log connections</span><span class="val muted">Off</span><button class="btn sm ghost">Turn on</button></div>
-			</div>
-		</div>
+		<p class="muted">What needs the person, and only that, is a card under Needs you: its state and how long, what it is, its reason - in error's colour when something failed - and its next step at its foot, a link that says where it goes or a button that answers. Cards tile at least <code>--spin-width-card-min</code> wide, and one alone is no wider than <code>--spin-width-panel-min</code>. A selected card is its 2 px accent edge and nothing else, and it answers where it is: Approve and Deny in place of its link.</p>
+		<div class="console app" id="card-kinds"></div>
 	</div>
 </section>
 
@@ -474,9 +407,9 @@ D  /etc/issue</pre>
 		<h3>Documentation</h3>
 		<p class="muted">A Starlight page: one column at the reading measure, the sidebar at <code>--spin-sidebar</code>, headings in the mono. A claim links to the row of the status page that proves it.</p>
 		<h3>Application</h3>
-		<p class="muted">The dashboard, read for diagnosis. Every page is one centred column <code>--spin-width-page</code> wide, so its edges stay where the page before had them; an explorer takes the viewport. A page is a header - the title, its state, its context and its one primary action on one row - one row of tabs, at most one banner, and sections: facts as rows between hairlines, settings <a href="#split">split</a>, each row a label, a value and one verb; a thing with its own identity and its single action is a <a href="#panels">panel</a>, and panels tile across the column; the name beside the mark is <code>--spin-wordmark</code>, which the catalog audit holds the sidebar to.</p>
+		<p class="muted">The console, read for what needs the person. A page is the navigation, a bar - where the person is, the theme, and the page's one way to make something - and the page, one centred column <code>--spin-width-page</code> wide, so its edges stay where the page before had them; an explorer takes the viewport. A page's head counts what it lists over its title, then gives its line; its views are one row of tabs under it. Then its verdict on the spot, what needs the person as cards, and everything else as rows, one panel per section. Settings are one page that scrolls, its sections listed in a rail beside them. Where the person is - the page, its tab, its place on it - is the selected tint. The name beside the mark is <code>--spin-wordmark</code>, which the catalog audit holds the sidebar to. Six screens are <a href="target.html">the target</a>, and every migration of the dashboard is measured against them.</p>
 		<h3>Actions</h3>
-		<p class="muted">One filled action per view, solid in the accent and in words alone: <em>New workspace</em> on a list, <em>Open terminal</em> on a workspace. The accent is the mark's own colour - its cyan in dark, its navy in light - and a link, the focus ring and a cursor are <code>accent-text</code>, the cyan's hue. A second action is a secondary button, outlined in the border. A list's row shows no action at rest: under the pointer or the focus its actions are icons alone, each with its caption; a panel's header and a settings row keep one verb in words. Never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after Cancel.</p>
+		<p class="muted">One filled action per view, solid in the accent and in words: <em>New workspace</em> on the list, <em>Open in VS Code</em> on a workspace, <em>Approve</em> in the Inbox's inspector, where <em>New task</em> is outlined. A second action is outlined, in the border. A row's next step is drawn at rest at its end, and a card's at its foot. Never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after Cancel.</p>
 		<h3>Elevation</h3>
 		<p class="muted">A menu, a dialog or a toast is on <code>overlay</code> with an edge in the border and <code>--spin-shadow-overlay</code>: a soft shadow in light; in dark only a crisp edge, since a black shadow on a near-black scrim drew a second rectangle around the dialog. The scrim covers the whole viewport.</p>
 	</div>
@@ -485,7 +418,7 @@ D  /etc/issue</pre>
 <section class="only-full" id="terminal">
 	<span class="label">Terminal</span>
 	<div class="rules">
-		<p class="muted">A terminal is black in either theme (<code>[terminal]</code>), framed with the theme's border, its cursor the mark's cyan. Here on each theme's page, whichever theme this page is in: on white it is the one dark plane, and on the navy page it is a step darker and without the blue: ΔE00 7.0 from the page by the checker's arithmetic, where two surfaces that meet are asked for 3, and 1.03:1, so it is its frame and its lost blue that tell it, not its lightness. What to judge is whether it still reads as a screen beside the navy.</p>
+		<p class="muted">A terminal is black in either theme (<code>[terminal]</code>), its prompt in yellow and its cursor the mark's cyan, on the panel the console draws it in: here on each theme's, whichever theme this page is in. On white it is the one dark plane; on dark's navy it is a step darker and without the blue, so it is its lost blue that tells it, not its lightness. What to judge is whether it still reads as a screen beside the navy.</p>
 		<div class="screens-pair" id="terminals"></div>
 	</div>
 </section>
@@ -506,7 +439,7 @@ D  /etc/issue</pre>
 	<div id="palette"></div>
 </section>
 
-<div class="part only-full" id="checks"><span class="num">3</span><div><h2>Checks</h2><p class="muted">What holds the decisions: the same page at a phone's and a tablet's width, and every pair of colors task palette measures.</p></div></div>
+<div class="part only-full" id="checks"><span class="num">3</span><div><h2>Checks</h2><p class="muted">What holds the decisions: the same page at a phone's and a tablet's width, every pair of colors task palette measures, and the target's shooter, which holds the six screens and the two tests to the rules above.</p></div></div>
 
 <section class="only-full" id="widths">
 	<span class="label">Widths</span>
@@ -515,12 +448,6 @@ D  /etc/issue</pre>
 		<figure class="frame"><div class="port"><iframe id="phone" width="390" height="760" title="Phone"></iframe></div><figcaption>390 px</figcaption></figure>
 		<figure class="frame"><div class="port"><iframe id="tablet" width="768" height="760" title="Tablet"></iframe></div><figcaption>768 px</figcaption></figure>
 	</div>
-</section>
-
-<section class="only-full" id="open-tints">
-	<span class="label">Open question: light's tints</span>
-	<p class="muted">Not decided. In dark a tint is the cyan over navy and reads as the brand. In light the accent is the navy, so the site's banner and its sidebar's current page are the navy over the surface: a neutral grey, every pair held, and heavier and less the brand's than dark's. Beside it are two tints that hold every pair too and would each change the palette's rule for where light's tint comes from, at <code>[tint]</code>'s shares as they are. Each was run through <code>task palette</code> on a copy; the figures are its own, on the surface, where the sidebar is. The banner's pairs are not ones the palette holds today.</p>
-	<div class="tints" id="tints"></div>
 </section>
 
 <section class="only-full" id="perception">
@@ -532,21 +459,103 @@ D  /etc/issue</pre>
 
 <script type="module">
 import { perception } from './dist/perception.js';
-import { app, list, screens, scopeLight, terminal } from './lab.js';
-scopeLight();
+import { icon } from './icons/lucide.js';
+import { badge, btn, card, go, item, log, mark, meter, more, needs, rest, row2, screens, shell, taskCard, terminal, th, verb, wss, wsRow } from './lab.js';
 const q = new URLSearchParams(location.search);
 const mode = document.getElementById('mode'), see = document.getElementById('see');
 if (q.has('embed')) document.body.classList.add('embed');
+
+// dist/tokens.css gives light's roles to the root alone, and a figure that shows light beside dark
+// needs them on an element: the same declarations, read from the stylesheet, under .spin-light.
+// Dark has .spin-dark already.
+function scopeLight() {
+	for (const sheet of document.styleSheets) {
+		if (!sheet.href?.endsWith('tokens.css')) continue;
+		for (const rule of sheet.cssRules) {
+			if (rule.selectorText !== ":root[data-theme='light']" && rule.selectorText !== ':root[data-theme="light"]') continue;
+			const style = document.createElement('style');
+			style.textContent = `.spin-light { ${rule.style.cssText} color: var(--spin-text); }\n.spin-dark { color: var(--spin-text); }`;
+			document.head.append(style);
+			return;
+		}
+	}
+	throw new Error('dist/tokens.css has no rule for light: scopeLight no longer reads how it is written');
+}
+scopeLight();
+
+// What this page draws of the console, from lab.js: the screens in their windows and each figure of
+// a decision. Drawn again when the mode changes, since a screen's bar says which mode it is in and
+// a machine's last hour reads its size from the tokens.
+const figure = (body, caption) => `<figure>${body}<figcaption>${caption}</figcaption></figure>`;
+function consoleFigures() {
+	for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = shell(screens[el.dataset.screen], screens[el.dataset.screen].draw(), mode.value);
+
+	const states = [['rest', '', ''], ['under the pointer', 'is-hover', ''], ['pressed', 'is-active', ''], ['focused', 'is-focus', ''], ['disabled', '', ' disabled']];
+	const rowOf = (name, kind, word) => `<b class="cap">${name}</b>` + states.map(([, s, attrs]) => `<span>${btn(`${kind} ${s}`, word, '', attrs)}</span>`).join('');
+	document.getElementById('button-states').innerHTML = `<div class="matrix"><span></span>${states.map(([s]) => `<span class="cap">${s}</span>`).join('')}
+		${rowOf('filled', 'primary', 'Open in VS Code')}${rowOf('outlined', '', 'Stop')}${rowOf('ghost', 'ghost', 'Snooze')}</div>
+		<div class="strip" style="margin-top:1rem"><span class="said">a row's verb</span>${verb('Change')}<button class="verb is-hover">Change</button><span class="said">and one that takes something away</span>${verb('Delete', true)}<button class="verb danger is-hover">Delete</button></div>`;
+	document.getElementById('button-uses').innerHTML = `<div class="shelf">
+		${figure(`<div class="strip">${btn('', 'Stop')}${btn('primary', 'Open in VS Code')}${more('payments-refunds', '')}</div>`, "A page's head: its one fill, the rest outlined, and its menu")}
+		${figure(`<div class="strip">${btn('', 'New task', 'c')}${btn('primary', 'New workspace', 'n')}</div>`, "The bar's way to make something, with its key: outlined where the view's fill is elsewhere")}
+		${figure(`<div class="strip actions">${verb('Stop')}${btn('sm', 'Open in VS Code')}${more('webhooks')}</div>`, "A row's next step: a verb, one outlined button, its menu")}
+		${figure(`<div class="strip">${go('Open #1532')}<span class="said">agent/refund-keys</span></div>`, "A card's next step, written as where it goes")}</div>`;
+
+	const kinds = [['ok', 'Running', 'loader', 'Finished'], ['warn', 'Agent waiting', 'rocket', 'Waiting for you'], ['err', 'Failed', 'triangle-alert', 'Workspace failed'], ['idle', 'Stopped', 'moon', 'Run stopped']];
+	document.getElementById('state-forms').innerHTML = `<div class="shelf">
+		${figure(`<div class="strip">${kinds.map(([k, w]) => `<span class="st ${k}">${mark(k)}${w}</span>`).join('')}</div>`, 'Its mark: a circle, a diamond, a square, a ring')}
+		${figure(`<div class="strip">${kinds.map(([k, , ic]) => `<span class="tile ${k}">${icon(ic)}</span>`).join('')}</div>`, "A task's tile, its icon on its tint")}
+		${figure(`<div class="strip">${kinds.map(([k, w]) => `<span class="chip ${k}">${mark(k)}${w}</span>`).join('')}</div>`, "A workspace's or a runner's chip, its word beside its mark")}
+		${figure(`<div class="strip">${kinds.map(([k, , , w]) => badge(k, w)).join('')}</div>`, "A card's badge, in the label rank and its colour")}</div>`;
+
+	const ws = wss.filter((w) => ['webhooks', 'vmutils'].includes(w.name));
+	document.getElementById('row-kinds').innerHTML = `<div class="shelf">
+		${figure(`<section class="panel">${item(rest[1], true)}${item(rest[3])}</section>`, 'Tasks, each with its tile; the selected one on the tint, its edge in the accent')}
+		${figure(`<section class="panel">${row2('Network', 'What it may reach; everything else is refused', `<span class="said">github, goproxy</span>${verb('Change')}`)}
+			${row2('Memory', 'Holds 4 GB; what it does not use stays its own', `<span class="use ok">${meter('ok', 35)}<span class="said"><span><b>1.4</b>/4 GB</span></span></span>`)}
+			${row2('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF</span> · added Dec 1 · never runs out', verb('Delete', true))}</section>`, 'Settings and facts, a name over what it governs')}
+		</div>
+		<div class="shelf" style="margin-top:1.25rem">
+		${figure(`<section class="panel"><table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${ws.map((w) => wsRow(w)).join('')}</tbody></table></section>`, 'Workspaces, each with its chip and its last hour')}
+		</div>
+		<div class="shelf" style="margin-top:1.25rem">
+		${figure(log([['14:22:51', 'builder', '<span class="warn-t">“Clock kept in time” started failing</span>: 690.5 ms off its time source'], ['14:16:05', 'e2e-host-b.local', 'Stopped reporting: its command stream closed']]), 'Events, each at its clock time')}
+		</div>`;
+
+	document.getElementById('card-kinds').innerHTML = `<div class="cards">${taskCard(needs[0], true)}${taskCard(needs[2])}${card({ k: 'warn', word: 'Agent waiting', t: '4 min', title: 'payments-ledger', mono: true,
+		says: 'Asks you to approve a command, for <b>Migrate invoices to the new ledger</b>.', foot: `<span class="said">payments · builder</span><span class="acts">${more('payments-ledger')}${btn('sm', 'Open request')}</span>` })}</div>`;
+
+	// The ranks in each theme, each captioned with the size, leading and weight the browser set it
+	// at, so that the caption is the token and not a copy of it.
+	const ranked = [['label', '7 workspaces in 4 projects'], ['title', 'Workspaces'], ['verdict', 'qboot-73 failed.'], ['section', 'Needs you'], ['name', 'Migrate invoices to the new ledger'],
+		['body', 'Asks to run a command before it goes on.'], ['body muted', 'Its network allows github and goproxy'], ['figure', '4']];
+	document.getElementById('ranks').innerHTML = [['spin-dark', 'In dark'], ['spin-light', 'In light']].map(([theme, name]) =>
+		figure(`<div class="app ${theme}"><div class="type-ranks">${ranked.map(([r, text]) => `<code></code><div class="rank-${r}">${text}</div>`).join('')}</div></div>`, name)).join('');
+	for (const el of document.querySelectorAll('#ranks .type-ranks > div')) {
+		const s = getComputedStyle(el), r = el.className.replace('rank-', '');
+		el.previousElementSibling.textContent = `${r} · ${s.fontFamily.includes('Mono') ? 'mono' : 'sans'} ${s.fontWeight} · ${parseFloat(s.fontSize)}/${parseFloat(s.lineHeight)}${s.textTransform === 'uppercase' ? ' · caps' : ''}`;
+	}
+	document.getElementById('terminals').innerHTML = [['spin-dark', 'On dark\'s panel'], ['spin-light', 'On light\'s panel']].map(([theme, name]) =>
+		figure(`<div class="app ${theme}"><section class="panel term-panel"><div class="top"><b class="rank-name mono">payments-refunds</b>${badge('ok', 'Running')}</div>${terminal()}</section></div>`, name)).join('');
+}
+
 function apply() {
 	document.documentElement.dataset.theme = mode.value;
-	document.getElementById('page').className = 'wrap' + (see.value ? ' see-' + see.value : '');
+	document.getElementById('page').className = 'inner' + (see.value ? ' see-' + see.value : '');
 	for (const id of ['phone', 'tablet']) document.getElementById(id).src = `index.html?embed=1&mode=${mode.value}&see=${see.value}`;
 	const s = new URLSearchParams(location.search); s.set('mode', mode.value); s.set('see', see.value);
 	if (!q.has('embed')) history.replaceState(null, '', '?' + s);
+	consoleFigures();
 	swatches();
 }
 mode.value = q.get('mode') || 'dark'; see.value = q.get('see') || '';
 mode.onchange = see.onchange = apply;
+// A screen's own control for the theme turns this page's.
+document.addEventListener('click', (e) => {
+	if (!e.target.closest('[data-toggle-theme]')) return;
+	mode.value = mode.value === 'dark' ? 'light' : 'dark';
+	apply();
+});
 fetch('dist/simulate.svg').then((r) => r.text()).then((t) => (document.getElementById('filters').innerHTML = t));
 const groups = [
 	['Surfaces', 'Behind everything, a step off it, cards and code, menus and dialogs; then the lines: a separator on the page, a line between two surfaces and a button\'s outline, an input\'s edge.', ['page', 'surface', 'raised', 'overlay', 'hairline', 'border', 'border-strong'],
@@ -556,16 +565,16 @@ const groups = [
 	['Actions', 'The one primary action per view, its label, a link and the focus ring, and what destroys: a fill of its own view, a confirmation, so it is not drawn beside this one.', ['accent', 'accent-text', 'on-accent', 'destructive'],
 		'<a class="btn primary" href="#">Primary</a> <a href="#">a link</a>'],
 	['States', 'Ran or succeeded, waits, failed: each with a shape too, never by hue alone.', ['success', 'warning', 'error'],
-		'<span class="state ok">running</span> <span class="state warn">waiting</span> <span class="state err">failed</span>'],
+		() => `<div class="app strip">${[['ok', 'Running'], ['warn', 'Agent waiting'], ['err', 'Failed']].map(([k, w]) => `<span class="chip ${k}">${mark(k)}${w}</span>`).join(' ')}</div>`],
 	['Chart', 'Grafana\'s series, in the order they are given, and a threshold\'s statuses: the same in either theme.', [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'chart-series-' + n).concat(['chart-good', 'chart-warning', 'chart-critical']), ''],
 	['Trace', 'A trace\'s services in the dashboard, picked by a name\'s hash: this theme\'s eight.', [1, 2, 3, 4, 5, 6, 7, 8].map((n) => 'trace-service-' + n), ''],
-	['Interaction', 'A list\'s row under the pointer, a plane; selected, and where you are - a row, a card, the navigation\'s item - one tint with the accent beside it; and the accent over the page: a hovered link and the current page on the site.', ['row-hover', 'selected', 'accent-hover', 'accent-selected'],
+	['Interaction', 'A row under the pointer, a plane; selected, and where you are - a row, the navigation\'s item, a tab, a place in a rail - one tint, with the accent beside it; and the accent over the page: a hovered link and the current page on the site.', ['row-hover', 'selected', 'accent-hover', 'accent-selected'],
 		'<span class="sw-inline" style="background:var(--spin-selected);box-shadow:inset 3px 0 0 var(--spin-accent)">selected</span><span class="sw-inline" style="background:var(--spin-accent-hover)">hovered</span><span class="sw-inline" style="background:var(--spin-accent-selected);color:var(--spin-accent-text)">current</span>'],
 ];
 function swatches() {
 	const cs = getComputedStyle(document.documentElement);
 	document.getElementById('palette').innerHTML = groups.map(([name, what, roles, example]) =>
-		`<div class="group"><div><h3>${name}</h3><p class="muted">${what}</p><div class="example">${example}</div></div><div class="swatches">` +
+		`<div class="role-group"><div><h3>${name}</h3><p class="muted">${what}</p><div class="example">${typeof example === 'function' ? example() : example}</div></div><div class="swatches">` +
 		roles.map((r) => { const v = cs.getPropertyValue('--spin-' + r).trim(); return `<div class="sw"><i style="background:${v}"></i><b>${r}</b><code>${v}</code></div>`; }).join('') +
 		'</div></div>').join('');
 }
@@ -585,14 +594,10 @@ const spans = [
 document.getElementById('trace').innerHTML = '<div class="legend">' + services.map((name, i) => `<span class="key" style="--c:var(--spin-trace-service-${i + 1})">${name}</span>`).join('') + '</div>' +
 	spans.map(([svc, depth, op, kids, from, width, failed], row) => {
 		const c = `--c:var(--spin-trace-service-${svc})`, rails = spans.slice(0, row).filter((s) => s[1] < depth).slice(-depth);
-		return `<div class="span${row === 1 ? ' is-selected' : ''}"><span class="name">` + rails.map((r) => `<i class="rail" style="--c:var(--spin-trace-service-${r[0]})"></i>`).join('') +
+		return `<div class="trace-row${row === 1 ? ' is-selected' : ''}"><span class="name">` + rails.map((r) => `<i class="rail" style="--c:var(--spin-trace-service-${r[0]})"></i>`).join('') +
 			(kids ? `<span class="count${kids < 0 ? ' closed' : ''}" style="${c}">${Math.abs(kids)}</span>` : `<i class="leaf" style="${failed ? '--c:var(--spin-error)' : c}"></i>`) +
 			`<b>${services[svc - 1]}</b><span class="op">${op}</span></span><span class="lane"><i class="dur${failed ? ' failed' : ''}" style="${c};left:${from}%;width:${width}%"></i></span></div>`;
 	}).join('');
-// The workspaces, drawn twice from one fixture (lab.js): live in the dashboard's sample, and in
-// Lists with a row in each state.
-for (const el of document.querySelectorAll('[data-list]')) el.innerHTML = list(el.dataset);
-for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = app(screens[el.dataset.screen]({ verdict: 'verdict' in el.dataset }));
 // The mark's two cuts at each size, from the smallest file that is not enlarged to draw it.
 const grounds = [['spin-dark', 'page', 'dark · page'], ['spin-dark', 'surface', 'dark · surface'], ['spin-light', 'page', 'light · page'], ['spin-light', 'surface', 'light · surface']];
 const sizes = [16, 20, 32];
@@ -601,31 +606,7 @@ document.getElementById('marks').innerHTML = grounds.map(([theme, role, name]) =
 	[['tile', (n) => (n <= 16 ? 'favicon-32' : 'favicon-64'), 'tile'], ['clear', () => 'mark-clear-256', '']].map(([cut, file, cls]) =>
 		`<span>${cut}</span>` + sizes.map((n) => `<img class="${cls}" src="logos/${file(n)}.png" width="${n}" height="${n}" alt="The ${cut} cut at ${n} px on ${name}">`).join('')).join('') +
 	`</div><figcaption>${name}</figcaption></figure>`).join('');
-// The ranks in each theme, each captioned with the size, leading and weight the browser set it at,
-// so that the caption is the token and not a copy of it.
-const ranked = [['label', '7 workspaces in 4 projects'], ['title', 'Workspaces'], ['verdict', '3 need you.'], ['section', 'Needs you'], ['name', 'payments-ledger'],
-	['body', 'Asks you to approve a command'], ['body muted', 'Its network allows github and goproxy'], ['figure', '4']];
-document.getElementById('ranks').innerHTML = [['spin-dark', 'In dark'], ['spin-light', 'In light']].map(([theme, name]) =>
-	`<figure><div class="on ${theme}"><div class="ranks">${ranked.map(([r, text]) => `<code></code><div class="rank-${r}">${text}</div>`).join('')}</div></div><figcaption>${name}</figcaption></figure>`).join('');
-for (const el of document.querySelectorAll('#ranks .ranks > div')) {
-	const s = getComputedStyle(el), r = el.className.replace('rank-', '');
-	el.previousElementSibling.textContent = `${r} · ${s.fontFamily.includes('Mono') ? 'mono' : 'sans'} ${s.fontWeight} · ${parseFloat(s.fontSize)}/${parseFloat(s.lineHeight)}${s.textTransform === 'uppercase' ? ' · caps' : ''}`;
-}
-document.getElementById('terminals').innerHTML =[['spin-dark', 'On dark\'s page'], ['spin-light', 'On light\'s page']].map(([theme, name]) =>
-	`<figure><div class="on ${theme}"><div class="head"><b>api</b><span class="badge ok">running</span><span class="muted">acme/api · 4 CPU · 8.0 GB</span></div>${terminal()}</div><figcaption>${name}</figcaption></figure>`).join('');
-// Light's tints: what each is made of, and what task palette measured for it on a copy of the
-// palette whose light tint was that colour. Floors: 4.5:1; apart 10 as drawn and 6 in the worst
-// view for a selection, 3 and 2 for a hover.
-const tints = [
-	['As it is: the navy', 'accent', 'var(--spin-accent)', ['4.56:1', '13.9 · 13.7', '4.8 · 4.7', '10.10:1 · 5.13:1']],
-	['The cyan\'s ink', 'accent_text', 'var(--spin-accent-text)', ['5.15:1', '13.3 · 10.9', '4.9 · 3.9', '11.11:1 · 5.65:1']],
-	['The mark\'s cyan', 'brand.cyan', 'var(--spin-brand-cyan)', ['6.74:1', '13.2 · 6.7', '6.0 · 2.7', '13.74:1 · 6.98:1']],
-];
-document.getElementById('tints').innerHTML = tints.map(([name, from, color, [label, selected, hover, banner]]) =>
-	`<figure><div class="on spin-light" style="--from:${color}"><div class="ban"><strong>Experimental.</strong> <a href="#open-tints">Status</a> lists what is built.</div>` +
-	'<nav><a href="#open-tints">What it is</a><a class="hovered" href="#open-tints">Status</a><a class="current" href="#open-tints">Snapshots and rollback</a><a href="#open-tints">Network and egress</a></nav></div>' +
-	`<figcaption>${name} (<code>${from}</code>)</figcaption><dl><dt>the current page's label</dt><dd>${label}</dd><dt>selected, apart</dt><dd>ΔE00 ${selected}</dd><dt>hovered, apart</dt><dd>ΔE00 ${hover}</dd><dt>banner: text · link</dt><dd>${banner}</dd></dl></figure>`).join('');
-const views = ['drawn','ips','dim','protan','deutan','tritan','protan+ips','deutan+ips'];
+const views = ['drawn', 'ips', 'dim', 'protan', 'deutan', 'tritan', 'protan+ips', 'deutan+ips'];
 document.getElementById('perc').innerHTML = '<tr><th>mode</th><th>kind</th><th>pair</th><th>floor</th>' + views.map((v) => `<th>${v}</th>`).join('') + '</tr>' +
 	perception.map((r) => `<tr><td>${r.Mode}</td><td>${r.Kind}</td><td>${r.What}</td><td>${r.Distance ? r.Floor + '/' + r.Worst : r.Floor + ':1'}</td>` +
 		(r.Distance ? views.map((v) => `<td class="${r.Distance[v] < (v === 'drawn' ? r.Floor : r.Worst) ? 'fail' : ''}">${r.Distance[v]}</td>`).join('')

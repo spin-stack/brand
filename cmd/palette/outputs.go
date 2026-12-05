@@ -750,7 +750,7 @@ func hsl(c rgb) string {
 	return fmt.Sprintf("%.1f %.1f%% %.1f%%", h, s*100, l*100)
 }
 
-// perceptionJS is every pair and how it held, for preview.html's table.
+// perceptionJS is every pair and how it held, for index.html's table.
 func perceptionJS(results []result) string {
 	type row struct {
 		Mode, Kind, What string
@@ -774,7 +774,7 @@ func perceptionJS(results []result) string {
 	return "// Written by `task palette`: every pair palette.toml is held to, and how it held.\nexport const perception = " + string(b) + ";\n"
 }
 
-// simulateSVG is each deficiency's matrix as an SVG filter, for preview.html's "See as": the
+// simulateSVG is each deficiency's matrix as an SVG filter, for index.html's "See as": the
 // same matrices the checks use, applied in linear RGB as the model is.
 func simulateSVG() string {
 	var b strings.Builder
