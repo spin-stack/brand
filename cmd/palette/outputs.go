@@ -549,9 +549,10 @@ func fontsCSS(p palette) string {
 }
 
 // appSizeVars is the app's sizes that do not change with its density: the navigation's width, the
-// bar over a page, how wide a page, a panel, a card, the inspector and a split section's aside may
-// be, and the spot's grid. A size a consumer has no variable for is one it writes itself, and then
-// it drifts.
+// bar over a page, how wide a page, a panel, a card, the inspector, a split section's aside, a
+// fact's label and a search field may be, the spot's grid and signal, a state's mark and a
+// machine's last hour. A size a consumer has no variable for is one it writes itself, and then it
+// drifts.
 func appSizeVars(p palette) string {
 	var b strings.Builder
 	for _, v := range []struct {
@@ -564,7 +565,12 @@ func appSizeVars(p palette) string {
 		// The least a panel or a card is as they tile across the column.
 		{"width-panel-min", p.Layout.WidthPanelMin}, {"width-card-min", p.Layout.WidthCardMin},
 		{"width-inspector", p.Layout.WidthInspector}, {"width-aside", p.Layout.WidthAside},
+		{"width-key", p.Layout.WidthKey}, {"width-search", p.Layout.WidthSearch},
+		// The spot: its grid, its signal's segments and the least width of a figure beside it.
 		{"spot-grid-size", p.Layout.SpotGrid},
+		{"signal-width", p.Layout.Signal[0]}, {"signal-height", p.Layout.Signal[1]}, {"width-figure", p.Layout.WidthFigure},
+		// A state's mark, and a machine's last hour in its row.
+		{"mark", p.Layout.Mark}, {"usage-width", p.Chart.Usage.Width}, {"usage-height", p.Chart.Usage.Height},
 	} {
 		fmt.Fprintf(&b, "\t--spin-%s: %dpx;\n", v.name, v.px)
 	}

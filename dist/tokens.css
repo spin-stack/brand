@@ -226,7 +226,15 @@
 	--spin-width-card-min: 240px;
 	--spin-width-inspector: 400px;
 	--spin-width-aside: 280px;
+	--spin-width-key: 96px;
+	--spin-width-search: 240px;
 	--spin-spot-grid-size: 24px;
+	--spin-signal-width: 36px;
+	--spin-signal-height: 5px;
+	--spin-width-figure: 118px;
+	--spin-mark: 8px;
+	--spin-usage-width: 84px;
+	--spin-usage-height: 30px;
 	--spin-radius-xs: 4px;
 	--spin-radius-sm: 6px;
 	--spin-radius: 8px;

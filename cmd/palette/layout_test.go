@@ -63,7 +63,11 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 		"spin-radius-xs": px(p.Layout.RadiusXs), "spin-radius-sm": px(p.Layout.RadiusSm), "spin-radius": px(p.Layout.Radius),
 		"spin-width-card-min": px(p.Layout.WidthCardMin), "spin-width-inspector": px(p.Layout.WidthInspector),
 		"spin-spot-grid-size": px(p.Layout.SpotGrid),
-		"spin-blink":          fmt.Sprintf("%dms", p.Motion.Blink.Period), "spin-blink-times": fmt.Sprint(p.Motion.Blink.Times),
+		"spin-signal-width":   px(p.Layout.Signal[0]), "spin-signal-height": px(p.Layout.Signal[1]),
+		"spin-width-figure": px(p.Layout.WidthFigure), "spin-mark": px(p.Layout.Mark),
+		"spin-width-key": px(p.Layout.WidthKey), "spin-width-search": px(p.Layout.WidthSearch),
+		"spin-usage-width": px(p.Chart.Usage.Width), "spin-usage-height": px(p.Chart.Usage.Height),
+		"spin-blink": fmt.Sprintf("%dms", p.Motion.Blink.Period), "spin-blink-times": fmt.Sprint(p.Motion.Blink.Times),
 		"spin-breathe": fmt.Sprintf("%dms", p.Motion.Breathe.Period), "spin-breathe-times": fmt.Sprint(p.Motion.Breathe.Times),
 	}
 	for _, k := range spaceSteps {
