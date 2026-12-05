@@ -8,8 +8,9 @@ import (
 	"github.com/spin-stack/go-tools/consumers"
 )
 
-// laboratory is what dist/ holds for this repository's own pages, which no consumer copies.
-var laboratory = []string{"dist/perception.js", "dist/simulate.svg"}
+// laboratory is what dist/ holds for this repository's own pages, which no consumer copies: a
+// consumer installs the faces from @fontsource, which declares them, and not from fonts.css.
+var laboratory = []string{"dist/fonts.css", "dist/perception.js", "dist/simulate.svg"}
 
 // TestTheTableIsOfThisRepository holds consumers.toml to the tree: a copy of a file this
 // repository does not have is a row nobody can satisfy, and an output nobody copies is either a

@@ -6,16 +6,10 @@
 <!-- No name and no mark on this page, its title and its icon included: it asks whose product it is. -->
 <title>Whose product is this?</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="dist/fonts.css">
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="lab.css">
 <style>
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
-
 /* The recognition test (spin-stack/brand#45): three screens with the mark and the wordmark taken
    out, in the brand and in grey. The screens and every control are lab.css's, and the grey is
    made from the tokens by the script below; a color here that is not a token is a bug. */

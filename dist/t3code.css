@@ -78,8 +78,8 @@ html.dark:root {
 html:root {
 	--radius: 6px;
 	--control-radius: 6px;
-	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 	--diff-addition-foreground: var(--success-foreground);
 	--diff-deletion-foreground: var(--error-foreground);
 	--surface-grain: none;

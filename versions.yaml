@@ -5,28 +5,27 @@
   track: github-release https://github.com/rhysd/actionlint
   note: task lint:workflows, which check runs. The version spin pins.
 
-- name: inter
+- name: geist
   kind: download
-  source: https://registry.npmjs.org/@fontsource/inter/-/inter-{version}.tgz
+  source: https://registry.npmjs.org/@fontsource/geist/-/geist-{version}.tgz
   version: 5.3.0
-  pin: 02034af8d41dcc67ac8eab88f642e129bb8a2e8922abf30229c32725f54d8fd6
-  track: page https://registry.npmjs.org/@fontsource/inter/latest
+  pin: 62a48c4d780c68d8f8b1b7385ee508ea0e554afb921453537faa5b05e96e2663
+  track: page https://registry.npmjs.org/@fontsource/geist/latest
   note: >-
-    fonts/inter-latin-{400,500,600}-normal.woff2 and fonts/LICENSE-Inter.txt (OFL 1.1) are this
+    fonts/geist-latin-{400,500,600}-normal.woff2 and fonts/LICENSE-Geist.txt (OFL 1.1) are this
     package's files/ and LICENSE, unchanged: the sans (palette.toml's type.sans), at the weights
-    type.weight_* rank. Installed with `sfw pnpm add` outside the checkout and copied; a bump
-    replaces all four files. Every consumer installs this package at this version, the agent
-    client too: @fontsource-variable/inter is another family's name and another file
-    (consumers.toml says why not).
+    type.weight_* rank. Unpacked from what `versions fetch geist` writes, the bytes this pins, and
+    copied; a bump replaces all four files. Every consumer installs this package at this version,
+    the agent client too.
 
-- name: jetbrains-mono
+- name: geist-mono
   kind: download
-  source: https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-{version}.tgz
+  source: https://registry.npmjs.org/@fontsource/geist-mono/-/geist-mono-{version}.tgz
   version: 5.3.0
-  pin: 1bbea47d1387406da5b6ccc4184cc61eae6851cc0db5c1d9bbd088ea9daa0b4a
-  track: page https://registry.npmjs.org/@fontsource/jetbrains-mono/latest
+  pin: 1388ea1cc6f02ba10be011352d0c7cabbc29b59e587eaa9938dc63187b4a9169
+  track: page https://registry.npmjs.org/@fontsource/geist-mono/latest
   note: >-
-    fonts/jetbrains-mono-latin-{400,500,600}-normal.woff2 and fonts/LICENSE-JetBrains-Mono.txt
-    (OFL 1.1) are this package's files/ and LICENSE, unchanged: the mono (type.mono), which is also
-    the site's display face and the lockup's wordmark, both at 600. Installed with `sfw pnpm add`
-    outside the checkout and copied.
+    fonts/geist-mono-latin-{400,500,600}-normal.woff2 and fonts/LICENSE-Geist-Mono.txt (OFL 1.1)
+    are this package's files/ and LICENSE, unchanged: the mono (type.mono), which is also the
+    site's display face, a dashboard page's title and the lockup's wordmark, all at 600. Unpacked
+    from what `versions fetch geist-mono` writes and copied, as the sans is.

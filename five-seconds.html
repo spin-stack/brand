@@ -5,16 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five seconds</title>
 <link rel="icon" href="logos/favicon-64.png">
+<link rel="stylesheet" href="dist/fonts.css">
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="lab.css">
 <style>
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
-
 /* The five-second test (spin-stack/brand#45): the check palette.toml names for dark's cyan fill.
    Dark only: it is dark's accent that can out-rank a page's title. The screens and every control
    are lab.css's; a color here that is not a token is a bug. */
