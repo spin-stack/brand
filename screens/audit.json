@@ -1,3 +1,1822 @@
 {
-	"findings": []
+	"findings": [
+		{
+			"screen": "add-ssh-key",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "add-ssh-key",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "add-ssh-key",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "add-ssh-key",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "add-team-member",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "add-team-member",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "add-team-member",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "add-team-member",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "admin-audit",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "ul.divide-y.divide-hairline \u003e li.space-y-0.5.px-3 \u003e div.flex.flex-wrap \u003e button.flex.min-w-0 \"owner-2@e2e.test\"",
+			"count": 55
+		},
+		{
+			"screen": "admin-audit",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"owner-2@e2e.test\"",
+			"count": 55
+		},
+		{
+			"screen": "admin-audit",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "ul.divide-y.divide-hairline \u003e li.space-y-0.5.px-3 \u003e div.flex.flex-wrap \u003e button.flex.min-w-0 \"owner-2@e2e.test\"",
+			"count": 55
+		},
+		{
+			"screen": "admin-audit",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"owner-2@e2e.test\"",
+			"count": 55
+		},
+		{
+			"screen": "admin-extensions",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.px-4.py-3 \u003e div.space-y-4 \u003e button.text-link.hover:underline \"What accepting means\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-extensions",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.px-4.py-3 \u003e div.space-y-4 \u003e button.text-link.hover:underline \"What accepting means\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-extensions",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.px-4.py-3 \u003e div.space-y-4 \u003e button.text-link.hover:underline \"What accepting means\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-extensions",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.px-4.py-3 \u003e div.space-y-4 \u003e button.text-link.hover:underline \"What accepting means\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-jobs",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "admin-jobs",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "admin-jobs",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "admin-jobs",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 572
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 572
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 572
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "admin-logs",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 572
+		},
+		{
+			"screen": "admin-network",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "admin-network",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "admin-network",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "admin-network",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "admin-overview",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"The runner's page\"",
+			"count": 7
+		},
+		{
+			"screen": "admin-overview",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"The runner's page\"",
+			"count": 7
+		},
+		{
+			"screen": "admin-overview",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"The runner's page\"",
+			"count": 7
+		},
+		{
+			"screen": "admin-overview",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"The runner's page\"",
+			"count": 7
+		},
+		{
+			"screen": "admin-runner-class-new",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 2
+		},
+		{
+			"screen": "admin-runner-class-new",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 2
+		},
+		{
+			"screen": "admin-runner-class-new",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 2
+		},
+		{
+			"screen": "admin-runner-class-new",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 2
+		},
+		{
+			"screen": "admin-runner",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runner",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runner",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runner",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-drain",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-drain",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-drain",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-drain",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-revoke",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-revoke",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-revoke",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners-revoke",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-runners",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-22-216\"",
+			"count": 4
+		},
+		{
+			"screen": "admin-security",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-security",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-security",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-security",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-settings",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-settings",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-settings",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-settings",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "wrap",
+			"value": "a button's label on two lines",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 18
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 18
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "wrap",
+			"value": "a button's label on two lines",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 1
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 18
+		},
+		{
+			"screen": "admin-timeline",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
+			"count": 18
+		},
+		{
+			"screen": "admin-traces",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-traces",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "admin-traces",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 3
+		},
+		{
+			"screen": "admin-traces",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "ask-for-host-shell",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 5
+		},
+		{
+			"screen": "ask-for-host-shell",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 5
+		},
+		{
+			"screen": "ask-for-host-shell",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 5
+		},
+		{
+			"screen": "ask-for-host-shell",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.grid \u003e dd.min-w-0.break-words \u003e div.flex.flex-wrap \u003e a.text-link.hover:underline \"Its logs\"",
+			"count": 5
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "create-api-key",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "create-api-key",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "create-api-key",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "create-api-key",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "create-size",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "create-size",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "create-size",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "create-size",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "create-snapshot",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-snapshot",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-snapshot",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-snapshot",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-workspace",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-workspace",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-workspace",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "create-workspace",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "delete-identity-provider",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 2
+		},
+		{
+			"screen": "delete-identity-provider",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 2
+		},
+		{
+			"screen": "delete-identity-provider",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 2
+		},
+		{
+			"screen": "delete-identity-provider",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 2
+		},
+		{
+			"screen": "delete-network-policy",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "delete-network-policy",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "delete-network-policy",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "delete-network-policy",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "delete-ssh-key",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "delete-ssh-key",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "delete-ssh-key",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "delete-ssh-key",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "delete-team-model-key",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team-model-key",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team-model-key",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team-model-key",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team-secret",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 6
+		},
+		{
+			"screen": "delete-team-secret",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 6
+		},
+		{
+			"screen": "delete-team-secret",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 6
+		},
+		{
+			"screen": "delete-team-secret",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 6
+		},
+		{
+			"screen": "delete-team",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "delete-team",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "edit-network-policy",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "edit-network-policy",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "edit-network-policy",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "edit-network-policy",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 11
+		},
+		{
+			"screen": "edit-size",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "edit-size",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "edit-size",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "edit-size",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 4
+		},
+		{
+			"screen": "expose-port",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "expose-port",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "expose-port",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "expose-port",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 2
+		},
+		{
+			"screen": "hand-over-team",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "hand-over-team",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "hand-over-team",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "hand-over-team",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "invite-guest",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "invite-guest",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "invite-guest",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "invite-guest",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "new-network-policy",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 12
+		},
+		{
+			"screen": "new-network-policy",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 12
+		},
+		{
+			"screen": "new-network-policy",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 12
+		},
+		{
+			"screen": "new-network-policy",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
+			"count": 12
+		},
+		{
+			"screen": "new-team-network-policy",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "new-team-network-policy",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "new-team-network-policy",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "new-team-network-policy",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "registration-mode",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "registration-mode",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "registration-mode",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "registration-mode",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 1
+		},
+		{
+			"screen": "remove-team-member",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "remove-team-member",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "remove-team-member",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "remove-team-member",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "run-job-now",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "run-job-now",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "run-job-now",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "run-job-now",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-3.py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
+			"count": 24
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 4
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
+			"count": 571
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
+			"count": 571
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 4
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
+			"count": 571
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.flex.min-h-0 \u003e div.relative.flex \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "search-syntax",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
+			"count": 571
+		},
+		{
+			"screen": "settings",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "settings",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "settings",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "settings",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 7
+		},
+		{
+			"screen": "team-member-menu",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-member-menu",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-member-menu",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-member-menu",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-members",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-members",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-members",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-members",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-settings",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-settings",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-settings",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "team-settings",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 5
+		},
+		{
+			"screen": "untagged-network-policies",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 10
+		},
+		{
+			"screen": "untagged-network-policies",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 10
+		},
+		{
+			"screen": "untagged-network-policies",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 10
+		},
+		{
+			"screen": "untagged-network-policies",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.flex.min-h-10 \u003e div.flex.flex-wrap \u003e span.inline-flex.items-center \u003e button.-mr-2.inline-flex \"Edit\"",
+			"count": 10
+		},
+		{
+			"screen": "workspace-logs",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 51
+		},
+		{
+			"screen": "workspace-logs",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 51
+		},
+		{
+			"screen": "workspace-logs",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 51
+		},
+		{
+			"screen": "workspace-logs",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "tbody \u003e tr.cursor-pointer.focus-visible:outline-none \u003e td.px-3.py-1 \u003e button.min-h-6.min-w-6 \"info\"",
+			"count": 51
+		},
+		{
+			"screen": "workspace-settings",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-settings",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-settings",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-settings",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.group/row.min-w-0 \u003e div.flex.min-h-10 \u003e div.flex.min-w-18 \u003e button.-mr-2.inline-flex \"Add\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-traces",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 3
+		},
+		{
+			"screen": "workspace-traces",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		},
+		{
+			"screen": "workspace-traces",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.h-7 \"Search syntax\"",
+			"count": 3
+		},
+		{
+			"screen": "workspace-traces",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "spill",
+			"value": "a button wider than the room it is given",
+			"selector": "div.min-w-0.rounded-lg \u003e div.flex.min-h-0 \u003e form.flex.h-12 \u003e button.inline-flex.min-h-6",
+			"count": 2
+		}
+	]
 }

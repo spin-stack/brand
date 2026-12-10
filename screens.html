@@ -52,7 +52,7 @@ h1, h2 { font-family: var(--spin-font-mono); font-weight: var(--spin-heading-wei
 .tag { font: 500 11px var(--spin-font-mono); color: var(--spin-label); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); padding: 0 .35rem; }
 .tag.off { color: var(--spin-warning); border-color: var(--spin-warning); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--spin-border); }
-.pair.mobile { grid-template-columns: repeat(4, 1fr); }
+.pair.all { grid-template-columns: repeat(4, 1fr); }
 .pair figure { margin: 0; background: var(--spin-page); }
 .pair figcaption { font: 500 11px var(--spin-font-mono); color: var(--spin-muted); padding: .3rem .6rem; }
 .pair img { display: block; width: 100%; height: auto; }
@@ -63,7 +63,7 @@ h1, h2 { font-family: var(--spin-font-mono); font-weight: var(--spin-heading-wei
 .findings th { font: 500 12px var(--spin-font-mono); color: var(--spin-muted); }
 .findings td code { word-break: break-all; }
 .empty { padding: 3rem 1rem; text-align: center; }
-@media (max-width: 720px) { .pair, .pair.mobile { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .pair, .pair.all { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -71,13 +71,13 @@ h1, h2 { font-family: var(--spin-font-mono); font-weight: var(--spin-heading-wei
 	<div class="wrap">
 		<a class="lockup" href="./"><img class="on-dark" src="logos/mark-256.png" alt=""><img class="on-light" src="logos/mark-clear-256.png" alt=""><span>spinbox</span></a>
 		<h1>Every screen</h1>
-		<p class="muted" id="about">Every route, tab, dialog and menu of the dashboard, in both themes and at both widths, with what each draws that this palette does not have.</p>
+		<p class="muted" id="about">Every route, tab, dialog and menu of the dashboard, in each theme and at each width, with what each draws that this palette does not have.</p>
 	</div>
 </header>
 <div class="bar" role="group" aria-label="View">
 	<div class="wrap">
 		<label>Page <select id="mode"><option>dark</option><option>light</option></select></label>
-		<label>Width <select id="width"><option value="desktop">desktop</option><option value="mobile">mobile</option><option value="both">both</option></select></label>
+		<label>Width <select id="width"></select></label>
 		<label>Area <select id="area"><option value="">all</option></select></label>
 		<label>Kind <select id="kind"><option value="">pages and dialogs</option><option value="page">pages</option><option value="dialog">dialogs</option></select></label>
 		<label>Finding <select id="finding"><option value="">any or none</option></select></label>
@@ -113,8 +113,8 @@ function view() {
 }
 
 function card(s, width, finding) {
-	const widths = width === 'both' ? ['desktop', 'mobile'] : [width];
-	const imgs = widths.flatMap((w) => ['light', 'dark'].map((t) => {
+	const widths = width === 'all' ? index.widths.map((w) => w.name) : [width];
+	const imgs = widths.flatMap((w) => index.themes.map((t) => {
 		const src = `screens/img/${s.name}.${t}.${w}.png`;
 		return `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(s.title)}, ${t}, ${w}" loading="lazy"></a><figcaption>${t} · ${w}</figcaption></figure>`;
 	})).join('');
@@ -122,31 +122,37 @@ function card(s, width, finding) {
 	const byKind = Object.entries(found.reduce((m, f) => (m[f.kind] = (m[f.kind] || 0) + f.count, m), {}));
 	return `<article class="screen" id="${s.name}"><header><h3>${esc(s.title)}</h3><code>${esc(s.route)}</code><span class="tag">${s.kind}</span>` +
 		byKind.map(([k, n]) => `<span class="tag off">${k} ${n}</span>`).join('') + `<a href="#${s.name}" class="muted"><code>#${s.name}</code></a></header>` +
-		`<div class="pair ${width === 'both' ? 'mobile' : ''}">${imgs}</div>` +
+		`<div class="pair ${width === 'all' ? 'all' : ''}">${imgs}</div>` +
 		(found.length ? `<details class="findings"><summary>${found.length} findings</summary><table><tr><th>kind</th><th>where</th><th>value</th><th>element</th><th>n</th></tr>` +
 			found.map((f) => `<tr><td>${f.kind}</td><td>${f.theme} · ${f.width}</td><td><code>${esc(f.value)}</code></td><td><code>${esc(f.selector)}</code></td><td>${f.count}</td></tr>`).join('') +
 			'</table></details>' : '') + '</article>';
 }
 
 function summarize() {
-	$('summary').innerHTML = Object.entries(kinds).map(([k, what]) => {
+	// Every kind the audit has, those this page has no words for too: spin's suite names them.
+	const all = [...new Set([...Object.keys(kinds), ...audit.map((f) => f.kind)])];
+	$('summary').innerHTML = all.map((k) => {
+		const what = kinds[k] || 'see spin\'s dashboard/e2e/audit.ts';
 		const fs = audit.filter((f) => f.kind === k);
 		const n = fs.reduce((t, f) => t + f.count, 0);
 		const screens = new Set(fs.map((f) => f.screen)).size;
 		return `<div class="kind ${n ? '' : 'zero'}"><span>${k}</span><b>${n}</b><small>${what}${n ? `, on ${screens} screens` : ''}</small></div>`;
 	}).join('');
-	for (const k of Object.keys(kinds)) if (audit.some((f) => f.kind === k)) $('finding').insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
+	for (const k of all) if (audit.some((f) => f.kind === k)) $('finding').insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
 }
 
 Promise.all([fetch('screens/screens.json'), fetch('screens/audit.json')]).then(async ([s, a]) => {
 	if (!s.ok) { $('screens').innerHTML = '<p class="empty muted">No screens taken yet: <code>task screens</code> takes them from spin.</p>'; return; }
 	index = await s.json();
 	audit = a.ok ? (await a.json()).findings : [];
-	$('about').innerHTML = `Every route, tab, dialog and menu of the dashboard of spin <code>${esc(index.release)}</code> (<code>${esc(index.commit.slice(0, 12))}</code>), in both themes and at both widths, each opened by spin's suite on a real installation. ` +
+	$('about').innerHTML = `Every route, tab, dialog and menu of the dashboard of spin <code>${esc(index.release)}</code> (<code>${esc(index.commit.slice(0, 12))}</code>), in each theme and at ${index.widths.map((w) => `${esc(w.name)} (${w.width} px)`).join(', ')}, each opened by spin's suite on a real installation. ` +
 		`The images are the <a href="https://github.com/spin-stack/brand/releases/tag/${esc(index.tag)}">${esc(index.tag)}</a> release's.` +
 		(index.exempt.length ? ` ${index.exempt.length} are not drawn yet, each with its reason in spin's <code>dashboard/e2e/catalog.ts</code>.` : '');
+	for (const w of index.widths) $('width').insertAdjacentHTML('beforeend', `<option value="${esc(w.name)}">${esc(w.name)}</option>`);
+	$('width').insertAdjacentHTML('beforeend', '<option value="all">all</option>');
+	$('width').value = index.widths.some((w) => w.name === 'desktop') ? 'desktop' : index.widths[0].name;
 	for (const a of [...new Set(index.screens.map((s) => s.area))]) $('area').insertAdjacentHTML('beforeend', `<option>${esc(a)}</option>`);
-	try { const v = JSON.parse(localStorage.getItem('screens-view') || '{}'); if (v.mode) $('mode').value = v.mode; if (v.width) $('width').value = v.width; } catch {}
+	try { const v = JSON.parse(localStorage.getItem('screens-view') || '{}'); if (v.mode) $('mode').value = v.mode; if (v.width && [...$('width').options].some((o) => o.value === v.width)) $('width').value = v.width; } catch {}
 	summarize();
 	for (const id of ['mode', 'width', 'area', 'kind', 'finding', 'q']) $(id).addEventListener('input', view);
 	view();
