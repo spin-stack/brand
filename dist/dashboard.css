@@ -250,6 +250,7 @@
 	--spin-duration-fast: 120ms;
 	--spin-duration: 200ms;
 	--spin-duration-slow: 400ms;
+	--spin-duration-draw: 700ms;
 	--spin-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 	--spin-blink: 1100ms;
 	--spin-blink-times: 3;
@@ -289,4 +290,14 @@
 	--spin-row-two: 44px;
 	--spin-row-item: 52px;
 	--spin-tile: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--spin-duration-fast: 0ms;
+		--spin-duration: 0ms;
+		--spin-duration-slow: 0ms;
+		--spin-duration-draw: 0ms;
+		--spin-blink-times: 0;
+		--spin-breathe-times: 0;
+	}
 }
