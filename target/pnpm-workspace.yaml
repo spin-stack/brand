@@ -1,0 +1,3 @@
+# pnpm run and pnpm exec install what they find missing unless told not to, and that install goes
+# to the registry around Socket Firewall: they fail instead, and the image's install goes through it.
+verifyDepsBeforeRun: error

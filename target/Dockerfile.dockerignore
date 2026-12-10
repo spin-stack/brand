@@ -1,0 +1,7 @@
+# The build reads go.mod for sfw and the lockfile for the install; nothing else of the repository.
+*
+!go.mod
+!go.sum
+!target/package.json
+!target/pnpm-lock.yaml
+!target/pnpm-workspace.yaml

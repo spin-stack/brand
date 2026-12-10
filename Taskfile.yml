@@ -72,6 +72,25 @@ tasks:
           echo "$names"
         } > cmd/palette/testdata/t3code.vars
 
+  target:
+    desc: Draw target.html's screens into target/ in the Playwright image versions.yaml pins, and check every rule target/README.md lists - it exits 1 on any. The image installs playwright-core through Socket Firewall (target/Dockerfile).
+    cmds:
+      - docker build -f target/Dockerfile $(versions args golang node playwright) --secret id=github_token,env=GITHUB_TOKEN -t brand-target .
+      - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work brand-target node /work/target/shoot.mjs
+
+  target:check:
+    desc: What CI runs of the target - draw it, and fail if what is committed in target/ is not what target.html, lab.css, lab.js and dist/ draw now.
+    cmds:
+      - task: target
+      # The shooter is byte for byte the same run to run and machine to machine (two runs and the
+      # committed images matched on 2026-12-10), so any difference is a change nobody redrew.
+      - |
+        if [ -n "$(git status --porcelain -- 'target/*.png')" ]; then
+          git status --short -- 'target/*.png'
+          echo "target/ is not what the target draws now: run task target, look at the images, and commit them"
+          exit 1
+        fi
+
   check:
     desc: What CI runs - fail if a pair is below its floor, dist/ or logos/ is not what the sources make, a workflow step is not one task, a workflow does not lint or uses an action by a tag, or an install skips Socket Firewall.
     cmds:

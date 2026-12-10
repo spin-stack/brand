@@ -1,0 +1,8 @@
+{
+  "name": "@spin-stack/brand-target",
+  "private": true,
+  "packageManager": "pnpm@11.27.1",
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

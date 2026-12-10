@@ -35,12 +35,7 @@
 // Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view at
 // 1440; an image is as tall as its page. Network, whose views are the phases of an edit, and a new
 // project are drawn in each view at both widths. Each is held, and not drawn, at 1280 and 768 px.
-// Run it in Playwright's image, from the repository's root:
-//
-//   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
-//     -v "$PWD":/work -v "${DEPS:-/var/tmp/target-deps}":/deps \
-//     mcr.microsoft.com/playwright:v1.65.1-noble \
-//     sh -c 'cd /deps && { [ -d node_modules/playwright-core ] || npm i --no-save playwright-core@1.65.1; } && node /work/target/shoot.mjs'
+// `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
