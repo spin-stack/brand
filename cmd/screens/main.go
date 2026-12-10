@@ -31,11 +31,6 @@ import (
 	"strings"
 )
 
-var (
-	themes = []string{"light", "dark"}
-	widths = []string{"desktop", "mobile"}
-)
-
 // Archive is the asset's name on each release.
 const archive = "screens.tar.gz"
 
@@ -47,14 +42,25 @@ type screen struct {
 	Kind  string `json:"kind"`
 }
 
+// width is a viewport the suite drew each screen at, named as its images are.
+type width struct {
+	Name   string `json:"name"`
+	Width  int    `json:"width"`
+	Height int    `json:"height"`
+}
+
 type exemption struct {
 	What   string `json:"what"`
 	Reason string `json:"reason"`
 }
 
+// catalog is what spin's suite wrote beside the images: its screens, and the themes and widths it
+// drew each at (spin's dashboard/e2e/catalog.spec.ts), so this keeps no list of its own.
 type catalog struct {
 	Screens []screen    `json:"screens"`
 	Exempt  []exemption `json:"exempt"`
+	Themes  []string    `json:"themes"`
+	Widths  []width     `json:"widths"`
 }
 
 type finding struct {
@@ -79,6 +85,8 @@ type index struct {
 	Images  []string    `json:"images"`
 	Screens []screen    `json:"screens"`
 	Exempt  []exemption `json:"exempt"`
+	Themes  []string    `json:"themes"`
+	Widths  []width     `json:"widths"`
 }
 
 func main() {
@@ -105,7 +113,7 @@ func run() error {
 		if err != nil {
 			return err
 		}
-		if err := whole(ix.Screens, ix.Images, a); err != nil {
+		if err := whole(catalog{Screens: ix.Screens, Themes: ix.Themes, Widths: ix.Widths}, ix.Images, a); err != nil {
 			return err
 		}
 		fmt.Printf("screens: %d screens of spin %s, %d findings, images on %s\n", len(ix.Screens), ix.Release, len(a.Findings), ix.Tag)
@@ -143,11 +151,11 @@ func run() error {
 		images = append(images, filepath.Base(t))
 	}
 	slices.Sort(images)
-	if err := whole(c.Screens, images, a); err != nil {
+	if err := whole(c, images, a); err != nil {
 		return err
 	}
 
-	ix := index{Images: images, Screens: c.Screens, Exempt: c.Exempt}
+	ix := index{Images: images, Screens: c.Screens, Exempt: c.Exempt, Themes: c.Themes, Widths: c.Widths}
 	if ix.Release, err = git(*spin, "describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"); err != nil {
 		return err
 	}
@@ -181,13 +189,20 @@ func run() error {
 	return writeJSON(filepath.Join(*out, "audit.json"), a)
 }
 
-// whole is the catalog's promise: each screen in each theme at each width, nothing else, and
-// every finding about one of them.
-func whole(screens []screen, images []string, a audit) error {
+// whole is the catalog's promise: each screen in each theme at each width it names, nothing else,
+// and every finding about one of them.
+func whole(c catalog, images []string, a audit) error {
 	var errs []error
+	if len(c.Themes) == 0 || len(c.Widths) == 0 {
+		errs = append(errs, errors.New("the catalog names no theme or no width to draw a screen at"))
+	}
+	widths := make([]string, 0, len(c.Widths))
+	for _, w := range c.Widths {
+		widths = append(widths, w.Name)
+	}
 	want := map[string]bool{}
 	names := map[string]bool{}
-	for _, s := range screens {
+	for _, s := range c.Screens {
 		if names[s.Name] {
 			errs = append(errs, fmt.Errorf("two screens are named %s", s.Name))
 		}
@@ -195,7 +210,7 @@ func whole(screens []screen, images []string, a audit) error {
 		if s.Kind != "page" && s.Kind != "dialog" {
 			errs = append(errs, fmt.Errorf("%s is a %q, not a page or a dialog", s.Name, s.Kind))
 		}
-		for _, t := range themes {
+		for _, t := range c.Themes {
 			for _, w := range widths {
 				want[fmt.Sprintf("%s.%s.%s.png", s.Name, t, w)] = true
 			}
@@ -217,7 +232,7 @@ func whole(screens []screen, images []string, a audit) error {
 		errs = append(errs, errors.New("the audit's findings are null, not a list: screens.html reads an array"))
 	}
 	for _, f := range a.Findings {
-		if !names[f.Screen] || !slices.Contains(themes, f.Theme) || !slices.Contains(widths, f.Width) {
+		if !names[f.Screen] || !slices.Contains(c.Themes, f.Theme) || !slices.Contains(widths, f.Width) {
 			errs = append(errs, fmt.Errorf("a finding about %s.%s.%s, which the catalog does not have", f.Screen, f.Theme, f.Width))
 		}
 	}
