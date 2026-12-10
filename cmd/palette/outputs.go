@@ -197,12 +197,10 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	fmt.Fprintf(&b, "\t--spin-target: %dpx;\n\t--spin-target-touch: %dpx;\n", p.Layout.Target, p.Layout.TargetTouch)
 	b.WriteString(controlVars(p))
 	b.WriteString(spaceVars(p))
-	fmt.Fprintf(&b, "\t--spin-duration-fast: %dms;\n\t--spin-duration: %dms;\n", p.Motion.Fast, p.Motion.Base)
-	fmt.Fprintf(&b, "\t--spin-duration-slow: %dms;\n\t--spin-duration-draw: %dms;\n", p.Motion.Slow, p.Motion.Draw)
-	fmt.Fprintf(&b, "\t--spin-ease: %s;\n", p.Motion.Ease)
-	b.WriteString(movementVars(p))
+	b.WriteString(motionVars(p))
 	b.WriteString("}\n")
 	b.WriteString(densityBlocks(p))
+	b.WriteString(reducedMotion(p))
 	return b.String()
 }
 
@@ -409,12 +407,11 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-heading-tracking: %gem;\n", p.Type.HeadingTracking)
 	fmt.Fprintf(&b, "\t--spin-numeric: %s;\n", p.Type.Numeric)
-	fmt.Fprintf(&b, "\t--spin-duration-fast: %dms;\n\t--spin-duration: %dms;\n", p.Motion.Fast, p.Motion.Base)
-	fmt.Fprintf(&b, "\t--spin-duration-slow: %dms;\n\t--spin-ease: %s;\n", p.Motion.Slow, p.Motion.Ease)
-	b.WriteString(movementVars(p))
+	b.WriteString(motionVars(p))
 	b.WriteString(spaceVars(p))
 	b.WriteString("}\n")
 	b.WriteString(densityBlocks(p))
+	b.WriteString(reducedMotion(p))
 	return b.String()
 }
 
@@ -642,10 +639,22 @@ func densityBlocks(p palette) string {
 	return b.String()
 }
 
-// movementVars is what moves on its own ([motion]): each one's period and how many times it runs.
-// One that runs for 5 s or longer panics: WCAG 2.2.2 asks a way to stop it, and nothing here has one.
-func movementVars(p palette) string {
-	var b strings.Builder
+// motionVar is one of [motion]'s tokens: its value, and its value when the reader asked for reduced
+// motion, which is every movement at its end state at once. A token with no still value, the ease,
+// means nothing once nothing takes time.
+type motionVar struct{ name, value, still string }
+
+// motion is [motion] as variables. One movement that runs for 5 s or longer panics: WCAG 2.2.2 asks
+// a way to stop it, and nothing here has one.
+func motion(p palette) []motionVar {
+	ms := func(n int) string { return fmt.Sprintf("%dms", n) }
+	vars := []motionVar{
+		{"duration-fast", ms(p.Motion.Fast), "0ms"},
+		{"duration", ms(p.Motion.Base), "0ms"},
+		{"duration-slow", ms(p.Motion.Slow), "0ms"},
+		{"duration-draw", ms(p.Motion.Draw), "0ms"},
+		{"ease", p.Motion.Ease, ""},
+	}
 	for _, m := range []struct {
 		name string
 		m    movement
@@ -653,8 +662,31 @@ func movementVars(p palette) string {
 		if m.m.Period <= 0 || m.m.Times <= 0 || m.m.Period*m.m.Times >= 5000 {
 			panic(fmt.Sprintf("palette.toml's motion.%s runs %d times of %d ms: each thing that moves on its own stops within 5 s", m.name, m.m.Times, m.m.Period))
 		}
-		fmt.Fprintf(&b, "\t--spin-%s: %dms;\n\t--spin-%s-times: %d;\n", m.name, m.m.Period, m.name, m.m.Times)
+		vars = append(vars, motionVar{m.name, ms(m.m.Period), ""}, motionVar{m.name + "-times", fmt.Sprint(m.m.Times), "0"})
 	}
+	return vars
+}
+
+func motionVars(p palette) string {
+	var b strings.Builder
+	for _, v := range motion(p) {
+		fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v.name, v.value)
+	}
+	return b.String()
+}
+
+// reducedMotion is what a reader who asked for reduced motion gets: every duration nothing and
+// nothing repeated, so a consumer that times its movement by these tokens holds the rule without a
+// line of its own. A spinner timed by its own clock keeps turning: it says work is under way.
+func reducedMotion(p palette) string {
+	var b strings.Builder
+	b.WriteString("@media (prefers-reduced-motion: reduce) {\n\t:root {\n")
+	for _, v := range motion(p) {
+		if v.still != "" {
+			fmt.Fprintf(&b, "\t\t--spin-%s: %s;\n", v.name, v.still)
+		}
+	}
+	b.WriteString("\t}\n}\n")
 	return b.String()
 }
 

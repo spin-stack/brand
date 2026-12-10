@@ -81,6 +81,9 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	} {
 		got := map[string]string{}
 		for _, b := range blocks(files[file]) {
+			if strings.HasPrefix(b.selector, "@media") {
+				continue
+			}
 			for k, v := range b.vars {
 				got[k] = v
 			}
@@ -161,8 +164,8 @@ func TestASizeLeftOutOrAMovementThatDoesNotStopIsRefused(t *testing.T) {
 		"compact without its row":   {func(p *palette) { delete(p.Layout.Density["compact"], "row") }, densityBlocks},
 		"a density nothing writes":  {func(p *palette) { p.Layout.Density["roomy"] = p.Layout.Density["compact"] }, densityBlocks},
 		"a space step missing":      {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
-		"a blink for 6 s":           {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, movementVars},
-		"a breathe that never runs": {func(p *palette) { p.Motion.Breathe = movement{Period: 2000} }, movementVars},
+		"a blink for 6 s":           {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, motionVars},
+		"a breathe that never runs": {func(p *palette) { p.Motion.Breathe = movement{Period: 2000} }, motionVars},
 	} {
 		t.Run(what, func(t *testing.T) {
 			p := readPalette(t)
@@ -385,6 +388,43 @@ func TestTheHairlineIsNearerThePageThanTheBorder(t *testing.T) {
 		h, b := drawn[theme+" hairline on page"], drawn[theme+" border on page"]
 		if h == 0 || h >= b {
 			t.Errorf("%s: hairline is ΔE00 %.1f from the page and border %.1f", theme, h, b)
+		}
+	}
+}
+
+// A reader who asked for reduced motion sees every movement at its end state (palette.toml's
+// [motion]): in each output that times movement, every duration it writes is nothing under
+// prefers-reduced-motion and every count of times is none, whoever wrote the variable.
+func TestReducedMotionStillsEveryDurationAndRepeat(t *testing.T) {
+	files := written(t, readPalette(t))
+	for _, file := range []string{"tokens.css", "dashboard.css"} {
+		var timed, still map[string]string
+		for _, b := range blocks(files[file]) {
+			switch b.selector {
+			case ":root":
+				if _, ok := b.vars["spin-duration"]; ok {
+					timed = b.vars
+				}
+			case "@media (prefers-reduced-motion: reduce)":
+				still = b.vars
+			}
+		}
+		if timed == nil || still == nil {
+			t.Fatalf("%s: no :root with --spin-duration, or no reduced-motion block", file)
+		}
+		for name := range timed {
+			want := ""
+			switch {
+			case strings.HasPrefix(name, "spin-duration"):
+				want = "0ms"
+			case strings.HasSuffix(name, "-times"):
+				want = "0"
+			default:
+				continue
+			}
+			if still[name] != want {
+				t.Errorf("%s: under reduced motion --%s is %q, want %q", file, name, still[name], want)
+			}
 		}
 	}
 }
