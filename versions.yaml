@@ -42,3 +42,34 @@
     took from Feather). The dashboard draws the same icons from lucide-react, the same set, which it
     asks for at ^1.78; this is the newest release in that range. Unpacked from what `versions
     fetch lucide-static` writes; a bump copies each icon again.
+
+- name: playwright
+  kind: image
+  source: mcr.microsoft.com/playwright
+  version: v1.65.1-noble
+  pin: sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+  track: digest
+  note: >-
+    The Chromium target/shoot.mjs draws the target in (target/Dockerfile, `task target`). Its
+    images are byte for byte what this image renders, so a new one redraws every PNG in target/:
+    a bump is `task target` and a commit of what it wrote, looked at first. The version moves with
+    target/package.json's playwright-core, which must be the same release.
+
+- name: node
+  kind: image
+  source: mirror.gcr.io/library/node
+  version: 22-bookworm-slim
+  pin: sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+  track: digest
+  note: >-
+    The Node target/Dockerfile installs playwright-core with, through Socket Firewall: the
+    Playwright image's own Node has no corepack, so no pnpm. Nothing runs on it.
+
+- name: golang
+  kind: image
+  source: mirror.gcr.io/library/golang
+  version: 1.27.4-bookworm
+  pin: sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+  track: go
+  note: >-
+    What target/Dockerfile builds go-tools' sfw with, the firewall the install goes through.

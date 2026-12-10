@@ -68,16 +68,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 
 ## Rerun the shooter
 
-Run this from the repository's root. It serves the repository to Chromium in Playwright's image, writes `target/<screen>[.<view>][.phone].<theme>.png`, and checks the rules above.
-
-```sh
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/deps \
-	-v "$PWD":/work -v "${DEPS:-/var/tmp/target-deps}":/deps \
-	mcr.microsoft.com/playwright:v1.65.1-noble \
-	sh -c 'cd /deps && { [ -d node_modules/playwright-core ] || npm i --no-save playwright-core@1.65.1; } && node /work/target/shoot.mjs'
-```
-
-The first run installs `playwright-core` into `$DEPS`. The run prints one line per image and ends with `no problems`. It exits 1 on any of these:
+`task target` builds the shooter's image (`target/Dockerfile`: the Playwright image `versions.yaml` pins, with playwright-core installed from `target/pnpm-lock.yaml` through Socket Firewall), serves the repository to its Chromium, writes `target/<screen>[.<view>][.phone].<theme>.png`, and checks the rules above. The run prints one line per image and ends with `no problems`. `task target:check`, which Gate runs, also fails when an image it draws is not the one committed: the shooter is the same byte for byte from run to run and machine to machine, so a difference is a change nobody redrew. The shooter exits 1 on any of these:
 
 - a colour written in the page rather than taken from a `--spin-*` token, or a token `dist/tokens.css` does not declare;
 - text under 13 px other than the label rank or a key hint;
