@@ -32,7 +32,7 @@ jobs:
         with:
           go-version-file: go.mod
       # What a developer runs: go-tools' task, the Task it pins with its commands on PATH.
-      - uses: spin-stack/go-tools@116dfa6befab594f25ad4553e375061e3fa80f27 # v20261128.01
+      - uses: spin-stack/go-tools@f34d3ebccad9ad8578e9c9485a09bd9d292b8446 # v20261211.02
       - run: task check
       # The target as target.html, lab.css, lab.js and dist/ draw it now, with every rule
       # target/README.md lists: committed images nobody redrew fail here, not months later.
