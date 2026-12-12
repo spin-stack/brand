@@ -1,7 +1,7 @@
 {
-	"release": "v20261209.01",
-	"commit": "f540fc7479bf9c644611bda811b97e568d19bd51",
-	"tag": "screens-v20261209.01-f540fc7479bf",
+	"release": "v20261212.03",
+	"commit": "7bb7074e80fba452cd502c5253983123a6159148",
+	"tag": "screens-v20261212.03-7bb7074e80fb",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -67,6 +67,14 @@
 		"admin-integrations.light.large.png",
 		"admin-integrations.light.mobile.png",
 		"admin-integrations.light.tablet.png",
+		"admin-job.dark.desktop.png",
+		"admin-job.dark.large.png",
+		"admin-job.dark.mobile.png",
+		"admin-job.dark.tablet.png",
+		"admin-job.light.desktop.png",
+		"admin-job.light.large.png",
+		"admin-job.light.mobile.png",
+		"admin-job.light.tablet.png",
 		"admin-jobs.dark.desktop.png",
 		"admin-jobs.dark.large.png",
 		"admin-jobs.dark.mobile.png",
@@ -107,6 +115,14 @@
 		"admin-overview.light.large.png",
 		"admin-overview.light.mobile.png",
 		"admin-overview.light.tablet.png",
+		"admin-roles.dark.desktop.png",
+		"admin-roles.dark.large.png",
+		"admin-roles.dark.mobile.png",
+		"admin-roles.dark.tablet.png",
+		"admin-roles.light.desktop.png",
+		"admin-roles.light.large.png",
+		"admin-roles.light.mobile.png",
+		"admin-roles.light.tablet.png",
 		"admin-runbook.dark.desktop.png",
 		"admin-runbook.dark.large.png",
 		"admin-runbook.dark.mobile.png",
@@ -475,6 +491,14 @@
 		"force-stop-workspace.light.large.png",
 		"force-stop-workspace.light.mobile.png",
 		"force-stop-workspace.light.tablet.png",
+		"grant-instance-role.dark.desktop.png",
+		"grant-instance-role.dark.large.png",
+		"grant-instance-role.dark.mobile.png",
+		"grant-instance-role.dark.tablet.png",
+		"grant-instance-role.light.desktop.png",
+		"grant-instance-role.light.large.png",
+		"grant-instance-role.light.mobile.png",
+		"grant-instance-role.light.tablet.png",
 		"hand-over-team.dark.desktop.png",
 		"hand-over-team.dark.large.png",
 		"hand-over-team.dark.mobile.png",
@@ -491,6 +515,14 @@
 		"inbox-empty.light.large.png",
 		"inbox-empty.light.mobile.png",
 		"inbox-empty.light.tablet.png",
+		"inbox-setup.dark.desktop.png",
+		"inbox-setup.dark.large.png",
+		"inbox-setup.dark.mobile.png",
+		"inbox-setup.dark.tablet.png",
+		"inbox-setup.light.desktop.png",
+		"inbox-setup.light.large.png",
+		"inbox-setup.light.mobile.png",
+		"inbox-setup.light.tablet.png",
 		"inbox.dark.desktop.png",
 		"inbox.dark.large.png",
 		"inbox.dark.mobile.png",
@@ -579,6 +611,14 @@
 		"new-team-network-policy.light.large.png",
 		"new-team-network-policy.light.mobile.png",
 		"new-team-network-policy.light.tablet.png",
+		"pin-upatch-registry.dark.desktop.png",
+		"pin-upatch-registry.dark.large.png",
+		"pin-upatch-registry.dark.mobile.png",
+		"pin-upatch-registry.dark.tablet.png",
+		"pin-upatch-registry.light.desktop.png",
+		"pin-upatch-registry.light.large.png",
+		"pin-upatch-registry.light.mobile.png",
+		"pin-upatch-registry.light.tablet.png",
 		"projects.dark.desktop.png",
 		"projects.dark.large.png",
 		"projects.dark.mobile.png",
@@ -816,6 +856,13 @@
 			"kind": "page"
 		},
 		{
+			"name": "inbox-setup",
+			"title": "A person's Inbox on their first visit, with their setup ahead",
+			"area": "everywhere",
+			"route": "/",
+			"kind": "page"
+		},
+		{
 			"name": "command-palette",
 			"title": "The command palette",
 			"area": "everywhere",
@@ -915,7 +962,7 @@
 		},
 		{
 			"name": "create-workspace",
-			"title": "Create a workspace",
+			"title": "New workspace",
 			"area": "workspaces",
 			"route": "/workspaces/new",
 			"kind": "page"
@@ -1194,6 +1241,13 @@
 			"kind": "page"
 		},
 		{
+			"name": "admin-job",
+			"title": "A job and its runs",
+			"area": "admin",
+			"route": "/admin/jobs",
+			"kind": "page"
+		},
+		{
 			"name": "admin-timeline",
 			"title": "The timeline",
 			"area": "admin",
@@ -1334,6 +1388,13 @@
 			"kind": "page"
 		},
 		{
+			"name": "pin-upatch-registry",
+			"title": "Pin a publisher's registry",
+			"area": "admin",
+			"route": "/admin/upatches/registries/new",
+			"kind": "page"
+		},
+		{
 			"name": "admin-vulnerabilities",
 			"title": "Vulnerabilities",
 			"area": "admin",
@@ -1342,9 +1403,23 @@
 		},
 		{
 			"name": "change-user-access",
-			"title": "Make a user an administrator, or disable them",
+			"title": "Disable a user's login",
 			"area": "admin",
 			"route": "/admin/users",
+			"kind": "page"
+		},
+		{
+			"name": "admin-roles",
+			"title": "Roles",
+			"area": "admin",
+			"route": "/admin/roles",
+			"kind": "page"
+		},
+		{
+			"name": "grant-instance-role",
+			"title": "Grant a role",
+			"area": "admin",
+			"route": "/admin/roles",
 			"kind": "page"
 		},
 		{
@@ -1447,6 +1522,10 @@
 		}
 	],
 	"exempt": [
+		{
+			"what": "/admin/upatches/registries/$id",
+			"reason": "pin-upatch-registry's form over a registry there is, and one is pinned with an administrator's passkey, which no browser of this suite has"
+		},
 		{
 			"what": "/settings/keys",
 			"reason": "an old tab of a person's settings: it redirects to its section of /settings, drawn there"
