@@ -112,6 +112,10 @@ that are behaviour: one filled action per view; selected, and where you are, as 
 only with its caption; a page's verdict on the spot - a dark plane in either theme, with the one
 texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its chip, its mark on its
 tint (`--spin-*-badge`); and a machine's last hour in its row (`--spin-usage-*`).
+A page opens with its verdict, with one exception: a page a person opens to ask for something leads
+with the input and has no spot. Its verdict is then said by the sections it is about, and what
+bears on the request is said under the input, so a failure is never left unsaid. The input's button
+is that page's one filled action. A project's page is one (spin-stack/spin#3546).
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
 motion. Two things move on their own, each stopping within 5 s: the title's cursor
