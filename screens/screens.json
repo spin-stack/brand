@@ -1,7 +1,7 @@
 {
-	"release": "v20261219.01",
-	"commit": "23d78100b9922cbf5f0edc8636ca18db6243bfc9",
-	"tag": "screens-v20261219.01-23d78100b992",
+	"release": "v20261219.02",
+	"commit": "4a0f9ed60950cf48a8c80b86d7846d72c5b95f47",
+	"tag": "screens-v20261219.02-4a0f9ed60950",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -467,6 +467,14 @@
 		"expose-port.light.large.png",
 		"expose-port.light.mobile.png",
 		"expose-port.light.tablet.png",
+		"first-steps.dark.desktop.png",
+		"first-steps.dark.large.png",
+		"first-steps.dark.mobile.png",
+		"first-steps.dark.tablet.png",
+		"first-steps.light.desktop.png",
+		"first-steps.light.large.png",
+		"first-steps.light.mobile.png",
+		"first-steps.light.tablet.png",
 		"force-delete-workspace.dark.desktop.png",
 		"force-delete-workspace.dark.large.png",
 		"force-delete-workspace.dark.mobile.png",
@@ -499,30 +507,6 @@
 		"hand-over-team.light.large.png",
 		"hand-over-team.light.mobile.png",
 		"hand-over-team.light.tablet.png",
-		"inbox-empty.dark.desktop.png",
-		"inbox-empty.dark.large.png",
-		"inbox-empty.dark.mobile.png",
-		"inbox-empty.dark.tablet.png",
-		"inbox-empty.light.desktop.png",
-		"inbox-empty.light.large.png",
-		"inbox-empty.light.mobile.png",
-		"inbox-empty.light.tablet.png",
-		"inbox-setup.dark.desktop.png",
-		"inbox-setup.dark.large.png",
-		"inbox-setup.dark.mobile.png",
-		"inbox-setup.dark.tablet.png",
-		"inbox-setup.light.desktop.png",
-		"inbox-setup.light.large.png",
-		"inbox-setup.light.mobile.png",
-		"inbox-setup.light.tablet.png",
-		"inbox.dark.desktop.png",
-		"inbox.dark.large.png",
-		"inbox.dark.mobile.png",
-		"inbox.dark.tablet.png",
-		"inbox.light.desktop.png",
-		"inbox.light.large.png",
-		"inbox.light.mobile.png",
-		"inbox.light.tablet.png",
 		"invite-guest.dark.desktop.png",
 		"invite-guest.dark.large.png",
 		"invite-guest.dark.mobile.png",
@@ -587,14 +571,6 @@
 		"new-project.light.large.png",
 		"new-project.light.mobile.png",
 		"new-project.light.tablet.png",
-		"new-task.dark.desktop.png",
-		"new-task.dark.large.png",
-		"new-task.dark.mobile.png",
-		"new-task.dark.tablet.png",
-		"new-task.light.desktop.png",
-		"new-task.light.large.png",
-		"new-task.light.mobile.png",
-		"new-task.light.tablet.png",
 		"new-team-network-policy.dark.desktop.png",
 		"new-team-network-policy.dark.large.png",
 		"new-team-network-policy.dark.mobile.png",
@@ -842,27 +818,6 @@
 			"kind": "page"
 		},
 		{
-			"name": "inbox",
-			"title": "A person's Inbox, with a task of every kind",
-			"area": "everywhere",
-			"route": "/",
-			"kind": "page"
-		},
-		{
-			"name": "inbox-empty",
-			"title": "A person's Inbox, before their first task",
-			"area": "everywhere",
-			"route": "/",
-			"kind": "page"
-		},
-		{
-			"name": "inbox-setup",
-			"title": "A person's Inbox on their first visit, with their setup ahead",
-			"area": "everywhere",
-			"route": "/",
-			"kind": "page"
-		},
-		{
 			"name": "command-palette",
 			"title": "The command palette",
 			"area": "everywhere",
@@ -874,13 +829,6 @@
 			"title": "The keyboard shortcuts",
 			"area": "everywhere",
 			"route": "/",
-			"kind": "page"
-		},
-		{
-			"name": "new-task",
-			"title": "New task",
-			"area": "everywhere",
-			"route": "/agents/new",
 			"kind": "page"
 		},
 		{
@@ -900,6 +848,13 @@
 		{
 			"name": "workspaces",
 			"title": "A person's workspaces",
+			"area": "workspaces",
+			"route": "/workspaces/",
+			"kind": "page"
+		},
+		{
+			"name": "first-steps",
+			"title": "A person's workspaces on their first visit, with their setup ahead",
 			"area": "workspaces",
 			"route": "/workspaces/",
 			"kind": "page"
@@ -1060,7 +1015,7 @@
 		},
 		{
 			"name": "agents",
-			"title": "The agent across a person's workspaces",
+			"title": "Every thread, across a person's workspaces",
 			"area": "workspaces",
 			"route": "/agents/",
 			"kind": "page"
@@ -1572,31 +1527,15 @@
 		},
 		{
 			"what": "/chats",
-			"reason": "a redirect to /agents, which opens a task's page, the agents page or the Inbox"
+			"reason": "a redirect to /agents, which is drawn"
 		},
 		{
 			"what": "/agents/$taskId",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
+			"reason": "a task's address, which sends the person on and is a page only while a task has nowhere to open; task.spec.ts draws each, with TaskService answered"
 		},
 		{
-			"what": "/agents/$taskId/",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
-		},
-		{
-			"what": "/agents/$taskId/changes",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
-		},
-		{
-			"what": "/agents/$taskId/terminal",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
-		},
-		{
-			"what": "/agents/$taskId/logs",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
-		},
-		{
-			"what": "/agents/$taskId/preview",
-			"reason": "a task's page, which needs a task the lane cannot make; task.spec.ts draws it"
+			"what": "/agents/$taskId/$part",
+			"reason": "a task's address, which sends the person on and is a page only while a task has nowhere to open; task.spec.ts draws each, with TaskService answered"
 		},
 		{
 			"what": "/workspaces/$id/traces/$traceId",
@@ -1609,6 +1548,10 @@
 		{
 			"what": "/git/callback",
 			"reason": "where GitHub sends a browser back with a code, which the stack has no GitHub to give"
+		},
+		{
+			"what": "/agents/new",
+			"reason": "sends the person on to the project a task is written on, and draws nothing of its own"
 		},
 		{
 			"what": "/projects/$id",
