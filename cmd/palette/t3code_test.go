@@ -16,6 +16,8 @@ type agentClient struct {
 	p           palette
 	light, dark map[string]string
 	shared      map[string]string
+	// The client's thread list, in each theme.
+	lists map[string]map[string]string
 	// The palette's own colours in each theme, by hex: every role, the states controls.go
 	// derives, and in dark the terminal's.
 	roles map[string]map[string]bool
@@ -23,7 +25,7 @@ type agentClient struct {
 
 func readAgentClient(t *testing.T) agentClient {
 	t.Helper()
-	a := agentClient{}
+	a := agentClient{lists: map[string]map[string]string{}}
 	if _, err := toml.DecodeFile("../../palette.toml", &a.p); err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +47,7 @@ func readAgentClient(t *testing.T) agentClient {
 			a.roles[name][v.hex()] = true
 		}
 		st := controlStates(a.p, c, name == "dark")
-		for _, v := range []rgb{st.accentHover, st.accentActive, st.control, st.controlHover, st.outline, st.row, st.rowAction} {
+		for _, v := range []rgb{st.accentHover, st.accentActive, st.control, st.controlHover, st.outline, st.row, st.rowAction, selectedTint(a.p, c)} {
 			a.roles[name][v.hex()] = true
 		}
 	}
@@ -53,7 +55,7 @@ func readAgentClient(t *testing.T) agentClient {
 		a.roles["dark"][v.hex()] = true
 	}
 
-	rules := regexp.MustCompile(`(?s)(\S+) \{\n(.*?)\}\n`).FindAllStringSubmatch(t3codeCSS(a.p, dark, light, term), -1)
+	rules := regexp.MustCompile(`(?s)(html[^\n{]*) \{\n(.*?)\}\n`).FindAllStringSubmatch(t3codeCSS(a.p, dark, light, term), -1)
 	for _, r := range rules {
 		set := map[string]string{}
 		for _, d := range regexp.MustCompile(`\t--([a-z0-9-]+): ([^;]+);\n`).FindAllStringSubmatch(r[2], -1) {
@@ -66,12 +68,16 @@ func readAgentClient(t *testing.T) agentClient {
 			a.light = set
 		case r[1] == "html:root" && a.shared == nil:
 			a.shared = set
+		case r[1] == "html [data-app-sidebar]" && a.lists["light"] == nil:
+			a.lists["light"] = set
+		case r[1] == "html.dark [data-app-sidebar]" && a.lists["dark"] == nil:
+			a.lists["dark"] = set
 		default:
 			t.Fatalf("t3code.css has a rule for %s the test does not know", r[1])
 		}
 	}
-	if len(a.light) == 0 || len(a.dark) == 0 || len(a.shared) == 0 {
-		t.Fatalf("t3code.css sets %d variables in light, %d in dark and %d for both: the test no longer reads how it is written", len(a.light), len(a.dark), len(a.shared))
+	if len(a.light) == 0 || len(a.dark) == 0 || len(a.shared) == 0 || len(a.lists) != 2 {
+		t.Fatalf("t3code.css sets %d variables in light, %d in dark and %d for both, and %d thread lists: the test no longer reads how it is written", len(a.light), len(a.dark), len(a.shared), len(a.lists))
 	}
 	return a
 }
@@ -95,7 +101,7 @@ func TestTheAgentClientsVariablesAreTheForks(t *testing.T) {
 		}
 	}
 	a := readAgentClient(t)
-	for rule, set := range map[string]map[string]string{"light": a.light, "dark": a.dark, "both themes": a.shared} {
+	for rule, set := range map[string]map[string]string{"light": a.light, "dark": a.dark, "both themes": a.shared, "the light list": a.lists["light"], "the dark list": a.lists["dark"]} {
 		for name := range set {
 			if !fork[name] {
 				t.Errorf("%s sets --%s, which the fork does not declare", rule, name)
@@ -192,6 +198,48 @@ func TestTheAgentClientsTextReadsOnItsGrounds(t *testing.T) {
 				}
 				if c := contrast(fg, bg); c < pair.floor {
 					t.Errorf("%s: --%s on --%s is %.2f:1, under %g", theme, pair.text, ground, c, pair.floor)
+				}
+			}
+		}
+	}
+}
+
+// The client's thread list stands beside the dashboard's navigation, so it is drawn as that is: on
+// the surface, the open row on the tint the navigation marks where you are with, and its text at
+// the conversation's floors on every state of a row.
+func TestTheAgentClientsListIsTheNavigations(t *testing.T) {
+	a := readAgentClient(t)
+	for theme, m := range map[string]mode{"light": a.p.Light, "dark": a.p.Dark} {
+		c, err := colors(m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		list, here := a.lists[theme], selectedTint(a.p, c).hex()
+		for name, want := range map[string]string{
+			"sidebar": c["surface"].hex(), "sidebar-row-active": here, "sidebar-row-selected": here,
+			"sidebar-row-hover": controlStates(a.p, c, theme == "dark").row.hex(), "sidebar-border": c["border"].hex(),
+		} {
+			if list[name] != want {
+				t.Errorf("%s: the list's --%s is %s, and the navigation's is %s", theme, name, list[name], want)
+			}
+		}
+		for name, value := range list {
+			if !a.roles[theme][value] {
+				t.Errorf("%s: the list's --%s is %s, which is no role of the palette in that theme", theme, name, value)
+			}
+		}
+		for text, floor := range map[string]float64{"sidebar-foreground": 7, "sidebar-muted-foreground": 4.5} {
+			fg, err := parseHex(list[text])
+			if err != nil {
+				t.Fatalf("%s: --%s: %v", theme, text, err)
+			}
+			for _, ground := range []string{"sidebar", "sidebar-row-hover", "sidebar-row-active", "sidebar-row-selected"} {
+				bg, err := parseHex(list[ground])
+				if err != nil {
+					t.Fatalf("%s: --%s: %v", theme, ground, err)
+				}
+				if got := contrast(fg, bg); got < floor {
+					t.Errorf("%s: --%s on --%s is %.2f:1, under %g", theme, text, ground, got, floor)
 				}
 			}
 		}

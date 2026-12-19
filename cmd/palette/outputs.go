@@ -501,6 +501,37 @@ func t3codeCSS(p palette, dark, light, term map[string]rgb) string {
 	block("html:root", light, false)
 	block("html.dark:root", dark, true)
 
+	// The client's thread list, which stands beside the dashboard's navigation and is drawn as it
+	// is: on the surface, its rows with the navigation's two states, what is under the pointer and
+	// the selected tint. The fork writes the list's colours on the list's own element, each general
+	// name again beside the --sidebar ones, so what the roots say never reaches it and this rule
+	// says both. A row it selects and the thread that is open are two names there and one state here.
+	list := func(sel string, c map[string]rgb, isDark bool) {
+		st := controlStates(p, c, isDark)
+		here := selectedTint(p, c).hex()
+		vars := [][2]string{
+			{"background", c["page"].hex()}, {"foreground", c["text"].hex()},
+			{"card", c["surface"].hex()}, {"card-foreground", c["text"].hex()},
+			{"accent", c["raised"].hex()}, {"accent-foreground", c["text"].hex()},
+			{"muted", c["raised"].hex()}, {"muted-foreground", c["muted"].hex()},
+			{"border", c["border"].hex()}, {"input", c["border"].hex()},
+			{"sidebar", c["surface"].hex()}, {"sidebar-foreground", c["text"].hex()},
+			{"sidebar-muted-foreground", c["muted"].hex()},
+			{"sidebar-control-surface", c["raised"].hex()},
+			{"sidebar-row-hover", st.row.hex()},
+			{"sidebar-row-active", here}, {"sidebar-row-selected", here},
+			{"sidebar-border", c["border"].hex()}, {"sidebar-stage-fade", c["surface"].hex()},
+			{"secondary-label", c["muted"].hex()},
+		}
+		fmt.Fprintf(&b, "%s {\n", sel)
+		for _, v := range vars {
+			fmt.Fprintf(&b, "\t--%s: %s;\n", v[0], v[1])
+		}
+		b.WriteString("}\n")
+	}
+	list("html [data-app-sidebar]", light, false)
+	list("html.dark [data-app-sidebar]", dark, true)
+
 	// What does not change with the theme. The client is a part of the dashboard, so its corners are
 	// the dashboard's: --radius what holds things, as the dashboard's --radius is, and
 	// --control-radius what is pressed or typed into. The fork adds 4, 8 and 12 px to --radius for
