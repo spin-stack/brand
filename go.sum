@@ -1,6 +1,6 @@
 github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
-github.com/spin-stack/go-tools v0.20261211.2 h1:vBYC2tmUZ+vo0RW5Z9lT7jWM1EpCvLZON2sYxDDnRcQ=
-github.com/spin-stack/go-tools v0.20261211.2/go.mod h1:w6NpfiSx0+Jw8euTOl0ZldSNkcuqWcaLdz2HCDeIJ4g=
+github.com/spin-stack/go-tools v0.20261218.1 h1:7o9zcCX/z3ZAMm4M1cXD17ntaWrRoY71vfJegMN2BBU=
+github.com/spin-stack/go-tools v0.20261218.1/go.mod h1:c+BI0rgNEIT8dKxp0eF4KGWME44VNZwIr+Qq3qWBGVU=
 golang.org/x/image v0.48.0 h1:1AvuPcuoOTJpA7s4VZ5umrb90T3So0rkB/bSGmxkxik=
 golang.org/x/image v0.48.0/go.mod h1:mmtg64iqJKGqEgy+r13dfybl85tmxUd2lMnmaiSdWYY=
