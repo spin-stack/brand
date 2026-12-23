@@ -7,7 +7,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 61
+			"count": 62
 		},
 		{
 			"screen": "admin-audit",
@@ -16,7 +16,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 61
+			"count": 62
 		},
 		{
 			"screen": "admin-audit",
@@ -25,7 +25,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 61
+			"count": 62
 		},
 		{
 			"screen": "admin-audit",
@@ -34,7 +34,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 61
+			"count": 62
 		},
 		{
 			"screen": "admin-extensions",
@@ -330,7 +330,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -339,7 +339,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -348,7 +348,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -357,7 +357,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -366,7 +366,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -375,7 +375,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -384,7 +384,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -393,7 +393,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -402,7 +402,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -411,7 +411,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -420,7 +420,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -429,7 +429,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-55-161\"",
 			"count": 4
 		},
 		{
@@ -670,15 +670,6 @@
 			"screen": "change-member-role",
 			"theme": "light",
 			"width": "large",
-			"kind": "target",
-			"value": "under 24px",
-			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
-			"count": 1
-		},
-		{
-			"screen": "change-member-role",
-			"theme": "dark",
-			"width": "desktop",
 			"kind": "target",
 			"value": "under 24px",
 			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
