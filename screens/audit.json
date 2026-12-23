@@ -7,7 +7,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 63
+			"count": 61
 		},
 		{
 			"screen": "admin-audit",
@@ -16,7 +16,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 63
+			"count": 61
 		},
 		{
 			"screen": "admin-audit",
@@ -25,7 +25,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 63
+			"count": 61
 		},
 		{
 			"screen": "admin-audit",
@@ -34,7 +34,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-3.py-1 \u003e div.flex.min-w-0 \u003e button.flex.min-w-0 \"member-3@e2e.test\"",
-			"count": 63
+			"count": 61
 		},
 		{
 			"screen": "admin-extensions",
@@ -160,7 +160,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 531
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -178,7 +178,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 531
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -196,7 +196,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 531
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -214,7 +214,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 531
+			"count": 533
 		},
 		{
 			"screen": "admin-metrics",
@@ -330,7 +330,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -339,7 +339,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -348,7 +348,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -357,7 +357,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -366,7 +366,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -375,7 +375,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -384,7 +384,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -393,7 +393,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -402,7 +402,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -411,7 +411,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -420,7 +420,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -429,7 +429,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-49-68\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-3.py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-50-220\"",
 			"count": 4
 		},
 		{
@@ -448,7 +448,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
-			"count": 29
+			"count": 28
 		},
 		{
 			"screen": "admin-timeline",
@@ -457,7 +457,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
-			"count": 29
+			"count": 28
 		},
 		{
 			"screen": "admin-timeline",
@@ -475,7 +475,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
-			"count": 29
+			"count": 28
 		},
 		{
 			"screen": "admin-timeline",
@@ -484,7 +484,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "section.spot.grid \u003e div.spot-grid.min-w-0 \u003e p.mt-(--spin-space-xs).max-w-[72ch] \u003e button.text-left.text-link \"The newest failure: Runn\"",
-			"count": 29
+			"count": 28
 		},
 		{
 			"screen": "admin-traces",
@@ -736,7 +736,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "create-size",
@@ -745,7 +745,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "create-size",
@@ -754,7 +754,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "create-size",
@@ -763,7 +763,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "create-snapshot",
@@ -844,7 +844,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "edit-size",
@@ -853,7 +853,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "edit-size",
@@ -862,7 +862,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "edit-size",
@@ -871,7 +871,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.rounded-lg \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.mt-0.5.size-4",
-			"count": 4
+			"count": 3
 		},
 		{
 			"screen": "expose-port",
@@ -1105,7 +1105,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 532
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1123,7 +1123,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 532
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1141,7 +1141,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 532
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1159,7 +1159,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 532
+			"count": 534
 		},
 		{
 			"screen": "shortcuts",
@@ -1203,8 +1203,8 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 41
+			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"warn\"",
+			"count": 55
 		},
 		{
 			"screen": "workspace-logs",
@@ -1212,8 +1212,8 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 41
+			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"warn\"",
+			"count": 55
 		},
 		{
 			"screen": "workspace-logs",
@@ -1221,8 +1221,8 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 41
+			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"warn\"",
+			"count": 55
 		},
 		{
 			"screen": "workspace-logs",
@@ -1230,8 +1230,8 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 41
+			"selector": "td.px-3.py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"warn\"",
+			"count": 55
 		},
 		{
 			"screen": "workspace-traces",
