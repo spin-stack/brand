@@ -302,7 +302,7 @@ const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'],
-	...[['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
+	...[['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 await page.emulateMedia({ reducedMotion: 'reduce' });
 for (const [screen, state, width] of views) {
