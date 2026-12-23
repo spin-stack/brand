@@ -77,6 +77,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.mark.warn { width: calc(var(--spin-mark) - 1px); height: calc(var(--spin-mark) - 1px); margin: 0 0.5px; border-radius: 1px; transform: rotate(45deg); }
 	.mark.err { border-radius: 1px; }
 	.mark.idle { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
+	.mark.held { border-radius: 0; box-shadow: none; background: linear-gradient(90deg, var(--c) 0 36%, transparent 36% 64%, var(--c) 64%); }
 	.st { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 
 	/* A row's verb: a word in accent_text, lifted off its row under the pointer; one that takes
@@ -373,6 +374,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.row-confirm h3 { margin: 0; }
 	.row-confirm > p { max-width: var(--spin-measure); margin: 0; color: var(--spin-muted); }
 	.row-confirm .kv { margin: 0; }
+	.head + .row-confirm { margin-bottom: var(--spin-space-md); }
 	.row-confirm .instead { color: var(--spin-text); }
 	.row-confirm .instead .verb { margin-left: var(--spin-space-2xs); }
 	.row-confirm .field { max-width: var(--spin-width-panel-min); }
@@ -410,9 +412,14 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws
 	   a desktop at. Between layout.desktop and that, the navigation is beside the page, and the
-	   workspaces' six columns fit beside it only without Where, which a workspace's page says. */
+	   workspaces' six columns fit beside it only without Where, which a workspace's page says, and
+	   with a row's verb, its button and its menu side by side: each has its own inset, and Suspend
+	   is wider than the Stop it took the place of. */
 	@container app (width < 1440px) {
 		.table .wide { display: none; }
+	}
+	@container app (1280px <= width < 1440px) {
+		.table .actions { gap: 0; }
 	}
 	/* A phone (layout.phone, under layout.tablet): every section one column, a row's value under its
 	   name, and no key hints, since a phone has no keys. */

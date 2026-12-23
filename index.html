@@ -493,17 +493,17 @@ function consoleFigures() {
 	const states = [['rest', '', ''], ['under the pointer', 'is-hover', ''], ['pressed', 'is-active', ''], ['focused', 'is-focus', ''], ['disabled', '', ' disabled']];
 	const rowOf = (name, kind, word) => `<b class="cap">${name}</b>` + states.map(([, s, attrs]) => `<span>${btn(`${kind} ${s}`, word, '', attrs)}</span>`).join('');
 	document.getElementById('button-states').innerHTML = `<div class="matrix"><span></span>${states.map(([s]) => `<span class="cap">${s}</span>`).join('')}
-		${rowOf('filled', 'primary', 'Open in VS Code')}${rowOf('outlined', '', 'Stop')}${rowOf('ghost', 'ghost', 'Snooze')}</div>
+		${rowOf('filled', 'primary', 'Open in VS Code')}${rowOf('outlined', '', 'Suspend')}${rowOf('ghost', 'ghost', 'Snooze')}</div>
 		<div class="strip" style="margin-top:1rem"><span class="said">a row's verb</span>${verb('Change')}<button class="verb is-hover">Change</button><span class="said">and one that takes something away</span>${verb('Delete', true)}<button class="verb danger is-hover">Delete</button></div>`;
 	document.getElementById('button-uses').innerHTML = `<div class="shelf">
-		${figure(`<div class="strip">${btn('', 'Stop')}${btn('primary', 'Open in VS Code')}${more('payments-refunds', '')}</div>`, "A page's head: its one fill, the rest outlined, and its menu")}
+		${figure(`<div class="strip">${btn('', 'Suspend')}${btn('primary', 'Open in VS Code')}${more('payments-refunds', '')}</div>`, "A page's head: its one fill, the rest outlined, and its menu")}
 		${figure(`<div class="strip">${btn('', 'New task', 'c')}${btn('primary', 'New workspace', 'n')}</div>`, "The bar's way to make something, with its key: outlined where the view's fill is elsewhere")}
-		${figure(`<div class="strip actions">${verb('Stop')}${btn('sm', 'Open in VS Code')}${more('webhooks')}</div>`, "A row's next step: a verb, one outlined button, its menu")}
+		${figure(`<div class="strip actions">${verb('Suspend')}${btn('sm', 'Open in VS Code')}${more('webhooks')}</div>`, "A row's next step: a verb, one outlined button, its menu")}
 		${figure(`<div class="strip">${go('Open #1532')}<span class="said">agent/refund-keys</span></div>`, "A card's next step, written as where it goes")}</div>`;
 
 	const kinds = [['ok', 'Running', 'loader', 'Finished'], ['warn', 'Agent waiting', 'rocket', 'Waiting for you'], ['err', 'Failed', 'triangle-alert', 'Workspace failed'], ['idle', 'Stopped', 'moon', 'Run stopped']];
 	document.getElementById('state-forms').innerHTML = `<div class="shelf">
-		${figure(`<div class="strip">${kinds.map(([k, w]) => `<span class="st ${k}">${mark(k)}${w}</span>`).join('')}</div>`, 'Its mark: a circle, a diamond, a square, a ring')}
+		${figure(`<div class="strip">${[...kinds, ['idle held', 'Suspended']].map(([k, w]) => `<span class="st ${k}">${mark(k)}${w}</span>`).join('')}</div>`, 'Its mark: a circle, a diamond, a square, a ring, two bars')}
 		${figure(`<div class="strip">${kinds.map(([k, , ic]) => `<span class="tile ${k}">${icon(ic)}</span>`).join('')}</div>`, "A task's tile, its icon on its tint")}
 		${figure(`<div class="strip">${kinds.map(([k, w]) => `<span class="chip ${k}">${mark(k)}${w}</span>`).join('')}</div>`, "A workspace's or a runner's chip, its word beside its mark")}
 		${figure(`<div class="strip">${kinds.map(([k, , , w]) => badge(k, w)).join('')}</div>`, "A card's badge, in the label rank and its colour")}</div>`;

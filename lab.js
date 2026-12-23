@@ -192,11 +192,11 @@ export const wss = [
 		needs: { word: 'Failed', says: 'Its machine\'s kernel panicked, which ended the machine.', why: true, where: 'platform · builder' } },
 	{ name: 'payments-ledger', k: 'warn', state: 'Agent waiting', proj: 'payments', run: 'builder', t: '4 min', agent: 'Asks you to approve a command', use: { own: 2, max: 4, s: series(7, 0.35, 0.25), mem: [2.1, 4] }, acts: btn('sm', 'Open request'),
 		needs: { word: 'Agent waiting', says: 'Asks you to approve a command, for <b>Migrate invoices to the new ledger</b>.', where: 'payments · builder' } },
-	{ name: 'mobile-app', k: 'idle', state: 'Stopped', proj: 'mobile', run: 'builder', t: '2 h 59 min', agent: 'Asleep; asks you to approve a command', acts: btn('sm', 'Wake'),
-		needs: { k: 'warn', word: 'Agent waiting', says: 'Asleep, and its agent asks you to approve a command. Wake it to answer.', where: 'mobile · builder' } },
-	{ name: 'payments-refunds', k: 'ok', state: 'Running', proj: 'payments', run: 'builder', t: '26 min', agent: 'Finished <span class="muted">· Add idempotency keys to refunds</span>', use: { own: 2, max: 4, s: series(3, 0.2, 0.15), mem: [1.4, 4] }, acts: `${verb('Stop')}${btn('sm', 'Open in VS Code')}` },
-	{ name: 'webhooks', k: 'ok', state: 'Running', proj: 'platform', run: 'builder', t: '1 h 12 min', agent: step(rest[1]), use: { own: 2, max: 4, s: series(11, 1.2, 0.6, [38, 52, 1.4]), mem: [3.3, 4] }, acts: `${verb('Stop')}${btn('sm', 'Open in VS Code')}` },
-	{ name: 'ranking-model', k: 'ok', state: 'Running', proj: 'search', run: 'builder', t: '3 h 4 min', agent: `Running a command ${step(rest[2])}`, use: { own: 4, max: 8, s: series(5, 3.1, 1.2, [20, 60, 2.6]), mem: [13.2, 16] }, acts: `${verb('Stop')}${btn('sm', 'Open in VS Code')}` },
+	{ name: 'mobile-app', k: 'idle held', state: 'Suspended', proj: 'mobile', run: 'builder', t: '2 h 59 min', agent: 'Asleep; asks you to approve a command', acts: btn('sm', 'Resume'),
+		needs: { k: 'warn', word: 'Agent waiting', says: 'Asleep, and its agent asks you to approve a command. Resume it to answer.', where: 'mobile · builder' } },
+	{ name: 'payments-refunds', k: 'ok', state: 'Running', proj: 'payments', run: 'builder', t: '26 min', agent: 'Finished <span class="muted">· Add idempotency keys to refunds</span>', use: { own: 2, max: 4, s: series(3, 0.2, 0.15), mem: [1.4, 4] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
+	{ name: 'webhooks', k: 'ok', state: 'Running', proj: 'platform', run: 'builder', t: '1 h 12 min', agent: step(rest[1]), use: { own: 2, max: 4, s: series(11, 1.2, 0.6, [38, 52, 1.4]), mem: [3.3, 4] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
+	{ name: 'ranking-model', k: 'ok', state: 'Running', proj: 'search', run: 'builder', t: '3 h 4 min', agent: `Running a command ${step(rest[2])}`, use: { own: 4, max: 8, s: series(5, 3.1, 1.2, [20, 60, 2.6]), mem: [13.2, 16] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
 	{ name: 'vmutils', k: 'idle', state: 'Stopped', proj: '', run: '', t: '2 days', agent: 'Done <span class="muted">· Pin vmutils</span>', acts: btn('sm', 'Start') },
 ];
 const now = (use) => use.s.at(-1).toFixed(1);
@@ -237,12 +237,12 @@ function workspaces(state) {
 			return `<tr class="group"><td colspan="6" class="rank-label">${p || 'Not on a project'}<span>${ws.length} ${ws.length === 1 ? 'workspace' : 'workspaces'}${need ? ` · ${need} ${need === 1 ? 'needs' : 'need'} you` : ''}</span></td></tr>${ws.map((w) => wsRow(w, true)).join('')}`;
 		}).join('');
 	} else rows = others.map((w) => wsRow(w, false)).join('');
-	const filters = [['All', shown.length], [`${mark('ok')}Running`, count('ok')], [`${mark('idle')}Stopped`, count('idle')], ...(byProject ? [[`${mark('err')}Failed`, count('err')]] : [])];
+	const filters = [['All', shown.length], [`${mark('ok')}Running`, count('ok')], [`${mark('idle held')}Suspended`, count('idle held')], [`${mark('idle')}Stopped`, count('idle')], ...(byProject ? [[`${mark('err')}Failed`, count('err')]] : [])];
 	return pageHead('Your machines / 7 workspaces in 4 projects', 'Workspaces', 'Each one a virtual machine of its own, and what runs in it.',
 		btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"') + btn('ghost', 'Trash <span class="mono">1</span>'))
 		+ spot({ eyebrow: ['warn', '3 workspaces need you'], verdict: '<span class="mono">qboot-73</span> failed. Two agents wait for you.',
 			ex: 'The agents in <b class="mono">payments-ledger</b> and <b class="mono">mobile-app</b> ask to run a command; <b class="mono">mobile-app</b> is asleep.',
-			signal: wss.map((w) => w.k), figs: [['ok', 4, 'Running'], ['idle', 2, 'Stopped'], ['err', 1, 'Failed']] })
+			signal: wss.map((w) => w.k), figs: [['ok', 4, 'Running'], ['idle', 2, 'At rest'], ['err', 1, 'Failed']] })
 		+ sectionHead('Needs you', '3 workspaces', 'The next move is yours')
 		+ `<div class="cards">${wss.filter((w) => w.needs).map((w) => card({ k: w.needs.k ?? w.k, word: w.needs.word, t: w.t, title: w.name, mono: true, says: w.needs.says, why: w.needs.why,
 			foot: `<span class="said">${w.needs.where}</span><span class="acts">${more(w.name)}${w.acts}</span>` })).join('')}</div>`
@@ -435,16 +435,26 @@ const kinds = {
 const reach = ({ dest, ports }) => `${dest.length ? and(dest.map((d) => `<span class="mono">${d}</span>`)) : 'every address'}, on ${ports.length ? and(ports.map((p) => `<span class="mono">${p}</span>`)) : 'every port'}`;
 
 // payments-refunds, one workspace: what wants the person, where it runs, what it holds, its agent and
-// what happened to it.
-function workspace() {
+// what happened to it. Running, with the confirmation a stop asks open under its head, or at rest:
+// suspended with its memory or stopped with its disk, each saying which and drawing no use.
+function workspace(state) {
 	const w = wss.find((x) => x.name === 'payments-refunds');
-	return pageHead('Workspace / payments', 'payments-refunds', 'On <span class="mono">builder</span>, with 2 cores and 4 GB of its own. Running for 26 min.',
-		btn('', 'Stop') + btn('primary', 'Open in VS Code') + more('payments-refunds', ''))
+	const rest = state === 'suspended' || state === 'stopped';
+	const stop = { id: 'stop', level: 'consequences', verb: 'Stop', ask: 'Stop <span class="mono">payments-refunds</span>?',
+		does: 'Stop asks its machine to shut down, and a start boots its disk again. To keep its processes as they are, suspend it instead: Resume picks up where it was.',
+		touches: [['Gone', 'Its running processes, and what they have not written to its disk'], ['Kept', 'Its disk, its snapshots and its name']], note: 'Start boots it again from its disk.' };
+	return pageHead('Workspace / payments', 'payments-refunds', `On <span class="mono">builder</span>, with 2 cores and 4 GB of its own. ${state === 'suspended' ? 'Suspended for 2 min' : state === 'stopped' ? 'Stopped for 2 min' : 'Running for 26 min'}.`,
+		(rest ? btn('primary', state === 'suspended' ? 'Resume' : 'Start') : btn('', 'Suspend') + btn('primary', 'Open in VS Code')) + more('payments-refunds', ''))
+		+ (state === 'stop' ? rowConfirm(stop) : '')
 		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['History'], ['Settings']], 'Overview')
-		+ spot({ eyebrow: ['warn', '2 things want you'], verdict: 'Running, and two things want you. Neither stops it.',
+		+ (state === 'suspended' ? spot({ eyebrow: ['idle held', 'Suspended'], verdict: 'Suspended with its memory. Resume picks up where it was.',
+			ex: 'You suspended it at 14:12. Its processes, its terminal and its agent are as they were, and two things still want you. Checked at 14:14:02.', figs: [['', 6.1, 'Of 20 GB disk']] })
+		: state === 'stopped' ? spot({ eyebrow: ['idle', 'Stopped'], verdict: 'Stopped. Its disk is kept, and Start boots it again.',
+			ex: 'You stopped it at 14:12. Its processes ended, and what they wrote to its disk is there. Two things still want you. Checked at 14:14:02.', figs: [['', 6.1, 'Of 20 GB disk']] })
+		: spot({ eyebrow: ['warn', '2 things want you'], verdict: 'Running, and two things want you. Neither stops it.',
 			ex: '<b class="mono">registry.npmjs.org</b> was refused in the last hour, and its agent finished <b>Add idempotency keys to refunds</b>. Checked at 14:10:02.',
-			figs: [['', now(w.use), 'Of 2 cores'], ['', w.use.mem[0], 'Of 4 GB'], ['', 6.1, 'Of 20 GB disk']] })
-		+ sectionHead('Needs you', '2 things', 'Neither stops it')
+			figs: [['', now(w.use), 'Of 2 cores'], ['', w.use.mem[0], 'Of 4 GB'], ['', 6.1, 'Of 20 GB disk']] }))
+		+ sectionHead('Needs you', '2 things', rest ? '' : 'Neither stops it')
 		+ `<div class="cards">${card({ k: 'warn', word: 'Refused', t: '11 min', title: 'registry.npmjs.org', mono: true, says: 'Its network allows github and goproxy, and neither reaches npm.',
 			foot: `<span class="said">github, goproxy</span><span class="acts">${btn('sm', 'Allow npm')}</span>` })}${card({ k: 'ok', word: 'Finished', t: '12 min', title: 'Add idempotency keys to refunds',
 			says: '<span class="link">#1532</span> +182 −47, checks passing, waiting for your review.', foot: `${go('Open #1532')}<span class="said">agent/refund-keys</span>` })}</div>`
@@ -452,7 +462,7 @@ function workspace() {
 			${sectionHead('Where it runs')}<section class="panel">
 				${row2('Runner', 'Its host, of the class default: an <span class="mono">m7i.4xlarge</span> in <span class="mono">us-east-1a</span>', `<span class="said">builder</span>${verb('Open')}`)}
 				${row2('Network', 'What it may reach; everything else is refused', `<span class="said">github, goproxy</span>${verb('Change')}`)}
-				${row2('From your computer', 'A shell in it, from your terminal', `<span class="said">spin ssh payments-refunds</span>${verb('Copy')}`)}
+				${rest ? '' : row2('From your computer', 'A shell in it, from your terminal', `<span class="said">spin ssh payments-refunds</span>${verb('Copy')}`)}
 			</section>
 			${sectionHead('Ports', '1 port', '', btn('sm', 'Publish a port', '', ' aria-expanded="true" aria-controls="row-port-3000" data-make'))}<section class="panel">
 				${rowEditor({ id: 'port-3000', made: true, phase: 'editing', open: true, draft: { port: 3000, note: 'Development server', https: false } }, kinds.port, { name: 'Port 3000', sub: 'Development server' })}
@@ -460,8 +470,8 @@ function workspace() {
 					value: '<span class="said">8080-payments-refunds</span>', more: more('port 8080') })}
 			</section>
 			${sectionHead('Resources')}<section class="panel">
-				${row2('CPU', 'Holds 2 cores, and may borrow up to 4', `<span class="use">${spark(w.use)}<span class="said"><span><b>${now(w.use)}</b>/2 cores</span></span></span>${verb('Resize')}`)}
-				${row2('Memory', 'Holds 4 GB; what it does not use stays its own', `<span class="use ok">${meter('ok', 35)}<span class="said"><span><b>${w.use.mem[0]}</b>/4 GB</span></span></span>`)}
+				${row2('CPU', 'Holds 2 cores, and may borrow up to 4', `${rest ? '' : `<span class="use">${spark(w.use)}<span class="said"><span><b>${now(w.use)}</b>/2 cores</span></span></span>`}${verb('Resize')}`)}
+				${row2('Memory', 'Holds 4 GB; what it does not use stays its own', rest ? '' : `<span class="use ok">${meter('ok', 35)}<span class="said"><span><b>${w.use.mem[0]}</b>/4 GB</span></span></span>`)}
 				${row2('Disk', 'Volume <span class="mono">3f9a2c1e</span>, published 2 min ago', `<span class="use ok">${meter('ok', 31)}<span class="said"><span><b>6.1</b>/20 GB</span></span></span>`)}
 			</section>
 		</div><div>
@@ -469,8 +479,8 @@ function workspace() {
 				${row2('Add idempotency keys to refunds', `<span class="st ok">${mark('ok')}Finished 12 min ago</span>`, verb('Open its chat'))}
 				${row2('Branch', 'The head of <span class="link">#1532</span>', '<span class="said">agent/refund-keys</span>')}
 			</section>
-			${sectionHead('What happened', '6 events', '', go('All of it'))}
-			${log([['14:03', '<span class="warn-t">Refused <span class="mono">registry.npmjs.org</span></span>'], ['13:58', 'Its agent finished and opened <span class="link">#1532</span>'], ['13:44', 'Started'],
+			${sectionHead('What happened', rest ? '7 events' : '6 events', '', go('All of it'))}
+			${log([...(state === 'suspended' ? [['14:12', 'Suspended by you, with its memory']] : state === 'stopped' ? [['14:12', 'Stopped by you: its disk is kept']] : []), ['14:03', '<span class="warn-t">Refused <span class="mono">registry.npmjs.org</span></span>'], ['13:58', 'Its agent finished and opened <span class="link">#1532</span>'], ['13:44', 'Started'],
 				['13:43', 'Resumed from a snapshot\'s memory'], ['13:20', 'Suspended after nobody used it'], ['11:36', 'Made on <span class="mono">builder</span>']])}
 		</div></div>`;
 }
@@ -702,7 +712,7 @@ function logs() {
 export const screens = {
 	inbox: { name: 'Inbox', nav: 'Inbox', crumb: ['Your work', 'Inbox'], create: btn('', 'New task', 'c'), draw: inbox, states: [['needs', 'Needs you'], ['clear', 'All clear'], ['loading', 'Loading'], ['error', 'Error']] },
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project']] },
-	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace },
+	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace, states: [['running', 'Running'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
 	'project-new': { name: 'New project', nav: 'Projects', crumb: ['Your work', 'Projects', 'New project'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', crumb: ['Administration', 'Overview'], draw: overview },
