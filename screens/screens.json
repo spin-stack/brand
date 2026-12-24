@@ -1,7 +1,7 @@
 {
-	"release": "v20261223.02",
-	"commit": "3d6eaf45c0a2058ed1c51503e1ebb4cbc065863e",
-	"tag": "screens-v20261223.02-3d6eaf45c0a2",
+	"release": "v20261224.01",
+	"commit": "ee2587d855cdbb1b695dc0f376dcfee0444a8050",
+	"tag": "screens-v20261224.01-ee2587d855cd",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -659,6 +659,14 @@
 		"shortcuts.light.large.png",
 		"shortcuts.light.mobile.png",
 		"shortcuts.light.tablet.png",
+		"stop-workspace.dark.desktop.png",
+		"stop-workspace.dark.large.png",
+		"stop-workspace.dark.mobile.png",
+		"stop-workspace.dark.tablet.png",
+		"stop-workspace.light.desktop.png",
+		"stop-workspace.light.large.png",
+		"stop-workspace.light.mobile.png",
+		"stop-workspace.light.tablet.png",
 		"team-member-menu.dark.desktop.png",
 		"team-member-menu.dark.large.png",
 		"team-member-menu.dark.mobile.png",
@@ -932,6 +940,13 @@
 		{
 			"name": "delete-workspace",
 			"title": "Delete a stopped workspace",
+			"area": "workspaces",
+			"route": "/workspaces/$id",
+			"kind": "page"
+		},
+		{
+			"name": "stop-workspace",
+			"title": "Stop a running workspace",
 			"area": "workspaces",
 			"route": "/workspaces/$id",
 			"kind": "page"
