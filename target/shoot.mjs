@@ -6,7 +6,8 @@
 //   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
 //   - two filled buttons in one view outside its open confirmations, or a fill whose label is under
 //     4.5:1 (WCAG 2.2), or light's fill not being the cyan, #0A6FA3, or destructive;
-//   - a view without one spot, or with two;
+//   - a view without one spot, or with two, but for the frame before the session is known; one of another
+//     height at 1440 px than its skeleton's; or a strip in it of fewer than five;
 //   - a card outside a Needs you section, or one without its next step;
 //   - text cut off, or text, a control or a drawing run past its box or the page's edge;
 //   - a machine's last hour drawn at another width than --spin-usage-width;
@@ -118,7 +119,7 @@ const faces = async (scope) => {
 		if (!got.length || got.some((f) => f.status !== 'loaded')) out.push(`${family} at ${weight} did not load, so "${text}" is drawn in a fallback`);
 		else if (got[0].weight !== weight) out.push(`"${text}" asks for ${family} at ${weight}, which fonts/ does not ship: it is drawn at ${got[0].weight}`);
 	}
-	for (const face of palette) if (![...used.keys()].some((key) => key.endsWith(` ${face}`))) out.push(`nothing is drawn in ${face}`);
+	if (!document.querySelector(`${scope} .shell[aria-busy]`)) for (const face of palette) if (![...used.keys()].some((key) => key.endsWith(` ${face}`))) out.push(`nothing is drawn in ${face}`);
 	return out;
 };
 
@@ -153,8 +154,12 @@ const read = (scope) => {
 		const w = s.getBoundingClientRect().width;
 		if (s.getClientRects().length && Math.abs(w - usage) > 0.5) out.push(`a last hour is ${w} px wide, not --spin-usage-width's ${usage}`);
 	}
+	// The frame before the session is known has no page, and so no verdict.
 	const spots = frame.querySelectorAll('.spot').length;
-	if (spots !== 1) out.push(`${spots} spots, where a page has one`);
+	if (spots !== 1 && !frame.querySelector('.shell[aria-busy]')) out.push(`${spots} spots, where a page has one`);
+	// What a page counts is a strip only once there is enough of it to have a shape.
+	const strip = frame.querySelectorAll('.signal i').length;
+	if (strip && strip < 5) out.push(`a strip of ${strip}, where five is the fewest that has a shape`);
 	// An action happens where its object is: the one dialog is the console's sign-out, which says
 	// the session ended and cannot be dismissed.
 	for (const d of frame.querySelectorAll('dialog, [role=dialog], [role=alertdialog], [aria-modal]')) {
@@ -313,6 +318,7 @@ const patterns = {
 	},
 	'workspaces&state=clear': { spot: '.spot' },
 	'workspaces&state=error': { 'spot-error': '.spot' },
+	'workspaces&state=loading': { skeleton: '.panel .skel::before', 'skeleton-on-spot': '.spot .skel.rank-body::before' },
 	'workspaces&state=keys': { 'card-selected': '.card[aria-current]', kbd: '.btn:not(.primary) kbd' },
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
 	workspace: { 'button-secondary': '.head .btn:not(.primary, .ghost)', tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
@@ -337,7 +343,7 @@ const patterns = {
 // height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
 const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
 	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
-const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track'];
+const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track', 'spot', 'spot-warning', 'spot-error', 'skeleton', 'skeleton-on-spot'];
 // Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
 // pointer and the focus; and reads it, then leaves it as it was.
 const put = ([selector, states]) => {
@@ -429,9 +435,12 @@ console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
 const screens = ['workspaces', 'workspace', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	...['clear', 'loading', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
+	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
 	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
+// A verdict takes the place its skeleton held, whatever it says.
+await open('screen=workspaces&theme=light&state=loading');
+const spotHeight = await page.evaluate(() => document.querySelector('#frame .spot').getBoundingClientRect().height);
 for (const [screen, state, width] of views) {
 	const px = width === 'phone' ? 390 : 1440;
 	await page.setViewportSize({ width: px, height: 900 });
@@ -439,6 +448,10 @@ for (const [screen, state, width] of views) {
 		const name = [screen, state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
 		await open(`screen=${screen}&width=${width}&theme=${theme}${state ? `&state=${state}` : ''}`);
 		const { out, fills } = await page.evaluate(read, '#frame');
+		if (width === 'desktop') {
+			const tall = await page.evaluate(() => document.querySelector('#frame .spot')?.getBoundingClientRect().height ?? 0);
+			if (tall && tall !== spotHeight) out.push(`its spot is ${tall} px tall, and ${spotHeight} while it is read: its answer would move the page`);
+		}
 		out.push(...(await page.evaluate(surfaces, '#frame')));
 		out.push(...(await page.evaluate(faces, '#frame')));
 		const still = await page.evaluate(motion);
