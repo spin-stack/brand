@@ -28,6 +28,8 @@
 	--spin-control: #1B263E;
 	--spin-control-hover: #26334F;
 	--spin-control-border: #313E5A;
+	--spin-field: #1B263E;
+	--spin-field-disabled: #121A2E;
 	--spin-row-hover: #1B263E;
 	--spin-row-action-hover: #26334F;
 	--spin-selected: #153149;
@@ -95,6 +97,8 @@
 	--spin-control: #FFFFFF;
 	--spin-control-hover: #E0E6F1;
 	--spin-control-border: #C4CCD9;
+	--spin-field: #FFFFFF;
+	--spin-field-disabled: #F1F4F9;
 	--spin-row-hover: #E0E6F1;
 	--spin-row-action-hover: #FFFFFF;
 	--spin-selected: #DDEBF2;

@@ -11,6 +11,8 @@ package main
 // red, where white over it takes its white label under 4.5:1. A quiet fill - a secondary button's -
 // steps one surface up.
 //
+// What is typed into has a ground of its own, and what cannot be steps back from it.
+//
 // A list's row under the pointer or the keyboard is a plane, and an action in it under the
 // pointer the next one, so that neither is drawn with a line.
 type states struct {
@@ -18,6 +20,7 @@ type states struct {
 	destructiveHover, destructiveActive rgb
 	control, controlHover               rgb
 	outline                             rgb
+	field, fieldDisabled                rgb
 	row, rowAction                      rgb
 }
 
@@ -45,6 +48,8 @@ func controlStates(p palette, c map[string]rgb, isDark bool) states {
 		// A secondary button's outline is the border, never the input's edge: a button has its
 		// word to say what it is, and an empty input only its edge (palette.toml's [controls]).
 		outline: c["border"],
+		// In light a field is white, on white under its edge: raised is the grey of what is off.
+		field: c["surface"], fieldDisabled: c["page"],
 		// A row is in a section's panel, on the surface ([layout]), so under the pointer it takes
 		// the step past the surface; its action under the pointer is lifted back to white, the
 		// one plane light has past raised that is told from it.
@@ -52,6 +57,7 @@ func controlStates(p palette, c map[string]rgb, isDark bool) states {
 	}
 	if isDark {
 		s.control, s.controlHover = c["raised"], c["overlay"]
+		s.field, s.fieldDisabled = c["raised"], c["surface"]
 		s.rowAction = c["overlay"]
 	}
 	return s
