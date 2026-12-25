@@ -1,7 +1,7 @@
 version: '3'
 
 # Spinbox's colors, type, layout and mark, and how its console draws them: palette.toml,
-# assets/mark.png, lab.css and lab.js are the sources, and dist/ and logos/ are what they make,
+# assets/mark.png, lab.css, lab.js and world.js are the sources, and dist/ and logos/ are what they make,
 # committed, for the website, the dashboard and anything else that draws Spinbox to copy.
 # `task check` holds them to the sources.
 
@@ -85,13 +85,13 @@ tasks:
       - docker build -f target/Dockerfile $(versions args golang node playwright) --secret id=github_token,env=GITHUB_TOKEN -t brand-target .
 
   patterns:check:
-    desc: Fail if dist/patterns.json is not what target.html, lab.css, lab.js and dist/tokens.css draw now - it writes nothing, and `task target` writes the file.
+    desc: Fail if dist/patterns.json is not what target.html, lab.css, lab.js, world.js and dist/tokens.css draw now - it writes nothing, and `task target` writes the file.
     cmds:
       - task: target:image
       - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work:ro brand-target node /work/target/shoot.mjs -check
 
   target:check:
-    desc: What CI runs of the target - draw it, and fail if what is committed in target/ is not what target.html, lab.css, lab.js and dist/ draw now.
+    desc: What CI runs of the target - draw it, and fail if what is committed in target/ is not what target.html, lab.css, lab.js, world.js and dist/ draw now.
     cmds:
       - task: target
       # The shooter is byte for byte the same run to run and machine to machine (two runs and the
