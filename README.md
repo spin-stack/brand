@@ -117,7 +117,7 @@ on the selected tint or, when it takes something away, on `--spin-confirm-danger
 you are, as one tint (`--spin-selected`) with the accent beside it; a card only for what needs the
 person; an icon alone only with its caption; a page's verdict on the spot - a dark plane in either theme, lit from two
 corners, with the one texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its
-chip, its mark on its tint (`--spin-*-badge`); what is typed into on a ground of its own
+chip, its mark on its tint (`--spin-*-badge`); a menu's line under the pointer a step past the menu (`--spin-menu-hover`); what is typed into on a ground of its own
 (`--spin-field`), which steps back when it cannot be (`--spin-field-disabled`); a meter that warns in
 amber, ending in 2 px of the warning's ink (`--spin-warning-fill`); and a machine's last hour in its
 row (`--spin-usage-*`).

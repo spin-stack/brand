@@ -22,6 +22,7 @@ type states struct {
 	outline                             rgb
 	field, fieldDisabled                rgb
 	row, rowAction                      rgb
+	line                                rgb
 }
 
 // inkFill is the CIELAB lightness under which a solid fill lightens. Measured at tint.fill 0.12, in
@@ -54,11 +55,15 @@ func controlStates(p palette, c map[string]rgb, isDark bool) states {
 		// the step past the surface; its action under the pointer is lifted back to white, the
 		// one plane light has past raised that is told from it.
 		row: c["raised"], rowAction: c["surface"],
+		// A menu's line is on the overlay, which in dark is past a row's step: half a fill's step
+		// over it, or the line under the pointer was the darkest of them.
+		line: c["raised"],
 	}
 	if isDark {
 		s.control, s.controlHover = c["raised"], c["overlay"]
 		s.field, s.fieldDisabled = c["raised"], c["surface"]
 		s.rowAction = c["overlay"]
+		s.line = step(c["overlay"], 0.5)
 	}
 	return s
 }

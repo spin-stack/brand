@@ -219,6 +219,9 @@ func holds(p palette) ([]result, error) {
 		hold("text", "text on a field", c["text"], st.field, bodyText)
 		hold("text", "muted (what a field takes) on a field", c["muted"], st.field, text)
 		hold("text", "muted (its value) on a disabled field", c["muted"], st.fieldDisabled, text)
+		hold("text", "text on a menu's line under the pointer", c["text"], st.line, bodyText)
+		hold("non-text", "error (the icon of what takes away) on a menu's line under the pointer", c["error"], st.line, nonText)
+		hold("non-text", "accent_text (the focus ring) on a menu's line under the pointer", c["accent_text"], st.line, nonText)
 		hold("non-text", "border_strong (a field's edge) on it", c["border_strong"], st.field, nonText)
 		hold("non-text", "border_strong (a disabled choice's mark) on it", c["border_strong"], st.fieldDisabled, nonText)
 		for _, s := range []string{"page", "surface", "raised"} {
@@ -259,6 +262,7 @@ func holds(p palette) ([]result, error) {
 		apart("line", "a key hint's edge on a fill | the fill", kbdOnFill(p, c), c["accent"], 0)
 		apart("edge", "what a machine is lent | its panel", lent, c["surface"], 0)
 		apart("edge", "what a machine used | its panel", used, c["surface"], 0)
+		apart("hover", "a menu's line under the pointer | the menu", st.line, c["overlay"], 0)
 		apart("hover", "accent under the pointer | accent", st.accentHover, c["accent"], 0)
 		apart("hover", "destructive under the pointer | destructive", st.destructiveHover, c["destructive"], 0)
 		apart("hover", "secondary under the pointer | secondary", st.controlHover, st.control, 0)
