@@ -61,8 +61,9 @@ const tabs = (items, current) => `<nav class="tabs" aria-label="Views">${items.m
 
 // A page's verdict on the spot: what it is about, the sentence, what explains it, a segment per
 // thing the page counts, and the counts beside it, each [state, figure, label]; a figure with no
-// state is an amount, in the spot's text.
-export const spot = ({ eyebrow: [ek, et], verdict, ex, signal = [], figs = [], failed }) => `<section class="spot${failed ? ' failed' : ''}" aria-label="Verdict">
+// state is an amount, in the spot's text. The light it is in follows the eyebrow's state.
+const spotLight = { warn: ' light-warning', err: ' light-error' };
+export const spot = ({ eyebrow: [ek, et], verdict, ex, signal = [], figs = [], failed }) => `<section class="spot${spotLight[ek] ?? ''}${failed ? ' failed' : ''}" aria-label="Verdict">
 	<div class="say"><div class="eyebrow rank-label ${ek === 'warn' ? '' : ek}">${mark(ek)}${et}</div><h2 class="rank-verdict">${verdict}</h2><p>${ex}</p>
 	${signal.length ? `<div class="signal" aria-hidden="true">${signal.map((k) => `<i class="${k}"></i>`).join('')}</div>` : ''}</div>
 	${figs.length ? `<div class="figs">${figs.map(([k, n, what]) => `<div class="fig ${k}"><b class="rank-figure">${n}</b><span class="rank-label">${k ? mark(k) : ''}${what}</span></div>`).join('')}</div>` : ''}

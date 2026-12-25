@@ -298,18 +298,28 @@ kbd = 0.45
 sheen = 0.10
 sheen_edge = 0.28
 
-# The spot is lit (2026-12-25, the operator's call, which ends "no gradient"): its accent, soft, from
-# its top left, where its verdict begins, and the mark's blue from its bottom right, behind its last
-# figure, each at this alpha over the spot where it is strongest and gone before the middle
-# (--spin-spot-glow). The checker holds every word of the spot on both at full strength, which is
-# what bounds the accent: a page that did not load says so in dark's error in that corner, 4.48:1 at
-# 12% in dark, whose spot is a step past the panels, and 4.42:1 at 20% in light.
+# The spot is lit (2026-12-25, the operator's call, which ends "no gradient") from two corners, each
+# light at this alpha over the spot where it is strongest and gone before the middle. From the bottom
+# right, behind its last figure, the mark's blue. From the top left, where its verdict begins, what the
+# verdict says: the accent where nothing waits (--spin-spot-glow), the mark's blue where something does
+# (--spin-spot-glow-warning), and error where something failed (--spin-spot-glow-error). A page that did
+# not load was lit in the accent, brightest under the words that said so. What waits is not lit in its
+# own amber: over navy it is the brown a warning is never drawn in, in either theme.
+#
+# The checker holds what is written in a corner on that corner's light at full strength, which bounds
+# each: in dark, spot_muted is 4.55:1 on the accent at 14% and 4.60:1 on the blue at 28%, and error
+# 4.66:1 on its own at 14%. Dark's are as strong as its words let them be, since light is what tells its
+# spot from its panels.
 [glow.light]
 accent = 0.18
+warning = 0.30
+error = 0.22
 blue = 0.26
 [glow.dark]
-accent = 0.11
-blue = 0.22
+accent = 0.14
+warning = 0.28
+error = 0.14
+blue = 0.28
 
 # Elevation: what lifts a menu, a dialog or a toast off what is under it. In light, a soft shadow
 # under a white plane. In dark, a shadow is black on near-black: under a scrim it drew a darker

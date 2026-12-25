@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 // The solid colours a tint makes over a role, each written once, so that what the outputs write and
 // what the checker holds are the same colour.
 
@@ -9,15 +11,30 @@ func selectedTint(p palette, c map[string]rgb) rgb {
 	return c["accent"].over(c["surface"], p.Tint.Selected)
 }
 
-// spotLights is what lights the spot - its accent, dark's accent_text since the spot is a dark plane
-// in either theme, and the mark's blue - and the alphas each is at where it is strongest.
-func spotLights(p palette, dark map[string]rgb, isDark bool) (accent, blue rgb, at glow, err error) {
-	at = p.Glow.Light
+// light is one light on the spot: its colour, and its alpha where it is strongest.
+type light struct {
+	c  rgb
+	at float64
+}
+
+// spotLights is what lights the spot: from the corner its verdict begins in, what the verdict says -
+// calm, something waits, something failed - and from the one behind its last figure, the mark's blue.
+// The spot is a dark plane in either theme, so its accent and its error are dark's.
+type spotLights struct{ calm, warning, failed, figures light }
+
+func lightsOf(p palette, dark map[string]rgb, isDark bool) (spotLights, error) {
+	at := p.Glow.Light
 	if isDark {
 		at = p.Glow.Dark
 	}
-	blue, err = parseHex(p.Brand["blue"])
-	return dark["accent_text"], blue, at, err
+	blue, err := parseHex(p.Brand["blue"])
+	if err != nil {
+		return spotLights{}, fmt.Errorf("brand.blue: %w", err)
+	}
+	return spotLights{
+		calm: light{dark["accent_text"], at.Accent}, warning: light{blue, at.Warning}, failed: light{dark["error"], at.Error},
+		figures: light{blue, at.Blue},
+	}, nil
 }
 
 // kbdOnFill is a key hint's edge on a filled button: the fill's label at tint.kbd over the fill.

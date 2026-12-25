@@ -89,8 +89,9 @@ type chart struct {
 // shade is one thing's shadow in each theme.
 type shade struct{ Dark, Light string }
 
-// glow is the alphas of the light on the spot: its accent's and the mark's blue's.
-type glow struct{ Accent, Blue float64 }
+// glow is the alphas of the light on the spot: where its verdict begins, by what the verdict says
+// (Accent when nothing waits), and Blue behind its last figure.
+type glow struct{ Accent, Warning, Error, Blue float64 }
 
 // avatar is a person's avatar: initials in Text on a gradient at Angle degrees through Stops, one
 // set for both themes, in a ring of the first stop at Ring.

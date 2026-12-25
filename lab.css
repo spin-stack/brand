@@ -145,9 +145,12 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.tabs .rank-label { margin-left: var(--spin-space-2xs); }
 
 	/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its
-	   own, lit from two corners ([glow]), with the one texture in the palette over that light. It
-	   holds words and figures, never a control. */
+	   own, lit from two corners ([glow]), with the one texture in the palette over that light. The
+	   light its verdict begins in says what the verdict does: calm, something waits, something
+	   failed. It holds words and figures, never a control. */
 	.spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background-color: var(--spin-spot); background-image: var(--spin-spot-glow); color: var(--spin-spot-text); box-shadow: var(--spin-shadow-spot); }
+	.spot.light-warning { background-image: var(--spin-spot-glow-warning); }
+	.spot.light-error { background-image: var(--spin-spot-glow-error); }
 	.spot .ok { --c: var(--spin-spot-success); } .spot .warn { --c: var(--spin-spot-warning); } .spot .err { --c: var(--spin-spot-error); } .spot .idle { --c: var(--spin-spot-muted); }
 	.spot.failed { border-color: var(--spin-spot-error); }
 	.spot .say { padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
