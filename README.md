@@ -111,21 +111,29 @@ each must be seen against: `hairline` separates on the page and is held against 
 `--control-border`), and `border_strong` is an input's edge at 3:1. `palette.toml` says the rules
 that are behaviour: one filled action per view; selected, and where you are, as one tint
 (`--spin-selected`) with the accent beside it; a card only for what needs the person; an icon alone
-only with its caption; a page's verdict on the spot - a dark plane in either theme, with the one
-texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its chip, its mark on its
-tint (`--spin-*-badge`); and a machine's last hour in its row (`--spin-usage-*`).
+only with its caption; a page's verdict on the spot - a dark plane in either theme, lit from two
+corners, with the one texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its
+chip, its mark on its tint (`--spin-*-badge`); and a machine's last hour in its row
+(`--spin-usage-*`).
 A page opens with its verdict, with one exception: a page a person opens to ask for something leads
 with the input and has no spot. Its verdict is then said by the sections it is about, and what
 bears on the request is said under the input, so a failure is never left unsaid. The input's button
 is that page's one filled action. A project's page is one (spin-stack/spin#3546).
-Elevation is three shadows by what they lift, each per theme (`[elevation]`): what floats over the
-page (`--spin-shadow-overlay`), what a card, a panel and the spot rest on (`--spin-shadow-card`) and
-a button's pixel of depth (`--spin-shadow-control`). A person's avatar is the one gradient
-(`[avatar]`, `--spin-avatar`), its initials held at 4.5:1 on every stop (`--spin-on-avatar`).
+Elevation is six shadows by what they lift, each per theme (`[elevation]`): what floats over the
+page (`--spin-shadow-overlay`), what a card and a panel rest on (`--spin-shadow-card`), a card under
+the pointer (`--spin-shadow-lift`), the spot (`--spin-shadow-spot`), a button's pixel of depth
+(`--spin-shadow-control`) and the filled button's halo in its own colour (`--spin-shadow-action`).
+Four things are drawn with a gradient and nothing else is: the light on the spot
+(`--spin-spot-glow`), the filled button's sheen (`--spin-action-sheen`), a last hour's area, which
+fades to its floor, and a person's avatar (`[avatar]`, `--spin-avatar`, in its ring,
+`--spin-avatar-ring`). What is written on one is held where it reads worst: every word of the spot
+where each light is strongest, the button's label at the top of its sheen, and the initials at
+4.5:1 on every stop (`--spin-on-avatar`).
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
-motion. Two things move on their own, each stopping within 5 s: the title's cursor
-(`--spin-blink`) and a working task's mark (`--spin-breathe`).
+motion. A card rises 2 px under the pointer (`--spin-lift`). Two things move on their own, each
+stopping within 5 s: the title's cursor (`--spin-blink`) and a working task's mark
+(`--spin-breathe`).
 
 ## Where it goes
 

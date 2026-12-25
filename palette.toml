@@ -87,11 +87,12 @@ destructive = "#C4384F" # the fill of a destructive action, its label white
 # words are the same in both, and a state on it - a figure's mark, the verdict's - takes dark's
 # colour (--spin-spot-success and the rest), and its accent - its eyebrow, its grid - is dark's
 # accent_text (--spin-spot-accent). It holds words and figures, never a control: no focus ring is
-# held on it. No gradient. The one texture in the palette is here: a grid of hairlines 24 px apart
-# in the spot's accent at 4.5% (layout.spot_grid, tint.spot_grid, --spin-spot-grid), under the
-# verdict alone, because it marks the one plane a page leads with; a test holds it nearer the spot
-# than the spot's border in every view, so it is a texture and never a rule. Each segment of its
-# signal, one per thing the page counts, is that thing's state in dark's colour.
+# held on it. It is lit from two corners ([glow]). The one texture in the palette is here: a grid of
+# hairlines 24 px apart in the spot's accent at 4.5% (layout.spot_grid, tint.spot_grid,
+# --spin-spot-grid), over that light and under the verdict alone, because it marks the one plane a
+# page leads with; a test holds it nearer the spot than the spot's border in every view, so it is a
+# texture and never a rule. Each segment of its signal, one per thing the page counts, is that
+# thing's state in dark's colour.
 spot = "#1B263E"
 spot_text = "#EAF0F6"   # the verdict and a figure: 7:1 on the spot
 spot_muted = "#9AA7BB"  # what explains, and a label on the spot: 4.5:1
@@ -200,7 +201,7 @@ critical = "#D04A9E" # magenta-leaning, as error is: a deutan tells it from good
 # height they are of its ceiling, beside its figures.
 [chart.usage]
 lent = 0.08
-used = 0.18
+used = 0.26
 width = 84
 height = 30
 
@@ -287,6 +288,24 @@ spot_grid = 0.045
 # A key hint's edge on a filled button: the fill's label at this alpha over the fill, where the
 # border a key hint has on a surface would be a grey box on the cyan.
 kbd = 0.45
+# The filled button's sheen: white at this alpha under its top edge, gone at its foot, and that edge,
+# one pixel, at sheen_edge (--spin-action-sheen). The checker holds the label at 4.5:1 where the
+# sheen is strongest, which is what keeps it faint: at 11% light's white label is 4.46:1.
+sheen = 0.10
+sheen_edge = 0.28
+
+# The spot is lit (2026-12-25, the operator's call, which ends "no gradient"): its accent, soft, from
+# its top left, where its verdict begins, and the mark's blue from its bottom right, behind its last
+# figure, each at this alpha over the spot where it is strongest and gone before the middle
+# (--spin-spot-glow). The checker holds every word of the spot on both at full strength, which is
+# what bounds the accent: a page that did not load says so in dark's error in that corner, 4.48:1 at
+# 12% in dark, whose spot is a step past the panels, and 4.42:1 at 20% in light.
+[glow.light]
+accent = 0.18
+blue = 0.26
+[glow.dark]
+accent = 0.11
+blue = 0.22
 
 # Elevation: what lifts a menu, a dialog or a toast off what is under it. In light, a soft shadow
 # under a white plane. In dark, a shadow is black on near-black: under a scrim it drew a darker
@@ -296,28 +315,46 @@ kbd = 0.45
 light = "0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08)"
 dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 
-# A card, a panel and the spot rest a hair off the page (2026-12-25, the operator's call, which
-# ends "planes are flat"): in light two soft shadows a few pixels deep under the plane's hairline;
-# in dark, where a shadow is black on near-black, a light catching the plane's top edge over a
-# short one. Small enough that the hairline still says where the plane ends.
+# A card and a panel rest a hair off the page (2026-12-25, the operator's call, which ends "planes
+# are flat"): in light two soft shadows a few pixels deep under the plane's hairline; in dark, where
+# a shadow is black on near-black, a light catching the plane's top edge over a short one. Small
+# enough that the hairline still says where the plane ends.
 [elevation.card]
 light = "0 1px 2px rgb(16 19 24 / 0.06), 0 8px 24px -12px rgb(16 19 24 / 0.18)"
 dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6)"
+
+# A card under the pointer, which rises motion.lift: the same light, further off the page.
+[elevation.lift]
+light = "0 2px 4px rgb(16 19 24 / 0.06), 0 16px 32px -14px rgb(16 19 24 / 0.28)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 32px -14px rgb(0 0 0 / 0.8)"
+
+# The spot, the plane a page leads with, rests the furthest off it.
+[elevation.spot]
+light = "0 1px 2px rgb(16 19 24 / 0.1), 0 18px 40px -18px rgb(16 19 24 / 0.45)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.8)"
 
 # A button, and the option in force in a filter: one pixel of depth, so it reads as pressable.
 [elevation.control]
 light = "0 1px 1px rgb(16 19 24 / 0.06)"
 dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3)"
 
+# The filled button, a view's one action: its contact with the page, and a soft halo of its own
+# colour beneath it. A role by its name in rgb() is the theme's: rgb(accent / 0.4).
+[elevation.action]
+light = "0 1px 2px rgb(16 19 24 / 0.2), 0 4px 12px -4px rgb(accent / 0.45)"
+dark = "0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px -4px rgb(accent / 0.35)"
+
 # A person's avatar: their initials in `text` on a gradient at `angle` degrees through `stops`, the
-# one gradient the console draws and the one place it is colourful for its own sake - it says who,
-# never a state. The stops are the mark's blue, the chart's violet and its magenta deepened until
-# white reads on it: the checker holds `text` at 4.5:1 on every stop, so it holds between them.
-# One set for both themes, as the chart's series are.
+# one place the console is colourful for its own sake - it says who, never a state. The stops are the
+# mark's blue, the chart's violet and its magenta deepened until white reads on it: the checker holds
+# `text` at 4.5:1 on every stop, so it holds between them. One set for both themes, as the chart's
+# series are. Around it, 2 px of the surface it is on and then a 1 px ring of its first stop at
+# `ring` (--spin-avatar-ring), so that it stands off the navigation as a picture does its frame.
 [avatar]
 angle = 135
 stops = ["#2F6BE3", "#7A5FE0", "#C0448F"]
 text = "#FFFFFF"
+ring = 0.45
 
 # Type. Geist and Geist Mono, which the operator chose on 2026-12-04 over the faces before them,
 # comparing four pairings on the Inbox and Workspaces of the prototype of that day
@@ -588,6 +625,7 @@ base = 200              # ms: a card, a tab, a menu opening
 slow = 400              # ms: a section coming into view
 draw = 700              # ms: a line of a drawing being drawn
 ease = "cubic-bezier(0.2, 0.7, 0.2, 1)" # out, quick then settling: it arrives rather than bounces
+lift = 2                # px: how far a card rises under the pointer, over `fast`; reduced motion, none
 # What moves on its own, and nothing else does (the prototype of 2026-12-04): each a period in ms
 # and how many times it runs, stopping within 5 s (the generator refuses one that does not),
 # written as --spin-<name> and

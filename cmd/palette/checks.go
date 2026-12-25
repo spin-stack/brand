@@ -143,11 +143,25 @@ func holds(p palette) ([]result, error) {
 				hold("non-text", st+" (a tile's icon, a chip's mark) on its tint over "+g.name, c[st], c[st].over(g.c, p.Tint.Badge), nonText)
 			}
 		}
-		// The spot: its words on it, and a state and its accent on it in dark's colour.
-		hold("text", "spot_text on spot", c["spot_text"], c["spot"], bodyText)
-		hold("text", "spot_muted (what explains, a label) on spot", c["spot_muted"], c["spot"], text)
-		for _, st := range []string{"success", "warning", "error", "accent_text"} {
-			hold("text", "dark's "+st+" on spot", darkColors[st], c["spot"], text)
+		// The spot: its words on it, and a state and its accent on it in dark's colour, on the spot as
+		// it is and where each of its lights is strongest.
+		accent, blue, at, err := spotLights(p, darkColors, m.name == "dark")
+		if err != nil {
+			return nil, fmt.Errorf("brand.blue: %w", err)
+		}
+		for _, on := range []struct {
+			name string
+			c    rgb
+		}{{"spot", c["spot"]}, {"spot lit by its accent", accent.over(c["spot"], at.Accent)}, {"spot lit by the mark's blue", blue.over(c["spot"], at.Blue)}} {
+			hold("text", "spot_text on "+on.name, c["spot_text"], on.c, bodyText)
+			hold("text", "spot_muted (what explains, a label) on "+on.name, c["spot_muted"], on.c, text)
+			for _, st := range []string{"success", "warning", "error", "accent_text"} {
+				hold("text", "dark's "+st+" on "+on.name, darkColors[st], on.c, text)
+			}
+		}
+		// A meter: what it says is held, in its state's colour, on its track.
+		for _, st := range []string{"success", "warning", "error"} {
+			hold("non-text", st+" (what a meter says is held) on its track", c[st], c["border"], nonText)
 		}
 		// A machine's last hour: its line and its own cores' dashes on what it used and what it is
 		// lent, and on the panel.
@@ -156,6 +170,7 @@ func holds(p palette) ([]result, error) {
 		hold("non-text", "its own cores' dashes (muted) on what it is lent", c["muted"], lent, nonText)
 		hold("non-text", "its own cores' dashes (muted) on surface", c["muted"], c["surface"], nonText)
 		hold("text", "on_accent on accent", c["on_accent"], c["accent"], text)
+		hold("text", "on_accent on accent under its sheen", c["on_accent"], white.over(c["accent"], p.Tint.Sheen), text)
 		hold("text", "white on destructive", white, c["destructive"], text)
 		st := controlStates(p, c, m.name == "dark")
 		hold("text", "on_accent on accent under the pointer", c["on_accent"], st.accentHover, text)
