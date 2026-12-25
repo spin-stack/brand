@@ -84,12 +84,19 @@ type chart struct {
 	}
 }
 
+// shade is one thing's shadow in each theme.
+type shade struct{ Dark, Light string }
+
+// glow is the alphas of the light on the spot: its accent's and the mark's blue's.
+type glow struct{ Accent, Blue float64 }
+
 // avatar is a person's avatar: initials in Text on a gradient at Angle degrees through Stops, one
-// set for both themes.
+// set for both themes, in a ring of the first stop at Ring.
 type avatar struct {
 	Angle int
 	Stops []string
 	Text  string
+	Ring  float64
 }
 
 // colors is the avatar's stops and its text, parsed.
@@ -200,12 +207,18 @@ type palette struct {
 		// The spot's grid over the spot, and a key hint's edge over a fill.
 		SpotGrid float64 `toml:"spot_grid"`
 		Kbd      float64
+		// White under the filled button's top edge, and that edge.
+		Sheen     float64
+		SheenEdge float64 `toml:"sheen_edge"`
 	}
-	// What lifts a menu or a dialog off what is under it, per theme: a CSS box-shadow.
-	// A card's and a control's rest are the same per theme, a few pixels deep.
+	// The light on the spot, per theme.
+	Glow struct{ Dark, Light glow }
+	// What lifts a menu or a dialog off what is under it, per theme: a CSS box-shadow. The rest are
+	// the same per theme: what a card, one under the pointer, the spot, a control and the filled
+	// button rest on.
 	Elevation struct {
-		Dark, Light   string
-		Card, Control struct{ Dark, Light string }
+		Dark, Light                       string
+		Card, Lift, Spot, Control, Action shade
 	}
 	Avatar avatar
 	Type   struct {
@@ -264,6 +277,8 @@ type palette struct {
 	Motion struct {
 		Fast, Base, Slow, Draw int
 		Ease                   string
+		// How far a card rises under the pointer, in px.
+		Lift int
 		// What moves on its own: the title's cursor, and a working task's mark.
 		Blink, Breathe movement
 	}

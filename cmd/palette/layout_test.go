@@ -193,7 +193,7 @@ func TestTheSpotsGridIsNearerTheSpotThanItsBorder(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		grid := spotGrid(p, c, dark)
+		grid := dark["accent_text"].over(c["spot"], p.Tint.SpotGrid)
 		for _, v := range views {
 			g := deltaE00(v.fn(grid.linear()).lab(), v.fn(c["spot"].linear()).lab())
 			b := deltaE00(v.fn(c["spot_border"].linear()).lab(), v.fn(c["spot"].linear()).lab())
@@ -215,12 +215,14 @@ func TestEveryOutputCarriesThePatternsTheDestinationDraws(t *testing.T) {
 		{"tokens.css", "spin-page", []string{
 			"spin-selected", "spin-spot-accent", "spin-spot-grid", "spin-kbd-fill-border", "spin-muted-badge",
 			"spin-usage-own", "spin-usage-lent", "spin-usage-used", "spin-usage-line",
-			"spin-shadow-overlay", "spin-shadow-card", "spin-shadow-control",
+			"spin-shadow-overlay", "spin-shadow-card", "spin-shadow-lift", "spin-shadow-spot", "spin-shadow-control", "spin-shadow-action",
+			"spin-spot-glow", "spin-action-sheen", "spin-avatar-ring",
 		}},
 		{"dashboard.css", "background", []string{
 			"selected", "spot-accent", "spot-grid", "kbd-fill-border", "muted-subtle",
 			"usage-own", "usage-lent", "usage-used", "usage-line",
-			"shadow-overlay", "shadow-card", "shadow-control",
+			"shadow-overlay", "shadow-card", "shadow-lift", "shadow-spot", "shadow-control", "shadow-action",
+			"spot-glow", "action-sheen", "avatar-ring",
 		}},
 	} {
 		var themes int

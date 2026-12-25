@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -29,10 +30,14 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	}
 	files := map[string][]byte{}
 
+	// Every output takes a shadow with its theme's own colours in it.
+	for _, s := range []*shade{&p.Elevation.Card, &p.Elevation.Lift, &p.Elevation.Spot, &p.Elevation.Control, &p.Elevation.Action} {
+		s.Dark, s.Light = withRoles(s.Dark, dark), withRoles(s.Light, light)
+	}
 	j, err := json.MarshalIndent(map[string]any{
 		"brand": p.Brand, "dark": hexes(dark), "light": hexes(light), "terminal": hexes(term), "chart": chartJSON(p.Chart),
 		"trace": map[string][]string{"dark": hexList(darkServices), "light": hexList(lightServices)},
-		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
+		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "glow": p.Glow, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
 	}, "", "  ")
 	if err != nil {
 		return nil, err
@@ -89,15 +94,63 @@ func serviceVars(p palette, prefix string, isDark bool) string {
 	return b.String()
 }
 
-// shadowVars is a theme's three elevations as --<prefix>-{overlay,card,control}: what lifts a menu
-// or a dialog, what a card, a panel and the spot rest on, and a button's pixel of depth.
+// shadowVars is a theme's elevations as --<prefix>-<what>: what lifts a menu or a dialog, what a
+// card and a panel, a card under the pointer and the spot rest on, a button's pixel of depth, and
+// the filled button's.
 func shadowVars(p palette, prefix string, isDark bool) string {
 	e := p.Elevation
-	overlay, card, control := e.Light, e.Card.Light, e.Control.Light
-	if isDark {
-		overlay, card, control = e.Dark, e.Card.Dark, e.Control.Dark
+	var b strings.Builder
+	for _, v := range []struct {
+		name string
+		s    shade
+	}{
+		{"overlay", shade{Dark: e.Dark, Light: e.Light}}, {"card", e.Card}, {"lift", e.Lift},
+		{"spot", e.Spot}, {"control", e.Control}, {"action", e.Action},
+	} {
+		s := v.s.Light
+		if isDark {
+			s = v.s.Dark
+		}
+		fmt.Fprintf(&b, "\t--%s-%s: %s;\n", prefix, v.name, s)
 	}
-	return fmt.Sprintf("\t--%[1]s-overlay: %[2]s;\n\t--%[1]s-card: %[3]s;\n\t--%[1]s-control: %[4]s;\n", prefix, overlay, card, control)
+	return b.String()
+}
+
+var roleInRGB = regexp.MustCompile(`rgb\(([a-z_]+)`)
+
+// withRoles is a shadow with each role it names in rgb() as the theme's channels: rgb(accent / 0.4)
+// is rgb(10 111 163 / 0.4) in light. A role the theme has not panics.
+func withRoles(shadow string, c map[string]rgb) string {
+	return roleInRGB.ReplaceAllStringFunc(shadow, func(m string) string {
+		role, ok := c[strings.TrimPrefix(m, "rgb(")]
+		if !ok {
+			panic("palette.toml's elevation names " + m + "), a role no theme has")
+		}
+		return "rgb(" + role.channels()
+	})
+}
+
+// lightVars is what a theme draws with light, each a background-image under the name a consumer has
+// it by: the spot's glow and its grid's hairlines, and the filled button's sheen. They are written
+// whole, and as translucent as they are, so that the grid is a light over the glow.
+func lightVars(p palette, spotGlow, spotGrid, actionSheen string, dark map[string]rgb, isDark bool) string {
+	accent, blue, at, err := spotLights(p, dark, isDark)
+	if err != nil {
+		panic("palette.toml's brand.blue: " + err.Error())
+	}
+	return fmt.Sprintf("\t--%s: radial-gradient(90%% 160%% at 0%% 0%%, rgb(%s / %g), transparent 62%%), radial-gradient(60%% 120%% at 100%% 100%%, rgb(%s / %g), transparent 70%%);\n", spotGlow, accent.channels(), at.Accent, blue.channels(), at.Blue) +
+		fmt.Sprintf("\t--%s: rgb(%s / %g);\n", spotGrid, accent.channels(), p.Tint.SpotGrid) +
+		fmt.Sprintf("\t--%s: linear-gradient(rgb(255 255 255 / %g) 1px, rgb(255 255 255 / %g) 1px, transparent);\n", actionSheen, p.Tint.SheenEdge, p.Tint.Sheen)
+}
+
+// avatarRing is the ring around a person's avatar, a box-shadow: 2 px of the surface it is on, then
+// 1 px of its first stop.
+func avatarRing(p palette, c map[string]rgb) string {
+	stops, _, err := p.Avatar.colors()
+	if err != nil {
+		panic("palette.toml's avatar: " + err.Error())
+	}
+	return fmt.Sprintf("0 0 0 2px %s, 0 0 0 3px rgb(%s / %g)", c["surface"].hex(), stops[0].channels(), p.Avatar.Ring)
 }
 
 // avatarVars is a person's avatar, the same in either theme: its gradient as a background, and
@@ -159,9 +212,9 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			// card and the navigation sit on.
 			{"selected", selectedTint(p, c).hex()},
 			// A state on the spot is dark's in either theme, since the spot is a dark plane in both,
-			// and so is its accent - its eyebrow, and its grid's hairlines over it.
+			// and so is its accent, its eyebrow.
 			{"spot-success", dark["success"].hex()}, {"spot-warning", dark["warning"].hex()}, {"spot-error", dark["error"].hex()},
-			{"spot-accent", dark["accent_text"].hex()}, {"spot-grid", spotGrid(p, c, dark).hex()},
+			{"spot-accent", dark["accent_text"].hex()},
 			// A key hint's edge on a filled button.
 			{"kbd-fill-border", kbdOnFill(p, c).hex()},
 			// A machine's last hour: its own cores' dashes and the line of what it used.
@@ -170,6 +223,8 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v[0], v[1])
 		}
 		b.WriteString(shadowVars(p, "spin-shadow", isDark))
+		b.WriteString(lightVars(p, "spin-spot-glow", "spin-spot-grid", "spin-action-sheen", dark, isDark))
+		fmt.Fprintf(&b, "\t--spin-avatar-ring: %s;\n", avatarRing(p, c))
 		// A state's badge, chip and tile: its colour at tint.badge over whatever is under it.
 		for _, k := range []string{"success", "warning", "error", "accent-text", "muted"} {
 			fmt.Fprintf(&b, "\t--spin-%s-badge: color-mix(in srgb, var(--spin-%s) %g%%, transparent);\n", k, k, p.Tint.Badge*100)
@@ -352,11 +407,11 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			// (--primary: a row's leading edge, a card's edge); every word keeps its colour on it.
 			{"selected", hsl(selectedTint(p, c))},
 			// A page's verdict on the spot, a dark plane in either theme: its words, its edge and
-			// rules, a state on it and its accent - the eyebrow, the grid - which are dark's.
+			// rules, a state on it and its accent, the eyebrow, which are dark's.
 			{"spot", hsl(c["spot"])}, {"spot-foreground", hsl(c["spot_text"])},
 			{"spot-muted", hsl(c["spot_muted"])}, {"spot-border", hsl(c["spot_border"])},
 			{"spot-success", hsl(dark["success"])}, {"spot-warning", hsl(dark["warning"])}, {"spot-error", hsl(dark["error"])},
-			{"spot-accent", hsl(dark["accent_text"])}, {"spot-grid", hsl(spotGrid(p, c, dark))},
+			{"spot-accent", hsl(dark["accent_text"])},
 			// A key hint's edge on a filled button; on a surface it is --border.
 			{"kbd-fill-border", hsl(kbdOnFill(p, c))},
 			// A machine's last hour over the card its row is on: its own cores' dashes, the band of
@@ -388,6 +443,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			fmt.Fprintf(&b, "\t--%s: %s;\n", v[0], v[1])
 		}
 		b.WriteString(shadowVars(p, "shadow", isDark))
+		b.WriteString(lightVars(p, "spot-glow", "spot-grid", "action-sheen", dark, isDark))
+		fmt.Fprintf(&b, "\t--avatar-ring: %s;\n", avatarRing(p, c))
 		// A trace's services, by the names the dashboard's trace-model.ts picks them by.
 		b.WriteString(serviceVars(p, "trace-service", isDark))
 		b.WriteString("}\n")
@@ -704,6 +761,7 @@ func motion(p palette) []motionVar {
 		{"duration-slow", ms(p.Motion.Slow), "0ms"},
 		{"duration-draw", ms(p.Motion.Draw), "0ms"},
 		{"ease", p.Motion.Ease, ""},
+		{"lift", fmt.Sprintf("%dpx", p.Motion.Lift), "0px"},
 	}
 	for _, m := range []struct {
 		name string

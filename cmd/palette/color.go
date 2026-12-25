@@ -27,6 +27,12 @@ func (c rgb) hex() string {
 	return fmt.Sprintf("#%02X%02X%02X", b(c.r), b(c.g), b(c.b))
 }
 
+// channels is c as rgb() takes it before an alpha: "10 111 163".
+func (c rgb) channels() string {
+	b := func(v float64) int { return int(math.Round(v * 255)) }
+	return fmt.Sprintf("%d %d %d", b(c.r), b(c.g), b(c.b))
+}
+
 // over is c at alpha over bg, blended as a browser does: in sRGB, gamma and all.
 func (c rgb) over(bg rgb, alpha float64) rgb {
 	return rgb{bg.r + (c.r-bg.r)*alpha, bg.g + (c.g-bg.g)*alpha, bg.b + (c.b-bg.b)*alpha}
