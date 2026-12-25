@@ -221,7 +221,7 @@ export const wsRow = (w, byProject) => `<tr>
 	<td><span class="rank-name mono">${w.name}</span></td>
 	<td><span class="st-for"><span class="chip ${w.k}">${mark(w.k)}${w.state}</span><span class="said">${w.t}</span></span></td>
 	<td class="wrap span">${w.agent}</td>
-	<td class="use span">${useCell(w)}</td>
+	<td class="hour span">${useCell(w)}</td>
 	<td class="where wide">${byProject ? '' : `<span>${w.proj || '<span class="muted">Not on a project</span>'}</span>`}<span class="said">${w.run || 'not placed'}</span></td>
 	<td><div class="actions">${w.acts}${more(w.name)}</div></td>
 </tr>`;

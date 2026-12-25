@@ -18,11 +18,12 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 /* Buttons: one fill per view, the rest outlined, a word, or an icon with its label. Each state is
    a token palette.toml derives and holds; is-hover, is-active and is-focus draw one still, for a
    page that shows each. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-control); color: var(--spin-text); font: inherit; font-weight: var(--spin-weight-strong); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--spin-shadow-control); transition: background-color var(--spin-duration-fast) var(--spin-ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-control); color: var(--spin-text); font: inherit; font-weight: var(--spin-weight-medium); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--spin-shadow-control); transition: background-color var(--spin-duration-fast) var(--spin-ease); }
 .btn:is(:hover, :active, .is-hover, .is-active) { background: var(--spin-control-hover); }
-.btn.primary { border-color: var(--spin-accent); background: var(--spin-accent); color: var(--spin-on-accent); }
-.btn.primary:is(:hover, .is-hover) { background: var(--spin-accent-fill-hover); }
-.btn.primary:is(:active, .is-active) { background: var(--spin-accent-fill-active); }
+/* The fill runs under its border, sheen and all, so that it has no edge of another colour. */
+.btn.primary { border-color: transparent; background: var(--spin-action-sheen) border-box var(--spin-accent); color: var(--spin-on-accent); box-shadow: var(--spin-shadow-action); }
+.btn.primary:is(:hover, .is-hover) { background-color: var(--spin-accent-fill-hover); }
+.btn.primary:is(:active, .is-active) { background-color: var(--spin-accent-fill-active); }
 .btn.primary kbd { border-color: var(--spin-kbd-fill-border); background: none; color: inherit; }
 .btn.ghost { border-color: transparent; background: none; color: var(--spin-muted); box-shadow: none; }
 .btn.ghost:is(:hover, :active, .is-hover, .is-active) { background: var(--spin-row-hover); color: var(--spin-text); }
@@ -32,7 +33,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 .btn.icon.sm { width: var(--spin-control-sm); }
 .btn[aria-pressed=true] { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
 .btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
-.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.btn:disabled, .btn.primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
 /* The console as the prototype of 2026-12-04 draws it: the navigation, a bar over the page with
    where the person is and the page's one way to make something, and the page. A page leads with
@@ -85,15 +86,18 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 
 	/* A row's verb: a word in accent_text, lifted off its row under the pointer; one that takes
 	   something away turns to error under it. */
-	.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; cursor: pointer; }
+	.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
 	.verb:is(:hover, .is-hover) { background: var(--spin-row-action-hover); }
 	.verb.danger:is(:hover, .is-hover) { color: var(--spin-error); }
+	/* What ends a row ends its words where the row's do: a verb and a menu are padded past them. */
+	.row2 .v > .verb:last-child, .fact > .verb, .actions > .btn.icon:last-child { margin-right: calc(-1 * var(--spin-space-xs)); }
 	.verb:disabled { opacity: .45; cursor: not-allowed; background: none; }
 	/* A next step written as words, with the arrow that says it goes somewhere. */
-	.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); white-space: nowrap; }
+	.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; }
 
 	/* The navigation, on the surface. Where the person is - the page, the place on it, the view of
-	   it - is the selected tint with its word in accent_text. */
+	   it - is the selected tint with its word in accent_text, and the page's has the accent at its
+	   edge, a short bar where a selected row's runs its whole height: the item's corners are round. */
 	.side { display: flex; flex-direction: column; gap: var(--spin-space-xl); padding: var(--spin-space-xl) var(--spin-space-md); background: var(--spin-surface); border-right: 1px solid var(--spin-hairline); }
 	.brand { display: flex; align-items: center; gap: var(--spin-space-sm); padding: 0 var(--spin-space-sm); }
 	.brand img { width: var(--spin-control-sm); height: var(--spin-control-sm); }
@@ -107,12 +111,13 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.nav a, .tabs a, .rail a { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); color: var(--spin-muted); white-space: nowrap; }
 	.nav a:hover, .tabs a:hover, .rail a:hover { background: var(--spin-row-hover); color: var(--spin-text); }
 	.nav a[aria-current], .tabs a[aria-current], .rail a[aria-current] { background: var(--spin-selected); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+	.nav a[aria-current] { background: linear-gradient(var(--spin-accent), var(--spin-accent)) 0 50% / 3px var(--spin-control-icon) no-repeat var(--spin-selected); }
 	.nav .n { display: inline-flex; align-items: center; gap: var(--spin-space-xs); margin-left: auto; color: var(--spin-text); }
 	.side .foot { display: flex; flex-direction: column; gap: var(--spin-space-md); margin-top: auto; }
-	/* The person: their initials on the avatar's gradient ([avatar]), the one gradient here. A
-	   tracked label ends in its tracking, so the initials are indented by it to sit in the middle. */
+	/* The person: their initials on the avatar's gradient, in its ring ([avatar]). A tracked label
+	   ends in its tracking, so the initials are indented by it to sit in the middle. */
 	.who { display: flex; align-items: center; gap: var(--spin-space-md); min-width: 0; padding: var(--spin-space-md) var(--spin-space-sm) 0; border-top: 1px solid var(--spin-hairline); }
-	.who .avatar { display: grid; place-items: center; width: var(--spin-control-md); height: var(--spin-control-md); flex: none; border-radius: 50%; background: var(--spin-avatar); color: var(--spin-on-avatar); text-indent: var(--spin-rank-label-tracking); box-shadow: var(--spin-shadow-control); }
+	.who .avatar { display: grid; place-items: center; width: var(--spin-control-md); height: var(--spin-control-md); flex: none; border-radius: 50%; background: var(--spin-avatar); color: var(--spin-on-avatar); text-indent: var(--spin-rank-label-tracking); box-shadow: var(--spin-avatar-ring); }
 	.who > div { min-width: 0; line-height: var(--spin-rank-label-lh); }
 	.who b { display: block; font-weight: var(--spin-weight-strong); }
 	.who span:not(.avatar) { display: block; color: var(--spin-muted); }
@@ -123,6 +128,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.bar { display: flex; align-items: center; gap: var(--spin-space-md); height: var(--spin-bar); padding: 0 var(--spin-inset-page); border-bottom: 1px solid var(--spin-hairline); }
 	.bar .menu { display: none; }
 	.crumb { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; color: var(--spin-muted); }
+	.crumb svg { display: block; }
 	.crumb b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 	.bar .acts { display: flex; align-items: center; gap: var(--spin-space-sm); margin-left: auto; }
 	.content { max-width: var(--spin-width-page); margin: 0 auto; padding: var(--spin-inset-page) var(--spin-inset-page) calc(2 * var(--spin-inset-page)); }
@@ -139,8 +145,9 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.tabs .rank-label { margin-left: var(--spin-space-2xs); }
 
 	/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its
-	   own, with the one texture in the palette. It holds words and figures, never a control. */
-	.spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background: var(--spin-spot); color: var(--spin-spot-text); box-shadow: var(--spin-shadow-card); }
+	   own, lit from two corners ([glow]), with the one texture in the palette over that light. It
+	   holds words and figures, never a control. */
+	.spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background-color: var(--spin-spot); background-image: var(--spin-spot-glow); color: var(--spin-spot-text); box-shadow: var(--spin-shadow-spot); }
 	.spot .ok { --c: var(--spin-spot-success); } .spot .warn { --c: var(--spin-spot-warning); } .spot .err { --c: var(--spin-spot-error); } .spot .idle { --c: var(--spin-spot-muted); }
 	.spot.failed { border-color: var(--spin-spot-error); }
 	.spot .say { padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
@@ -170,14 +177,19 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--spin-gap-section); align-items: start; }
 	.with-rail { display: grid; grid-template-columns: minmax(0, 1fr) var(--spin-width-aside); gap: var(--spin-gap-section); align-items: start; }
 	.rail { position: sticky; top: var(--spin-inset-page); display: flex; flex-direction: column; gap: var(--spin-space-3xs); margin-top: var(--spin-gap-section); }
+	/* A page that opens on a section has the gap under its head and no other. */
+	.head + .with-rail > .rail, .head + .with-rail > form > section:first-child > .sec-head { margin-top: 0; }
 	.rail > .rank-label { padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
 
 	/* What needs the person, and only that, is a card: its state and how long, what it is, its
-	   reason, and its next step beside where it is. A card alone is no wider than a panel's least. */
+	   reason, and its next step beside where it is. It rises under the pointer. A card alone is no
+	   wider than a panel's least. */
 	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--spin-width-card-min), 1fr)); gap: var(--spin-gap); }
 	.cards:has(> :only-child) { grid-template-columns: minmax(0, var(--spin-width-panel-min)); }
-	.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); }
+	.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); transition: transform var(--spin-duration-fast) var(--spin-ease), box-shadow var(--spin-duration-fast) var(--spin-ease); }
+	.card:hover { transform: translateY(calc(-1 * var(--spin-lift))); box-shadow: var(--spin-shadow-lift); }
 	.card[aria-current] { border-color: var(--spin-accent); box-shadow: inset 0 0 0 1px var(--spin-accent), var(--spin-shadow-card); }
+	.card[aria-current]:hover { box-shadow: inset 0 0 0 1px var(--spin-accent), var(--spin-shadow-lift); }
 	.card .top { display: flex; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); }
 	.badge { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 	.badge.rank-label { color: var(--c); }
@@ -188,12 +200,14 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.card .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); margin-top: var(--spin-space-md); padding-top: var(--spin-space-md); border-top: 1px solid var(--spin-hairline); }
 	.card .foot .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-xs); margin-left: auto; }
 	.card .foot .acts:only-child { margin-left: 0; }
+	/* As high as a button, so that cards side by side are ruled at one y whatever each answers with. */
+	.card .foot .go { min-height: var(--spin-control-sm); }
 	/* A problem's cause, what it touches and where its evidence is. */
 	.kv { flex: 1; display: grid; grid-template-columns: var(--spin-width-key) minmax(0, 1fr); align-content: start; gap: var(--spin-space-xs) var(--spin-space-md); margin: var(--spin-space-sm) 0 0; }
 	.kv dt { color: var(--spin-muted); }
 	.kv dd { margin: 0; }
 	.links { display: flex; flex-wrap: wrap; gap: var(--spin-space-2xs) var(--spin-space-md); }
-	.links a { color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+	.links a { color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
 	.empty { display: flex; align-items: flex-start; gap: var(--spin-space-lg); padding: var(--spin-inset-spot); border: 1px dashed var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-surface); }
 	.empty h3 { margin: 0 0 var(--spin-space-2xs); }
 	.empty p { margin: 0; color: var(--spin-muted); }
@@ -201,7 +215,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A list and the inspector of what is selected in it. */
 	.split { display: grid; grid-template-columns: minmax(0, 1fr) var(--spin-width-inspector); gap: var(--spin-gap); align-items: start; }
 	.panel { overflow: hidden; border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); }
-	.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-md); padding: var(--spin-space-sm) var(--spin-space-md); border-bottom: 1px solid var(--spin-hairline); }
+	.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-md); padding: var(--spin-space-md) var(--spin-inset-cell); border-bottom: 1px solid var(--spin-hairline); }
 	.tools > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-sm); }
 	/* A filter of a list: its options in a group, the one in force lifted onto the surface. */
 	.seg { display: flex; gap: var(--spin-space-3xs); padding: var(--spin-space-2xs); border-radius: var(--spin-radius-sm); background: var(--spin-page); }
@@ -255,42 +269,45 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.row2 .k > b { display: block; }
 	.row2 .k > span { display: block; color: var(--spin-muted); }
 	.row2 .v { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spin-space-md); }
-	/* How much of what it holds a machine uses, in its state's colour on the raised plane. */
-	.meter { position: relative; flex: none; width: var(--spin-usage-width); height: var(--spin-space-xs); overflow: hidden; border-radius: var(--spin-space-xs); background: var(--spin-raised); }
+	/* How much of what it holds a machine uses, in its state's colour on a track in the border's,
+	   which shows with nothing held. */
+	.meter { position: relative; flex: none; width: var(--spin-usage-width); height: var(--spin-space-xs); overflow: hidden; border-radius: var(--spin-space-xs); background: var(--spin-border); }
 	.meter i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--c); }
 
-	/* A table of many: its heads in the label rank, a hairline between rows, a row's next step at
-	   its end - at most one outlined button, a verb in accent_text, and its menu. */
+	/* A table of many: its heads in the label rank on a ground of their own, the page's, a hairline
+	   between rows, a row's next step at its end - at most one outlined button, a verb in
+	   accent_text, and its menu. */
 	.table { width: 100%; border-collapse: collapse; }
-	.table th { padding: var(--spin-space-sm); border-bottom: 1px solid var(--spin-hairline); text-align: left; white-space: nowrap; }
+	.table th { padding: var(--spin-space-sm); border-bottom: 1px solid var(--spin-hairline); background: var(--spin-page); text-align: left; white-space: nowrap; }
 	.table td { height: var(--spin-row-item); padding: var(--spin-space-xs) var(--spin-space-sm); vertical-align: middle; white-space: nowrap; }
 	.table.log td { height: var(--spin-row); }
 	.table.log td:not(:last-child) { width: 1%; }
-	.table :is(th, td):first-child { padding-left: var(--spin-space-md); }
-	.table :is(th, td):last-child { padding-right: var(--spin-space-md); }
+	.table :is(th, td):first-child { padding-left: var(--spin-inset-cell); }
+	.table :is(th, td):last-child { padding-right: var(--spin-inset-cell); }
 	.table tbody tr + tr td { border-top: 1px solid var(--spin-hairline); }
 	.table tbody tr:not(.group, .sub):hover td { background: var(--spin-row-hover); }
 	.table .num { text-align: right; }
 	.table td.wrap { white-space: normal; text-wrap: pretty; }
 	.table td .why { display: block; color: var(--spin-muted); }
-	.table tr.group td { height: auto; padding: var(--spin-space-sm) var(--spin-space-md); background: var(--spin-page); }
+	.table tr.group td { height: auto; padding: var(--spin-space-sm) var(--spin-inset-cell); background: var(--spin-page); }
 	.table tr.group span { margin-left: var(--spin-space-sm); color: var(--spin-muted); }
 	/* What a row holds, under it and of it. */
 	.table tbody tr.sub td { height: auto; padding-bottom: var(--spin-space-md); border-top: 0; }
 	.on { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-xs) var(--spin-space-lg); }
 	.on > span { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
-	.chip { display: inline-flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-sm); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); background: var(--tint); font-weight: var(--spin-weight-medium); white-space: nowrap; }
+	/* A state on its tile, a pill: its mark sits in the middle of the round end. */
+	.chip { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-space-xl); padding: 0 var(--spin-space-md) 0 var(--spin-space-sm); border-radius: calc(var(--spin-space-xl) / 2); background: var(--tint); font-weight: var(--spin-weight-medium); white-space: nowrap; }
 	.st-for { display: inline-flex; align-items: center; gap: var(--spin-space-sm); }
 	.where span { display: block; }
 	.actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--spin-space-xs); }
 	/* A machine's last hour, as GetWorkspaceUsage gives it: its own cores dashed, what it is lent
 	   above them, what it used - deepest under its line, fading to the floor - and the figures beside it. */
-	.use { display: flex; align-items: center; gap: var(--spin-space-sm); }
+	.use { display: flex; align-items: center; gap: var(--spin-space-md); }
 	svg.spark { display: block; width: var(--spin-usage-width); height: var(--spin-usage-height); overflow: visible; }
 	.spark .lent { fill: var(--spin-usage-lent); }
 	.spark .own { stroke: var(--spin-usage-own); stroke-width: 1; stroke-dasharray: 2 3; }
 	.spark .fade stop { stop-color: var(--spin-usage-used); }
-	.spark .fade stop:last-child { stop-opacity: .25; }
+	.spark .fade stop:last-child { stop-opacity: 0; }
 	.spark .line { fill: none; stroke: var(--spin-usage-line); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 	/* Now: the line's last point, in a ring of what it used. */
 	.spark .now { fill: var(--spin-usage-line); stroke: var(--spin-usage-used); stroke-width: 4; paint-order: stroke; }
@@ -320,7 +337,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	& :is(input, textarea)[readonly], & :is(input, select):disabled { color: var(--spin-muted); }
 	& [aria-invalid=true] { border-color: var(--spin-error); }
 	& input:is([type=checkbox], [type=radio]) { width: var(--spin-space-lg); height: var(--spin-space-lg); margin: var(--spin-space-3xs) 0 0; flex: none; accent-color: var(--spin-accent); }
-	.field .hint { margin: 0; color: var(--spin-muted); }
+	.field .hint { margin: 0; color: var(--spin-muted); overflow-wrap: anywhere; }
 	.field .error { display: flex; align-items: baseline; gap: var(--spin-space-xs); margin: 0; color: var(--spin-error); }
 	.field .error .mark { transform: translateY(-1px); }
 	.field.check { flex-direction: row; gap: var(--spin-space-sm); }
@@ -369,10 +386,11 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A form page: its way back to its list over its head, its sections beside the rail that lists
 	   them, each section's fields in its panel, the summary of what Create makes on the spot, and
 	   the line that says how long its draft is kept beside Create, the page's one fill. */
-	.back { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); margin-bottom: var(--spin-space-lg); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+	.back { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); margin-bottom: var(--spin-space-lg); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
 	.form-page .head .acts { align-self: flex-start; }
 	.form-page section > .panel { padding: var(--spin-inset-card); }
-	.form-foot { margin-top: var(--spin-gap); }
+	/* Clear of the shadow under the spot, which says what Create makes over it. */
+	.form-foot { margin-top: var(--spin-gap-section); }
 
 	/* A confirmation, under the row it acts on, on the page's plane with the accent's edge: what it
 	   does, what it touches, and Cancel beside its verb. Typed-name's verb is outlined in error and
@@ -415,7 +433,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table tbody tr.sub { padding-top: 0; border-top: 0; }
 		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child) { width: auto; height: auto; padding: 0; border: 0; }
 		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
-		.table td.use:has(.none) { display: none; }
+		.table td.hour:has(.none) { display: none; }
 		.actions { justify-content: flex-start; }
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws
