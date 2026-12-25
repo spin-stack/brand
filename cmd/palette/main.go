@@ -2,6 +2,7 @@
 // and for perceptual distance as drawn, on real panels and through each deficiency of colour
 // vision - and writes it out in dist/ for each place that draws Spinbox. With -check it writes
 // nothing and fails when dist/ is not what palette.toml makes, or when a pair is below its floor.
+// What a browser makes in dist/ (drawn) it neither writes nor checks.
 package main
 
 import (
@@ -10,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 
 	"github.com/BurntSushi/toml"
@@ -326,12 +328,16 @@ func run() error {
 	return nil
 }
 
-// sync makes out hold exactly files, and says which differed.
+// drawn is what dist/ holds that the palette alone does not make: a pattern's computed style takes
+// lab.css, lab.js and a browser. `task target` writes it, and `task check` holds it to them.
+var drawn = []string{"patterns.json"}
+
+// sync makes out hold exactly files, beside what is drawn, and says which differed.
 func sync(out string, files map[string][]byte, check bool) ([]string, error) {
 	var stale []string
 	have, _ := filepath.Glob(filepath.Join(out, "*"))
 	for _, h := range have {
-		if _, ok := files[filepath.Base(h)]; !ok {
+		if _, ok := files[filepath.Base(h)]; !ok && !slices.Contains(drawn, filepath.Base(h)) {
 			stale = append(stale, filepath.Base(h))
 			if !check {
 				if err := os.Remove(h); err != nil {

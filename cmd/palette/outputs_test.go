@@ -1,7 +1,10 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -88,4 +91,31 @@ func abs(v float64) float64 {
 
 func mod(a, b float64) float64 {
 	return a - b*float64(int(a/b))
+}
+
+// dist/ holds what the palette makes and what a browser draws. sync removes a file neither made,
+// an output renamed, and leaves the browser's as it is.
+func TestSyncLeavesWhatABrowserDrew(t *testing.T) {
+	out := t.TempDir()
+	for _, name := range []string{"patterns.json", "gone.css"} {
+		if err := os.WriteFile(filepath.Join(out, name), []byte(name), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	files := map[string][]byte{"tokens.css": []byte("tokens")}
+	for _, check := range []bool{true, false} {
+		stale, err := sync(out, files, check)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := []string{"gone.css", "tokens.css"}; !slices.Equal(stale, want) {
+			t.Errorf("check %v: stale is %v, want %v", check, stale, want)
+		}
+	}
+	if stale, err := sync(out, files, true); err != nil || len(stale) > 0 {
+		t.Errorf("after a write: stale is %v, %v, want nothing", stale, err)
+	}
+	if got, err := os.ReadFile(filepath.Join(out, "patterns.json")); err != nil || string(got) != "patterns.json" {
+		t.Errorf("patterns.json is %q, %v, want it as the browser left it", got, err)
+	}
 }
