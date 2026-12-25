@@ -40,7 +40,7 @@
 	--spin-usage-own: #9AA7BB;
 	--spin-usage-line: #4CC38A;
 	--spin-shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.4);
-	--spin-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.36);
+	--spin-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6);
 	--spin-shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3);
 	--spin-success-badge: color-mix(in srgb, var(--spin-success) 12%, transparent);
 	--spin-warning-badge: color-mix(in srgb, var(--spin-warning) 12%, transparent);
@@ -101,7 +101,7 @@
 	--spin-usage-own: #515C72;
 	--spin-usage-line: #0F6844;
 	--spin-shadow-overlay: 0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08);
-	--spin-shadow-card: 0 1px 2px rgb(16 19 24 / 0.05), 0 4px 12px -4px rgb(16 19 24 / 0.08);
+	--spin-shadow-card: 0 1px 2px rgb(16 19 24 / 0.06), 0 8px 24px -12px rgb(16 19 24 / 0.18);
 	--spin-shadow-control: 0 1px 1px rgb(16 19 24 / 0.06);
 	--spin-success-badge: color-mix(in srgb, var(--spin-success) 12%, transparent);
 	--spin-warning-badge: color-mix(in srgb, var(--spin-warning) 12%, transparent);
