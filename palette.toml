@@ -296,6 +296,29 @@ kbd = 0.45
 light = "0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08)"
 dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 
+# A card, a panel and the spot rest a hair off the page (2026-12-25, the operator's call, which
+# ends "planes are flat"): in light two soft shadows a few pixels deep under the plane's hairline;
+# in dark, where a shadow is black on near-black, a light catching the plane's top edge over a
+# short one. Small enough that the hairline still says where the plane ends.
+[elevation.card]
+light = "0 1px 2px rgb(16 19 24 / 0.05), 0 4px 12px -4px rgb(16 19 24 / 0.08)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.36)"
+
+# A button, and the option in force in a filter: one pixel of depth, so it reads as pressable.
+[elevation.control]
+light = "0 1px 1px rgb(16 19 24 / 0.06)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3)"
+
+# A person's avatar: their initials in `text` on a gradient at `angle` degrees through `stops`, the
+# one gradient the console draws and the one place it is colourful for its own sake - it says who,
+# never a state. The stops are the mark's blue, the chart's violet and its magenta deepened until
+# white reads on it: the checker holds `text` at 4.5:1 on every stop, so it holds between them.
+# One set for both themes, as the chart's series are.
+[avatar]
+angle = 135
+stops = ["#2F6BE3", "#7A5FE0", "#C0448F"]
+text = "#FFFFFF"
+
 # Type. Geist and Geist Mono, which the operator chose on 2026-12-04 over the faces before them,
 # comparing four pairings on the Inbox and Workspaces of the prototype of that day
 # (spin-stack/brand#76): one family in two widths, so a name and its id beside it read as one voice.
@@ -339,7 +362,7 @@ rank.verdict = { face = "sans", step = "3xl", weight = 600, tracking = -0.03 }
 rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.02 }
 rank.name = { face = "sans", step = "base", weight = 600, tracking = -0.01 }
 rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
-rank.label = { face = "mono", step = "2xs", weight = 600, tracking = 0.09, upper = true }
+rank.label = { face = "mono", step = "2xs", weight = 600, tracking = 0.06, upper = true }
 rank.figure = { face = "mono", step = "4xl", weight = 600, tracking = -0.06 }
 line_height = 1.6       # reading; dense text takes 1.45
 # Weight is rank, in three steps, and fonts/ ships each face at exactly these. Strong for what a

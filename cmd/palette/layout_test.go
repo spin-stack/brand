@@ -215,10 +215,12 @@ func TestEveryOutputCarriesThePatternsTheDestinationDraws(t *testing.T) {
 		{"tokens.css", "spin-page", []string{
 			"spin-selected", "spin-spot-accent", "spin-spot-grid", "spin-kbd-fill-border", "spin-muted-badge",
 			"spin-usage-own", "spin-usage-lent", "spin-usage-used", "spin-usage-line",
+			"spin-shadow-overlay", "spin-shadow-card", "spin-shadow-control",
 		}},
 		{"dashboard.css", "background", []string{
 			"selected", "spot-accent", "spot-grid", "kbd-fill-border", "muted-subtle",
 			"usage-own", "usage-lent", "usage-used", "usage-line",
+			"shadow-overlay", "shadow-card", "shadow-control",
 		}},
 	} {
 		var themes int

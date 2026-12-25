@@ -116,6 +116,10 @@ A page opens with its verdict, with one exception: a page a person opens to ask 
 with the input and has no spot. Its verdict is then said by the sections it is about, and what
 bears on the request is said under the input, so a failure is never left unsaid. The input's button
 is that page's one filled action. A project's page is one (spin-stack/spin#3546).
+Elevation is three shadows by what they lift, each per theme (`[elevation]`): what floats over the
+page (`--spin-shadow-overlay`), what a card, a panel and the spot rest on (`--spin-shadow-card`) and
+a button's pixel of depth (`--spin-shadow-control`). A person's avatar is the one gradient
+(`[avatar]`, `--spin-avatar`), its initials held at 4.5:1 on every stop (`--spin-on-avatar`).
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
 motion. Two things move on their own, each stopping within 5 s: the title's cursor

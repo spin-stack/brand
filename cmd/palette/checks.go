@@ -220,6 +220,11 @@ func holds(p palette) ([]result, error) {
 		return nil, err
 	}
 	out = append(out, ch...)
+	av, err := avatarHolds(p)
+	if err != nil {
+		return nil, err
+	}
+	out = append(out, av...)
 	tr, err := traceHolds(p)
 	if err != nil {
 		return nil, err
@@ -264,6 +269,22 @@ func terminalHolds(p palette) ([]result, error) {
 	r := result{mode: "term", kind: "non-text", what: "cursor on background", contrast: contrast(c["cursor"], bg), floor: nonText}
 	r.ok = r.contrast >= nonText
 	out = append(out, r)
+	return out, nil
+}
+
+// avatarHolds is a person's initials on each stop of the avatar's gradient, as text: a colour
+// between two stops is between their lightnesses, so what holds at every stop holds across it.
+func avatarHolds(p palette) ([]result, error) {
+	stops, ink, err := p.Avatar.colors()
+	if err != nil {
+		return nil, err
+	}
+	var out []result
+	for i, s := range stops {
+		r := result{mode: "both", kind: "text", what: fmt.Sprintf("avatar text on stop %d", i+1), contrast: contrast(ink, s), floor: text}
+		r.ok = r.contrast >= text
+		out = append(out, r)
+	}
 	return out, nil
 }
 
