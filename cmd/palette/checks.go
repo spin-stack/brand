@@ -41,6 +41,7 @@ const (
 	text      = 4.5
 	largeText = 3.0 // from 24 px, or 18.66 px at 700: a figure, at 30
 	nonText   = 3.0
+	stacked   = 1.4 // one part of a bar on the next, with a pixel of the panel between them
 )
 
 // Distance tiers, after CONSTRUCT's (spin-stack/brand's THEMING.md says why each): as drawn, and
@@ -380,18 +381,20 @@ func chartHolds(p palette) ([]result, error) {
 	}
 	var out []result
 	hold := func(what string, fg rgb) {
-		for _, page := range []struct {
+		for _, m := range []struct {
 			mode string
-			c    rgb
-		}{{"dark", dark["page"]}, {"light", light["page"]}} {
-			r := result{mode: page.mode, kind: "non-text", what: what + " on page", contrast: contrast(fg, page.c), floor: nonText}
-			r.ok = r.contrast >= nonText
-			out = append(out, r)
+			c    map[string]rgb
+		}{{"dark", dark}, {"light", light}} {
+			for _, on := range []string{"page", "surface"} {
+				r := result{mode: m.mode, kind: "non-text", what: what + " on " + on, contrast: contrast(fg, m.c[on]), floor: nonText}
+				r.ok = r.contrast >= nonText
+				out = append(out, r)
+			}
 		}
 	}
-	apart := func(tier, what string, a, b rgb) {
+	apart := func(mode, tier, what string, a, b rgb) {
 		f := tiers[tier]
-		r := result{mode: "chart", kind: tier, what: what, distance: map[string]float64{}, floor: f[0], worst: f[1], ok: true}
+		r := result{mode: mode, kind: tier, what: what, distance: map[string]float64{}, floor: f[0], worst: f[1], ok: true}
 		for _, v := range views {
 			d := deltaE00(v.fn(a.linear()).lab(), v.fn(b.linear()).lab())
 			r.distance[v.name] = d
@@ -408,7 +411,7 @@ func chartHolds(p palette) ([]result, error) {
 	for i, c := range series {
 		hold(fmt.Sprintf("series %d", i+1), c)
 		if i > 0 {
-			apart("meaning", fmt.Sprintf("series %d | series %d", i, i+1), series[i-1], c)
+			apart("chart", "meaning", fmt.Sprintf("series %d | series %d", i, i+1), series[i-1], c)
 		}
 	}
 	for _, s := range chartStatuses {
@@ -416,8 +419,42 @@ func chartHolds(p palette) ([]result, error) {
 	}
 	for i, a := range chartStatuses {
 		for _, b := range chartStatuses[i+1:] {
-			apart("meaning", a+" | "+b, statuses[a], statuses[b])
+			apart("chart", "meaning", a+" | "+b, statuses[a], statuses[b])
 		}
+	}
+	// The console's bars, on a panel in each theme: every part shows on it; one is told from what it is
+	// stacked on by its lightness, a level from the next and from info, which most of a bar is, and an
+	// amount's part in the text's ink from the rest; and no two levels are one hue.
+	for _, m := range []struct {
+		name string
+		c    map[string]rgb
+		bars bars
+	}{{"dark", dark, p.Chart.Dark.Bars}, {"light", light, p.Chart.Light.Bars}} {
+		parts, err := m.bars.colors()
+		if err != nil {
+			return nil, fmt.Errorf("chart: %s: %w", m.name, err)
+		}
+		against := func(kind, what string, a, b rgb, floor float64) {
+			r := result{mode: m.name, kind: kind, what: what, contrast: contrast(a, b), floor: floor}
+			r.ok = r.contrast >= floor
+			out = append(out, r)
+		}
+		for i, l := range levels {
+			against("non-text", "a bar's "+l+" on surface", parts[l], m.c["surface"], nonText)
+			if i > 0 {
+				against("stacked", "a bar's "+levels[i-1]+" on "+l, parts[levels[i-1]], parts[l], stacked)
+			}
+			for _, under := range levels[i+1:] {
+				tier := "meaning"
+				if l == "info" {
+					tier = "service"
+				}
+				apart(m.name, tier, "a bar's "+l+" | "+under, parts[l], parts[under])
+			}
+		}
+		against("stacked", "a bar's error on info", parts["error"], parts["info"], stacked)
+		against("stacked", "a bar's part in text on the rest", m.c["text"], parts["bar"], stacked)
+		against("stacked", "a bar's part in text on quiet", m.c["text"], parts["quiet"], stacked)
 	}
 	return out, nil
 }

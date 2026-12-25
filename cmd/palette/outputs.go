@@ -180,14 +180,33 @@ func avatarVars(a avatar, fill, on string) string {
 	return fmt.Sprintf("\t--%s: linear-gradient(%ddeg, %s);\n\t--%s: %s;\n", fill, a.Angle, strings.Join(stops, ", "), on, strings.ToUpper(a.Text))
 }
 
-// chartVars is the chart's series and statuses as --spin-chart-*, the same in either theme.
-func chartVars(c chart) string {
+// chartVars is the chart's series and statuses as --<prefix>-*, in hex, the same in either theme.
+func chartVars(c chart, prefix string) string {
 	var b strings.Builder
 	for i, s := range c.Series {
-		fmt.Fprintf(&b, "\t--spin-chart-series-%d: %s;\n", i+1, strings.ToUpper(s))
+		fmt.Fprintf(&b, "\t--%s-series-%d: %s;\n", prefix, i+1, strings.ToUpper(s))
 	}
-	fmt.Fprintf(&b, "\t--spin-chart-good: %s;\n\t--spin-chart-warning: %s;\n\t--spin-chart-critical: %s;\n",
-		strings.ToUpper(c.Good), strings.ToUpper(c.Warning), strings.ToUpper(c.Critical))
+	for _, s := range [][2]string{{"good", c.Good}, {"warning", c.Warning}, {"critical", c.Critical}} {
+		fmt.Fprintf(&b, "\t--%s-%s: %s;\n", prefix, s[0], strings.ToUpper(s[1]))
+	}
+	return b.String()
+}
+
+// barVars is a theme's bars, in hex: --<prefix>-bar and -quiet, and each level as --<prefix>-level-*.
+func barVars(p palette, prefix string, isDark bool) string {
+	set := p.Chart.Light.Bars
+	if isDark {
+		set = p.Chart.Dark.Bars
+	}
+	m, err := set.colors()
+	if err != nil {
+		panic("palette.toml's chart: " + err.Error())
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "\t--%s-bar: %s;\n\t--%s-quiet: %s;\n", prefix, m["bar"].hex(), prefix, m["quiet"].hex())
+	for _, l := range levels {
+		fmt.Fprintf(&b, "\t--%s-level-%s: %s;\n", prefix, l, m[l].hex())
+	}
 	return b.String()
 }
 
@@ -256,6 +275,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		fmt.Fprintf(&b, "\t--spin-accent-hover: %s;\n", c["accent"].over(c["page"], p.Tint.Hover).hex())
 		fmt.Fprintf(&b, "\t--spin-accent-selected: %s;\n", c["accent"].over(c["page"], p.Tint.Selected).hex())
 		b.WriteString(serviceVars(p, "spin-trace-service", isDark))
+		b.WriteString(barVars(p, "spin-chart", isDark))
 		b.WriteString("}\n")
 	}
 	// .spin-dark is a part that is dark in either theme - a terminal, a drawing on the navy - and
@@ -272,7 +292,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		fmt.Fprintf(&b, "\t--spin-brand-%s: %s;\n", k, strings.ToUpper(p.Brand[k]))
 	}
 	b.WriteString(terminalVars(p, "spin-terminal"))
-	b.WriteString(chartVars(p.Chart))
+	b.WriteString(chartVars(p.Chart, "spin-chart"))
 	b.WriteString(avatarVars(p.Avatar, "spin-avatar", "spin-on-avatar"))
 	fmt.Fprintf(&b, "\t--spin-wordmark: %q;\n", p.Type.Wordmark)
 	fmt.Fprintf(&b, "\t--spin-font-sans: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans)
@@ -475,6 +495,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		fmt.Fprintf(&b, "\t--avatar-ring: %s;\n", avatarRing(p, c))
 		// A trace's services, by the names the dashboard's trace-model.ts picks them by.
 		b.WriteString(serviceVars(p, "trace-service", isDark))
+		b.WriteString(barVars(p, "chart", isDark))
 		b.WriteString("}\n")
 	}
 	block(":root", light, false)
@@ -485,6 +506,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	// in one are their own (layout's corners by what they hold).
 	b.WriteString(":root {\n")
 	b.WriteString(avatarVars(p.Avatar, "avatar", "avatar-foreground"))
+	b.WriteString(chartVars(p.Chart, "chart"))
 	fmt.Fprintf(&b, "\t--radius: %dpx;\n", p.Layout.Radius)
 	b.WriteString(radiusVars(p))
 	b.WriteString(controlVars(p))

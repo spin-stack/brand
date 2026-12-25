@@ -176,7 +176,7 @@ const read = (scope) => {
 	// Nothing is cut off: no text clipped by its box, and none drawn past the box it is in, or past
 	// the page's edge.
 	if (frame.scrollWidth > frame.clientWidth + 1) out.push(`the page is ${frame.scrollWidth - frame.clientWidth} px wider than its frame`);
-	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .row2, .fact, .seg, .input, .field, .editor, .row-confirm, .disclosure';
+	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .row2, .fact, .seg, .field, .readout, .editor, .row-confirm, .disclosure';
 	for (const el of frame.querySelectorAll('*')) {
 		if (!own(el) || !el.getClientRects().length) continue;
 		const s = getComputedStyle(el);
@@ -333,6 +333,10 @@ const patterns = {
 	'admin-audit': { ...forms('input-search', '.finds input', '-focus-visible', '-disabled'), 'search-glass': '.finds > svg',
 		...forms('checkbox', '.tools label input:not(:checked)', '-focus-visible', '-disabled', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-focus-visible`, `${is}-disabled`])),
 		...forms('checkbox-mark', '.tools label input:not(:checked)::after', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-disabled`])) },
+	'admin-logs&state=day': { ...Object.fromEntries(['fatal', 'error', 'warn', 'info', 'debug', 'none'].map((l) => [`chart-level-${l}`, `.part.${l}`])),
+		...forms('chart-plot', '.area', '-focus-visible'), 'chart-rule': '.rule', 'chart-band': '.band', 'chart-readout': '.readout', ...forms('chart-key', '.key', '-hover'), 'chart-swatch': '.swatch', 'rank-axis': '.plot .y' },
+	'admin-logs&state=syntax': { 'chart-key-hidden': '.key[aria-pressed=false]' },
+	'admin-costs': { 'chart-plot-tall': '.area', 'chart-part': '.part.rest', 'chart-part-quiet': '.part.unstored', 'chart-part-strong': '.part.idle', 'chart-forecast': '.area .forecast', 'chart-budget': '.area .budget' },
 	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
 	// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
 	'admin-overview&state=evidence': { 'rank-body': '.fact > span:nth-child(2)', 'meter-fill-warning': '.meter.warn i' },
@@ -343,7 +347,7 @@ const patterns = {
 // height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
 const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
 	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
-const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track', 'spot', 'spot-warning', 'spot-error', 'skeleton', 'skeleton-on-spot'];
+const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track', 'spot', 'spot-warning', 'spot-error', 'skeleton', 'skeleton-on-spot', 'chart-plot', 'chart-plot-tall', 'chart-rule', 'chart-budget', 'chart-swatch'];
 // Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
 // pointer and the focus; and reads it, then leaves it as it was.
 const put = ([selector, states]) => {
@@ -432,10 +436,10 @@ console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
 
 // Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
 // A screen's first view is the one it opens on.
-const screens = ['workspaces', 'workspace', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit'];
+const screens = ['workspaces', 'workspace', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
+	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
 	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 // A verdict takes the place its skeleton held, whatever it says.

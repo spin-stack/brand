@@ -75,15 +75,33 @@ func (t terminal) colors() (map[string]rgb, error) {
 	return parseNamed(named)
 }
 
-// chart is the colours a chart draws with, one set for both modes (palette.toml says why), and
-// the alphas a machine's last hour is drawn at in a dashboard's row, in the theme's roles.
+// chart is the colours a chart draws with, one set for both modes (palette.toml says why), each
+// theme's own for the console's bars, and the alphas a machine's last hour is drawn at in a
+// dashboard's row, in the theme's roles.
 type chart struct {
 	Series                  []string
 	Good, Warning, Critical string
+	Dark, Light             struct{ Bars bars }
 	Usage                   struct {
 		Lent, Used    float64
 		Width, Height int
 	}
+}
+
+// bars is what the console's own charts count in: Bar what is counted, Quiet what steps back beside
+// it, and the levels that are a state.
+type bars struct{ Bar, Quiet, Fatal, Error, Warn string }
+
+// levels are a log's, worst first, as they are stacked from the top.
+var levels = []string{"fatal", "error", "warn", "info", "debug"}
+
+// colors is a theme's bars, parsed: bar and quiet, and every level by its name.
+func (b bars) colors() (map[string]rgb, error) {
+	m, err := parseNamed(map[string]string{"bar": b.Bar, "quiet": b.Quiet, "fatal": b.Fatal, "error": b.Error, "warn": b.Warn, "info": b.Bar, "debug": b.Quiet})
+	if err != nil {
+		return nil, fmt.Errorf("bars: %w", err)
+	}
+	return m, nil
 }
 
 // shade is one thing's shadow in each theme.
@@ -182,7 +200,7 @@ type rank struct {
 }
 
 // ranks is a dashboard page's ranks in the order it is read: the names the outputs write them by.
-var ranks = []string{"title", "verdict", "section", "name", "body", "label", "figure"}
+var ranks = []string{"title", "verdict", "section", "name", "body", "label", "figure", "axis"}
 
 // densities is the room a page gives, and densitySizes the sizes each sets, in the order the
 // outputs write them: every density sets every one, so a page drawn in either has each.

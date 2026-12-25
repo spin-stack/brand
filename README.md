@@ -14,7 +14,7 @@ for; and the same page at a phone's and a tablet's width - in dark or light and 
 protanopia, deuteranopia or tritanopia, with every pair the palette is held to.
 
 [`target.html`](https://spin-stack.github.io/brand/target.html) is the console's destination:
-eleven screens of the app as it is, in the look the dashboard is held to (`target/README.md`). Two pages
+twelve screens of the app as it is, in the look the dashboard is held to (`target/README.md`). Two pages
 beside it are tests a team runs by opening them, with nothing to install and nothing sent
 anywhere: each counts its answers in the browser it is opened in.
 [`five-seconds.html`](https://spin-stack.github.io/brand/five-seconds.html) is the check
@@ -76,8 +76,10 @@ does not ship (`cmd/palette`'s tests).
   its reason; they follow spin-stack's sibling CONSTRUCT.
 - **Charts** (`[chart]`, `tokens.json`'s `chart`): eight series in a fixed order and three
   threshold statuses, one set for both modes because Grafana draws one dashboard JSON in either
-  theme. Each holds 3:1 on dark's page and on light's, and each series is held apart from the
-  next, and each status from the others, at the meaning tier.
+  theme. Each holds 3:1 on each theme's page and panel, and each series is held apart from the
+  next, and each status from the others, at the meaning tier. The console's own bars are each
+  theme's: what is counted, neutral, and a log's levels, each 3:1 on the panel, 1.4:1 from what
+  it is stacked on, and a hue of its own.
 - **A trace's services** (`[trace]`, `tokens.json`'s `trace`, `--trace-service-1` to `-8` in
   `dashboard.css`): eight for each theme, which the dashboard picks by a service name's hash.
   Each holds 4.5:1 on the page and 3:1 on a selected row, every pair is held apart, and each is
@@ -90,7 +92,7 @@ repository's pages in `dist/fonts.css`, and a page that declares a face of its o
 `go test`) at three weights that
 say rank (600 what a page is and what a person reads first in a row or a card, 500 what is pressed
 and what a machine says beside a name in the mono, 400 the rest; `--spin-weight-*`), a 16 px reading
-size (below it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's six ranks and its
+size (below it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's ranks and its
 figure, each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
 a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer (WCAG 2.2, 2.5.8 and
 2.5.5).

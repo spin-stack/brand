@@ -78,6 +78,13 @@
 	--trace-service-6: #573900;
 	--trace-service-7: #4B1803;
 	--trace-service-8: #007A80;
+	--chart-bar: #67748E;
+	--chart-quiet: #8893AA;
+	--chart-level-fatal: #33021F;
+	--chart-level-error: #9A1F60;
+	--chart-level-warn: #C48900;
+	--chart-level-info: #67748E;
+	--chart-level-debug: #8893AA;
 }
 .dark {
 	--background: 220.9 55.0% 7.8%;
@@ -158,10 +165,28 @@
 	--trace-service-6: #FFD353;
 	--trace-service-7: #B66F03;
 	--trace-service-8: #0A8B7D;
+	--chart-bar: #7180A0;
+	--chart-quiet: #596685;
+	--chart-level-fatal: #FFE6F2;
+	--chart-level-error: #F48ABB;
+	--chart-level-warn: #F5D07A;
+	--chart-level-info: #7180A0;
+	--chart-level-debug: #596685;
 }
 :root {
 	--avatar: linear-gradient(135deg, #2F6BE3, #7A5FE0, #C0448F);
 	--avatar-foreground: #FFFFFF;
+	--chart-series-1: #2F6BE3;
+	--chart-series-2: #D9622B;
+	--chart-series-3: #1C9E8C;
+	--chart-series-4: #B58300;
+	--chart-series-5: #C94F9B;
+	--chart-series-6: #4F9A3A;
+	--chart-series-7: #7A5FE0;
+	--chart-series-8: #D24B57;
+	--chart-good: #2F9A5C;
+	--chart-warning: #B07C00;
+	--chart-critical: #D04A9E;
 	--radius: 8px;
 	--spin-radius-xs: 4px;
 	--spin-radius-sm: 6px;
@@ -275,6 +300,12 @@
 	--spin-rank-figure-weight: 600;
 	--spin-rank-figure-tracking: -0.06em;
 	--spin-rank-figure-case: none;
+	--spin-rank-axis-font: var(--spin-font-mono);
+	--spin-rank-axis-size: 13px;
+	--spin-rank-axis-lh: 20px;
+	--spin-rank-axis-weight: 400;
+	--spin-rank-axis-tracking: 0em;
+	--spin-rank-axis-case: none;
 	--spin-heading-tracking: -0.02em;
 	--spin-numeric: tabular-nums;
 	--spin-duration-fast: 120ms;
