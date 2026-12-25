@@ -302,30 +302,39 @@ const motion = () => document.getAnimations().map((a) => {
 // is around it is what the console puts there - a verdict is on the spot, in the spot's text. Where a
 // pattern has a state it is the one that is fine (ok) unless its name ends in another, and a figure is
 // an amount, which has none. What else its name says is done to it first, or to the control it is in:
-// -hover, -focus-visible and -disabled at its end, and before that :pressed, :checked, :indeterminate,
-// :invalid and :read-only. forms is one selector in each of the forms named. A selector may end in what
-// is drawn in its element, ::after.
+// -sm and -lg, a button's other sizes; -hover, -focus-visible and -disabled at its end; and
+// before that :pressed, :checked, :indeterminate, :invalid and :read-only. forms is one selector in
+// each of the forms named. A selector may end in what is drawn in its element, ::after.
 const forms = (name, selector, ...states) => Object.fromEntries(['', ...states].map((state) => [name + state, selector]));
+const button = (kind, selector) => forms(`button-${kind}`, selector, '-sm', '-lg', '-hover', '-focus-visible', '-disabled');
+const marks = (at, states) => Object.fromEntries(Object.entries(states).map(([tone, k]) => [`mark-${tone}${at && '-on-spot'}`, `${at || ':not(.spot *)'}.mark.${k}`]));
 const patterns = {
 	workspaces: {
 		card: '.card', panel: '.panel', 'spot-warning': '.spot', 'spot-say': '.spot .say',
-		'button-primary': '.btn.primary', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
-		verb: '.verb', avatar: '.avatar',
-		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.review .rank-name', 'rank-label': '.head .rank-label',
-		'nav-item': '.nav a:not([aria-current], .page)', 'nav-item-current': '.nav a[aria-current]',
-		filter: '.seg', 'filter-option': '.seg button:not([aria-pressed=true])', 'filter-current': '.seg button[aria-pressed=true]',
-		chip: '.chip.ok', 'table-head': '.table th:nth-child(2)', 'card-hover': '.card',
+		...button('primary', '.btn.primary'), ...button('ghost', '.btn.ghost:not(.icon, .sm)'), ...forms('button-ghost:pressed', '.btn.ghost:not(.icon, .sm)', '-hover'),
+		...forms('verb', '.verb:not(.danger)', '-hover', '-focus-visible', '-disabled'), avatar: '.avatar',
+		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.review .rank-name', 'rank-name-mono': '.rank-name.mono', 'rank-label': '.head .rank-label',
+		'spot-eyebrow': '.spot .eyebrow', 'spot-label': '.fig .rank-label', 'rank-figure-good': '.fig.ok .rank-figure', 'rank-figure-failed': '.fig.err .rank-figure',
+		...forms('nav-item', '.nav a:not([aria-current], .page)', '-hover', '-focus-visible'), ...forms('nav-item-current', '.nav a[aria-current]', '-focus-visible'),
+		filter: '.seg', ...forms('filter-option', '.seg button:not([aria-pressed=true])', '-hover', '-focus-visible'), ...forms('filter-current', '.seg button[aria-pressed=true]', '-focus-visible'),
+		chip: '.chip.ok', 'table-head': '.table th:nth-child(2)', 'table-head-first': '.table th:first-child', 'table-head-last': '.table th:last-child', 'card-hover': '.card',
+		...marks('.spot ', { good: 'ok', waiting: 'warn', rest: 'idle:not(.held)', failed: 'err' }),
 	},
-	'workspaces&state=clear': { spot: '.spot' },
-	'workspaces&state=error': { 'spot-error': '.spot' },
+	'workspaces&state=project': { 'chip-waiting': '.chip.warn', 'chip-rest': '.chip.idle:not(.held)', 'chip-suspended': '.chip.held', 'chip-failed': '.chip.err',
+		...marks('', { good: 'ok', waiting: 'warn', rest: 'idle:not(.held)', suspended: 'held', failed: 'err' }) },
+	'workspaces&state=clear': { spot: '.spot', 'spot-eyebrow-good': '.spot .eyebrow' },
+	'workspaces&state=error': { 'spot-error': '.spot', 'spot-eyebrow-failed': '.spot .eyebrow' },
 	'workspaces&state=loading': { skeleton: '.panel .skel::before', 'skeleton-on-spot': '.spot .skel.rank-body::before' },
 	'workspaces&state=keys': { 'card-selected': '.card[aria-current]', kbd: '.btn:not(.primary) kbd' },
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
-	workspace: { 'button-secondary': '.head .btn:not(.primary, .ghost)', tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
-	'workspace&state=menu': { menu: '.menu-list', 'menu-item': '.menu-list button' },
-	'project-new': { input: '.field input:not(.mono)', ...forms('unfold', '.unfold > summary', '-focus-visible'), 'unfold-chevron': '.unfold > summary > svg',
+	workspace: { ...button('secondary', '.head .btn:not(.primary, .ghost)'), ...forms('tab', '.tabs a:not([aria-current])', '-hover', '-focus-visible'), ...forms('tab-current', '.tabs a[aria-current]', '-focus-visible'),
+		'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure', ...forms('input-lines', 'textarea:not(.mono)', '-focus-visible', '-disabled') },
+	'workspace&state=suspended': marks('.spot ', { suspended: 'held' }),
+	'workspace&state=menu': { menu: '.menu-list', ...forms('menu-item', '.menu-list button', '-hover', '-focus-visible'), ...forms('menu-item-danger', '.menu-list .danger', '-hover') },
+	'project-new': { draft: '.draft-says', 'panel-form': '.form-page section > .panel', ...forms('input', '.field input:not(.mono)', '-focus-visible', ':invalid', ':invalid-focus-visible', ':read-only'),
+		...forms('input-mono', '.field input.mono', '-focus-visible', ':invalid'), ...forms('unfold', '.unfold > summary', '-focus-visible'), 'unfold-chevron': '.unfold > summary > svg',
 		...forms('input-select', '.field select', '-focus-visible', '-disabled'), 'select-chevron': '.field .picks > svg' },
-	settings: { ...forms('switch', '.switch[aria-checked=false]', '-focus-visible', '-disabled', ':checked', ':checked-focus-visible', ':checked-disabled'),
+	settings: { ...forms('verb-danger', '.verb.danger', '-hover', '-focus-visible'), ...forms('switch', '.switch[aria-checked=false]', '-focus-visible', '-disabled', ':checked', ':checked-focus-visible', ':checked-disabled'),
 		...forms('switch-knob', '.switch[aria-checked=false] i', '-disabled', ':checked', ':checked-disabled') },
 	'workspace&state=access': { ...forms('radio', '.choice input:not(:checked)', '-focus-visible', '-disabled', ':checked', ':checked-focus-visible', ':checked-disabled'),
 		...forms('radio-mark', '.choice input:not(:checked)::after', ':checked', ':checked-disabled') },
@@ -333,28 +342,44 @@ const patterns = {
 	'admin-audit': { ...forms('input-search', '.finds input', '-focus-visible', '-disabled'), 'search-glass': '.finds > svg',
 		...forms('checkbox', '.tools label input:not(:checked)', '-focus-visible', '-disabled', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-focus-visible`, `${is}-disabled`])),
 		...forms('checkbox-mark', '.tools label input:not(:checked)::after', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-disabled`])) },
+	'admin-logs': { ...marks('', { fact: 'small' }), 'spot-failed': '.spot', 'rank-figure-waiting': '.fig.warn .rank-figure' },
 	'admin-logs&state=day': { ...Object.fromEntries(['fatal', 'error', 'warn', 'info', 'debug', 'none'].map((l) => [`chart-level-${l}`, `.part.${l}`])),
 		...forms('chart-plot', '.area', '-focus-visible'), 'chart-rule': '.rule', 'chart-band': '.band', 'chart-readout': '.readout', ...forms('chart-key', '.key', '-hover'), 'chart-swatch': '.swatch', 'rank-axis': '.plot .y' },
 	'admin-logs&state=syntax': { 'chart-key-hidden': '.key[aria-pressed=false]' },
 	'admin-costs': { 'chart-plot-tall': '.area', 'chart-part': '.part.rest', 'chart-part-quiet': '.part.unstored', 'chart-part-strong': '.part.idle', 'chart-forecast': '.area .forecast', 'chart-budget': '.area .budget' },
+	'admin-network': forms('input-lines-mono', 'textarea.mono', '-focus-visible'),
 	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
 	// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
-	'admin-overview&state=evidence': { 'rank-body': '.fact > span:nth-child(2)', 'meter-fill-warning': '.meter.warn i' },
-	'admin-runners&state=revoke': { 'button-danger': '.btn.danger' },
+	'admin-overview&state=evidence': { 'rank-body': '.fact > span:nth-child(2)', 'rank-body-mono': '.fact .mono', 'meter-fill-warning': '.meter.warn i' },
+	'admin-runners&state=revoke': button('danger', '.btn.danger'),
+	'admin-jobs': marks('', { moving: 'going' }),
 	'admin-jobs&state=run': { confirm: '.row-confirm:not(.takes)', 'confirm-verb': '.row-confirm [data-confirm]' },
 };
+// How far apart a page sets its parts, by the part under and the one over it; and in a panel of rows,
+// the rule over a row, and how far a row's first word is from the panel's edge.
+const gaps = {
+	'gap-after-back': ['project-new', '.back + *'], 'gap-tabs': ['workspace', '.tabs'], 'gap-after-tabs': ['workspace', '.tabs + *'],
+	'gap-section': ['workspaces', '.spot + .sec-head'], 'gap-panel': ['workspaces', '.sec-head + .panel'], 'gap-spot': ['admin-overview', '.head + .spot'],
+};
 // What each is read at, which is what the dashboard reads its own at: a change here is one there. A
-// height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
-const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
-	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
-const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track', 'spot', 'spot-warning', 'spot-error', 'skeleton', 'skeleton-on-spot', 'chart-plot', 'chart-plot-tall', 'chart-rule', 'chart-budget', 'chart-swatch'];
+// size is read only where the pattern fixes it and not what it holds. transform is what translate,
+// rotate, scale and transform make together, as a matrix to three decimals.
+const sides = ['top', 'right', 'bottom', 'left'];
+const properties = ['color', 'opacity', 'background-color', 'background-image', 'background-size', 'background-position', 'background-repeat', 'background-origin',
+	...sides.flatMap((side) => [`border-${side}-color`, `border-${side}-width`, `padding-${side}`]), 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
+	'box-shadow', 'outline-style', 'outline-width', 'outline-color', 'outline-offset', 'clip-path', 'transform', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'row-gap', 'column-gap', 'width', 'height'];
+const sized = {
+	width: /^(avatar|mark|(checkbox|radio|switch)(?!-mark-)|(select|unfold)-chevron|search-glass|meter-track|chart-swatch)/,
+	height: /^(button|confirm-(verb|cancel)|avatar|chip|mark|kbd|draft|meter-track|spot(-warning|-error|-failed)?$|skeleton|nav-item|tab(-|$)(?!le)|filter-|verb|menu-item|input(?!-lines)|file-button|checkbox|radio|switch|(select|unfold)-chevron|search-glass|chart-(plot|rule|budget|swatch|key))/,
+};
 // Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
 // pointer and the focus; and reads it, then leaves it as it was.
 const put = ([selector, states]) => {
 	const el = [...document.querySelectorAll(`#frame ${selector}`)].find((e) => e.getClientRects().length);
 	if (!el) return false;
 	const control = el.closest('button, a, input, select, textarea, summary') ?? el;
-	const says = { pressed: { ariaPressed: 'true' }, checked: control.matches('[role=switch]') ? { ariaChecked: 'true' } : { checked: true }, indeterminate: { indeterminate: true }, invalid: { ariaInvalid: 'true' }, 'read-only': { readOnly: true }, disabled: { disabled: true } };
+	const size = (to) => ({ className: `${control.className} ${to}` });
+	const says = { sm: size('sm'), lg: size('lg'), pressed: { ariaPressed: 'true' }, checked: control.matches('[role=switch]') ? { ariaChecked: 'true' } : { checked: true }, indeterminate: { indeterminate: true }, invalid: { ariaInvalid: 'true' }, 'read-only': { readOnly: true }, disabled: { disabled: true } };
 	const now = Object.assign({}, ...states.map((s) => says[s]));
 	window.held = { el, control, was: Object.fromEntries(Object.keys(now).map((k) => [k, control[k]])) };
 	Object.assign(control, now);
@@ -365,6 +390,10 @@ const computed = ([part, properties]) => {
 	const { el, control, was } = window.held;
 	const style = getComputedStyle(el, part);
 	const out = Object.fromEntries(properties.map((p) => [p, style.getPropertyValue(p)]));
+	const { translate, rotate, scale, transform } = style;
+	const moved = [translate !== 'none' && `translate(${translate.replace(' ', ',')})`, rotate !== 'none' && `rotate(${rotate})`, scale !== 'none' && `scale(${scale.replace(' ', ',')})`, transform !== 'none' && transform];
+	const { a, b, c, d, e, f } = new DOMMatrix(moved.filter(Boolean).join(' ') || 'none');
+	out.transform = [a, b, c, d, e, f].map((n) => Math.round(n * 1000) / 1000).join(' ');
 	control.removeAttribute('data-held');
 	Object.assign(control, was);
 	return out;
@@ -414,19 +443,40 @@ for (const [screen, selectors] of Object.entries(patterns)) for (const theme of 
 	for (const field of await page.$$('#frame input[data-name]:visible')) await field.fill(await field.getAttribute('data-name'));
 	for (const [name, selector] of Object.entries(selectors)) {
 		const [host, part] = selector.split('::');
-		const states = [...name.matchAll(/:(pressed|checked|indeterminate|invalid|read-only)|-(disabled)$/g)].map((m) => m[1] ?? m[2]);
+		const states = [...name.matchAll(/:(pressed|checked|indeterminate|invalid|read-only)|-(disabled|sm|lg)$/g)].map((m) => m[1] ?? m[2]);
 		if (!await page.evaluate(put, [host, states])) {
 			problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
 			continue;
 		}
 		const pointed = name.match(/-(hover|focus-visible)$/)?.[1];
 		const release = pointed && await force([pointed]);
-		(looks[name] ??= {})[theme] = await page.evaluate(computed, [part && `::${part}`, properties.filter((p) => p !== 'height' || heights.includes(name))]);
+		(looks[name] ??= {})[theme] = await page.evaluate(computed, [part && `::${part}`, properties.filter((p) => sized[p]?.test(name) ?? true)]);
 		await release?.();
 	}
 }
+const between = (selector) => {
+	const el = document.querySelector(`#frame ${selector}`);
+	return el ? `${Math.round((el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom) * 100) / 100}` : null;
+};
+for (const [name, [screen, selector]] of Object.entries(gaps)) for (const theme of ['light', 'dark']) {
+	await open(`screen=${screen}&theme=${theme}`);
+	const px = await page.evaluate(between, selector);
+	if (px === null) problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
+	else (looks[name] ??= {})[theme] = { 'in px': px };
+}
+for (const theme of ['light', 'dark']) {
+	await open(`screen=workspace&theme=${theme}`);
+	const { edge, rule } = await page.evaluate(() => {
+		const row = document.querySelector('#frame .panel > .row2 + .row2'), style = getComputedStyle(row);
+		const word = document.createRange();
+		word.selectNodeContents(row.querySelector('.rank-name'));
+		return { edge: word.getBoundingClientRect().left - row.parentElement.getBoundingClientRect().left, rule: `${style.borderTopWidth} ${style.borderTopColor}` };
+	});
+	(looks['panel-edge'] ??= {})[theme] = { 'in px': `${edge}` };
+	(looks['panel-rule'] ??= {})[theme] = { border: rule };
+}
 const file = join(root, 'dist/patterns.json');
-const json = `${JSON.stringify({ version: 1, properties, patterns: looks }, ordered, 2)}\n`;
+const json = `${JSON.stringify({ version: 1, chromium: browser.version(), properties, patterns: looks }, ordered, 2)}\n`;
 if (process.argv.includes('-check')) {
 	if (json !== await readFile(file, 'utf8').catch(() => '')) problems.push('dist/patterns.json is not what target.html, lab.css, lab.js, world.js and dist/tokens.css draw now: run `task target`');
 	await finish();

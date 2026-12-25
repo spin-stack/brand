@@ -331,7 +331,7 @@ function field(e, f) {
 		return `${by ? ` aria-describedby="${by}"` : ''}${error ? ' aria-invalid="true"' : ''}${at === first ? ' autofocus' : ''}${held(pick)}`;
 	};
 	let control;
-	if (f.kind === 'lines') control = `<textarea id="${id}" rows="${Math.max(2, v.length)}"${aria()}>${v.join('\n')}</textarea>`;
+	if (f.kind === 'lines') control = `<textarea id="${id}" class="mono" rows="${Math.max(2, v.length)}"${aria()}>${v.join('\n')}</textarea>`;
 	else if (f.kind === 'select') control = picks(f.options.map((o) => [o, o === v]), ` id="${id}"${aria(0, true)}`);
 	else if (f.kind === 'file') control = `<input type="file" id="${id}"${aria(0, true)}>`;
 	else if (f.kind === 'check') return `<div class="field check"><input type="checkbox" id="${id}"${v ? ' checked' : ''}${aria(0, true)}><div><label for="${id}">${f.label}</label>${hint}</div></div>`;
