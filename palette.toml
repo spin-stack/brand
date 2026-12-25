@@ -651,7 +651,9 @@ xl = 24
 # typed into, disabled or held while its save is in flight, steps back: the surface in dark and the
 # page in light, `border` for its edge and `muted` for its text.
 #
-# One rule for words and icons: the primary action is words alone. An icon goes alone where there
+# One rule for words and icons: a page's verbs in its head, and a menu's lines, have an icon before
+# their word, since they are the same on every page of their kind and are found by shape
+# (2026-12-25). A form's verb and a confirmation's are words alone. An icon goes alone where there
 # is no room for words - a toolbar, a row's menu - and only with a caption: its name and its key,
 # shown at once when the pointer or the focus reaches it, never after a delay. An icon whose
 # caption waits is a guess. A caption covers nothing a person reads. Never an icon and a word on

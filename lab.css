@@ -103,16 +103,20 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
 	.verb:is(:hover, .is-hover) { background: var(--spin-row-action-hover); }
 	.verb.danger:is(:hover, :focus-visible, .is-hover) { color: var(--spin-error); }
+	/* What a term means, asked beside it: a pointer's target that leaves its line the height it had. */
+	.help { --at: var(--spin-target); display: inline-grid; place-items: center; width: var(--at); height: var(--at); margin: calc((var(--spin-rank-name-lh) - var(--at)) / 2) 0 calc((var(--spin-rank-name-lh) - var(--at)) / 2) var(--spin-space-3xs); padding: 0; border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-muted); vertical-align: top; cursor: pointer; }
+	.help:hover { background: var(--spin-row-hover); color: var(--spin-text); }
+	.help svg { width: calc(var(--spin-control-icon) - var(--spin-space-3xs)); height: calc(var(--spin-control-icon) - var(--spin-space-3xs)); }
 	/* What ends a row ends its words where the row's do: a verb and a menu are padded past them. */
 	.row2 .verbs:last-child > :is(.verb, .btn.icon):last-child, .actions > :is(.verb, .btn.icon):last-child, .copied > .btn { margin-right: calc(-1 * var(--spin-space-xs)); }
 	.verb:disabled { opacity: .5; cursor: not-allowed; background: none; }
 	/* What floats over the page: a menu, on the overlay's plane with its shadow, under the button that
-	   opens it. Its item under the pointer is a row's plane. */
+	   opens it. A line has its icon and its word; what takes something away says so by its icon alone. */
 	.menu-at { position: relative; display: inline-flex; }
 	.menu-list { position: absolute; top: calc(100% + var(--spin-space-2xs)); right: 0; z-index: 1; width: var(--spin-width-card-min); padding: var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-overlay); box-shadow: var(--spin-shadow-overlay); }
-	.menu-list button { display: flex; align-items: center; width: 100%; height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-text); cursor: pointer; }
-	.menu-list button:hover { background: var(--spin-row-hover); }
-	.menu-list .danger:is(:hover, :focus-visible) { color: var(--spin-error); }
+	.menu-list button { display: flex; align-items: center; gap: var(--spin-space-sm); width: 100%; height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-text); cursor: pointer; }
+	.menu-list button:hover { background: var(--spin-menu-hover); }
+	.menu-list .danger svg { color: var(--spin-error); }
 	.menu-list hr { height: 1px; margin: var(--spin-space-2xs) calc(-1 * var(--spin-space-2xs)); border: 0; background: var(--spin-border); }
 	/* A thing with the button that copies it, and an address that opens in another tab. */
 	.copied, .link.out { display: inline-flex; align-items: center; }
@@ -195,6 +199,9 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.spot.light-error { background-image: var(--spin-spot-glow-error); }
 	.spot .ok { --c: var(--spin-spot-success); } .spot .warn { --c: var(--spin-spot-warning); } .spot .err { --c: var(--spin-spot-error); } .spot .idle { --c: var(--spin-spot-muted); }
 	.spot.failed { border-color: var(--spin-spot-error); }
+	/* Under a question the page's head asks, the spot is on a panel's plane and unlit, its words
+	   muted: the question is what waits for an answer. */
+	.asked:not([hidden]) ~ .spot { --spin-spot-text: var(--spin-muted); --spin-spot-muted: var(--spin-muted); --spin-spot-border: var(--spin-border); --spin-spot-accent: var(--spin-label); --spin-spot-success: var(--spin-success); --spin-spot-warning: var(--spin-warning); --spin-spot-error: var(--spin-error); --spin-spot-grid: transparent; background: var(--spin-surface); box-shadow: none; }
 	.spot .say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--spin-space-xl); align-content: start; padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
 	.spot .say > :not(.eyebrow, .signal) { grid-column: 1 / -1; }
 	.spot .eyebrow { display: flex; align-items: center; gap: var(--spin-space-sm); color: var(--spin-spot-accent); }
@@ -223,6 +230,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spin-space-md); margin: var(--spin-gap-section) 0 var(--spin-gap); }
 	.sec-head > div { display: flex; align-items: baseline; gap: var(--spin-space-sm); }
 	.sec-head h2 { margin: 0; }
+	/* How many a section holds, which its rows or its heading name. */
+	.count { color: var(--spin-muted); }
 	.intro { max-width: var(--spin-measure); margin: calc(-1 * var(--spin-space-xs)) 0 var(--spin-gap); color: var(--spin-muted); }
 	/* Sections side by side, and a page's sections beside the list of them. */
 	.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--spin-gap-section); align-items: start; }
@@ -631,6 +640,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.tools .finds { flex: 1; min-width: 0; }
 		.tools > div > :is(.picks, label:has(select)), .tools .picks { flex: 1 1 auto; }
 		.tools label { min-height: var(--spin-target-touch); }
+		.help { --at: var(--spin-target-touch); }
 		.switch::before { content: ''; position: absolute; inset: calc((var(--spin-space-xl) - var(--spin-target-touch)) / 2) 0; }
 		.row2 { flex-wrap: wrap; gap: var(--spin-space-2xs) var(--spin-space-lg); }
 		.row2 .k { flex-basis: 100%; }

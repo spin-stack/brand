@@ -246,6 +246,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			{"control-border", st.outline.hex()},
 			{"field", st.field.hex()}, {"field-disabled", st.fieldDisabled.hex()},
 			{"row-hover", st.row.hex()}, {"row-action-hover", st.rowAction.hex()},
+			{"menu-hover", st.line.hex()},
 			// Selected, and where you are: the accent at tint.selected over the surface a row, a
 			// card and the navigation sit on.
 			{"selected", selectedTint(p, c).hex()},
@@ -445,6 +446,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"field", hsl(st.field)}, {"field-disabled", hsl(st.fieldDisabled)},
 			{"hairline", hsl(c["hairline"])},
 			{"row-hover", hsl(st.row)}, {"row-action-hover", hsl(st.rowAction)},
+			// A menu's line under the pointer, over --popover.
+			{"menu-hover", hsl(st.line)},
 			// Selected, and where you are: the accent at tint.selected over the card a row sits in,
 			// which is also a card's and the navigation's ground. The accent beside it says selected
 			// (--primary: a row's leading edge, a card's edge); every word keeps its colour on it.

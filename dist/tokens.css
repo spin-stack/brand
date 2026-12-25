@@ -34,6 +34,7 @@
 	--spin-field-disabled: #121A2E;
 	--spin-row-hover: #1B263E;
 	--spin-row-action-hover: #26334F;
+	--spin-menu-hover: #333F5A;
 	--spin-selected: #153149;
 	--spin-confirm-danger: #402237;
 	--spin-spot-success: #4CC38A;
@@ -115,6 +116,7 @@
 	--spin-field-disabled: #F1F4F9;
 	--spin-row-hover: #E0E6F1;
 	--spin-row-action-hover: #FFFFFF;
+	--spin-menu-hover: #E0E6F1;
 	--spin-selected: #DDEBF2;
 	--spin-confirm-danger: #F9EAEC;
 	--spin-spot-success: #4CC38A;
