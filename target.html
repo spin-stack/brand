@@ -45,7 +45,7 @@ import { behave, screens, shell } from './lab.js';
 // any other, for a look at the frame between the two.
 const widths = { desktop: ['Desktop', '1440px'], phone: ['Phone', '390px'] };
 const params = new URLSearchParams(location.search);
-let screen = params.get('screen') in screens ? params.get('screen') : 'inbox';
+let screen = params.get('screen') in screens ? params.get('screen') : 'workspaces';
 let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
 let width = params.get('width') in widths || /^\d+$/.test(params.get('width')) ? params.get('width') : 'desktop';
 let state = params.get('state');
@@ -58,7 +58,7 @@ function draw() {
 	if (!views.some(([s]) => s === state)) state = views[0]?.[0] ?? null;
 	const frame = document.getElementById('frame');
 	frame.style.width = widths[width]?.[1] ?? `${width}px`;
-	frame.innerHTML = shell(page, page.draw(state), theme);
+	frame.innerHTML = shell(page, state, theme);
 	// Where the view puts the focus: the first field a refusal names.
 	frame.querySelector('[autofocus]')?.focus({ preventScroll: true });
 	const states = document.getElementById('states');

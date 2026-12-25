@@ -65,7 +65,7 @@ if (!state.person) begin();
 const sheet = document.getElementById('sheet'), stage = document.getElementById('stage'), view = document.getElementById('view');
 function draw(theme) {
 	document.documentElement.dataset.theme = theme;
-	view.innerHTML = `<div class="app">${shell(screens.workspaces, screens.workspaces.draw(), theme)}</div>`;
+	view.innerHTML = `<div class="app">${shell(screens.workspaces, undefined, theme)}</div>`;
 }
 
 function look() {

@@ -12,8 +12,8 @@
 //   - a machine's last hour drawn at another width than --spin-usage-width;
 //   - text in neither of the palette's faces, a face that did not load or a weight fonts/ does not
 //     ship, here or on the other pages this repository publishes;
-//   - anything that moves but the title's cursor and a working task's mark, either of them running
-//     for 5 s or longer, or either moving when reduced motion is asked for;
+//   - anything that moves but the title's cursor, which runs for less than 5 s and not at all when
+//     reduced motion is asked for;
 //   - a card that moves under the pointer;
 //   - a viewer that does not draw the screen, the width and the theme a person clicks;
 //   - a screen of the five-second or the recognition test that is not held to the above, or a
@@ -36,9 +36,10 @@
 //     is trapped in what it opened, or whose Discard or Cancel, or Escape in a confirmation, does not
 //     close it and give the focus back to it, the row saying what is saved again;
 //   - a pattern of dist/patterns.json that its screen does not draw.
-// Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view at
-// 1440; an image is as tall as its page. Network, whose views are the phases of an edit, and a new
-// project are drawn in each view at both widths. Each is held, and not drawn, at 1280 and 768 px.
+//   - a key's cap drawn while Alt is not held, or, while it is, a control with a key and no cap.
+// Each screen is drawn whole, at 1440 and 390 px wide, and in its other views at 1440, at 390 too
+// where a view opens something under a hand; an image is as tall as its page. Each is held, and not
+// drawn, at 1280 and 768 px.
 // `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps. With -check
 // it reads the patterns alone, writes nothing, and exits 1 when dist/patterns.json is not what it
 // read; `task check` runs that.
@@ -170,7 +171,7 @@ const read = (scope) => {
 	// Nothing is cut off: no text clipped by its box, and none drawn past the box it is in, or past
 	// the page's edge.
 	if (frame.scrollWidth > frame.clientWidth + 1) out.push(`the page is ${frame.scrollWidth - frame.clientWidth} px wider than its frame`);
-	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .item, .fact, .seg, .input, .field, .editor, .row-confirm, .disclosure';
+	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .row2, .fact, .seg, .input, .field, .editor, .row-confirm, .disclosure';
 	for (const el of frame.querySelectorAll('*')) {
 		if (!own(el) || !el.getClientRects().length) continue;
 		const s = getComputedStyle(el);
@@ -189,12 +190,17 @@ const read = (scope) => {
 	}
 	// A control or a drawing has no text of its own to be cut: it is cut when its box clips it, which
 	// a panel's rounded corner does to whatever runs past its edge.
-	for (const el of frame.querySelectorAll('.btn, .verb, .chip, .tile, kbd, .spark, .signal, input, select, textarea')) {
+	for (const el of frame.querySelectorAll('.btn, .verb, .chip, kbd, .spark, .signal, input, select, textarea')) {
 		if (!el.getClientRects().length) continue;
 		const box = el.parentElement.closest('.card, .panel, .spot, .side, .bar') ?? frame;
 		const [r, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
 		const name = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || el.className.baseVal || el.className;
 		if (r.right > b.right + 1 || r.left < b.left - 1) out.push(`past its box: "${name}" runs ${Math.round(Math.max(r.right - b.right, b.left - r.left))} px out of its ${box.className || box.tagName}`);
+	}
+	// A key is in its control's aria-keyshortcuts, and on its cap only while Alt is held.
+	const held = !!frame.querySelector('.shell.keys');
+	for (const el of frame.querySelectorAll('[aria-keyshortcuts]')) {
+		if (el.getClientRects().length && held !== !!el.querySelector('kbd')?.getClientRects().length) out.push(`"${el.textContent.trim()}" ${held ? 'has a key and no cap while Alt is held' : 'has its key on a cap, and Alt is not held'}`);
 	}
 	return { out, fills: fills.map((b) => ({ word: b.firstChild.textContent.trim(), danger: b.matches('.danger'), bg: getComputedStyle(b).backgroundColor, fg: getComputedStyle(b).color })) };
 };
@@ -252,7 +258,7 @@ const surfaces = (scope) => {
 	for (const form of frame.querySelectorAll('.form-page')) {
 		const name = `"${text(form.querySelector('h1')).replace(/_$/, '')}"`;
 		if (!made.test(text(form.querySelector('.head .draft-says')))) out.push(`${name} does not say that it is new and not made yet`);
-		if (!/reload/.test(text(form.querySelector('.form-foot .says')))) out.push(`${name} does not say that a reload discards its draft`);
+		if (!/reload/.test(text(form.querySelector('.form-foot')))) out.push(`${name} does not say that a reload discards its draft`);
 		if (form.querySelector('[aria-invalid=true]') || form.querySelector('.error-summary')) out.push(...refused(form, name));
 	}
 	for (const c of frame.querySelectorAll('.row-confirm')) {
@@ -293,28 +299,27 @@ const motion = () => document.getAnimations().map((a) => {
 // an amount, which has none. One whose name ends in -hover is read with the pointer on it, and so after
 // the rest of its screen.
 const patterns = {
-	inbox: {
-		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', 'spot-warning': '.spot', 'spot-say': '.spot .say',
-		'button-primary': '.btn.primary', 'button-secondary': '.btn:not(.primary, .ghost, .sm)', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
-		verb: '.verb', avatar: '.avatar', kbd: '.btn:not(.primary) kbd',
-		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.card .rank-name', 'rank-label': '.head .rank-label',
-		// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
-		'rank-body': '.fact > span:nth-child(2)',
-		'nav-item': '.nav a:not([aria-current])', 'nav-item-current': '.nav a[aria-current]',
+	workspaces: {
+		card: '.card', panel: '.panel', 'spot-warning': '.spot', 'spot-say': '.spot .say',
+		'button-primary': '.btn.primary', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
+		verb: '.verb', avatar: '.avatar',
+		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.review .rank-name', 'rank-label': '.head .rank-label',
+		'nav-item': '.nav a:not([aria-current], .page)', 'nav-item-current': '.nav a[aria-current]',
 		filter: '.seg', 'filter-option': '.seg button:not([aria-pressed=true])', 'filter-current': '.seg button[aria-pressed=true]',
-		'card-hover': '.card:not([aria-current])',
+		chip: '.chip.ok', 'table-head': '.table th:nth-child(2)', 'card-hover': '.card',
 	},
-	'inbox&state=clear': { spot: '.spot' },
-	'inbox&state=error': { 'spot-error': '.spot' },
-	workspaces: { chip: '.chip.ok', 'table-head': '.table th:nth-child(2)' },
+	'workspaces&state=clear': { spot: '.spot' },
+	'workspaces&state=error': { 'spot-error': '.spot' },
+	'workspaces&state=keys': { 'card-selected': '.card[aria-current]', kbd: '.btn:not(.primary) kbd' },
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
-	workspace: { tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
+	workspace: { 'button-secondary': '.head .btn:not(.primary, .ghost)', tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
 	'workspace&state=menu': { menu: '.menu-list', 'menu-item': '.menu-list button' },
 	'project-new': { input: '.field input:not(.mono)' },
 	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
-	'admin-overview': { 'meter-fill-warning': '.meter.warn i' },
-	'admin-runners': { 'button-danger': '.btn.danger' },
-	'admin-jobs': { confirm: '.row-confirm:not(.takes)', 'confirm-verb': '.row-confirm [data-confirm]' },
+	// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
+	'admin-overview&state=evidence': { 'rank-body': '.fact > span:nth-child(2)', 'meter-fill-warning': '.meter.warn i' },
+	'admin-runners&state=revoke': { 'button-danger': '.btn.danger' },
+	'admin-jobs&state=run': { confirm: '.row-confirm:not(.takes)', 'confirm-verb': '.row-confirm [data-confirm]' },
 };
 // What each is read at, which is what the dashboard reads its own at: a change here is one there. A
 // height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
@@ -358,7 +363,7 @@ await page.emulateMedia({ reducedMotion: 'reduce' });
 const looks = {};
 for (const [screen, selectors] of Object.entries(patterns)) for (const theme of ['light', 'dark']) {
 	await open(`screen=${screen}&theme=${theme}`);
-	for (const field of await page.$$('#frame input[data-name]')) await field.fill(await field.getAttribute('data-name'));
+	for (const field of await page.$$('#frame input[data-name]:visible')) await field.fill(await field.getAttribute('data-name'));
 	for (const [name, selector] of Object.entries(selectors)) {
 		if (name.endsWith('-hover')) await page.hover(`#frame ${selector}`);
 		const style = await page.evaluate(computed, [selector, properties.filter((p) => p !== 'height' || heights.includes(name))]);
@@ -369,19 +374,19 @@ for (const [screen, selectors] of Object.entries(patterns)) for (const theme of 
 const file = join(root, 'dist/patterns.json');
 const json = `${JSON.stringify({ version: 1, properties, patterns: looks }, ordered, 2)}\n`;
 if (process.argv.includes('-check')) {
-	if (json !== await readFile(file, 'utf8').catch(() => '')) problems.push('dist/patterns.json is not what target.html, lab.css, lab.js and dist/tokens.css draw now: run `task target`');
+	if (json !== await readFile(file, 'utf8').catch(() => '')) problems.push('dist/patterns.json is not what target.html, lab.css, lab.js, world.js and dist/tokens.css draw now: run `task target`');
 	await finish();
 }
 await writeFile(file, json);
 console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
 
-// Each screen at each width, and the Inbox's and Workspaces' other views at a desktop's, drawn at its
-// end state, as reduced motion asks for it. A screen's first view is the one it opens on.
-const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
+// Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
+// A screen's first view is the one it opens on.
+const screens = ['workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'], ['workspace', 'menu', 'desktop'],
-	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
+	...['clear', 'loading', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspace', 'menu', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
+	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 for (const [screen, state, width] of views) {
 	const px = width === 'phone' ? 390 : 1440;
@@ -427,15 +432,6 @@ for (const screen of screens) {
 	await open(`screen=${screen}&theme=light`);
 	const before = problems.length;
 	for (const level of await page.$$eval('#frame .row-confirm', (cs) => cs.map((c) => c.dataset.level))) levels.add(level);
-	for (const name of await page.$$eval('#frame .row-confirm[data-level=typed-name] input[data-name]', (is) => is.map((i) => i.dataset.name))) {
-		const field = `#frame input[data-name="${name}"]`;
-		const waits = () => page.$eval(field, (i) => i.closest('.row-confirm').querySelector('[data-confirm]').disabled);
-		await page.fill(field, name.slice(0, -1));
-		if (!(await waits())) problems.push(`${screen}: the verb that wants "${name}" runs for "${name.slice(0, -1)}"`);
-		await page.fill(field, name);
-		if (await waits()) problems.push(`${screen}: the verb that wants "${name}" still waits once it is typed`);
-		await page.fill(field, '');
-	}
 	const ids = await page.$$eval('#frame [aria-controls][aria-expanded]', (vs) => vs.filter((v) => v.getClientRects().length).map((v) => v.getAttribute('aria-controls')));
 	for (const id of ids) {
 		const verb = `#frame [aria-controls="${id}"]`;
@@ -467,6 +463,15 @@ for (const screen of screens) {
 			if (Math.abs(s.top - top) > 1) problems.push(`${screen}: "${s.name}" moves ${s.top - top} px as it opens a confirmation`);
 			await close(s, true);
 			if (!(await now()).open) await page.click(verb);
+			for (const name of await page.$$eval(`#${id} input[data-name]`, (is) => is.map((i) => i.dataset.name))) {
+				const field = `#${id} input[data-name="${name}"]`;
+				const waits = () => page.$eval(field, (i) => i.closest('.row-confirm').querySelector('[data-confirm]').disabled);
+				await page.fill(field, name.slice(0, -1));
+				if (!(await waits())) problems.push(`${screen}: the verb that wants "${name}" runs for "${name.slice(0, -1)}"`);
+				await page.fill(field, name);
+				if (await waits()) problems.push(`${screen}: the verb that wants "${name}" still waits once it is typed`);
+				await page.fill(field, '');
+			}
 		}
 		await page.evaluate((id) => [...document.getElementById(id).querySelectorAll('a[href], button:not([disabled]), input, select, textarea')].filter((el) => el.getClientRects().length).at(-1)?.focus(), id);
 		await page.keyboard.press('Tab');
@@ -478,27 +483,25 @@ for (const screen of screens) {
 }
 for (const level of ['none', 'consequences', 'typed-name']) if (!levels.has(level)) problems.push(`no screen draws a confirmation at the level ${level}`);
 
-// What moves when motion is not reduced: the title's cursor and a working task's mark, each by the
-// name [motion] gives it, and each done within 5 s.
+// What moves when motion is not reduced: the title's cursor, by the name [motion] gives it, and done
+// within 5 s.
 await page.emulateMedia({ reducedMotion: 'no-preference' });
 await page.setViewportSize({ width: 1440, height: 900 });
 for (const screen of screens) {
 	await open(`screen=${screen}&theme=light`);
 	const moving = await page.evaluate(motion);
 	for (const m of moving) {
-		if (!['spin-blink', 'spin-breathe'].includes(m.name)) problems.push(`${screen}: ${m.name} moves, and [motion] names only spin-blink and spin-breathe`);
+		if (m.name !== 'spin-blink') problems.push(`${screen}: ${m.name} moves, and only the title's cursor, spin-blink, does`);
 		else if (!(m.duration * m.iterations < 5000)) problems.push(`${screen}: ${m.name} runs ${m.iterations} times of ${m.duration} ms, 5 s or longer`);
 	}
-	const names = new Set(moving.map((m) => m.name));
-	const want = screen === 'inbox' ? ['spin-blink', 'spin-breathe'] : ['spin-blink'];
-	for (const n of want) if (!names.has(n)) problems.push(`${screen}: ${n} does not run`);
-	console.log(`${screen}: moves ${[...names].join(' and ')}`);
+	if (!moving.some((m) => m.name === 'spin-blink')) problems.push(`${screen}: spin-blink does not run`);
+	console.log(`${screen}: moves ${[...new Set(moving.map((m) => m.name))].join(' and ')}`);
 }
 
 // A card under the pointer stays where it is: one that rose left a pointer resting on its foot, fell
 // back under it, and rose again. The pointer is in its middle here, since on the foot a card that
 // rises may be read once it has fallen back.
-await open('screen=inbox&theme=light');
+await open('screen=workspaces&theme=light');
 const hovered = page.locator('#frame .card').nth(1);
 await hovered.scrollIntoViewIfNeeded();
 const rest = await hovered.boundingBox();
@@ -512,11 +515,11 @@ if (['x', 'y', 'width', 'height'].some((k) => under[k] !== rest[k])) problems.pu
 await page.setViewportSize({ width: 1600, height: 1000 });
 await page.goto('http://127.0.0.1:4331/target.html');
 await page.waitForSelector('body[data-ready="1"]');
-await page.click('button[data-screen="workspaces"]');
+await page.click('button[data-screen="workspace"]');
 await page.click('button[data-width="phone"]');
 await page.click('button[data-theme="dark"]');
 const drawn = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.getElementById('frame').getBoundingClientRect().width, document.documentElement.dataset.theme]);
-if (drawn.join() !== 'Workspaces_,390,dark') problems.push(`the viewer drew ${drawn.join(', ')}, not Workspaces at 390 px in dark`);
+if (drawn.join() !== 'payments-refunds_,390,dark') problems.push(`the viewer drew ${drawn.join(', ')}, not payments-refunds at 390 px in dark`);
 await page.click('button[data-screen="admin-runners"]');
 const runners = await page.evaluate(() => [document.querySelector('#frame h1').textContent, document.getElementById('frame').getBoundingClientRect().width, document.documentElement.dataset.theme]);
 if (runners.join() !== 'Runners_,390,dark') problems.push(`the viewer drew ${runners.join(', ')}, not Runners at 390 px in dark`);
@@ -535,7 +538,7 @@ for (const other of ['index.html', 'five-seconds.html', 'recognition.html', 'scr
 // In grey a screen keeps every rule but the cyan and the faces, which are what it takes away.
 const tests = [
 	...['dark', 'light'].map((theme) => [`five-seconds.html?show=${theme}`, theme, true]),
-	...['inbox', 'workspaces', 'admin-overview'].flatMap((screen) => ['dark', 'light'].flatMap((mode) => ['brand', 'neutral'].map((drawing) =>
+	...['workspaces', 'admin-overview', 'admin-runners'].flatMap((screen) => ['dark', 'light'].flatMap((mode) => ['brand', 'neutral'].map((drawing) =>
 		[`recognition.html?show=${screen}&drawing=${drawing}&mode=${mode}`, mode, drawing === 'brand']))),
 ];
 for (const [url, theme, branded] of tests) {

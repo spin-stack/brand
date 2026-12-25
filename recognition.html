@@ -33,7 +33,7 @@ body { margin: 0; background: var(--spin-page); color: var(--spin-text); font: v
 import { screens, shell, store } from './lab.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const pages = { inbox: 'The Inbox', workspaces: 'The workspaces', 'admin-overview': "The installation's overview" };
+const pages = { workspaces: 'The workspaces', 'admin-overview': "The installation's overview", 'admin-runners': 'The runners' };
 const order = Object.keys(pages);
 const drawings = { brand: "The brand's palette and faces", neutral: 'Grey, in a system font' };
 
@@ -77,7 +77,7 @@ greys();
 // first is which drawing the first person here was asked the blind question on, by chance, and
 // each person after them gets the other: the two halves of a team answer it on different drawings,
 // so the answers can be compared. results is one record a person; person is who is taking it now.
-const saved = store('spinbox-lab-recognition-console', null);
+const saved = store('spinbox-lab-recognition-screens', null);
 const q = new URLSearchParams(location.search);
 const state = saved.value ?? { first: Math.random() < 0.5 ? 'brand' : 'neutral', theme: 'dark', results: [], person: null };
 const other = (d) => (d === 'brand' ? 'neutral' : 'brand');
@@ -92,7 +92,7 @@ const save = () => saved.save(state);
 const sheet = document.getElementById('sheet'), stage = document.getElementById('stage'), view = document.getElementById('view'), hud = document.getElementById('hud');
 function draw(page, drawing) {
 	view.className = 'view' + (drawing === 'neutral' ? ' neutral' : '');
-	view.innerHTML = `<div class="app">${shell(screens[page], screens[page].draw(), document.documentElement.dataset.theme, { brand: false })}</div>`;
+	view.innerHTML = `<div class="app">${shell(screens[page], undefined, document.documentElement.dataset.theme, { brand: false })}</div>`;
 }
 const show = (staged) => { stage.hidden = !staged; sheet.hidden = staged; };
 
@@ -102,7 +102,7 @@ const steps = ['intro', ...order.map((p) => ['blind', p]), 'whose', 'pairs', ...
 
 const head = '<a class="back" href="./">← The laboratory</a>';
 const how = `<details open><summary>How this works</summary>
-	<p>Three screens of the product as its console's destination draws them, the Inbox, the workspaces and the installation's overview, with a block where the mark was and another where the name was. Each is drawn twice: in the brand's palette and faces, and in grey, every colour replaced by the grey of the same lightness and each face by the system's. Nothing else differs, so the question is whether the palette and the faces are what make it ours.</p>
+	<p>Three screens of the product as its console's destination draws them, the workspaces, the installation's overview and its runners, with a block where the mark was and another where the name was. Each is drawn twice: in the brand's palette and faces, and in grey, every colour replaced by the grey of the same lightness and each face by the system's. Nothing else differs, so the question is whether the palette and the faces are what make it ours.</p>
 	<p>The first question is asked on one drawing only: this browser gives the first person the brand or the grey by chance and each person after them the other. A team's answers split in two, and the count of who named the product on each half is the comparison. It means most from someone who has not seen the product; from the team it is a rehearsal.</p>
 	<p>The second question shows both drawings of each page, as A and B, which is which by chance. Answers are counted in this browser's storage and nowhere else: nothing is sent.</p>
 	<p>Other products are not drawn here for comparison: that would be imitating them.</p>
