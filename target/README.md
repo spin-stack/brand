@@ -81,7 +81,12 @@ A pattern is read where the console puts it, so what it inherits is the console'
 
 - `rank-verdict` and `rank-figure` are on the spot, in its text, which is light in either theme. The figure is an amount, which has no state.
 - `rank-body` is a fact's value in the inspector. No element is of that class: the frame sets the rank, and text with no rank of its own is in it.
+- `spot-say` is the block of the spot with its verdict, which carries the grid; the light under it is `spot`'s own.
 - `chip`, `meter-track` and `meter-fill` are in the state that is fine, `ok`.
+- `tab` and `tab-current` are two of an object's tabs, which are drawn as the navigation's items are but for the accent at the current one's edge.
+- `table-head` is a head in the middle of its row, since the first and the last are inset from the panel's edge.
+- `filter` is a list's filter, and `filter-option` and `filter-current` two of its options.
+- `card-hover` is a card with the pointer on it, read under reduced motion as the rest are: its shadow, and not the 2 px it rises.
 - `input` is a form's text field, and not a list's search field (`.input`), which is drawn in the muted colour and holds a key hint.
 - `button-danger` is a typed-name confirmation's verb once the name is typed. It is outlined in error (18), at rest, as every button here is.
 - `kbd` is the hint on an outlined button. On the filled one it takes the fill's label.

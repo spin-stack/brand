@@ -285,25 +285,28 @@ const motion = () => document.getAnimations().map((a) => {
 // The patterns the dashboard's components are held to, by the screen each is read on, as it opens: a
 // pattern is the first element its selector finds in the frame, so what is around it is what the
 // console puts there - a verdict is on the spot, in the spot's text. Where a pattern has a state it
-// is the one that is fine (ok), and a figure is an amount, which has none.
+// is the one that is fine (ok), and a figure is an amount, which has none. One whose name ends in
+// -hover is read with the pointer on it, and so after the rest of its screen.
 const patterns = {
 	inbox: {
-		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', spot: '.spot',
+		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', spot: '.spot', 'spot-say': '.spot .say',
 		'button-primary': '.btn.primary', 'button-secondary': '.btn:not(.primary, .ghost, .sm)', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
 		verb: '.verb', avatar: '.avatar', kbd: '.btn:not(.primary) kbd',
 		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.card .rank-name', 'rank-label': '.head .rank-label',
 		// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
 		'rank-body': '.fact > span:nth-child(2)',
 		'nav-item': '.nav a:not([aria-current])', 'nav-item-current': '.nav a[aria-current]',
+		filter: '.seg', 'filter-option': '.seg button:not([aria-pressed=true])', 'filter-current': '.seg button[aria-pressed=true]',
+		'card-hover': '.card:not([aria-current])',
 	},
-	workspaces: { chip: '.chip.ok' },
-	workspace: { 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
+	workspaces: { chip: '.chip.ok', 'table-head': '.table th:nth-child(2)' },
+	workspace: { tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
 	'project-new': { input: '.field input:not(.mono)' },
 	'admin-runners': { 'button-danger': '.btn.danger' },
 };
 // What each is read at, which is what the dashboard reads its own at: a change here is one there. A
 // height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
-const properties = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
+const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
 	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
 const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'avatar', 'chip', 'kbd', 'meter-track'];
 const computed = ([selector, properties]) => {
@@ -338,7 +341,7 @@ const finish = async () => {
 	process.exit(problems.length ? 1 : 0);
 };
 
-// The patterns, before anything here moves the pointer or the focus. A typed-name confirmation is
+// The patterns, before anything else here moves the pointer or the focus. A typed-name confirmation is
 // given its name first: its verb is the console's one button in error, and it waits for the name.
 await page.emulateMedia({ reducedMotion: 'reduce' });
 const looks = {};
@@ -346,6 +349,7 @@ for (const [screen, selectors] of Object.entries(patterns)) for (const theme of 
 	await open(`screen=${screen}&theme=${theme}`);
 	for (const field of await page.$$('#frame input[data-name]')) await field.fill(await field.getAttribute('data-name'));
 	for (const [name, selector] of Object.entries(selectors)) {
+		if (name.endsWith('-hover')) await page.hover(`#frame ${selector}`);
 		const style = await page.evaluate(computed, [selector, properties.filter((p) => p !== 'height' || heights.includes(name))]);
 		if (style) (looks[name] ??= {})[theme] = style;
 		else problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
