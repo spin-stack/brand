@@ -27,13 +27,17 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 .btn.primary kbd { border-color: var(--spin-kbd-fill-border); background: none; color: inherit; }
 .btn.ghost { border-color: transparent; background: none; color: var(--spin-muted); box-shadow: none; }
 .btn.ghost:is(:hover, :active, .is-hover, .is-active) { background: var(--spin-row-hover); color: var(--spin-text); }
-.btn.sm { height: var(--spin-control-sm); padding: 0 var(--spin-space-sm); }
+.btn.sm { gap: var(--spin-control-gap); height: var(--spin-control-sm); padding: 0 var(--spin-space-sm); }
 .btn.lg { height: var(--spin-control-lg); padding: 0 var(--spin-space-lg); }
 .btn.icon { width: var(--spin-control-md); padding: 0; }
 .btn.icon.sm { width: var(--spin-control-sm); }
-.btn[aria-pressed=true] { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
+/* A button pressed in says so under the pointer as well. */
+.btn[aria-pressed=true], .btn[aria-pressed=true]:is(:hover, :active, .is-hover, .is-active) { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
 .btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
-.btn:disabled, .btn.primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+/* One that cannot be pressed is itself at half strength, and the view's fill is none: neutral, since a
+   pale fill still reads as the one to press. */
+.btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.btn.primary:disabled { background: var(--spin-raised); color: var(--spin-muted); box-shadow: none; opacity: 1; }
 /* What takes something away. One that waits for a name is its outline, and fills when the name is typed. */
 .btn.danger { border-color: transparent; background: var(--spin-destructive); color: var(--spin-on-destructive); }
 .btn.danger:is(:hover, .is-hover) { background: var(--spin-destructive-hover); }
@@ -84,31 +88,31 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.warn { --c: var(--spin-warning); --tint: var(--spin-warning-badge); }
 	.err { --c: var(--spin-error); --tint: var(--spin-error-badge); }
 	.idle { --c: var(--spin-muted); --tint: var(--spin-muted-badge); }
-	.mark { display: inline-block; width: var(--spin-mark); height: var(--spin-mark); flex: none; border-radius: 50%; background: var(--c); }
-	.mark.warn { width: calc(var(--spin-mark) - 1px); height: calc(var(--spin-mark) - 1px); margin: 0 0.5px; border-radius: 1px; transform: rotate(45deg); }
-	.mark.err { border-radius: 1px; }
-	.mark.idle { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
-	.mark.held { border-radius: 0; box-shadow: none; background: linear-gradient(90deg, var(--c) 0 36%, transparent 36% 64%, var(--c) 64%); }
+	.mark { display: inline-block; box-sizing: border-box; width: var(--spin-mark); height: var(--spin-mark); flex: none; border-radius: 50%; background: var(--c); }
+	.mark.warn { border-radius: 0; transform: rotate(45deg) scale(.9); }
+	.mark.err { border-radius: 0; }
+	.mark.idle { border: 2px solid var(--c); background: none; }
+	.mark.held { border-width: 0 3px; border-radius: 0; }
 	/* A record that says nothing went wrong is a small dot, and what is not over yet a broken ring. */
-	.mark.small { background: var(--c); box-shadow: none; transform: scale(.6); }
-	.mark.going { border: 1.5px dashed var(--c); box-shadow: none; }
+	.mark.small { width: 6px; height: 6px; margin: 0 1px; border: 0; background: var(--c); }
+	.mark.going { border-style: dashed; }
 	.st { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 
 	/* A row's verb: a word in accent_text, lifted off its row under the pointer; one that takes
 	   something away turns to error under it. */
 	.verb { display: inline-flex; align-items: center; height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
 	.verb:is(:hover, .is-hover) { background: var(--spin-row-action-hover); }
-	.verb.danger:is(:hover, .is-hover) { color: var(--spin-error); }
+	.verb.danger:is(:hover, :focus-visible, .is-hover) { color: var(--spin-error); }
 	/* What ends a row ends its words where the row's do: a verb and a menu are padded past them. */
 	.row2 .verbs:last-child > :is(.verb, .btn.icon):last-child, .actions > :is(.verb, .btn.icon):last-child, .copied > .btn { margin-right: calc(-1 * var(--spin-space-xs)); }
-	.verb:disabled { opacity: .45; cursor: not-allowed; background: none; }
+	.verb:disabled { opacity: .5; cursor: not-allowed; background: none; }
 	/* What floats over the page: a menu, on the overlay's plane with its shadow, under the button that
 	   opens it. Its item under the pointer is a row's plane. */
 	.menu-at { position: relative; display: inline-flex; }
 	.menu-list { position: absolute; top: calc(100% + var(--spin-space-2xs)); right: 0; z-index: 1; width: var(--spin-width-card-min); padding: var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-overlay); box-shadow: var(--spin-shadow-overlay); }
 	.menu-list button { display: flex; align-items: center; width: 100%; height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-text); cursor: pointer; }
 	.menu-list button:hover { background: var(--spin-row-hover); }
-	.menu-list .danger:hover { color: var(--spin-error); }
+	.menu-list .danger:is(:hover, :focus-visible) { color: var(--spin-error); }
 	.menu-list hr { height: 1px; margin: var(--spin-space-2xs) calc(-1 * var(--spin-space-2xs)); border: 0; background: var(--spin-border); }
 	/* A thing with the button that copies it, and an address that opens in another tab. */
 	.copied, .link.out { display: inline-flex; align-items: center; }
@@ -132,6 +136,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.nav a, .tabs a, .rail a { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); color: var(--spin-muted); white-space: nowrap; }
 	.nav a:hover, .tabs a:hover, .rail a:hover { background: var(--spin-row-hover); color: var(--spin-text); }
 	.nav a[aria-current], .tabs a[aria-current], .rail a[aria-current] { background: var(--spin-selected); color: var(--spin-accent-text); font-weight: var(--spin-weight-strong); }
+	/* The keyboard's ring is inside what fills its column edge to edge. */
+	:is(.nav, .tabs, .rail) a:focus-visible, .menu-list button:focus-visible { outline-offset: -2px; }
 	.nav a[aria-current] { background: linear-gradient(var(--spin-accent), var(--spin-accent)) 0 50% / 3px var(--spin-control-icon) no-repeat var(--spin-selected); }
 	/* The person's teams, each folded by the button beside it, with the teams under it and its projects
 	   in lines of their own: a project, as a page of one of Administration's places, is its name alone,
@@ -270,6 +276,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A filter of a list: its options in a group, the one in force lifted onto the surface. */
 	.seg { display: flex; gap: var(--spin-space-3xs); padding: var(--spin-space-2xs); border-radius: var(--spin-radius-sm); background: var(--spin-page); }
 	.seg button { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-control-sm); padding: 0 var(--spin-space-md); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
+	.seg button:hover { color: var(--spin-text); }
+	.seg button:focus-visible { outline-offset: 0; }
 	.seg button[aria-pressed=true] { background: var(--spin-surface); color: var(--spin-text); font-weight: var(--spin-weight-strong); box-shadow: 0 0 0 1px var(--spin-hairline), var(--spin-shadow-control); }
 	.tools .finds { min-width: var(--spin-width-search); }
 
@@ -284,7 +292,6 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.term .cur { background: var(--spin-terminal-cursor); color: var(--spin-terminal-background); }
 	/* A request typed to a workspace's agent, and the line that says where it runs beside what sends it. */
 	.ask { display: flex; flex-direction: column; gap: var(--spin-space-md); padding: var(--spin-inset-card); }
-	.ask textarea { font-family: inherit; }
 	.ask .edit-foot { padding: 0; border: 0; }
 
 	/* A setting or a fact of one thing: its name over the line that says what it governs or why,
@@ -424,14 +431,16 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.field { display: flex; flex-direction: column; gap: var(--spin-space-2xs); min-width: 0; margin: 0; padding: 0; border: 0; }
 	.field > :is(label, legend) { padding: 0; font-weight: var(--spin-weight-strong); }
 	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-text); font: inherit; appearance: none; }
-	& textarea { display: block; padding: var(--spin-space-xs) var(--spin-space-md); font-family: var(--spin-font-mono); white-space: pre-wrap; resize: vertical; }
+	& textarea { display: block; padding: var(--spin-space-xs) var(--spin-space-md); white-space: pre-wrap; resize: vertical; }
 	& ::placeholder { color: var(--spin-muted); opacity: 1; }
-	& input.mono { font-family: var(--spin-font-mono); }
-	& :is(input, select, textarea):focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 1px; }
+	& :is(input, textarea).mono { font-family: var(--spin-font-mono); }
+	/* The focus ring lies on the edge it replaces, and is in error on a field that was refused. */
+	& :is(input, select, textarea):focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: -1px; }
 	/* A value that cannot change, disabled or held while its save is in flight: it steps back, onto a
 	   quieter ground in a quieter edge, and is still read. */
 	& :is(input, textarea)[readonly], & :is(input, select, textarea):disabled { border-color: var(--spin-control-border); background: var(--spin-field-disabled); color: var(--spin-muted); opacity: 1; }
 	& [aria-invalid=true] { border-color: var(--spin-error); }
+	& [aria-invalid=true]:focus-visible { outline-color: var(--spin-error); }
 	/* What a field holds beside its words, a control icon in muted at its edge: a select's chevron after
 	   its value, a search's glass before what is typed and its clear after it. A number has no arrows,
 	   which the keys still step, and a file's name follows the button that picks it. */
@@ -525,7 +534,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A form page: its way back to its list over its head, which has Create, the page's one fill; its
 	   sections beside the rail that lists them, each section's fields in its panel; the summary of what
 	   Create makes on the spot; and the line that says how long its draft is kept. */
-	.back { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); margin-bottom: var(--spin-space-lg); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
+	.back { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); min-height: var(--spin-target); margin-bottom: var(--spin-space-lg); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
 	.form-page section > .panel { padding: var(--spin-inset-card); }
 	/* Clear of the shadow under the spot, which says what Create makes over it. */
 	.form-foot { margin: var(--spin-gap-section) 0 0; color: var(--spin-muted); }
