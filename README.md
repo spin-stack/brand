@@ -87,9 +87,9 @@ does not ship (`cmd/palette`'s tests).
 Type and layout are tokens too: Geist and Geist Mono (`fonts/`, OFL; declared once for this
 repository's pages in `dist/fonts.css`, and a page that declares a face of its own fails
 `go test`) at three weights that
-say rank (600 what a page is and what a person reads first in a row, a card or a control, 500 what
-a machine says beside it in the mono, 400 the rest; `--spin-weight-*`), a 16 px reading size (below
-it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's six ranks and its
+say rank (600 what a page is and what a person reads first in a row or a card, 500 what is pressed
+and what a machine says beside a name in the mono, 400 the rest; `--spin-weight-*`), a 16 px reading
+size (below it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's six ranks and its
 figure, each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
 a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer (WCAG 2.2, 2.5.8 and
 2.5.5).

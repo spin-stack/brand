@@ -389,26 +389,28 @@ dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22],
 #   name     a row's or a card's name: base strong, in the mono where the name is an id
 #   body     the rest, sm regular; muted for what explains - a page's or a section's line, a reason
 #   label    an eyebrow, a column's head, a figure's caption, a count beside a heading: the mono,
-#            uppercase and tracked, 2xs strong, in the label colour, never a sentence
+#            uppercase and tracked, 2xs medium, in the label colour, never a sentence; at the strong
+#            weight it had until 2026-12-25, a label beside a heading competed with it
 # and figure, a count a page leads with: the mono at the title's weight, 4xl, set tight. Nothing on
 # a page is set larger than its title, and no rank takes another's size. Each is a face, a size - a
 # step of the scale, or a fluid heading with its leading - a weight, a tracking in em, and whether
 # it is set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
 rank.title = { face = "mono", fluid = "title", leading = 1.05, weight = 600, tracking = -0.05 }
 rank.verdict = { face = "sans", step = "3xl", weight = 600, tracking = -0.03 }
-rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.02 }
+rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.025 }
 rank.name = { face = "sans", step = "base", weight = 600, tracking = -0.01 }
 rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
-rank.label = { face = "mono", step = "2xs", weight = 600, tracking = 0.06, upper = true }
+rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.05, upper = true }
 rank.figure = { face = "mono", step = "4xl", weight = 600, tracking = -0.06 }
 line_height = 1.6       # reading; dense text takes 1.45
 # Weight is rank, in three steps, and fonts/ ships each face at exactly these. Strong for what a
 # page is, what it says and how it is divided - its title, its verdict, a figure, a section's
-# heading - and for what a person reads first in a row, a card or a control: a name, a label, a
-# button's word, the navigation's current item. Medium for what a machine says beside them, in the
-# mono - a time, a workspace, a count, a key hint - and for a state's word on its chip. Regular for
-# the rest. A weight between two of them is a rank nobody tells from its neighbour, and one fonts/
-# does not ship is drawn by the browser smearing the nearest.
+# heading - and for what a person reads first in a row or a card: a name, a field's label, the
+# navigation's current item. Medium for what is pressed - a button's word, a row's verb, a next step
+# written as words - whose shape or colour already says so, for the label rank, for what a machine
+# says beside a name, in the mono - a time, a workspace, a count, a key hint - and for a state's word
+# on its chip. Regular for the rest. A weight between two of them is a rank nobody tells from its
+# neighbour, and one fonts/ does not ship is drawn by the browser smearing the nearest.
 weight_strong = 600
 weight_medium = 500
 weight_regular = 400
@@ -424,8 +426,8 @@ heading = "sans"        # the face of the app's headings, and the laboratory's
 # it, but its glyphs fill more of it - a lowercase letter 0.502 em of ink to 0.485, a capital 0.512
 # to 0.482 - so at one tracking its letters sit closer, and its x-height is lower (0.547 em to
 # 0.563). The display and the title take -0.05 em, the prototype's of that day: 0.048 em between
-# two lowercase letters, a word and not a row of cells. The label, capitals at 11 px, takes 0.09 em,
-# and keeps 0.178 em between two of them.
+# two lowercase letters, a word and not a row of cells. The label, capitals at 11 px, takes 0.05 em,
+# and keeps 0.138 em between two of them.
 display = "mono"
 display_tracking = -0.05
 # Headings from a phone's width (layout.phone) to a desktop's (layout.desktop), [px there, px here]:
@@ -469,8 +471,9 @@ width_search = 240      # px
 # Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
 # pressed or typed into, and what sits inside a control is squarer than the control.
 radius_xs = 4           # px: what sits in a control - a key hint, a filter's option in its group
-radius_sm = 6           # px: what is pressed or typed into - a button, an input, a chip, a state's
-                        # tile, a navigation item, code
+radius_sm = 6           # px: what is pressed or typed into - a button, an input, a state's tile, a
+                        # navigation item, code. A state's chip is a pill, round at half its height:
+                        # it is neither, and a corner like a button's said it was pressed
 radius = 8              # px: what holds things - a card, a panel, the spot, a menu, a dialog
 radius_lg = 12          # px: the site's dialogs and hero figures
 target = 24             # px: the least a pointer target is (WCAG 2.2, 2.5.8)
@@ -537,26 +540,30 @@ width_inspector = 400   # px
 # lives in it all day. Each is the same set of sizes, in px, written as --spin-<name>, with "_" as
 # "-": comfortable on the root, compact under [data-density='compact']. Type does not change with
 # density: each rank is one size on every page.
+#
+# What a card, a row, a table and a toolbar say begins at one x down the page: a card's inset and a
+# cell's are one number in either density. They were 16, 16, 12 and 12, three left edges in one
+# column (2026-12-25).
 [layout.density.comfortable]
 inset_page = 32         # the page's inset, from the navigation and under the bar
-gap_head = 24           # under the page's head, over its spot
-gap_section = 32        # over a section's heading
-gap = 12                # between two cards or two panels, and under a section's heading
-inset_card = 16         # inside a card, and a panel's toolbar
+gap_head = 32           # under the page's head, over its spot
+gap_section = 44        # over a section's heading
+gap = 16                # between two cards or two panels, and under a section's heading
+inset_card = 20         # inside a card
 inset_spot = 24         # inside the spot
-inset_cell = 16         # a row's and a cell's inset at either end
+inset_cell = 20         # a row's, a table's and a toolbar's inset at either end
 row = 36                # a row of one line
 row_two = 52            # a row of two lines: two 20 px lines and 6 px over and under
 row_item = 64           # a row with its tile or its last hour
 tile = 32               # a state's tile, its icon controls.icon
 [layout.density.compact]
 inset_page = 24
-gap_head = 16
-gap_section = 20
-gap = 8
-inset_card = 12
+gap_head = 20
+gap_section = 28
+gap = 12
+inset_card = 16
 inset_spot = 16
-inset_cell = 12
+inset_cell = 16
 row = 32
 row_two = 44
 row_item = 52
