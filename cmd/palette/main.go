@@ -347,7 +347,7 @@ func run() error {
 }
 
 // drawn is what dist/ holds that the palette alone does not make: a pattern's computed style takes
-// lab.css, lab.js and a browser. `task target` writes it, and `task check` holds it to them.
+// lab.css, lab.js, world.js and a browser. `task target` writes it, and `task check` holds it to them.
 var drawn = []string{"patterns.json"}
 
 // sync makes out hold exactly files, beside what is drawn, and says which differed.

@@ -34,7 +34,7 @@ jobs:
       # What a developer runs: go-tools' task, the Task it pins with its commands on PATH.
       - uses: spin-stack/go-tools@f34d3ebccad9ad8578e9c9485a09bd9d292b8446 # v20261211.02
       - run: task check
-      # The target as target.html, lab.css, lab.js and dist/ draw it now, with every rule
+      # The target as target.html, lab.css, lab.js, world.js and dist/ draw it now, with every rule
       # target/README.md lists: committed images nobody redrew fail here, not months later.
       - run: task target:check
       # The screens' images are not in git: screens.json names the release that holds them, and
