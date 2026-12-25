@@ -26,6 +26,7 @@
 	--spin-accent-fill-active: #1D90B4;
 	--spin-destructive-hover: #AC3146;
 	--spin-destructive-active: #952B3C;
+	--spin-on-destructive: #FFFFFF;
 	--spin-control: #1B263E;
 	--spin-control-hover: #26334F;
 	--spin-control-border: #313E5A;
@@ -34,6 +35,7 @@
 	--spin-row-hover: #1B263E;
 	--spin-row-action-hover: #26334F;
 	--spin-selected: #153149;
+	--spin-confirm-danger: #402237;
 	--spin-spot-success: #4CC38A;
 	--spin-spot-warning: #E3B04B;
 	--spin-spot-error: #EE7BB0;
@@ -98,6 +100,7 @@
 	--spin-accent-fill-active: #08547C;
 	--spin-destructive-hover: #A92A37;
 	--spin-destructive-active: #922430;
+	--spin-on-destructive: #FFFFFF;
 	--spin-control: #FFFFFF;
 	--spin-control-hover: #E0E6F1;
 	--spin-control-border: #C4CCD9;
@@ -106,6 +109,7 @@
 	--spin-row-hover: #E0E6F1;
 	--spin-row-action-hover: #FFFFFF;
 	--spin-selected: #DDEBF2;
+	--spin-confirm-danger: #F9EAEC;
 	--spin-spot-success: #4CC38A;
 	--spin-spot-warning: #E3B04B;
 	--spin-spot-error: #EE7BB0;

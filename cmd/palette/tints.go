@@ -11,6 +11,16 @@ func selectedTint(p palette, c map[string]rgb) rgb {
 	return c["accent"].over(c["surface"], p.Tint.Selected)
 }
 
+// confirmDanger is what a confirmation that takes something away stands on: the destructive at
+// confirm.light or confirm.dark over the surface.
+func confirmDanger(p palette, c map[string]rgb, isDark bool) rgb {
+	at := p.Confirm.Light
+	if isDark {
+		at = p.Confirm.Dark
+	}
+	return c["destructive"].over(c["surface"], at)
+}
+
 // light is one light on the spot: its colour, and its alpha where it is strongest.
 type light struct {
 	c  rgb

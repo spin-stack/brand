@@ -133,6 +133,20 @@ func holds(p palette) ([]result, error) {
 		// What says selected is the accent beside the tint: a row's leading edge, a card's edge.
 		hold("non-text", "the accent (a selection's edge) on the selected tint", c["accent"], selected, nonText)
 		hold("non-text", "the accent (a selected card's edge) on surface", c["accent"], c["surface"], nonText)
+		// A confirmation stands on the selected tint or, when it takes something away, on a tint of the
+		// destructive, over a panel or on the page: its words, the safer thing's verb and the focus ring
+		// (accent_text), a refusal's words, the name's field, and the edge that says it waits.
+		danger := confirmDanger(p, c, m.name == "dark")
+		hold("text", "text on a confirmation that takes", c["text"], danger, bodyText)
+		for _, k := range []string{"muted", "accent_text", "error"} {
+			hold("text", k+" on a confirmation that takes", c[k], danger, text)
+		}
+		hold("non-text", "border_strong (its name's field) on a confirmation that takes", c["border_strong"], danger, nonText)
+		hold("non-text", "border_strong (a field) on a confirmation", c["border_strong"], selected, nonText)
+		hold("non-text", "the accent (a confirmation's edge) on page", c["accent"], c["page"], nonText)
+		for _, s := range []string{"page", "surface"} {
+			hold("non-text", "destructive (the edge of a confirmation that takes) on "+s, c["destructive"], c[s], nonText)
+		}
 		// A state's tile and a row's state chip: the state's icon or mark on its tint, wherever a row
 		// is - its panel, under the pointer, selected - and at rest, muted's. Its word is beside it
 		// on the row, in the text's colour.
@@ -230,6 +244,16 @@ func holds(p palette) ([]result, error) {
 			apart("hover", "hover tint over "+s+" | "+s, c["accent"].over(c[s], p.Tint.Hover), c[s], 0)
 		}
 		apart("state", "the accent (a selection's edge) | the selected tint", c["accent"], selected, 0)
+		// A confirmation that takes something away is told from what it is over, its edge and its verb's
+		// fill from its ground, and its Cancel from either ground. From one that takes nothing it is told
+		// by its words, so its hue is a second cue and held as a plane is.
+		for _, s := range []string{"page", "surface"} {
+			apart("hover", "a confirmation that takes | "+s, danger, c[s], 0)
+		}
+		apart("hover", "a confirmation that takes | one that does not", danger, selected, 0)
+		apart("state", "destructive (its edge, its verb) | a confirmation that takes", c["destructive"], danger, 0)
+		apart("edge", "a secondary button (Cancel) | a confirmation that takes", st.control, danger, 0)
+		apart("edge", "a secondary button (Cancel) | a confirmation", st.control, selected, 0)
 		apart("line", "a key hint's edge on a fill | the fill", kbdOnFill(p, c), c["accent"], 0)
 		apart("edge", "what a machine is lent | its panel", lent, c["surface"], 0)
 		apart("edge", "what a machine used | its panel", used, c["surface"], 0)

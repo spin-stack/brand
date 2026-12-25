@@ -41,7 +41,7 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	j, err := json.MarshalIndent(map[string]any{
 		"brand": p.Brand, "dark": hexes(dark), "light": hexes(light), "terminal": hexes(term), "chart": chartJSON(p.Chart),
 		"trace": map[string][]string{"dark": hexList(darkServices), "light": hexList(lightServices)},
-		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "glow": p.Glow, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
+		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "confirm": p.Confirm, "glow": p.Glow, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
 	}, "", "  ")
 	if err != nil {
 		return nil, err
@@ -222,6 +222,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		for _, v := range [][2]string{
 			{"accent-fill-hover", st.accentHover.hex()}, {"accent-fill-active", st.accentActive.hex()},
 			{"destructive-hover", st.destructiveHover.hex()}, {"destructive-active", st.destructiveActive.hex()},
+			{"on-destructive", rgb{1, 1, 1}.hex()},
 			{"control", st.control.hex()}, {"control-hover", st.controlHover.hex()},
 			{"control-border", st.outline.hex()},
 			{"field", st.field.hex()}, {"field-disabled", st.fieldDisabled.hex()},
@@ -229,6 +230,8 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			// Selected, and where you are: the accent at tint.selected over the surface a row, a
 			// card and the navigation sit on.
 			{"selected", selectedTint(p, c).hex()},
+			// What a confirmation that takes something away stands on.
+			{"confirm-danger", confirmDanger(p, c, isDark).hex()},
 			// A state on the spot is dark's in either theme, since the spot is a dark plane in both,
 			// and so is its accent, its eyebrow.
 			{"spot-success", dark["success"].hex()}, {"spot-warning", dark["warning"].hex()}, {"spot-error", dark["error"].hex()},
@@ -426,6 +429,9 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			// which is also a card's and the navigation's ground. The accent beside it says selected
 			// (--primary: a row's leading edge, a card's edge); every word keeps its colour on it.
 			{"selected", hsl(selectedTint(p, c))},
+			// What a confirmation that takes something away stands on, under an edge in --destructive;
+			// one that takes nothing stands on --selected, under --primary.
+			{"confirm-danger", hsl(confirmDanger(p, c, isDark))},
 			// A page's verdict on the spot, a dark plane in either theme: its words, its edge and
 			// rules, a state on it and its accent, the eyebrow, which are dark's.
 			{"spot", hsl(c["spot"])}, {"spot-foreground", hsl(c["spot_text"])},

@@ -217,14 +217,14 @@ func TestEveryOutputCarriesThePatternsTheDestinationDraws(t *testing.T) {
 			"spin-usage-own", "spin-usage-lent", "spin-usage-used", "spin-usage-line",
 			"spin-shadow-overlay", "spin-shadow-card", "spin-shadow-lift", "spin-shadow-spot", "spin-shadow-control", "spin-shadow-action",
 			"spin-spot-glow", "spin-spot-glow-warning", "spin-spot-glow-error", "spin-action-sheen", "spin-avatar-ring",
-			"spin-field", "spin-field-disabled", "spin-warning-fill",
+			"spin-field", "spin-field-disabled", "spin-warning-fill", "spin-confirm-danger", "spin-on-destructive",
 		}},
 		{"dashboard.css", "background", []string{
 			"selected", "spot-accent", "spot-grid", "kbd-fill-border", "muted-subtle",
 			"usage-own", "usage-lent", "usage-used", "usage-line",
 			"shadow-overlay", "shadow-card", "shadow-lift", "shadow-spot", "shadow-control", "shadow-action",
 			"spot-glow", "spot-glow-warning", "spot-glow-error", "action-sheen", "avatar-ring",
-			"field", "field-disabled", "warning-fill",
+			"field", "field-disabled", "warning-fill", "confirm-danger", "destructive-foreground",
 		}},
 	} {
 		var themes int
@@ -329,6 +329,12 @@ func TestAQuietLineOrPlaneThatIsNotToldApartFails(t *testing.T) {
 		{"the selected tint | surface", func(m *mode) { m.Accent = m.Surface }},
 		{"muted on the selected tint", func(m *mode) { m.Muted = m.Surface }},
 		{"error on the selected tint", func(m *mode) { m.Error = m.Surface }},
+		// A confirmation that takes something away: a plane told from its panel, what it says on it, and
+		// its edge and its verb's fill.
+		{"a confirmation that takes | surface", func(m *mode) { m.Destructive = m.Surface }},
+		{"muted on a confirmation that takes", func(m *mode) { m.Muted = m.Surface }},
+		{"border_strong (its name's field) on a confirmation that takes", func(m *mode) { m.BorderStrong = m.Surface }},
+		{"destructive (its edge, its verb) | a confirmation that takes", func(m *mode) { m.Destructive = m.Surface }},
 		// A machine's last hour: its band shows on its panel, and its line on what it used.
 		{"what a machine is lent | its panel", func(m *mode) { m.Accent = m.Surface }},
 		{"the usage line (success) on what it used", func(m *mode) { m.Success = m.Surface }},
