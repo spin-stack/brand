@@ -92,6 +92,14 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* What ends a row ends its words where the row's do: a verb and a menu are padded past them. */
 	.row2 .v > .verb:last-child, .fact > .verb, .actions > .btn.icon:last-child { margin-right: calc(-1 * var(--spin-space-xs)); }
 	.verb:disabled { opacity: .45; cursor: not-allowed; background: none; }
+	/* What floats over the page: a menu, on the overlay's plane with its shadow, under the button that
+	   opens it. Its item under the pointer is a row's plane. */
+	.menu-at { position: relative; display: inline-flex; }
+	.menu-list { position: absolute; top: calc(100% + var(--spin-space-2xs)); right: 0; z-index: 1; width: var(--spin-width-card-min); padding: var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-overlay); box-shadow: var(--spin-shadow-overlay); }
+	.menu-list button { display: flex; align-items: center; width: 100%; height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-text); cursor: pointer; }
+	.menu-list button:hover { background: var(--spin-row-hover); }
+	.menu-list .danger:hover { color: var(--spin-error); }
+	.menu-list hr { height: 1px; margin: var(--spin-space-2xs) calc(-1 * var(--spin-space-2xs)); border: 0; background: var(--spin-border); }
 	/* A next step written as words, with the arrow that says it goes somewhere. */
 	.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; }
 
