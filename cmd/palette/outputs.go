@@ -207,6 +207,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 			{"destructive-hover", st.destructiveHover.hex()}, {"destructive-active", st.destructiveActive.hex()},
 			{"control", st.control.hex()}, {"control-hover", st.controlHover.hex()},
 			{"control-border", st.outline.hex()},
+			{"field", st.field.hex()}, {"field-disabled", st.fieldDisabled.hex()},
 			{"row-hover", st.row.hex()}, {"row-action-hover", st.rowAction.hex()},
 			// Selected, and where you are: the accent at tint.selected over the surface a row, a
 			// card and the navigation sit on.
@@ -400,6 +401,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			// shadcn has one variable for an input's edge and an outline button's, --input. Here
 			// they are two: --input is the 3:1 edge, and a button's outline is this.
 			{"control-border", hsl(st.outline)},
+			// What is typed into, under --input's edge, and one that cannot be, under --control-border's.
+			{"field", hsl(st.field)}, {"field-disabled", hsl(st.fieldDisabled)},
 			{"hairline", hsl(c["hairline"])},
 			{"row-hover", hsl(st.row)}, {"row-action-hover", hsl(st.rowAction)},
 			// Selected, and where you are: the accent at tint.selected over the card a row sits in,

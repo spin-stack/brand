@@ -132,12 +132,12 @@ figcaption { font: 12px var(--spin-font-mono); color: var(--spin-muted); padding
    colour with its message under it, a hint in muted. 16 px on a touch screen (iOS zooms below). */
 .field { display: grid; gap: 6px; margin-top: .75rem; }
 .field label { font: 500 13px var(--spin-font-sans); color: var(--spin-text); }
-.field input { font: 13px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-page); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-control-md); padding: 0 10px; width: 100%; }
+.field input { font: 13px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-field); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-control-md); padding: 0 10px; width: 100%; }
 .field input.mono { font-family: var(--spin-font-mono); }
 .field input:hover, .field input.is-hover { border-color: var(--spin-muted); }
 .field input:focus-visible, .field input.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 0; border-color: var(--spin-accent-text); }
 .field input[aria-invalid="true"] { border-color: var(--spin-error); }
-.field input:disabled { opacity: .5; }
+.field input:disabled { color: var(--spin-muted); background: var(--spin-field-disabled); border-color: var(--spin-control-border); }
 .field small { font: 12px var(--spin-font-sans); color: var(--spin-muted); } .field small.err { color: var(--spin-error); }
 @media (pointer: coarse) { .field input { font-size: 16px; height: var(--spin-target-touch); } }
 

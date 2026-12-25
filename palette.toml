@@ -601,6 +601,13 @@ xl = 24
 # edge, the outlines of the least important buttons were the heaviest lines on every screen. The
 # checker holds the outline from the page and from `surface` at the line floor.
 #
+# What is typed into - an input, a select, a textarea, a list's search - has a ground of its own under
+# `border_strong`: `raised` in dark, the step past the panel or the editor it is in, and white in
+# light, where raised is the grey of what is off. On the panel's own ground a field in dark was an
+# outline, and the one ground anybody saw was a disabled field's (2026-12-25). One that cannot be
+# typed into, disabled or held while its save is in flight, steps back: the surface in dark and the
+# page in light, `border` for its edge and `muted` for its text.
+#
 # One rule for words and icons: the primary action is words alone. An icon goes alone where there
 # is no room for words - a toolbar, a row's menu - and only with a caption: its name and its key,
 # shown at once when the pointer or the focus reaches it, never after a delay. An icon whose

@@ -179,6 +179,10 @@ func holds(p palette) ([]result, error) {
 		hold("text", "white on destructive pressed", white, st.destructiveActive, text)
 		hold("text", "text on a secondary button", c["text"], st.control, bodyText)
 		hold("text", "text on a secondary button under the pointer", c["text"], st.controlHover, bodyText)
+		hold("text", "text on a field", c["text"], st.field, bodyText)
+		hold("text", "muted (what a field takes) on a field", c["muted"], st.field, text)
+		hold("text", "muted (its value) on a disabled field", c["muted"], st.fieldDisabled, text)
+		hold("non-text", "border_strong (a field's edge) on it", c["border_strong"], st.field, nonText)
 		for _, s := range []string{"page", "raised"} {
 			hold("non-text", "border_strong on "+s, c["border_strong"], c[s], nonText)
 			// The ring is accent_text, not the accent: a 2 px ring is a line, and the accent is a
@@ -214,6 +218,14 @@ func holds(p palette) ([]result, error) {
 		// Where a secondary button is drawn: on the page, and on the surface of a panel's header.
 		for _, s := range []string{"page", "surface"} {
 			apart("line", "a secondary button's outline on "+s, st.outline, c[s], 0)
+		}
+		apart("edge", "a field | a disabled one", st.field, st.fieldDisabled, 0)
+		// Where a field is: in a panel, and in an editor, which is the page's plane. In light it is
+		// white on a white panel and its edge alone says it; dark's edge did not.
+		if m.name == "dark" {
+			for _, s := range []string{"page", "surface"} {
+				apart("edge", "a field | "+s, st.field, c[s], 0)
+			}
 		}
 		apart("hover", "a row under the pointer | page", st.row, c["page"], 0)
 		apart("hover", "a row under the pointer | its panel", st.row, c["surface"], 0)

@@ -221,7 +221,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.seg { display: flex; gap: var(--spin-space-3xs); padding: var(--spin-space-2xs); border-radius: var(--spin-radius-sm); background: var(--spin-page); }
 	.seg button { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-control-sm); padding: 0 var(--spin-space-md); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
 	.seg button[aria-pressed=true] { background: var(--spin-surface); color: var(--spin-text); font-weight: var(--spin-weight-strong); box-shadow: 0 0 0 1px var(--spin-hairline), var(--spin-shadow-control); }
-	.input { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: var(--spin-width-search); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-surface); color: var(--spin-muted); }
+	.input { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: var(--spin-width-search); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-muted); }
 	.input kbd { margin-left: auto; }
 
 	/* A task: its state's tile, its name over what it is doing and where. A working task's mark
@@ -322,19 +322,21 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	& [hidden] { display: none !important; }
 	& code { font-family: var(--spin-font-mono); }
 
-	/* A field: its label at the strong weight, its control with the input's edge (border_strong, at
-	   3:1), what it takes in muted, and the server's words in error, with its square, under the
-	   control it names. What names a machine's thing - an address, a port, a slug - is in the mono. */
+	/* A field: its label at the strong weight, its control on the field's own ground (--spin-field)
+	   with the input's edge (border_strong, at 3:1), what it takes in muted, and the server's words in
+	   error, with its square, under the control it names. What names a machine's thing - an address,
+	   a port, a slug - is in the mono. */
 	.fields { display: flex; flex-direction: column; gap: var(--spin-space-lg); }
 	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spin-space-lg); align-items: start; }
 	.field { display: flex; flex-direction: column; gap: var(--spin-space-2xs); min-width: 0; margin: 0; padding: 0; border: 0; }
 	.field > :is(label, legend) { padding: 0; font-weight: var(--spin-weight-strong); }
-	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-surface); color: var(--spin-text); font: inherit; }
+	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-text); font: inherit; }
 	& textarea { display: block; padding: var(--spin-space-xs) var(--spin-space-md); font-family: var(--spin-font-mono); white-space: pre-wrap; resize: vertical; }
 	& input.mono { font-family: var(--spin-font-mono); }
 	& :is(input, select, textarea):focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 1px; }
-	/* A value held while its save is in flight: muted, as a value that cannot change just now. */
-	& :is(input, textarea)[readonly], & :is(input, select):disabled { color: var(--spin-muted); }
+	/* A value that cannot change, disabled or held while its save is in flight: it steps back, onto a
+	   quieter ground in a quieter edge, and is still read. */
+	& :is(input, textarea)[readonly], & :is(input, select, textarea):disabled { border-color: var(--spin-control-border); background: var(--spin-field-disabled); color: var(--spin-muted); }
 	& [aria-invalid=true] { border-color: var(--spin-error); }
 	& input:is([type=checkbox], [type=radio]) { width: var(--spin-space-lg); height: var(--spin-space-lg); margin: var(--spin-space-3xs) 0 0; flex: none; accent-color: var(--spin-accent); }
 	.field .hint { margin: 0; color: var(--spin-muted); overflow-wrap: anywhere; }
@@ -516,7 +518,7 @@ b, strong { font-weight: var(--spin-weight-strong); }
 .sheet details { margin-top: 1.5rem; border-top: 1px solid var(--spin-hairline); padding-top: 1rem; }
 .sheet summary { cursor: pointer; font: 500 13px var(--spin-font-mono); }
 .sheet details p, .sheet details li { font-size: 14px; color: var(--spin-muted); }
-.sheet input[type=text] { font: 16px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-page); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-target-touch); padding: 0 12px; width: 100%; }
+.sheet input[type=text] { font: 16px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-field); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-target-touch); padding: 0 12px; width: 100%; }
 .answers { display: grid; gap: .5rem; margin: 1.5rem 0; }
 .answers .btn { justify-content: flex-start; height: var(--spin-target-touch); font-size: 15px; }
 .tally { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--spin-font-sans); font-variant-numeric: var(--spin-numeric); }
