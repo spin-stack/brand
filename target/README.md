@@ -10,7 +10,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 
 1. A page is the navigation, a bar and the page. The bar holds where the person is, the theme, and the page's one way to make something, when it has one.
 2. A page's head counts what it lists in the label rank ("14 tasks", "3 runners"), then gives its title in the title rank with a cursor that blinks three times as the page arrives, then its line. Whatever else it does is on the right. Its views, when it has them, are tabs under it.
-3. A page's verdict is on the spot (`--spin-spot-*`), the one plane that is dark in either theme, lit from two corners, and the only one with a texture, its grid. The spot holds the verdict, what explains it, a segment for each thing the page counts, and the figures it counts; a figure with no state is an amount, in the spot's text. It holds no control.
+3. A page's verdict is on the spot (`--spin-spot-*`), the one plane that is dark in either theme, lit from two corners by what it says, and the only one with a texture, its grid. The spot holds the verdict, what explains it, a segment for each thing the page counts, and the figures it counts; a figure with no state is an amount, in the spot's text. It holds no control.
 4. A card is only what needs the person, under "Needs you", and each card carries its next step: a link that says where it goes, or a button that answers. A card alone is no wider than a panel's least. Everything else is a row:
 	- a task with its state's tile;
 	- a workspace, a runner or a check with its state's chip;
@@ -22,9 +22,9 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 8. A page says what is true of what it shows. The Inbox's verdict names the oldest task. Workspaces' verdict names the failed machine. The Overview does not call the fleet fine while only a degraded runner takes work. No failure reason is cut off, and a path breaks only after a slash.
 9. Type is palette.toml's ranks (`--spin-rank-*`), each set whole. Text is 13 px or more, except the label rank and a key hint. The mono is for ids, commands, paths and clock times, and an id never breaks at its hyphens.
 10. A status is a colour and a shape. At rest is two states in one colour: suspended, with its memory, is two bars, and stopped, with its disk only, is a ring; neither is called the other, in a chip, a verdict or an event. A machine's last hour is drawn in its row as GetWorkspaceUsage gives it, and what a runner holds is a meter in its state's colour, whose track shows with nothing held.
-11. Two things move on their own, each stopping within 5 s: the title's cursor (`--spin-blink`) and a working task's mark (`--spin-breathe`). A card rises 2 px under the pointer (`--spin-lift`). Under reduced motion nothing moves.
+11. Two things move on their own, each stopping within 5 s: the title's cursor (`--spin-blink`) and a working task's mark (`--spin-breathe`). A card under the pointer takes a deeper shadow and does not move. Under reduced motion nothing moves.
 12. A frame has four forms by its width, and nothing is cut off in any. From 1440 px, the width the images are drawn at, it is everything. Below that, a table leaves out its wide columns: a workspace's Where, which its own page says. Below `layout.desktop` (1280), the navigation is behind its button and a table's row is a block. Below `layout.tablet` (768), the frame is a phone: every section is one column, a row's value goes under its name, there are no key hints, and every control is at least `--spin-target-touch` high.
-13. The views are what the dashboard has. The Inbox has its tasks, All clear, Loading and an Inbox that did not load. Workspaces has one list, or by project. A workspace is running, asked to stop, suspended or stopped, and at rest its verdict says what is kept and its page draws no use. Network's views are the phases of an edit, and a new project's are open and refused.
+13. The views are what the dashboard has. The Inbox has its tasks, All clear, Loading and an Inbox that did not load. Workspaces has one list, or by project. A workspace is running, with its menu open, asked to stop, suspended or stopped, and at rest its verdict says what is kept and its page draws no use. Network's views are the phases of an edit, and a new project's are open and refused.
 14. An action happens where its object is, and a screen never chooses its surface: it declares the action, and one of five components in `lab.js` draws it. The console opens no dialog but the one that says the session ended.
 	- `rowEditor`: the row opens into its editor under it - a network policy, a published port;
 	- `rowEditor` of a thing not made yet (`made`), a draft row in its list - a new policy, a new port;
@@ -46,13 +46,16 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 - **The spot holds no control.** Its figures are not buttons and do not light under the pointer, and an Inbox that did not load puts Try again in the page's head.
 - **Figures are not zero-padded** ("8", not "08"), and a task named in a verdict is in the sans, since it is a title and not an id. A workspace's name on its card is in the mono, since it is an id.
 - **Type follows the ranks.** The inspector's title is the section rank (16, sans), not 19 px mono. A card's title is the name rank (14). 700 is 600, and the prototype's 12 px metadata is 13, the mono at the body's size.
-- **Planes rest off the page** (2026-12-25, which ends "planes are flat"). A card and a panel carry `--spin-shadow-card`, the spot the deeper `--spin-shadow-spot`, a button and a filter's option in force `--spin-shadow-control`, each per theme (`[elevation]`). A card under the pointer rises to `--spin-shadow-lift`. An input stays flat, its edge `border_strong`, at 3:1.
-- **The spot is lit** (`[glow]`, `--spin-spot-glow`): its accent from where its verdict begins and the mark's blue from behind its last figure, each gone before the middle. The checker holds its words where each light is strongest.
-- **The filled button has a sheen and a halo** (`--spin-action-sheen`, `--spin-shadow-action`): a pixel of light at its top edge, white under it that is gone at its foot, and its own colour beneath it. A view has one, so it is the one thing on a page that glows.
+- **Planes rest off the page** (2026-12-25, which ends "planes are flat"). A card and a panel carry `--spin-shadow-card`, the spot the deeper `--spin-shadow-spot`, a button and a filter's option in force `--spin-shadow-control`, each per theme (`[elevation]`). In dark, where a shadow is black on near-black, a plane is told by the light along its top edge, and the spot by the mark's blue on the page under it. A menu floats on `--spin-shadow-overlay`.
+- **A card under the pointer does not move.** Its shadow deepens to `--spin-shadow-lift` and its edge firms to `border`. One that rose 2 px left a pointer resting on its foot, fell back under it and rose again.
+- **A field has a ground of its own** (`--spin-field`) under `border_strong`, at 3:1: a step past its panel in dark, white in light. One that cannot be typed into steps back to `--spin-field-disabled`, in `border` and the muted colour.
+- **The spot is lit by what it says** (`[glow]`): from where its verdict begins, the accent when nothing waits (`--spin-spot-glow`), the mark's blue when something does (`--spin-spot-glow-warning`) and error when something failed (`--spin-spot-glow-error`); and the mark's blue from behind its last figure. Each is gone before the middle. The checker holds its words where each light is strongest.
+- **The filled button has a sheen and a halo** (`--spin-action-sheen`, `--spin-shadow-action`): a pixel of light at its top edge, white under it that is gone at its foot, and its own colour beneath it. A view has one, so nothing else on a page is lit in the accent but a calm spot.
 - **The person's avatar is colourful for its own sake** (`[avatar]`, `--spin-avatar`): their initials in white, held at 4.5:1 on every stop, in a thin ring. It says who, never a state.
 - **A chip is a pill,** its mark in the middle of its round end. With the corner of a button it looked like one.
 - **One left edge.** What a card, a row, a table and a toolbar say begins at one x, 20 px from the panel's edge, and what ends a row ends its words at the same inset.
 - **A table's head has a ground of its own,** the page's, as a group's head in it has.
+- **A meter that warns is amber** (`--spin-warning-fill`), since the warning's ink as a fill in light is brown. No amber is 3:1 on the track, so the fill ends in 2 px of the ink, which is.
 - **A machine's last hour fades to its floor.** The area of what it used is deepest under its line and gone at the bottom, the line's joins are round, and now is a point in a ring.
 - **Tints are palette.toml's.** A tile is its colour at 12%, not 13%, which light's warning on a badge over a raised surface would not hold. The spot's colours are palette.toml's, and the idle segment is `spot_muted`.
 - **Motion stops.** A working task's mark breathes twice when its step changes, not forever. The shimmer and the flash on a changed step are dropped.
@@ -82,12 +85,14 @@ A pattern is read where the console puts it, so what it inherits is the console'
 - `rank-verdict` and `rank-figure` are on the spot, in its text, which is light in either theme. The figure is an amount, which has no state.
 - `rank-body` is a fact's value in the inspector. No element is of that class: the frame sets the rank, and text with no rank of its own is in it.
 - `spot-say` is the block of the spot with its verdict, which carries the grid; the light under it is `spot`'s own.
-- `chip`, `meter-track` and `meter-fill` are in the state that is fine, `ok`.
+- `spot` is one with nothing waiting, and `spot-warning` and `spot-error` are the other two lights. `spot-error` is a page that did not load, so its edge is error's too.
+- `chip`, `meter-track` and `meter-fill` are in the state that is fine, `ok`. `meter-fill-warning` is the one that warns, amber to its last 2 px.
+- `menu` is an open one, on the overlay's plane, and `menu-item` a verb in it at rest.
 - `tab` and `tab-current` are two of an object's tabs, which are drawn as the navigation's items are but for the accent at the current one's edge.
 - `table-head` is a head in the middle of its row, since the first and the last are inset from the panel's edge.
 - `filter` is a list's filter, and `filter-option` and `filter-current` two of its options.
-- `card-hover` is a card with the pointer on it, read under reduced motion as the rest are: its shadow, and not the 2 px it rises.
-- `input` is a form's text field, and not a list's search field (`.input`), which is drawn in the muted colour and holds a key hint.
+- `card-hover` is a card with the pointer on it, read under reduced motion as the rest are: its shadow and its edge.
+- `input` is a form's text field, and not a list's search field (`.input`), which is drawn in the muted colour and holds a key hint. `input-disabled` is one held while its save is in flight, and one that is disabled is drawn the same.
 - `button-danger` is a typed-name confirmation's verb once the name is typed. It is outlined in error (18), at rest, as every button here is.
 - `kbd` is the hint on an outlined button. On the filled one it takes the fill's label.
 - `height` is there only for a button, the avatar, a chip, a key hint and a meter's track.
@@ -105,6 +110,7 @@ A pattern is read where the console puts it, so what it inherits is the console'
 - a machine's last hour drawn at another width than `--spin-usage-width`;
 - text in neither of the palette's faces, a face that did not load, or a weight `fonts/` does not ship, on any screen or on the other pages this repository publishes;
 - anything that moves other than the title's cursor and a working task's mark, either of them running 5 s or longer, or either moving under reduced motion;
+- a card that moves under the pointer;
 - a viewer that does not draw the screen, the width and the theme that a person clicks;
 - a screen of `five-seconds.html` or `recognition.html`, each opened with `?show=`, that fails a rule above for a view - in the recognition test's grey, all but the cyan and the faces, which it takes away - or a recognition screen with "spin" in its text or the mark in it;
 - a dialog on any screen but the console's sign-out, the one that says the session ended;

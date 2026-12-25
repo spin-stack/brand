@@ -9,7 +9,10 @@ export const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
 const kbd = (key) => `<kbd>${key}</kbd>`;
 export const btn = (kind, word, key = '', attrs = '') => `<button class="btn ${kind}"${attrs}>${word}${key ? kbd(key) : ''}</button>`;
 export const verb = (word, danger) => `<button class="verb${danger ? ' danger' : ''}">${word}</button>`;
-export const more = (what, size = 'sm') => `<button class="btn ghost icon ${size}" aria-label="More for ${what}">${icon('ellipsis')}</button>`;
+export const more = (what, size = 'sm', attrs = '') => `<button class="btn ghost icon ${size}" ${attrs}aria-label="More for ${what}">${icon('ellipsis')}</button>`;
+// A menu open under the button that opens it: its verbs in groups, in words alone, and last the one
+// that takes something away.
+const menu = (what, groups) => `<span class="menu-at">${more(what, '', 'aria-haspopup="menu" aria-expanded="true" ')}<span class="menu-list" role="menu" aria-label="More for ${what}">${groups.map((g) => g.map(([word, danger]) => `<button role="menuitem"${danger ? ' class="danger"' : ''}>${word}</button>`).join('')).join('<hr>')}</span></span>`;
 const label = (text, cls = '') => `<span class="rank-label ${cls}">${text}</span>`;
 export const badge = (k, word) => `<span class="badge rank-label ${k}">${mark(k)}${word}</span>`;
 export const go = (word) => `<a href="#" class="go">${word}${icon('arrow-right')}</a>`;
@@ -448,7 +451,7 @@ function workspace(state) {
 		does: 'Stop asks its machine to shut down, and a start boots its disk again. To keep its processes as they are, suspend it instead: Resume picks up where it was.',
 		touches: [['Gone', 'Its running processes, and what they have not written to its disk'], ['Kept', 'Its disk, its snapshots and its name']], note: 'Start boots it again from its disk.' };
 	return pageHead('Workspace / payments', 'payments-refunds', `On <span class="mono">builder</span>, with 2 cores and 4 GB of its own. ${state === 'suspended' ? 'Suspended for 2 min' : state === 'stopped' ? 'Stopped for 2 min' : 'Running for 26 min'}.`,
-		(rest ? btn('primary', state === 'suspended' ? 'Resume' : 'Start') : btn('', 'Suspend') + btn('primary', 'Open in VS Code')) + more('payments-refunds', ''))
+		(rest ? btn('primary', state === 'suspended' ? 'Resume' : 'Start') : btn('', 'Suspend') + btn('primary', 'Open in VS Code')) + (state === 'menu' ? menu('payments-refunds', [[['Open a terminal'], ['Share'], ['Publish a port'], ['Take a snapshot']], [['Clone'], ['Move'], ['Stop']], [['Delete', true]]]) : more('payments-refunds', '')))
 		+ (state === 'stop' ? rowConfirm(stop) : '')
 		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['History'], ['Settings']], 'Overview')
 		+ (state === 'suspended' ? spot({ eyebrow: ['idle held', 'Suspended'], verdict: 'Suspended with its memory. Resume picks up where it was.',
@@ -716,7 +719,7 @@ function logs() {
 export const screens = {
 	inbox: { name: 'Inbox', nav: 'Inbox', crumb: ['Your work', 'Inbox'], create: btn('', 'New task', 'c'), draw: inbox, states: [['needs', 'Needs you'], ['clear', 'All clear'], ['loading', 'Loading'], ['error', 'Error']] },
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project']] },
-	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace, states: [['running', 'Running'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
+	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace, states: [['running', 'Running'], ['menu', 'Menu open'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
 	'project-new': { name: 'New project', nav: 'Projects', crumb: ['Your work', 'Projects', 'New project'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', crumb: ['Administration', 'Overview'], draw: overview },

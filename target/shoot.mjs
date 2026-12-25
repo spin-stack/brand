@@ -14,6 +14,7 @@
 //     ship, here or on the other pages this repository publishes;
 //   - anything that moves but the title's cursor and a working task's mark, either of them running
 //     for 5 s or longer, or either moving when reduced motion is asked for;
+//   - a card that moves under the pointer;
 //   - a viewer that does not draw the screen, the width and the theme a person clicks;
 //   - a screen of the five-second or the recognition test that is not held to the above, or a
 //     recognition screen that names the product in a word or shows its mark;
@@ -282,14 +283,15 @@ const motion = () => document.getAnimations().map((a) => {
 	return { name: a.animationName ?? a.constructor.name, duration: t.duration, iterations: t.iterations };
 });
 
-// The patterns the dashboard's components are held to, by the screen each is read on, as it opens: a
-// pattern is the first element its selector finds in the frame, so what is around it is what the
-// console puts there - a verdict is on the spot, in the spot's text. Where a pattern has a state it
-// is the one that is fine (ok), and a figure is an amount, which has none. One whose name ends in
-// -hover is read with the pointer on it, and so after the rest of its screen.
+// The patterns the dashboard's components are held to, by the screen each is read on, as it opens or
+// in the view its state= names: a pattern is the first element its selector finds in the frame, so what
+// is around it is what the console puts there - a verdict is on the spot, in the spot's text. Where a
+// pattern has a state it is the one that is fine (ok) unless its name ends in another, and a figure is
+// an amount, which has none. One whose name ends in -hover is read with the pointer on it, and so after
+// the rest of its screen.
 const patterns = {
 	inbox: {
-		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', spot: '.spot', 'spot-say': '.spot .say',
+		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', 'spot-warning': '.spot', 'spot-say': '.spot .say',
 		'button-primary': '.btn.primary', 'button-secondary': '.btn:not(.primary, .ghost, .sm)', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
 		verb: '.verb', avatar: '.avatar', kbd: '.btn:not(.primary) kbd',
 		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.card .rank-name', 'rank-label': '.head .rank-label',
@@ -299,9 +301,14 @@ const patterns = {
 		filter: '.seg', 'filter-option': '.seg button:not([aria-pressed=true])', 'filter-current': '.seg button[aria-pressed=true]',
 		'card-hover': '.card:not([aria-current])',
 	},
+	'inbox&state=clear': { spot: '.spot' },
+	'inbox&state=error': { 'spot-error': '.spot' },
 	workspaces: { chip: '.chip.ok', 'table-head': '.table th:nth-child(2)' },
 	workspace: { tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
+	'workspace&state=menu': { menu: '.menu-list', 'menu-item': '.menu-list button' },
 	'project-new': { input: '.field input:not(.mono)' },
+	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
+	'admin-overview': { 'meter-fill-warning': '.meter.warn i' },
 	'admin-runners': { 'button-danger': '.btn.danger' },
 };
 // What each is read at, which is what the dashboard reads its own at: a change here is one there. A
@@ -369,7 +376,7 @@ console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
 const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'],
+	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'], ['workspace', 'menu', 'desktop'],
 	...[['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 for (const [screen, state, width] of views) {
@@ -476,6 +483,18 @@ for (const screen of screens) {
 	for (const n of want) if (!names.has(n)) problems.push(`${screen}: ${n} does not run`);
 	console.log(`${screen}: moves ${[...names].join(' and ')}`);
 }
+
+// A card under the pointer stays where it is: one that rose left a pointer resting on its foot, fell
+// back under it, and rose again. The pointer is in its middle here, since on the foot a card that
+// rises may be read once it has fallen back.
+await open('screen=inbox&theme=light');
+const hovered = page.locator('#frame .card').nth(1);
+await hovered.scrollIntoViewIfNeeded();
+const rest = await hovered.boundingBox();
+await page.mouse.move(rest.x + rest.width / 2, rest.y + rest.height / 2);
+await page.waitForTimeout(300);
+const under = await hovered.boundingBox();
+if (['x', 'y', 'width', 'height'].some((k) => under[k] !== rest[k])) problems.push(`a card moves under the pointer: from ${rest.y} to ${under.y} px`);
 
 // The viewer's control: a click on a screen, a width and a theme draws that screen at that width in
 // that theme, and another screen keeps them.
