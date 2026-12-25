@@ -59,8 +59,8 @@
 	--warning-fill: 38.9 96.4% 43.3%;
 	--shadow-overlay: 0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08);
 	--shadow-card: 0 1px 2px rgb(16 19 24 / 0.06), 0 8px 24px -12px rgb(16 19 24 / 0.18);
-	--shadow-lift: 0 2px 4px rgb(16 19 24 / 0.06), 0 16px 32px -14px rgb(16 19 24 / 0.28);
-	--shadow-spot: 0 1px 2px rgb(16 19 24 / 0.1), 0 18px 40px -18px rgb(16 19 24 / 0.45);
+	--shadow-lift: 0 2px 4px rgb(16 19 24 / 0.07), 0 14px 28px -12px rgb(16 19 24 / 0.26);
+	--shadow-spot: 0 1px 2px rgb(16 19 24 / 0.1), 0 12px 28px -14px rgb(16 19 24 / 0.3);
 	--shadow-control: 0 1px 1px rgb(16 19 24 / 0.06);
 	--shadow-action: 0 1px 2px rgb(16 19 24 / 0.2), 0 4px 12px -4px rgb(10 111 163 / 0.45);
 	--spot-glow: radial-gradient(90% 160% at 0% 0%, rgb(84 207 245 / 0.18), transparent 62%), radial-gradient(60% 120% at 100% 100%, rgb(47 107 227 / 0.26), transparent 70%);
@@ -136,10 +136,10 @@
 	--warning: 39.9 73.1% 59.2%;
 	--warning-foreground: 220.9 55.0% 7.8%;
 	--warning-fill: 39.9 73.1% 59.2%;
-	--shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.4);
-	--shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-	--shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 32px -14px rgb(0 0 0 / 0.8);
-	--shadow-spot: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+	--shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 2px 6px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.8);
+	--shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 40px 48px -40px rgb(27 38 62 / 0.9), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+	--shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 96px 80px -56px rgb(27 38 62), 0 16px 32px -14px rgb(0 0 0 / 0.8);
+	--shadow-spot: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 64px -28px rgb(47 107 227 / 0.4);
 	--shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3);
 	--shadow-action: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px -4px rgb(38 189 237 / 0.35);
 	--spot-glow: radial-gradient(90% 160% at 0% 0%, rgb(84 207 245 / 0.14), transparent 62%), radial-gradient(60% 120% at 100% 100%, rgb(47 107 227 / 0.28), transparent 70%);
@@ -280,7 +280,6 @@
 	--spin-duration-slow: 400ms;
 	--spin-duration-draw: 700ms;
 	--spin-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-	--spin-lift: 2px;
 	--spin-blink: 1100ms;
 	--spin-blink-times: 3;
 	--spin-breathe: 2000ms;
@@ -326,7 +325,6 @@
 		--spin-duration: 0ms;
 		--spin-duration-slow: 0ms;
 		--spin-duration-draw: 0ms;
-		--spin-lift: 0px;
 		--spin-blink-times: 0;
 		--spin-breathe-times: 0;
 	}

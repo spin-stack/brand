@@ -280,8 +280,6 @@ type palette struct {
 	Motion struct {
 		Fast, Base, Slow, Draw int
 		Ease                   string
-		// How far a card rises under the pointer, in px.
-		Lift int
 		// What moves on its own: the title's cursor, and a working task's mark.
 		Blink, Breathe movement
 	}

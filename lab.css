@@ -185,12 +185,13 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.rail > .rank-label { padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
 
 	/* What needs the person, and only that, is a card: its state and how long, what it is, its
-	   reason, and its next step beside where it is. It rises under the pointer. A card alone is no
-	   wider than a panel's least. */
+	   reason, and its next step beside where it is. Under the pointer its shadow deepens and its
+	   edge firms, and it stays where it is: one that moved left the pointer on its foot. A card
+	   alone is no wider than a panel's least. */
 	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--spin-width-card-min), 1fr)); gap: var(--spin-gap); }
 	.cards:has(> :only-child) { grid-template-columns: minmax(0, var(--spin-width-panel-min)); }
-	.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); transition: transform var(--spin-duration-fast) var(--spin-ease), box-shadow var(--spin-duration-fast) var(--spin-ease); }
-	.card:hover { transform: translateY(calc(-1 * var(--spin-lift))); box-shadow: var(--spin-shadow-lift); }
+	.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); transition: border-color var(--spin-duration-fast) var(--spin-ease), box-shadow var(--spin-duration-fast) var(--spin-ease); }
+	.card:hover { border-color: var(--spin-border); box-shadow: var(--spin-shadow-lift); }
 	.card[aria-current] { border-color: var(--spin-accent); box-shadow: inset 0 0 0 1px var(--spin-accent), var(--spin-shadow-card); }
 	.card[aria-current]:hover { box-shadow: inset 0 0 0 1px var(--spin-accent), var(--spin-shadow-lift); }
 	.card .top { display: flex; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); }
