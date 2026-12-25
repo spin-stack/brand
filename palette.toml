@@ -301,8 +301,8 @@ dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
 # in dark, where a shadow is black on near-black, a light catching the plane's top edge over a
 # short one. Small enough that the hairline still says where the plane ends.
 [elevation.card]
-light = "0 1px 2px rgb(16 19 24 / 0.05), 0 4px 12px -4px rgb(16 19 24 / 0.08)"
-dark = "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.36)"
+light = "0 1px 2px rgb(16 19 24 / 0.06), 0 8px 24px -12px rgb(16 19 24 / 0.18)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6)"
 
 # A button, and the option in force in a filter: one pixel of depth, so it reads as pressable.
 [elevation.control]
