@@ -4,6 +4,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "linear-gradient(135deg, rgb(47, 107, 227), rgb(122, 95, 224), rgb(192, 68, 143))",
+        "background-size": "auto",
         "border-top-color": "rgb(255, 255, 255)",
         "border-top-left-radius": "50%",
         "border-top-width": "0px",
@@ -24,6 +25,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "linear-gradient(135deg, rgb(47, 107, 227), rgb(122, 95, 224), rgb(192, 68, 143))",
+        "background-size": "auto",
         "border-top-color": "rgb(255, 255, 255)",
         "border-top-left-radius": "50%",
         "border-top-width": "0px",
@@ -46,6 +48,7 @@
       "dark": {
         "background-color": "rgb(27, 38, 62)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(238, 123, 176)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -66,6 +69,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(154, 31, 96)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -88,6 +92,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgba(0, 0, 0, 0)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -108,6 +113,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgba(0, 0, 0, 0)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -130,6 +136,7 @@
       "dark": {
         "background-color": "rgb(38, 189, 237)",
         "background-image": "linear-gradient(rgba(255, 255, 255, 0.28) 1px, rgba(255, 255, 255, 0.1) 1px, rgba(0, 0, 0, 0))",
+        "background-size": "auto",
         "border-top-color": "rgba(0, 0, 0, 0)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -150,6 +157,7 @@
       "light": {
         "background-color": "rgb(10, 111, 163)",
         "background-image": "linear-gradient(rgba(255, 255, 255, 0.28) 1px, rgba(255, 255, 255, 0.1) 1px, rgba(0, 0, 0, 0))",
+        "background-size": "auto",
         "border-top-color": "rgba(0, 0, 0, 0)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -172,6 +180,7 @@
       "dark": {
         "background-color": "rgb(27, 38, 62)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(49, 62, 90)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -192,6 +201,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(196, 204, 217)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -214,6 +224,7 @@
       "dark": {
         "background-color": "rgb(18, 26, 46)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(25, 34, 55)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -233,6 +244,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(210, 216, 226)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -250,10 +262,53 @@
         "text-transform": "none"
       }
     },
+    "card-hover": {
+      "dark": {
+        "background-color": "rgb(18, 26, 46)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(25, 34, 55)",
+        "border-top-left-radius": "8px",
+        "border-top-width": "1px",
+        "box-shadow": "rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.8) 0px 16px 32px -14px",
+        "color": "rgb(234, 240, 246)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "20px",
+        "padding-left": "20px",
+        "padding-right": "20px",
+        "padding-top": "20px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgb(255, 255, 255)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(210, 216, 226)",
+        "border-top-left-radius": "8px",
+        "border-top-width": "1px",
+        "box-shadow": "rgba(16, 19, 24, 0.06) 0px 2px 4px 0px, rgba(16, 19, 24, 0.28) 0px 16px 32px -14px",
+        "color": "rgb(17, 24, 39)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "20px",
+        "padding-left": "20px",
+        "padding-right": "20px",
+        "padding-top": "20px",
+        "text-transform": "none"
+      }
+    },
     "card-selected": {
       "dark": {
         "background-color": "rgb(18, 26, 46)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(38, 189, 237)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -273,6 +328,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(10, 111, 163)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -294,6 +350,7 @@
       "dark": {
         "background-color": "color(srgb 0.298039 0.764706 0.541176 / 0.12)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "12px",
         "border-top-width": "0px",
@@ -314,6 +371,7 @@
       "light": {
         "background-color": "color(srgb 0.0588235 0.407843 0.266667 / 0.12)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "12px",
         "border-top-width": "0px",
@@ -332,10 +390,137 @@
         "text-transform": "none"
       }
     },
+    "filter": {
+      "dark": {
+        "background-color": "rgb(9, 16, 31)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(234, 240, 246)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(234, 240, 246)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "4px",
+        "padding-left": "4px",
+        "padding-right": "4px",
+        "padding-top": "4px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgb(241, 244, 249)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(17, 24, 39)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(17, 24, 39)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "4px",
+        "padding-left": "4px",
+        "padding-right": "4px",
+        "padding-top": "4px",
+        "text-transform": "none"
+      }
+    },
+    "filter-current": {
+      "dark": {
+        "background-color": "rgb(18, 26, 46)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(234, 240, 246)",
+        "border-top-left-radius": "4px",
+        "border-top-width": "0px",
+        "box-shadow": "rgb(25, 34, 55) 0px 0px 0px 1px, rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.3) 0px 1px 1px 0px",
+        "color": "rgb(234, 240, 246)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgb(255, 255, 255)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(17, 24, 39)",
+        "border-top-left-radius": "4px",
+        "border-top-width": "0px",
+        "box-shadow": "rgb(210, 216, 226) 0px 0px 0px 1px, rgba(16, 19, 24, 0.06) 0px 1px 1px 0px",
+        "color": "rgb(17, 24, 39)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      }
+    },
+    "filter-option": {
+      "dark": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(154, 167, 187)",
+        "border-top-left-radius": "4px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(154, 167, 187)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "500",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(81, 92, 114)",
+        "border-top-left-radius": "4px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(81, 92, 114)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "500",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      }
+    },
     "input": {
       "dark": {
         "background-color": "rgb(18, 26, 46)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(105, 121, 151)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -355,6 +540,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(116, 128, 153)",
         "border-top-left-radius": "6px",
         "border-top-width": "1px",
@@ -376,6 +562,7 @@
       "dark": {
         "background-color": "rgb(18, 26, 46)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(49, 62, 90)",
         "border-top-left-radius": "4px",
         "border-top-width": "1px",
@@ -396,6 +583,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(196, 204, 217)",
         "border-top-left-radius": "4px",
         "border-top-width": "1px",
@@ -418,6 +606,7 @@
       "dark": {
         "background-color": "rgb(76, 195, 138)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -437,6 +626,7 @@
       "light": {
         "background-color": "rgb(15, 104, 68)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -458,6 +648,7 @@
       "dark": {
         "background-color": "rgb(49, 62, 90)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -478,6 +669,7 @@
       "light": {
         "background-color": "rgb(196, 204, 217)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -500,6 +692,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(154, 167, 187)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -519,6 +712,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(81, 92, 114)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -540,6 +734,7 @@
       "dark": {
         "background-color": "rgb(21, 49, 73)",
         "background-image": "linear-gradient(rgb(38, 189, 237), rgb(38, 189, 237))",
+        "background-size": "3px 16px",
         "border-top-color": "rgb(84, 207, 245)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -559,6 +754,7 @@
       "light": {
         "background-color": "rgb(221, 235, 242)",
         "background-image": "linear-gradient(rgb(10, 111, 163), rgb(10, 111, 163))",
+        "background-size": "3px 16px",
         "border-top-color": "rgb(2, 79, 106)",
         "border-top-left-radius": "6px",
         "border-top-width": "0px",
@@ -580,6 +776,7 @@
       "dark": {
         "background-color": "rgb(18, 26, 46)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(25, 34, 55)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -599,6 +796,7 @@
       "light": {
         "background-color": "rgb(255, 255, 255)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(210, 216, 226)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -620,6 +818,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -639,6 +838,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -660,6 +860,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -679,6 +880,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -700,6 +902,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(143, 179, 198)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -719,6 +922,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(51, 88, 110)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -740,6 +944,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -759,6 +964,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -780,6 +986,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -799,6 +1006,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -820,6 +1028,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -839,6 +1048,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(17, 24, 39)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -860,6 +1070,7 @@
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -879,6 +1090,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(234, 240, 246)",
         "border-top-left-radius": "0px",
         "border-top-width": "0px",
@@ -900,6 +1112,7 @@
       "dark": {
         "background-color": "rgb(27, 38, 62)",
         "background-image": "radial-gradient(90% 160% at 0% 0%, rgba(84, 207, 245, 0.11), rgba(0, 0, 0, 0) 62%), radial-gradient(60% 120% at 100% 100%, rgba(47, 107, 227, 0.22), rgba(0, 0, 0, 0) 70%)",
+        "background-size": "auto",
         "border-top-color": "rgb(49, 62, 90)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -919,6 +1132,7 @@
       "light": {
         "background-color": "rgb(17, 24, 39)",
         "background-image": "radial-gradient(90% 160% at 0% 0%, rgba(84, 207, 245, 0.18), rgba(0, 0, 0, 0) 62%), radial-gradient(60% 120% at 100% 100%, rgba(47, 107, 227, 0.26), rgba(0, 0, 0, 0) 70%)",
+        "background-size": "auto",
         "border-top-color": "rgb(49, 62, 90)",
         "border-top-left-radius": "8px",
         "border-top-width": "1px",
@@ -936,10 +1150,179 @@
         "text-transform": "none"
       }
     },
+    "spot-say": {
+      "dark": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "linear-gradient(rgba(84, 207, 245, 0.043) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(84, 207, 245, 0.043) 1px, rgba(0, 0, 0, 0) 1px)",
+        "background-size": "24px 24px",
+        "border-top-color": "rgb(234, 240, 246)",
+        "border-top-left-radius": "0px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(234, 240, 246)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "24px",
+        "padding-left": "24px",
+        "padding-right": "24px",
+        "padding-top": "24px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "linear-gradient(rgba(84, 207, 245, 0.043) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(84, 207, 245, 0.043) 1px, rgba(0, 0, 0, 0) 1px)",
+        "background-size": "24px 24px",
+        "border-top-color": "rgb(234, 240, 246)",
+        "border-top-left-radius": "0px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(234, 240, 246)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "24px",
+        "padding-left": "24px",
+        "padding-right": "24px",
+        "padding-top": "24px",
+        "text-transform": "none"
+      }
+    },
+    "tab": {
+      "dark": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(154, 167, 187)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(154, 167, 187)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(81, 92, 114)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(81, 92, 114)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      }
+    },
+    "tab-current": {
+      "dark": {
+        "background-color": "rgb(21, 49, 73)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(84, 207, 245)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(84, 207, 245)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      },
+      "light": {
+        "background-color": "rgb(221, 235, 242)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(2, 79, 106)",
+        "border-top-left-radius": "6px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(2, 79, 106)",
+        "font-family": "Geist, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "font-size": "13px",
+        "font-weight": "600",
+        "letter-spacing": "normal",
+        "line-height": "20px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "0px",
+        "text-transform": "none"
+      }
+    },
+    "table-head": {
+      "dark": {
+        "background-color": "rgb(9, 16, 31)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(143, 179, 198)",
+        "border-top-left-radius": "0px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(143, 179, 198)",
+        "font-family": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+        "font-size": "11px",
+        "font-weight": "500",
+        "letter-spacing": "0.55px",
+        "line-height": "16px",
+        "padding-bottom": "8px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "8px",
+        "text-transform": "uppercase"
+      },
+      "light": {
+        "background-color": "rgb(241, 244, 249)",
+        "background-image": "none",
+        "background-size": "auto",
+        "border-top-color": "rgb(51, 88, 110)",
+        "border-top-left-radius": "0px",
+        "border-top-width": "0px",
+        "box-shadow": "none",
+        "color": "rgb(51, 88, 110)",
+        "font-family": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+        "font-size": "11px",
+        "font-weight": "500",
+        "letter-spacing": "0.55px",
+        "line-height": "16px",
+        "padding-bottom": "8px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "padding-top": "8px",
+        "text-transform": "uppercase"
+      }
+    },
     "verb": {
       "dark": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(84, 207, 245)",
         "border-top-left-radius": "4px",
         "border-top-width": "0px",
@@ -959,6 +1342,7 @@
       "light": {
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-size": "auto",
         "border-top-color": "rgb(2, 79, 106)",
         "border-top-left-radius": "4px",
         "border-top-width": "0px",
@@ -981,6 +1365,7 @@
     "color",
     "background-color",
     "background-image",
+    "background-size",
     "border-top-color",
     "border-top-width",
     "border-top-left-radius",
