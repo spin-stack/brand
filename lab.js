@@ -1,63 +1,103 @@
 // The console, drawn once for every page that shows it: the target (target.html), the laboratory
-// (index.html), the five-second test and the recognition test, each in lab.css's components. Every
-// word, row and name here is a fixture, as spin's e2e fixture has it: no installation's data and no
-// person's. The screens the recognition test shows name nothing of the product, which it shows
-// with the mark and the wordmark taken out; the shooter holds them to that.
+// (index.html), the five-second test and the recognition test, each in lab.css's components. What it
+// draws is world.js's: the names, the figures and the times are there, and the words are here. The
+// screens the recognition test shows name nothing of the product, which it shows with the mark and
+// the wordmark taken out; the shooter holds them to that.
 import { icon } from './icons/lucide.js';
+import { blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, keys, logs as written, person, policies, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
 
 export const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
-const kbd = (key) => `<kbd>${key}</kbd>`;
-export const btn = (kind, word, key = '', attrs = '') => `<button class="btn ${kind}"${attrs}>${word}${key ? kbd(key) : ''}</button>`;
+// The key that does what a control does: always in its aria-keyshortcuts, and on its cap only while
+// Alt is held (behave).
+const kbd = (key) => `<kbd aria-hidden="true">${key}</kbd>`;
+export const btn = (kind, word, key = '', attrs = '') => `<button class="btn ${kind}"${key ? ` aria-keyshortcuts="${key}"` : ''}${attrs}>${word}${key ? kbd(key) : ''}</button>`;
 export const verb = (word, danger) => `<button class="verb${danger ? ' danger' : ''}">${word}</button>`;
-export const more = (what, size = 'sm', attrs = '') => `<button class="btn ghost icon ${size}" ${attrs}aria-label="More for ${what}">${icon('ellipsis')}</button>`;
+// A verb that opens what it controls in place, and says whether it is open.
+const opens = (word, id, { open = false, danger = false } = {}) => `<button class="verb${danger ? ' danger' : ''}" aria-expanded="${open}" aria-controls="${id}">${word}</button>`;
+export const more = (what, kind = 'sm', attrs = '') => `<button class="btn ghost icon ${kind}" ${attrs}aria-label="More for ${what}">${icon('ellipsis')}</button>`;
+const refresh = (what = 'Refresh') => btn('ghost icon', icon('refresh-cw'), '', ` aria-label="${what}"`);
 // A menu open under the button that opens it: its verbs in groups, in words alone, and last the one
 // that takes something away.
 const menu = (what, groups) => `<span class="menu-at">${more(what, '', 'aria-haspopup="menu" aria-expanded="true" ')}<span class="menu-list" role="menu" aria-label="More for ${what}">${groups.map((g) => g.map(([word, danger]) => `<button role="menuitem"${danger ? ' class="danger"' : ''}>${word}</button>`).join('')).join('<hr>')}</span></span>`;
 const label = (text, cls = '') => `<span class="rank-label ${cls}">${text}</span>`;
+const mono = (text) => `<span class="mono">${text}</span>`;
+const said = (text) => `<span class="said">${text}</span>`;
+const strong = (text) => `<b class="mono">${text}</b>`;
 export const badge = (k, word) => `<span class="badge rank-label ${k}">${mark(k)}${word}</span>`;
+const chip = (k, word) => `<span class="chip ${k}">${mark(k)}${word}</span>`;
+const stateFor = (k, word, t) => `<span class="st-for">${chip(k, word)}${said(t)}</span>`;
 export const go = (word) => `<a href="#" class="go">${word}${icon('arrow-right')}</a>`;
 // A path, which may break after a slash and nowhere else.
-const path = (p) => `<span class="path">${p.replaceAll('/', '/<wbr>')}</span>`;
+const path = (p) => `<span class="path">${p.replace(/(?<=.)\//g, '/<wbr>')}</span>`;
 // A section's heading, how many it holds, and on the right what orders it or what adds to it.
 const sectionHead = (title, n, note, act) => `<div class="sec-head"><div><h2 class="rank-section">${title}</h2>${n ? label(n) : ''}</div>${act ?? (note ? label(note, 'sec-note') : '')}</div>`;
 export const th = (h, cls = '') => `<th class="rank-label ${cls}">${h}</th>`;
-export const row2 = (name, why, value = '') => `<div class="row2"><div class="k"><b class="rank-name">${name}</b><span>${why}</span></div><div class="v">${value}</div></div>`;
+// A row of a panel: its state's mark when it has one, its name over the line that says what it
+// governs or why, its value, and its verbs in a slot of their own, so that a panel's values end on
+// one line. A row the keys move over (item) says when it is the selected one.
+export const row2 = (name, why, value = '', { k, verbs = '', item, selected } = {}) => `<div class="row2${item ? ' item' : ''}"${selected ? ' aria-current="true"' : ''}>${k ? `<span class="lead">${mark(k)}</span>` : ''}<div class="k"><b class="rank-name">${name}</b>${why && `<span>${why}</span>`}</div><div class="v">${value}${verbs ? `<span class="verbs">${verbs}</span>` : ''}</div></div>`;
 export const meter = (k, pct) => `<span class="meter ${k}" role="img" aria-label="${pct}% held"><i style="width:${pct}%"></i></span>`;
-export const card = ({ k, word, t, title, mono, says, why, foot }) => `<article class="card ${k}">
-	<div class="top">${badge(k, word)}<span class="said">${t}</span></div>
-	<h3 class="rank-name${mono ? ' mono' : ''}">${title}</h3>${says.startsWith('<dl') ? says : `<p class="${why ? 'why' : ''}">${says}</p>`}
-	<div class="foot">${foot}</div></article>`;
+// A card: what needs the person. What a verb at its foot opens (under) is under the foot.
+export const card = ({ k, word, t = '', title, mono, says, why, foot, selected, under = '' }) => `<article class="card ${k}"${selected ? ' aria-current="true"' : ''}>
+	<div class="top">${badge(k, word)}${said(t)}</div>
+	<h3 class="rank-name${mono ? ' mono' : ''}">${title}</h3><p class="${why ? 'why' : ''}">${says}</p>
+	<div class="foot">${foot}</div>${under}</article>`;
+const fact = (key, value) => `<div class="fact"><span>${key}</span><span>${value}</span></div>`;
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const numbers = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+const and = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
-// The navigation: the person's work, then the installation's, since this person administers it.
-const nav = [
-	['Your work', [['Inbox', 'inbox', 8], ['Workspaces', 'monitor'], ['Projects', 'folder-git-2'], ['Teams', 'users']]],
-	['Administration', [['Overview', 'activity', 2], ['Runners', 'server'], ['Network', 'globe'], ['Storage', 'database'], ['Metrics', 'chart-no-axes-combined'], ['Runbooks', 'book-open'], ['What happened', 'history'], ['People and access', 'key-round'], ['Installation', 'sliders-horizontal']]],
-];
-const navLink = (current) => ([name, ic, n]) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`;
-// A screen in its frame: the navigation, the bar and the page. brand is whether the navigation says
-// whose console it is: with it off, a block stands where the mark was and another where the
-// wordmark was.
-export const shell = ({ nav: current, crumb, create = '' }, page, theme, { brand = true } = {}) => `<div class="shell">
+// How long, as the console says it: two units at most, and the smaller only while it says anything.
+const span = (minutes) => {
+	const [m, h, d] = [Math.floor(minutes), Math.floor(minutes / 60), Math.floor(minutes / 1440)];
+	if (d) return `${d} d${h % 24 ? ` ${h % 24} h` : ''}`;
+	if (h) return `${h} h${m % 60 ? ` ${m % 60} min` : ''}`;
+	return m ? `${m} min` : `${Math.round(minutes * 60)} s`;
+};
+// The clock time of what happened `minutes` ago, to the minute or to the second.
+const at = (minutes, seconds) => new Date(Date.parse(clock) - minutes * 60_000).toISOString().slice(11, seconds ? 19 : 16);
+const day = (minutes, year) => new Date(Date.parse(clock) - minutes * 60_000).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: year ? 'numeric' : undefined });
+
+// The navigation: the person's work, then their teams and what is in each, or, in Administration,
+// the installation's places. A place with pages lists them while one of them is open.
+const work = [['Workspaces', 'monitor'], ['Agents', 'bot']];
+const places = [['Overview', 'activity'], ['Runners', 'server'], ['Network', 'globe'], ['Storage', 'database'], ['Metrics', 'chart-no-axes-combined'], ['Runbooks', 'book-open'],
+	['What happened', 'history', ['Timeline', 'Logs', 'Traces', 'Audit log', 'Jobs', 'Indexes']], ['People and access', 'key-round', ['Users', 'Roles', 'Security']],
+	['Installation', 'sliders-horizontal', ['Installation settings', 'Integrations', 'Extensions', 'Costs', 'Upatches', 'Vulnerabilities']]];
+const navLink = (name, ic, current, n) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`;
+const navPage = (name, current) => `<a href="#" class="page"${current ? ' aria-current="location"' : ''}>${name}</a>`;
+const teamsNav = ([team, project]) => `<nav class="nav" aria-label="Teams"><span class="of">${label('Teams')}<a href="#">All</a></span>${teams.map((t) => {
+	const id = `team-${t.name.toLowerCase()}`;
+	return `<div class="team">${navLink(t.name, 'users')}<button class="btn ghost icon sm" aria-expanded="true" aria-controls="${id}" aria-label="${t.name}'s teams and projects">${icon('chevron-down')}</button></div>
+		<div class="nav" id="${id}">${t.teams.map((s) => `<div class="team under">${navLink(s, 'users')}</div>`).join('')}${t.projects.map((p) => navPage(p, t.name === team && p === project)).join('')}</div>`;
+}).join('')}</nav>`;
+
+// A screen in its frame, in one of its views: the navigation, the bar and the page. brand is whether
+// the navigation says whose console it is: with it off, a block stands where the mark was and another
+// where the wordmark was. The view keys is Alt held, which shows each control's key.
+export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => `<div class="shell${state === 'keys' ? ' keys' : ''}">
 	<aside class="side" aria-label="Navigation">
 		<div class="brand">${brand ? '<img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span>' : '<i class="no-mark"></i><i class="no-word rank-section"></i>'}</div>
-		<button class="search">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
-		${nav.map(([group, items]) => `<nav class="nav" aria-label="${group}">${label(group)}${items.map(navLink(current)).join('')}</nav>`).join('')}
+		<button class="search" aria-keyshortcuts="Meta+K">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
+		<nav class="nav" aria-label="Your work">${label('Your work')}${work.map(([name, ic]) => navLink(name, ic, current, name === 'Workspaces' && !['clear', 'loading', 'error'].includes(state) && needing.length)).join('')}</nav>
+		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav(of)}
 		<div class="foot">
-			<nav class="nav" aria-label="You">${navLink(current)(['Settings', 'settings-2'])}</nav>
-			<div class="who"><span class="avatar rank-label">EA</span><div><b>E2E Admin</b><span>admin@e2e.test</span></div></div>
+			<nav class="nav" aria-label="You">${admin ? '' : navLink('Administration', 'sliders-horizontal')}${navLink('Settings', 'settings-2', current)}</nav>
+			<div class="who"><span class="avatar rank-label">${person.initials}</span><div><b>${person.name}</b><span>${person.email}</span></div></div>
 		</div>
 	</aside>
 	<main class="main">
 		<header class="bar">
 			<button class="btn ghost icon menu" aria-label="Open the navigation">${icon('menu')}</button>
 			<div class="crumb">${crumb.slice(0, -1).map((c) => `<span class="desk">${c}</span><span class="desk">${icon('chevron-right')}</span>`).join('')}<b>${crumb.at(-1)}</b></div>
-			<div class="acts">${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}${create}</div>
+			<div class="acts">${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}</div>
 		</header>
-		<div class="content">${page}</div>
+		<div class="content">${draw(state)}</div>
 	</main>
 </div>`;
 
-// A page's head: what it counts over its title, its line, and what it does besides make something.
+// A page's head: what it counts over its title, its line, and its actions, the one it is for last
+// and filled.
 const pageHead = (eyebrow, title, line, acts = '') => `<header class="head"><div>${label(eyebrow)}<h1 class="rank-title">${title}<span class="cur" aria-hidden="true">_</span></h1><p>${line}</p></div><div class="acts">${acts}</div></header>`;
 // A page's views, each [name, count], the one shown in the selected tint.
 const tabs = (items, current) => `<nav class="tabs" aria-label="Views">${items.map(([name, n]) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${name}${n === undefined ? '' : label(n)}</a>`).join('')}</nav>`;
@@ -72,197 +112,136 @@ export const spot = ({ eyebrow: [ek, et], verdict, ex, signal = [], figs = [], f
 	${figs.length ? `<div class="figs">${figs.map(([k, n, what]) => `<div class="fig ${k}"><b class="rank-figure">${n}</b><span class="rank-label">${k ? mark(k) : ''}${what}</span></div>`).join('')}</div>` : ''}
 </section>`;
 const skel = (width, height = 'var(--spin-rank-body-lh)', style = '') => `<span class="skel" style="width:${width};height:${height};${style}"></span>`;
+// A page being read: the spot and the rows it will have, in their places.
+const loadingSpot = () => `<section class="spot" aria-label="Verdict" aria-busy="true"><div class="say">${skel('30%', 'var(--spin-rank-label-lh)')}${skel('60%', 'var(--spin-rank-verdict-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('40%')}</div>
+	<div class="figs">${`<div class="fig">${skel('40%', 'var(--spin-rank-figure-lh)')}${skel('70%', 'var(--spin-rank-label-lh)')}</div>`.repeat(3)}</div></section>`;
+const loadingRows = (n) => `<section class="panel rows" aria-label="Loading" aria-busy="true">${`<div class="row2"><div class="k">${skel('30%', 'var(--spin-rank-name-lh)')}${skel('55%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-3xs)')}</div></div>`.repeat(n)}</section>`;
 
-// The Inbox's tasks, as lib/inbox.ts groups them and the e2e fixture fills every kind. What needs
-// the person is a card; the rest are rows, each with what its agent is doing as task.step and
-// last_activity_at say it.
-export const needs = [
-	{ id: 'migrate', k: 'warn', word: 'Waiting for you', title: 'Migrate invoices to the new ledger', says: 'Asks to run a command before it goes on.', ws: 'payments-ledger', t: '4 min', go: 'Review request', asks: true },
-	{ id: 'login', k: 'warn', word: 'Waiting for you', title: 'Fix the login screen', says: 'Asks to run a command. Its workspace is asleep.', ws: 'mobile-app', t: '3 min', go: 'Wake and review', asks: true },
-	{ id: 'kernel', k: 'err', word: 'Workspace failed', title: 'Bump the kernel config', says: 'Its machine\'s kernel panicked, which ended the machine.', why: true, ws: 'qboot-73', t: '1 h', go: 'See the failure' },
-	{ id: 'keys', k: 'err', word: 'Run failed', title: 'Rotate signing keys', says: 'Its model\'s provider failed: overloaded.', why: true, ws: 'payments-ledger', t: '30 min', go: 'Run again' },
-	{ id: 'changelog', k: 'err', word: 'Not sent', title: 'Write the changelog', says: 'It cannot be sent as it is: write it again.', why: true, ws: 'webhooks', t: '40 min', go: 'Edit the task' },
-	{ id: 'ranking', k: 'warn', word: 'Quiet', title: 'Train the ranking model', says: 'No activity for 25 min.', ws: 'ranking-model', t: '25 min', go: 'Open its chat' },
-	{ id: 'idem', k: 'ok', word: 'Finished', title: 'Add idempotency keys', says: '<span class="link">#1532</span> +182 −47 · checks passing.', ws: 'payments-refunds', t: '12 min', go: 'Open the PR' },
-	{ id: 'signer', k: 'idle', word: 'Run stopped', title: 'Drop the legacy signer', says: 'Stopped in <span class="mono">payments-ledger</span>.', ws: 'payments-ledger', t: '20 min', go: 'Open its chat' },
-];
-export const rest = [
-	{ id: 'docs', k: 'warn', icon: 'rocket', word: 'Starting', title: 'Document the buttons', step: 'Placing a workspace', ws: null, t: '1 min', live: true },
-	{ id: 'retry', k: 'ok', icon: 'loader', word: 'Working', title: 'Refactor webhook retries', step: `Editing ${path('internal/webhooks/retry.go')}`, ago: '3 s ago', ws: 'webhooks', proj: 'platform', t: '1 min', live: true },
-	{ id: 'index', k: 'ok', icon: 'terminal', word: 'Running a command', title: 'Rebuild the index', step: '<span class="mono">task index:rebuild</span>', ago: '41 s ago', ws: 'ranking-model', proj: 'search', t: '4 min', live: true },
-	{ id: 'boot', k: 'idle', icon: 'moon', word: 'Asleep', title: 'Profile the boot', step: 'In <span class="mono">vmutils</span>', ws: 'vmutils', t: '1 min' },
-];
-// lib/inbox.ts folds these two; a click opens them.
-const folded = [['Snoozed', 1], ['Done', 1]];
-const step = (r) => `${r.step}${r.ago ? ` <span class="said">· ${r.ago}</span>` : ''}`;
+// A workspace's state as its chip, and what a start of one at rest is called.
+const states = { failed: ['err', 'Failed', 'Start again'], running: ['ok', 'Running'], suspended: ['idle held', 'Suspended', 'Resume'], stopped: ['idle', 'Stopped', 'Start'] };
+const runs = (w) => w.state === 'running';
+const project = (w) => w.project || '<span class="muted">Not on a project</span>';
+const now = (w) => w.cpu.at(-1).toFixed(1);
 
-export const taskCard = (n, selected) => `<article class="card ${n.k}"${selected ? ' aria-current="true"' : ''}>
-	<div class="top">${badge(n.k, n.word)}<span class="said">${n.t}</span></div>
-	<h3 class="rank-name">${n.title}</h3><p class="${n.why ? 'why' : ''}">${n.says}</p>
-	<div class="foot">${selected && n.asks
-		? `<span class="acts">${btn('sm', 'Approve', 'a')}${btn('sm', 'Deny', 'd')}</span>`
-		: `${go(n.go)}<span class="said">${n.ws}</span>`}</div>
-</article>`;
-export const item = (r, selected) => `<div class="item ${r.k}${r.live ? ' live' : ''}"${selected ? ' aria-current="true"' : ''}>
-	<span class="tile">${icon(r.icon)}</span>
-	<span class="body"><span class="line"><span class="rank-name">${r.title}</span><span class="said">${r.t}</span></span>
-	<span class="sub"><b>${r.word}</b> · ${step(r)}</span><span class="said where">${r.ws ?? 'No workspace yet'}</span></span>
-</div>`;
-const fact = (key, value, act = '') => `<div class="fact"><span>${key}</span><span>${value}</span>${act ? `<a href="#" class="verb">${act}</a>` : '<span></span>'}</div>`;
-
-// The inspector: the selected task, what it asks and what answers it, and its workspace's facts.
-function inspector(id) {
-	if (id === 'migrate') return `<aside class="panel" aria-label="The selected task">
-		<div class="insp-top">${badge('warn', 'Waiting for you')}${btn('ghost sm', 'Open its chat', 'Enter')}</div>
-		<div class="insp-task">${label('Task')}<h3 class="rank-section">Migrate invoices to the new ledger</h3><span class="said">payments · payments-ledger · main</span>
-			<div class="ask"><div class="lead">${label('It asks to run')}<span class="said">14:06:12</span></div>
-<pre class="term"><span class="p">$</span> go run ./cmd/migrate -apply \\
-    -from invoices_v1 \\
-    -to ledger_entries -batch 500</pre>
-			<p class="note">In <span class="mono">/workspace/payments</span>, as the agent. Nothing runs before you answer.</p></div>
-			<div class="acts answer">${btn('primary', 'Approve', 'a')}${btn('', 'Deny', 'd')}${btn('ghost', 'Snooze', 'h')}${btn('ghost', 'Done', 'e')}</div></div>
-		<div class="facts">${label('Its workspace')}
-			${fact('Workspace', '<span class="mono">payments-ledger</span>', 'Open')}
-			${fact('Branch', '<span class="mono">main</span>')}
-			${fact('Network', '<span class="mono">github, goproxy</span>', 'Change')}
-			${fact('Tokens', '12.4K <span class="muted">· 9.0K in · 3.4K out</span>')}
-			${fact('Asked', '<span class="mono">14:06</span> <span class="muted">· started 1 h 30 min ago</span>')}</div>
-	</aside>`;
-	const r = rest.find((x) => x.id === id);
-	return `<aside class="panel" aria-label="The selected task">
-		<div class="insp-top">${badge(r.k, r.word)}<span class="said">${r.t}</span></div>
-		<div class="insp-task">${label('Task')}<h3 class="rank-section">${r.title}</h3><span class="said">${r.proj} · ${r.ws} · main</span>
-			<p class="note">${step(r)}</p>
-			<div class="acts">${btn('primary', 'Open its chat', 'Enter')}${btn('ghost', 'Snooze', 'h')}${btn('ghost', 'Done', 'e')}</div></div>
-		<div class="facts">${label('Its workspace')}
-			${fact('Workspace', `<span class="mono">${r.ws}</span>`, 'Open')}
-			${fact('Branch', '<span class="mono">agent/webhook-retries</span>')}
-			${fact('Network', '<span class="mono">github, goproxy</span>', 'Change')}
-			${fact('Tokens', '48.1K <span class="muted">· 41.0K in · 7.1K out</span>')}
-			${fact('Started', '<span class="mono">14:09</span> <span class="muted">· 1 min ago</span>')}</div>
-	</aside>`;
-}
-
-function inbox(state) {
-	const loading = state === 'loading';
-	const all = [...needs, ...rest];
-	const head = pageHead(loading || state === 'error' ? 'Your agents' : 'Your agents / 14 tasks', 'Inbox',
-		'Where your agents wait for you, and what they are doing meanwhile.', state === 'error' ? btn('primary', 'Try again') : btn('ghost', 'All tasks'));
-	const later = ['idle', 'idle'];
-	if (state === 'error') return head + spot({ eyebrow: ['err', 'The Inbox did not load'], verdict: 'The control plane did not answer.', failed: true,
-		ex: 'Your tasks are unchanged, and nothing was approved or denied. Spinbox retries on its own when the connection is back.' });
-	const verdict = loading
-		? `<section class="spot" aria-label="Verdict" aria-busy="true"><div class="say">${skel('30%', 'var(--spin-rank-label-lh)')}${skel('60%', 'var(--spin-rank-verdict-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('40%')}</div>
-			<div class="figs">${`<div class="fig">${skel('40%', 'var(--spin-rank-figure-lh)')}${skel('70%', 'var(--spin-rank-label-lh)')}</div>`.repeat(3)}</div></section>`
-		: state === 'clear'
-			? spot({ eyebrow: ['ok', 'All clear'], verdict: 'Nothing needs you.', ex: '3 agents are working. The last answer you gave was 4 min ago.',
-				signal: [...rest.map((r) => r.k), ...later], figs: [['idle', 0, 'Needs you'], ['ok', 3, 'Working'], ['idle', 3, 'Asleep, later']] })
-			: spot({ eyebrow: ['warn', '8 tasks need you'], verdict: 'Two agents wait for an answer. Three runs failed.',
-				ex: 'The oldest, <b>Bump the kernel config</b>, failed 1 h ago. 3 are working.',
-				signal: [...all.map((r) => r.k), ...later], figs: [['warn', 8, 'Needs you'], ['ok', 3, 'Working'], ['idle', 3, 'Asleep, later']] });
-	const selected = state === 'clear' ? 'retry' : 'migrate';
-	const cards = loading
-		? `<div class="cards" aria-busy="true">${`<div class="card">${skel('50%', 'var(--spin-rank-label-lh)')}${skel('85%', 'var(--spin-rank-name-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('95%')}${skel('60%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-2xs)')}</div>`.repeat(4)}</div>`
-		: state === 'clear'
-			? `<div class="empty"><span class="tile ok">${icon('check')}</span><div><h3 class="rank-name">No question, failure or finished run</h3><p>A task that asks you anything, fails or finishes lands here first. The three working ones are below.</p></div></div>`
-			: `<div class="cards">${needs.map((n) => taskCard(n, n.id === selected)).join('')}</div>`;
-	const list = loading
-		? `<section class="panel" aria-label="Tasks" aria-busy="true">${`<div class="item"><span class="tile idle"></span><span class="body">${skel('45%', 'var(--spin-rank-name-lh)')}${skel('70%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-3xs)')}</span></div>`.repeat(4)}</section>`
-		: `<section class="panel" aria-label="Tasks">
-			<div class="tools"><div class="seg" role="group" aria-label="Filter tasks">${[['All', 4], ['Working', 3], ['Asleep', 1]].map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>${label('4 tasks')}</div>
-			${rest.map((r) => item(r, r.id === selected)).join('')}
-			${folded.map(([w, n]) => `<button class="fold">${icon('chevron-right')}${w} ${label(n)}</button>`).join('')}
-		</section>`;
-	const insp = loading
-		? `<aside class="panel" aria-label="The selected task" aria-busy="true"><div class="insp-top">${skel('120px', 'var(--spin-rank-label-lh)')}</div><div class="insp-task">${skel('80%', 'var(--spin-rank-section-lh)')}${skel('50%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-xs)')}</div></aside>`
-		: inspector(selected);
-	return head + verdict
-		+ sectionHead('Needs you', loading ? '' : state === 'clear' ? '0 tasks' : '8 tasks', 'Oldest decision first') + cards
-		+ sectionHead('Everything else', loading ? '' : '6 tasks', 'Select a task to inspect') + `<div class="split">${list}${insp}</div>`;
-}
-
-// Workspaces, each row as the list reads it, and the last hour GetWorkspaceUsage returns, made the
-// same on every load from a seed, as the prototype makes its own.
-const series = (seed, base, amp, burst) => {
-	let x = seed;
-	return Array.from({ length: 60 }, (_, i) => {
-		x = (x * 9301 + 49297) % 233280;
-		const b = burst && i > burst[0] && i < burst[1] ? burst[2] : 0;
-		return Math.max(0.05, base + amp * (x / 233280 - 0.5) + b);
-	});
+// Why a workspace needs the person and the one step that answers it: it failed, or its agent waits
+// on them, awake or asleep. `key` answers it while its card is the selected one. `of` is the tasks
+// its own is read from, the first that is its.
+const taskOf = (w, of) => of.find((t) => t.workspace === w.name);
+const needOf = (w, of = tasks) => {
+	const task = taskOf(w, of);
+	if (w.state === 'failed') return { k: 'err', word: 'Failed', says: w.failure, why: true, act: 'Start again', key: 's' };
+	if (task?.kind === 'request') return { k: 'warn', word: 'Agent waiting', says: `Asks you to approve a command, for <b>${task.title}</b>.`, act: 'Open request' };
+	if (task?.kind === 'asleep-request') return { k: 'warn', word: 'Agent waiting', says: 'Asleep, and its agent asks you to approve a command. Resume it to answer.', act: 'Resume', key: 's' };
+	return null;
 };
-export const wss = [
-	{ name: 'qboot-73', k: 'err', state: 'Failed', proj: 'platform', run: 'builder', t: '1 h', agent: '<span class="err-t">Its machine\'s kernel panicked, which ended the machine.</span>', acts: btn('sm', 'Start again'),
-		needs: { word: 'Failed', says: 'Its machine\'s kernel panicked, which ended the machine.', why: true, where: 'platform · builder' } },
-	{ name: 'payments-ledger', k: 'warn', state: 'Agent waiting', proj: 'payments', run: 'builder', t: '4 min', agent: 'Asks you to approve a command', use: { own: 2, max: 4, s: series(7, 0.35, 0.25), mem: [2.1, 4] }, acts: btn('sm', 'Open request'),
-		needs: { word: 'Agent waiting', says: 'Asks you to approve a command, for <b>Migrate invoices to the new ledger</b>.', where: 'payments · builder' } },
-	{ name: 'mobile-app', k: 'idle held', state: 'Suspended', proj: 'mobile', run: 'builder', t: '2 h 59 min', agent: 'Asleep; asks you to approve a command', acts: btn('sm', 'Resume'),
-		needs: { k: 'warn', word: 'Agent waiting', says: 'Asleep, and its agent asks you to approve a command. Resume it to answer.', where: 'mobile · builder' } },
-	{ name: 'payments-refunds', k: 'ok', state: 'Running', proj: 'payments', run: 'builder', t: '26 min', agent: 'Finished <span class="muted">· Add idempotency keys to refunds</span>', use: { own: 2, max: 4, s: series(3, 0.2, 0.15), mem: [1.4, 4] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
-	{ name: 'webhooks', k: 'ok', state: 'Running', proj: 'platform', run: 'builder', t: '1 h 12 min', agent: step(rest[1]), use: { own: 2, max: 4, s: series(11, 1.2, 0.6, [38, 52, 1.4]), mem: [3.3, 4] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
-	{ name: 'ranking-model', k: 'ok', state: 'Running', proj: 'search', run: 'builder', t: '3 h 4 min', agent: `Running a command ${step(rest[2])}`, use: { own: 4, max: 8, s: series(5, 3.1, 1.2, [20, 60, 2.6]), mem: [13.2, 16] }, acts: `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` },
-	{ name: 'vmutils', k: 'idle', state: 'Stopped', proj: '', run: '', t: '2 days', agent: 'Done <span class="muted">· Pin vmutils</span>', acts: btn('sm', 'Start') },
-];
-const now = (use) => use.s.at(-1).toFixed(1);
+const needing = machines.filter((w) => needOf(w));
+// Its chip: its state, or that its agent waits on the person while it runs.
+const chipOf = (w, of) => (runs(w) && needOf(w, of) ? ['warn', 'Agent waiting'] : states[w.state]);
+
 let sparks = 0;
-function spark({ own, max, s }) {
+function spark({ vcpus: own, maxVcpus: max, cpu: s }) {
 	const fade = `spark-fade-${sparks++}`;
 	const css = getComputedStyle(document.documentElement);
 	const [W, H] = ['--spin-usage-width', '--spin-usage-height'].map((v) => parseFloat(css.getPropertyValue(v)));
 	const y = (v) => H - (v / max) * H;
 	const line = s.map((v, i) => `${i ? 'L' : 'M'}${((i * W) / (s.length - 1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
-	return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="CPU over the last hour, now ${s.at(-1).toFixed(1)} of ${own} cores${s.some((v) => v > own) ? ', lent more at times' : ''}">
+	return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="CPU over the last hour, now ${s.at(-1).toFixed(1)} of ${own} vCPUs${s.some((v) => v > own) ? ', lent more at times' : ''}">
 		<defs><linearGradient class="fade" id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs>
 		<rect class="lent" x="0" y="0" width="${W}" height="${y(own)}" rx="2"/><line class="own" x1="0" x2="${W}" y1="${y(own)}" y2="${y(own)}"/>
 		<path class="area" fill="url(#${fade})" d="${line} L${W} ${H} L0 ${H} Z"/><path class="line" d="${line}"/><circle class="now" cx="${W}" cy="${y(s.at(-1))}" r="2"/></svg>`;
 }
-const useCell = (w) => {
-	if (!w.use) return '<span class="muted none" aria-label="Not running">—</span>';
-	const n = now(w.use);
-	return `<div class="use">${spark(w.use)}<span class="said"><span><b>${n}</b>/${w.use.own} cores${n > w.use.own ? ' <span class="link">+lent</span>' : ''}</span><span>${w.use.mem[0]}/${w.use.mem[1]} GB</span></span></div>`;
-};
-export const wsRow = (w, byProject) => `<tr>
-	<td><span class="rank-name mono">${w.name}</span></td>
-	<td><span class="st-for"><span class="chip ${w.k}">${mark(w.k)}${w.state}</span><span class="said">${w.t}</span></span></td>
-	<td class="wrap span">${w.agent}</td>
-	<td class="hour span">${useCell(w)}</td>
-	<td class="where wide">${byProject ? '' : `<span>${w.proj || '<span class="muted">Not on a project</span>'}</span>`}<span class="said">${w.run || 'not placed'}</span></td>
-	<td><div class="actions">${w.acts}${more(w.name)}</div></td>
-</tr>`;
+const useCell = (w) => (runs(w)
+	? `<div class="use">${spark(w)}<span class="said"><span><b>${now(w)}</b>/${w.vcpus} vCPUs${now(w) > w.vcpus ? ' <span class="link">+lent</span>' : ''}</span><span>${w.usedGb}/${w.gb} GB</span></span></div>`
+	: '<span class="muted none" aria-label="Not running">—</span>');
 
+// What a workspace's agent asks, does now or left, and nothing where it has no task.
+const agentSays = {
+	request: () => 'Asks you to approve a command',
+	'asleep-request': () => 'Asleep; asks you to approve a command',
+	'failed-workspace': (t, w) => `<span class="err-t">${w.failure}</span>`,
+	finished: (t) => `Finished <span class="muted">· ${t.title}</span>`,
+	working: (t) => `Editing ${path(t.file)} ${said(`· ${span(t.minutes)} ago`)}`,
+	'running-command': (t) => `Running a command ${said(`· ${span(t.minutes)} ago`)}`,
+	asleep: (t) => `Asleep <span class="muted">· ${t.title}</span>`,
+};
+export const workspaceRow = (w, { byProject, of = tasks } = {}) => {
+	const [k, word] = chipOf(w, of), task = taskOf(w, of);
+	const need = needOf(w, of);
+	const acts = need ? btn('sm', need.act) : runs(w) ? `${verb('Suspend')}${btn('sm', 'Open in VS Code')}` : btn('sm', states[w.state][2]);
+	return `<tr>
+	<td><span class="rank-name mono">${w.name}</span></td>
+	<td>${stateFor(k, word, span(w.minutes))}</td>
+	<td class="wrap span">${task ? agentSays[task.kind](task, w) : ''}</td>
+	<td class="hour span">${useCell(w)}</td>
+	<td class="where wide">${byProject ? '' : `<span>${project(w)}</span>`}${said(w.runner || 'not placed')}</td>
+	<td><div class="actions">${acts}${more(w.name)}</div></td>
+</tr>`;
+};
+
+// What agents left for the person to look at: why each is here, where it is, and its verbs, the one
+// that goes to it and Done, which takes it off the list.
+const reviews = {
+	'failed-run': (t) => ['err', `Run failed · ${t.failure} · ${span(t.minutes)}`, 'Open'],
+	'not-sent': (t) => ['err', `Not sent · It cannot be sent as it is: write it again · ${span(t.minutes)}`, 'Write it again'],
+	quiet: (t) => ['warn', `Quiet · No activity for ${span(t.minutes)}`, 'Open'],
+	stopped: (t) => ['idle', `Run stopped · ${span(t.minutes)}`, 'Open'],
+	finished: (t) => ['ok', `Finished · ${span(t.minutes)} · <a href="#" class="link">#${t.pull.number}</a> +${t.pull.additions} −${t.pull.deletions} · checks ${t.pull.checks} · ${t.pull.state}`, 'Review'],
+};
+export const toReview = tasks.filter((t) => t.kind in reviews);
+export const reviewRow = (t, selected) => {
+	const [k, why, word] = reviews[t.kind](t);
+	return row2(t.title, why, mono(t.workspace), { k, verbs: verb(word) + verb('Done'), item: true, selected });
+};
+
+// Workspaces: what needs the person as cards, what agents left to review, and every other machine in
+// a table. All clear is the same machines once each question is answered, nothing is left to review
+// and the failed one is in the trash; Keys shown is Alt held with qboot-73's card selected.
 function workspaces(state) {
-	const byProject = state === 'project';
-	const others = wss.filter((w) => !w.needs);
-	const shown = byProject ? wss : others;
-	const count = (k) => shown.filter((w) => w.k === k || (k === 'ok' && w.k === 'warn')).length;
-	let rows;
-	if (byProject) {
-		const by = Map.groupBy(wss, (w) => w.proj);
-		const keys = [...by.keys()].sort((a, b) => (a === '' ? 1 : b === '' ? -1 : by.get(b).length - by.get(a).length || a.localeCompare(b)));
-		rows = keys.map((p) => {
-			const ws = by.get(p), need = ws.filter((w) => w.needs).length;
-			return `<tr class="group"><td colspan="6" class="rank-label">${p || 'Not on a project'}<span>${ws.length} ${ws.length === 1 ? 'workspace' : 'workspaces'}${need ? ` · ${need} ${need === 1 ? 'needs' : 'need'} you` : ''}</span></td></tr>${ws.map((w) => wsRow(w, true)).join('')}`;
-		}).join('');
-	} else rows = others.map((w) => wsRow(w, false) + (state === 'stop' && w.name === 'webhooks' ? `<tr class="sub" id="confirm-stop-${w.name}"><td colspan="6">${rowConfirm(stopOf(w))}</td></tr>` : '')).join('');
-	const filters = [['All', shown.length], [`${mark('ok')}Running`, count('ok')], [`${mark('idle held')}Suspended`, count('idle held')], [`${mark('idle')}Stopped`, count('idle')], ...(byProject ? [[`${mark('err')}Failed`, count('err')]] : [])];
-	return pageHead('Your machines / 7 workspaces in 4 projects', 'Workspaces', 'Each one a virtual machine of its own, and what runs in it.',
-		btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"') + btn('ghost', 'Trash <span class="mono">1</span>'))
-		+ spot({ eyebrow: ['warn', '3 workspaces need you'], verdict: '<span class="mono">qboot-73</span> failed. Two agents wait for you.',
-			ex: 'The agents in <b class="mono">payments-ledger</b> and <b class="mono">mobile-app</b> ask to run a command; <b class="mono">mobile-app</b> is asleep.',
-			signal: wss.map((w) => w.k), figs: [['ok', 4, 'Running'], ['idle', 2, 'At rest'], ['err', 1, 'Failed']] })
-		+ sectionHead('Needs you', '3 workspaces', 'The next move is yours')
-		+ `<div class="cards">${wss.filter((w) => w.needs).map((w) => card({ k: w.needs.k ?? w.k, word: w.needs.word, t: w.t, title: w.name, mono: true, says: w.needs.says, why: w.needs.why,
-			foot: `<span class="said">${w.needs.where}</span><span class="acts">${more(w.name)}${w.acts}</span>` })).join('')}</div>`
-		+ sectionHead(byProject ? 'All workspaces' : 'Others', byProject ? '7 in 4 projects' : '4 workspaces', byProject ? 'By project' : 'Running and at rest')
-		+ `<section class="panel"><div class="tools"><span class="input">${icon('search')}Name or image${kbd('f')}</span>
+	const head = (counted, acts) => pageHead(`Your machines${counted}`, 'Workspaces', 'Each one a virtual machine of its own, and what runs in it.', acts);
+	const make = btn('primary', 'New workspace', 'n');
+	if (state === 'loading') return head('', refresh() + make) + loadingSpot() + loadingRows(4);
+	if (state === 'error') return head('', btn('primary', 'Try again')) + spot({ eyebrow: ['err', 'Your workspaces did not load'], verdict: 'The control plane did not answer.', failed: true,
+		ex: 'Your workspaces are as they were: nothing was started, stopped or deleted. The page reads them again once the connection is back.' });
+	const clear = state === 'clear', byProject = state === 'project';
+	const of = clear ? tasks.filter((t) => ['working', 'running-command', 'asleep'].includes(t.kind)) : tasks;
+	const all = clear ? machines.filter((w) => w.state !== 'failed') : machines;
+	const needs = all.filter((w) => needOf(w, of));
+	const listed = byProject ? all : all.filter((w) => !needs.includes(w));
+	const holds = (n) => `${n} in ${count(new Set(all.map((w) => w.project).filter(Boolean)).size, 'project')}`;
+	const counted = holds(count(all.length, 'workspace'));
+	const inState = (ws, ...of) => ws.filter((w) => of.includes(w.state)).length;
+	const rows = byProject ? Object.entries(Object.groupBy(all, (w) => w.project)).sort(([a, x], [b, y]) => (a === '') - (b === '') || y.length - x.length || a.localeCompare(b)).map(([p, ws]) => {
+		const need = ws.filter((w) => needs.includes(w)).length;
+		return `<tr class="group"><td colspan="6" class="rank-label">${p || 'Not on a project'}<span>${count(ws.length, 'workspace')}${need ? ` · ${need} ${need === 1 ? 'needs' : 'need'} you` : ''}</span></td></tr>${ws.map((w) => workspaceRow(w, { byProject })).join('')}`;
+	}) : listed.map((w) => workspaceRow(w, { of }) + (state === 'stop' && w.name === 'webhooks' ? `<tr class="sub" id="confirm-stop-${w.name}"><td colspan="6">${rowConfirm(stopOf(w))}</td></tr>` : ''));
+	const filters = [['All', listed.length], ...['running', 'suspended', 'stopped', 'failed'].map((s) => [`${mark(states[s][0])}${states[s][1]}`, inState(listed, s)])].filter(([, n]) => n);
+	const atWork = of.filter((t) => ['working', 'running-command'].includes(t.kind)).length;
+	const figs = [['ok', inState(all, 'running'), 'Running'], ['idle', inState(all, 'suspended', 'stopped'), 'At rest'], ['err', inState(all, 'failed'), 'Failed']].filter(([, n]) => n);
+	const deletable = all.filter((w) => !runs(w));
+	return head(` / ${counted}`, refresh() + btn('ghost', `Trash ${mono(trash.names.length)}`) + opens('Delete all', 'confirm-delete-all', { danger: true }) + make)
+		+ `<div class="asked" id="confirm-delete-all" hidden>${rowConfirm({ id: 'delete-all', level: 'typed-name', name: 'delete all', verb: `Delete ${count(deletable.length, 'workspace')}`, ask: `Delete ${deletable.length} of ${all.length} workspaces?`,
+			does: 'Each workspace at rest is deleted with what it holds; one that runs is left as it is.',
+			touches: [['Deleted', `${and(deletable.map((w) => mono(w.name)))}, with disks, snapshots and chats`], ['Kept', `${and(all.filter(runs).map((w) => mono(w.name)))}: stop one to delete it`]],
+			note: `The trash keeps them for ${trash.days} days.`, instead: 'To choose which go, delete each from its own menu.', insteadVerb: 'Show them all' })}</div>`
+		+ (clear ? spot({ eyebrow: ['ok', 'All clear'], verdict: 'Nothing needs you.', ex: `${numbers[atWork]} agents are working.`, signal: all.map((w) => chipOf(w, of)[0]), figs })
+			: spot({ eyebrow: ['warn', `${count(needs.length, 'workspace')} need you`], verdict: `${mono('qboot-73')} failed. Two agents wait for you.`,
+				ex: `The agents in ${strong('payments-ledger')} and ${strong('mobile-app')} ask you to approve a command; ${strong('mobile-app')} is asleep.`,
+				signal: [...needs, ...all.filter((w) => !needs.includes(w))].map((w) => chipOf(w, of)[0]), figs }))
+		+ (clear ? '' : sectionHead('Needs you', count(needs.length, 'workspace'), 'The next move is yours')
+			+ `<div class="cards">${needs.map((w) => {
+				const { act, key, ...need } = needOf(w), selected = state === 'keys' && w === needs[0];
+				return card({ ...need, t: span(w.minutes), title: w.name, mono: true, selected, foot: `${said(`${w.project} · ${w.runner}`)}<span class="acts">${more(w.name)}${btn('sm', act, selected ? key : '')}</span>` });
+			}).join('')}</div>`
+			+ sectionHead('To review', count(toReview.length, 'thread'), 'What agents left for you') + `<section class="panel review">${toReview.map((t) => reviewRow(t)).join('')}</section>`)
+		+ sectionHead(byProject || clear ? 'All workspaces' : 'Others', byProject ? holds(all.length) : clear ? counted : count(listed.length, 'workspace'), byProject ? 'By project' : 'Running and at rest')
+		+ `<section class="panel"><div class="tools"><span class="input">${icon('search')}Name or image</span>
 			<div><div class="seg" role="group" aria-label="Filter workspaces">${filters.map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>
 			${btn('ghost sm', 'By project', '', ` aria-pressed="${byProject}" data-state="${byProject ? 'list' : 'project'}"`)}</div></div>
-			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h, h === 'Where' ? 'wide' : '')).join('')}</tr></thead><tbody>${rows}</tbody></table></section>`;
+			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h, h === 'Where' ? 'wide' : '')).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
 }
 
 // A log of what happened, newest first: its clock time, what it happened to, and what.
-export const log = (events) => `<section class="panel"><table class="table log"><tbody>${events.map((e) => `<tr>${e.map((c, i) => i === 0 ? `<td><span class="said">${c}</span></td>`
-	: i === e.length - 1 ? `<td class="wrap span">${c}</td>` : `<td><span class="mono">${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+export const log = (events) => `<section class="panel"><table class="table log"><tbody>${events.map((e) => `<tr>${e.map((c, i) => (i === 0 ? `<td>${said(c)}</td>` : i === e.length - 1 ? `<td class="wrap span">${c}</td>` : `<td>${mono(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></section>`;
 
 // An action happens where its object is, and a screen never chooses its surface: it says what the
 // action is, and one of five components draws it (the operator, 2026-12-05, spin-stack/brand#87).
@@ -284,7 +263,6 @@ export const log = (events) => `<section class="panel"><table class="table log">
 // takes away. Its shape: { id, made, phase, open, confirmed, draft, errors: [{ key, at, says }],
 // server: { by, at, values } }; values are confirmed under draft.
 const values = (e) => ({ ...e.confirmed, ...e.draft });
-const and = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 // What a draft says, in words: the row says it while its editor is open and while it is closed.
 const draftSays = (e, kind) => `<span class="draft-says rank-label">${e.made ? `New · not ${kind.made} yet` : 'Draft<span class="open-only"> · not saved</span>'}</span>`;
 
@@ -318,7 +296,7 @@ function field(e, f) {
 		const rows = v.map((p, i) => {
 			const [n, proto] = p === 'ping' ? ['', 'Ping'] : p.split('/');
 			return `<div class="port"><select aria-label="Protocol of port ${i + 1}"${held(true)}>${['TCP', 'UDP', 'Ping'].map((o) => `<option${o.toLowerCase() === (proto ?? 'tcp').toLowerCase() ? ' selected' : ''}>${o}</option>`).join('')}</select>
-				<input id="${id}${i ? `-${i}` : ''}" class="mono" aria-label="Port ${i + 1}" value="${n}"${p === 'ping' ? ' placeholder="No port"' : ''}${aria(i)}>${btn('ghost sm', 'Remove', '', ` type="button"${held(true)}`)}</div>`;
+				<input id="${id}${i ? `-${i}` : ''}" class="mono" aria-label="Port ${i + 1}" value="${n}"${p === 'ping' ? ' placeholder="No port"' : ''}${aria(i)}><button class="verb" type="button"${held(true)}>Remove</button></div>`;
 		}).join('');
 		// Its rows are too wide to halve, so in a conflict theirs is under yours, each named as elsewhere.
 		return `<fieldset class="field"><legend>${f.label}</legend>${theirs ? badge('idle', 'Your draft') : ''}<div class="ports">${rows}</div>${said}${theirs ? beside(e, server) : ''}<span><button class="verb" type="button"${held(true)}>Add a port</button></span>${hint}</fieldset>`;
@@ -329,9 +307,9 @@ function field(e, f) {
 }
 // The server's value of a field, beside the draft's, in a conflict.
 const beside = (e, server) => `<div class="theirs">${badge('warn', `Saved at ${e.server.at}`)}<span class="mono-lines">${(Array.isArray(server) ? server : [server]).map((x) => `<span class="mono">${x}</span>`).join('')}</span></div>`;
-// A form's rows: a field, or two side by side, which a phone stacks.
-const fieldRows = (e, rows) => rows.map((r) => (Array.isArray(r) ? `<div class="pair">${r.map((f) => field(e, f)).join('')}</div>` : field(e, r))).join('');
-const fieldsOf = (rows) => rows.flat();
+// A form's rows: a field, two side by side, which a phone stacks, or what is said of them (html).
+const fieldRows = (e, rows) => rows.map((r) => (Array.isArray(r) ? `<div class="pair">${r.map((f) => field(e, f)).join('')}</div>` : r.html ?? field(e, r))).join('');
+const fieldsOf = (rows) => rows.flat().filter((f) => f.key);
 // The server's refusal of more than one field, over them: each field it named, in its order, a link
 // to the field. A refusal of one field is said at that field alone.
 const errorSummary = (e, rows, notDone) => {
@@ -358,34 +336,36 @@ export function rowEditor(e, kind, head) {
 	const v = values(e);
 	const opener = e.made ? '' : `<button class="verb" aria-expanded="${e.open}" aria-controls="edit-${e.id}">${e.open ? 'Close' : e.phase === 'idle' ? 'Edit' : 'Resume'}</button>`;
 	const conflict = e.phase === 'conflict' ? `<div class="conflict-says" role="alert"><b>${mark('warn')}${e.server.by} saved this at ${e.server.at}, after you opened it.</b><span>Their value is beside yours at each field they changed. Nothing was saved, and nothing of theirs was overwritten.</span></div>` : '';
-	return `<div class="row-editor${e.made ? ' draft-row' : ''}"${e.made ? ` id="row-${e.id}"` : ''} data-phase="${e.phase}"${e.phase === 'idle' ? '' : ' data-draft data-changed'}>
+	return `<div class="row-editor${e.made ? ' draft-row' : ''}"${e.made ? ` id="row-${e.id}"` : ''} data-phase="${e.phase}"${e.phase === 'idle' ? '' : ' data-draft data-changed'}${e.made && !e.open ? ' hidden' : ''}>
 		<div class="row2"><div class="k"><b class="rank-name${head.mono ? ' mono' : ''}">${head.name}</b><span>${head.sub}</span></div>
 			<div class="v">${draftSays(e, kind)}${head.value ?? ''}${opener || head.more ? `<span class="verbs">${opener}${head.more ?? ''}</span>` : ''}</div></div>
-		<form class="editor" id="edit-${e.id}" aria-label="${e.made ? `New ${kind.noun}` : `Edit ${head.name}`}"${e.open ? '' : ' hidden'}${e.phase === 'saving' ? ' aria-busy="true"' : ''}>
+		<form class="editor" id="edit-${e.id}" aria-label="${e.made ? `New ${kind.noun}` : `Edit ${head.name}`}"${e.open || e.made ? '' : ' hidden'}${e.phase === 'saving' ? ' aria-busy="true"' : ''}>
 			${errorSummary(e, rows, notDone)}${conflict}
-			<div class="fields">${fieldRows(e, rows)}</div>
+			<div class="fields">${fieldRows(e, rows)}${kind.more ? `<span><button class="verb" type="button"${e.phase === 'saving' ? ' disabled' : ''}>${kind.more}</button></span>` : ''}</div>
 			<p class="meaning">${label('What it means')}<span>${kind.meaning(v, e)}</span></p>
 			<div class="edit-foot"><p class="says">${footSays(e, kind, notDone)}</p><div class="acts">${btn('ghost', 'Discard', '', ` type="button" data-close${e.phase === 'saving' ? ' disabled' : ''}`)}${sendButton(e, kind)}</div></div>
 		</form>
 	</div>`;
 }
 
-// A form page: a long thing made on a page of its own, with its way back to its list, its sections,
-// a summary of what Create makes before Create, and its draft kept while the person moves inside
-// the console. Its summary is the page's spot: the one thing a form page has to say is what it
-// makes.
+// The list of a page's sections beside them, each [id, title], where the person is on the selected tint.
+const railOf = (sections) => `<nav class="rail" aria-label="On this page">${label('On this page')}${sections.map(([id, title], i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${title}</a>`).join('')}</nav>`;
+
+// A form page: a long thing made on a page of its own, with its way back to its list, its verb in
+// its head, which sends the form whose id it names, its sections, and a summary of what Create makes.
+// Its summary is the page's spot: the one thing a form page has to say is what it makes. Its draft is
+// kept while the person moves inside the console, and its foot says for how long.
 export function formPage(e, f) {
 	const rows = f.sections.flatMap(([, , , r]) => r);
 	return `<div class="form-page">
 		<a href="#" class="back">${icon('arrow-left')}${f.back}</a>
-		${pageHead(f.eyebrow, f.title, f.line, draftSays(e, f.kind))}
-		<div class="with-rail"><form aria-label="${f.title}"${e.phase === 'saving' ? ' aria-busy="true"' : ''}>
+		${pageHead(f.eyebrow, f.title, f.line, draftSays(e, f.kind) + (e.phase === 'saving' ? btn('primary', `${f.kind.sending(e)}…`, '', ` type="submit" form="${e.id}" aria-disabled="true"`) : btn('primary', f.kind.send(e), '', ` type="submit" form="${e.id}"`)))}
+		<div class="with-rail"><form id="${e.id}" aria-label="${f.title}"${e.phase === 'saving' ? ' aria-busy="true"' : ''}>
 			${errorSummary(e, rows, f.kind.made)}
 			${f.sections.map(([id, title, intro, r]) => `<section id="${id}">${sectionHead(title)}${intro ? `<p class="intro">${intro}</p>` : ''}<div class="panel"><div class="fields">${fieldRows(e, r)}</div></div></section>`).join('')}
 			<section id="summary">${sectionHead('What Create makes')}${spot(f.summary(values(e)))}</section>
-			<div class="edit-foot form-foot"><p class="says">${e.phase === 'failed' ? `Nothing was ${f.kind.made}, and your values are kept. ` : ''}${f.kept}</p><div class="acts">${btn('ghost', f.leave, '', ' type="button"')}${e.phase === 'saving' ? btn('primary', `${f.kind.sending(e)}…`, '', ' type="submit" aria-disabled="true"') : btn('primary', f.kind.send(e), '', ' type="submit"')}</div></div>
-		</form><nav class="rail" aria-label="On this page">${label('On this page')}${[...f.sections.map(([id, title]) => [id, title]), ['summary', 'What Create makes']]
-			.map(([id, name], i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join('')}</nav></div>
+			<p class="form-foot">${e.phase === 'failed' ? `Nothing was ${f.kind.made}, and your values are kept. ` : ''}${f.kept}</p>
+		</form>${railOf([...f.sections, ['summary', 'What Create makes']])}</div>
 	</div>`;
 }
 
@@ -413,7 +393,7 @@ export function rowConfirm(c) {
 
 // Help beside the control it explains, opened by a verb beside it: what it says opens under the
 // control, and the query and what it found stay where they are.
-export const disclosure = (id, title, body) => `<section class="disclosure" id="${id}" aria-label="${title}">${body}</section>`;
+export const disclosure = (id, title, body, open) => `<section class="disclosure" id="${id}" aria-label="${title}"${open ? '' : ' hidden'}>${body}</section>`;
 
 // What changes from one surface to another of the same object: a policy's fields, what its draft
 // means and what saving it does; a port's.
@@ -421,10 +401,12 @@ const kinds = {
 	policy: {
 		noun: 'policy', made: 'created',
 		fields: (e) => [...(e.made ? [{ key: 'name', label: 'Name', mono: true, hint: 'What a workspace names it by: letters, digits, - and _, up to 32.' }] : []),
-			[{ key: 'dest', label: 'Destinations', kind: 'lines', hint: 'One per line: a domain name, exact or starting with *., an IPv4 address or a prefix. With none, the ports at every address.' },
-				{ key: 'ports', label: 'Ports', kind: 'ports', hint: 'A port or a range, such as 8000-8100. With none, every port at the destinations.' }]],
+			[{ key: 'destinations', label: 'Destinations', kind: 'lines', hint: 'One per line, a domain name (exact, or starting with *.), an IPv4 address or a prefix, or none for every address.' },
+				{ key: 'ports', label: 'Ports', kind: 'ports', hint: 'A port or a range, such as 8000-8100, or none for every port.' }],
+			{ key: 'brokered', label: 'Brokered', kind: 'check', hint: 'The runner’s egress proxy stands in for these names: a machine reaches them through it, and it sets the headers below.' }],
+		more: 'Add a rule',
 		meaning: (v, e) => `A workspace under <span class="mono">${v.name ?? e.id}</span> reaches ${reach(v)}, and nothing else.`,
-		saves: (e) => `${e.made ? 'Create' : 'Save'} makes revision 9 of the fleet's policies: each runner takes it on its next heartbeat.`,
+		saves: (e) => `${e.made ? 'Create' : 'Save'} sends it to the runners: each takes it on its next heartbeat.`,
 		send: (e) => (e.made ? 'Create' : 'Save'),
 		sending: (e) => (e.made ? 'Creating' : 'Saving'),
 	},
@@ -442,308 +424,367 @@ const kinds = {
 	project: { made: 'created', send: () => 'Create project', sending: () => 'Creating' },
 };
 // What a policy lets a workspace reach: its destinations on its ports.
-const reach = ({ dest, ports }) => `${dest.length ? and(dest.map((d) => `<span class="mono">${d}</span>`)) : 'every address'}, on ${ports.length ? and(ports.map((p) => `<span class="mono">${p}</span>`)) : 'every port'}`;
+const reach = ({ destinations, ports }) => `${destinations.length ? and(destinations.map(mono)) : 'every address'}, on ${ports.length ? and(ports.map(mono)) : 'every port'}`;
 
 // What a stop asks, in a workspace's row and under its page's head: it takes what its processes hold.
 const stopOf = (w) => ({ id: `stop-${w.name}`, level: 'consequences', takes: true, verb: 'Stop', ask: `Stop <span class="mono">${w.name}</span>?`,
 	does: 'Stop asks its machine to shut down, and a start boots its disk again. To keep its processes as they are, suspend it instead: Resume picks up where it was.',
 	touches: [['Gone', 'Its running processes, and what they have not written to its disk'], ['Kept', 'Its disk, its snapshots and its name']] });
 
-// payments-refunds, one workspace: what wants the person, where it runs, what it holds, its agent and
-// what happened to it. Running, with the confirmation a stop asks open under its head, or at rest:
+// An id, or an address, with the button that copies it.
+const copied = (value, what) => `<span class="copied">${value}${btn('ghost icon sm', icon('copy'), '', ` aria-label="Copy ${what}"`)}</span>`;
+const shortId = (id) => id.slice(-8);
+
+// payments-refunds, one workspace: what wants the person, its agent, where it runs, its ports and what
+// it holds, and beside them what protects it, what happened to it and what it is. Running, with a port
+// being published or its menu open, with the confirmation a stop asks open under its head, or at rest:
 // suspended with its memory or stopped with its disk, each saying which and drawing no use.
 function workspace(state) {
-	const w = wss.find((x) => x.name === 'payments-refunds');
-	const rest = state === 'suspended' || state === 'stopped';
-	return pageHead('Workspace / payments', 'payments-refunds', `On <span class="mono">builder</span>, with 2 cores and 4 GB of its own. ${state === 'suspended' ? 'Suspended for 2 min' : state === 'stopped' ? 'Stopped for 2 min' : 'Running for 26 min'}.`,
-		(rest ? btn('primary', state === 'suspended' ? 'Resume' : 'Start') : btn('', 'Suspend') + btn('primary', 'Open in VS Code')) + (state === 'menu' ? menu('payments-refunds', [[['Open a terminal'], ['Share'], ['Publish a port'], ['Take a snapshot']], [['Clone'], ['Move'], ['Stop']], [['Delete', true]]]) : more('payments-refunds', '')))
-		+ (state === 'stop' ? rowConfirm(stopOf(w)) : '')
-		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['History'], ['Settings']], 'Overview')
-		+ (state === 'suspended' ? spot({ eyebrow: ['idle held', 'Suspended'], verdict: 'Suspended with its memory. Resume picks up where it was.',
-			ex: 'You suspended it at 14:12. Its processes, its terminal and its agent are as they were, and two things still want you. Checked at 14:14:02.', figs: [['', 6.1, 'Of 20 GB disk']] })
-		: state === 'stopped' ? spot({ eyebrow: ['idle', 'Stopped'], verdict: 'Stopped. Its disk is kept, and Start boots it again.',
-			ex: 'You stopped it at 14:12. Its processes ended, and what they wrote to its disk is there. Two things still want you. Checked at 14:14:02.', figs: [['', 6.1, 'Of 20 GB disk']] })
-		: spot({ eyebrow: ['warn', '2 things want you'], verdict: 'Running, and two things want you. Neither stops it.',
-			ex: '<b class="mono">registry.npmjs.org</b> was refused in the last hour, and its agent finished <b>Add idempotency keys to refunds</b>. Checked at 14:10:02.',
-			figs: [['', now(w.use), 'Of 2 cores'], ['', w.use.mem[0], 'Of 4 GB'], ['', 6.1, 'Of 20 GB disk']] }))
-		+ sectionHead('Needs you', '2 things', rest ? '' : 'Neither stops it')
-		+ `<div class="cards">${card({ k: 'warn', word: 'Refused', t: '11 min', title: 'registry.npmjs.org', mono: true, says: 'Its network allows github and goproxy, and neither reaches npm.',
-			foot: `<span class="said">github, goproxy</span><span class="acts">${btn('sm', 'Allow npm')}</span>` })}${card({ k: 'ok', word: 'Finished', t: '12 min', title: 'Add idempotency keys to refunds',
-			says: '<span class="link">#1532</span> +182 −47, checks passing, waiting for your review.', foot: `${go('Open #1532')}<span class="said">agent/refund-keys</span>` })}</div>`
+	const w = machines.find((x) => x.name === refunds.name), thread = taskOf(w, tasks);
+	const rest = ['suspended', 'stopped'].includes(state), suspended = state === 'suspended';
+	const { runner, checkout, refused, ports, snapshots: [snapshot] } = refunds;
+	const listening = rest ? [] : ports.listening;
+	const allows = w.policies.join(', ');
+	const holds = `${mono(w.runner)}, with ${w.vcpus} vCPUs and ${w.gb} GB of its own`;
+	const left = `You ${suspended ? 'suspended' : 'stopped'} it at ${at(refunds.putDown)}.`;
+	return pageHead(`Workspace / ${w.project}`, w.name, `On ${holds}. ${rest ? `${states[state][1]} for ${span(refunds.putDown)}` : `Running for ${span(w.minutes)}`}.`,
+		verb('What it needs') + (rest ? btn('primary', states[state][2], 's') : btn('', 'Suspend') + btn('primary', 'Open in VS Code', 'v'))
+		+ (state === 'menu' ? menu(w.name, [[['Open a terminal'], ['Share'], ['Publish a port'], ['Take a snapshot']], [['Clone'], ['Move'], ['Stop']], [['Delete', true]]]) : more(w.name, '')))
+		+ (state === 'stop' ? `<div class="asked">${rowConfirm(stopOf(w))}</div>` : '')
+		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['Settings']], 'Overview')
+		+ (rest ? spot({ eyebrow: [states[state][0], states[state][1]], verdict: suspended ? 'Suspended with its memory. Resume picks up where it was.' : 'Stopped. Its disk is kept, and Start boots it again.',
+			ex: `${left} ${suspended ? 'Its processes, its terminal and its agent are as they were' : 'Its processes ended, and what they wrote to its disk is there'}. One thing still wants you. Checked at ${at(0, true)}.` })
+		: spot({ eyebrow: ['warn', '1 thing wants you'], verdict: 'Running, and one thing wants you. It does not stop it.',
+			ex: `${strong(refused.name)} was refused in the last hour. Checked at ${at(0, true)}.`,
+			figs: [['', now(w), `Of ${w.vcpus} vCPUs`], ['', w.usedGb, `Of ${w.gb} GB`]] }))
+		+ sectionHead('Needs you', '1 thing', rest ? '' : 'It does not stop it')
+		+ `<div class="cards">${card({ k: 'warn', word: 'Refused', title: refused.name, mono: true, says: `It was refused in the last hour: its network allows ${and(w.policies)}, and the ${refused.policy} policy lets it through.`,
+			foot: `${said(allows)}<span class="acts">${btn('sm', `Allow ${refused.policy}`)}</span>` })}</div>`
 		+ `<div class="cols"><div>
-			${sectionHead('Where it runs')}<section class="panel">
-				${row2('Runner', 'Its host, of the class default: an <span class="mono">m7i.4xlarge</span> in <span class="mono">us-east-1a</span>', `<span class="said">builder</span>${verb('Open')}`)}
-				${row2('Network', 'What it may reach; everything else is refused', `<span class="said">github, goproxy</span>${verb('Change')}`)}
-				${rest ? '' : row2('From your computer', 'A shell in it, from your terminal', `<span class="said">spin ssh payments-refunds</span>${verb('Copy')}`)}
+			${sectionHead('Ask its agent')}<form class="panel ask"><textarea rows="3" aria-label="What the agent should do" placeholder="What should the agent do in ${w.name}?"></textarea>
+				<div class="edit-foot"><p class="says">${rest ? `It is ${state}, and asking ${suspended ? 'resumes' : 'starts'} it. ` : ''}A new thread, on this machine and its files.</p>${btn('', 'Start', '', ' type="submit"')}</div></form>
+			${sectionHead('Its threads', '1 thread', '', btn('sm', 'Open'))}<section class="panel">
+				${row2(thread.title, `Agent idle · ${thread.model} · ${span(thread.minutes)} ago · ${mono(w.project)}`, '', { k: 'idle', verbs: verb('Open its chat') })}
 			</section>
-			${sectionHead('Ports', '1 port', '', btn('sm', 'Publish a port', '', ' aria-expanded="true" aria-controls="row-port-3000" data-make'))}<section class="panel">
-				${rowEditor({ id: 'port-3000', made: true, phase: 'editing', open: true, draft: { port: 3000, note: 'Development server', https: false } }, kinds.port, { name: 'Port 3000', sub: 'Development server' })}
-				${rowEditor({ id: 'port-8080', phase: 'idle', open: false, confirmed: { port: 8080, access: 'Private' } }, kinds.port, { name: 'Port 8080', sub: 'API · reached by you alone, logged in',
-					value: '<span class="said">8080-payments-refunds</span>', more: more('port 8080') })}
+			${sectionHead('Where it runs')}<section class="panel">
+				${row2('Runner', `Its host, of the class ${runner.class}: an ${mono(runner.machine)} in ${mono(runner.zone)}`, mono(w.runner), { verbs: verb('Open') })}
+				${rest ? '' : row2('From your computer', 'A shell in it, from your terminal · <a href="#" class="link">Set up a computer</a>', mono(`spin ssh ${w.name}`), { verbs: verb('Copy') })}
+				${row2('Checkout', `Checked out ${mono(checkout.ref)} (${mono(checkout.commit)}) into ${path(checkout.path)} ${span(checkout.minutes)} ago`)}
+			</section>
+			${sectionHead('Ports', count(listening.length + ports.published.length, 'port'), '', btn('sm', 'Publish a port', '', ` aria-expanded="${state === 'port'}" aria-controls="row-port-${drafts.port.port}" data-make`))}
+			<p class="intro">Publish a port to reach a service in your workspace at an HTTPS address, private to you until you change who reaches it.</p><section class="panel">
+				${rowEditor({ id: `port-${drafts.port.port}`, made: true, phase: 'editing', open: state === 'port', draft: { ...drafts.port, https: false } }, kinds.port, { name: `Port ${drafts.port.port}`, sub: drafts.port.note })}
+				${listening.map((p) => row2(`Port ${p}`, 'Listening, not published', '', { verbs: verb('Publish and open') })).join('')}
+				${ports.published.map((p) => rowEditor({ id: `port-${p.port}`, phase: 'idle', open: false, confirmed: p }, kinds.port, { name: `Port ${p.port}`, sub: `${p.note} · reached by its owner alone, logged in`,
+					value: copied(`<a href="#" class="link mono out">${p.port}-${w.name}${icon('external-link')}</a>`, `port ${p.port}’s address`), more: more(`port ${p.port}`) })).join('')}
 			</section>
 			${sectionHead('Resources')}<section class="panel">
-				${row2('CPU', 'Holds 2 cores, and may borrow up to 4', `${rest ? '' : `<span class="use">${spark(w.use)}<span class="said"><span><b>${now(w.use)}</b>/2 cores</span></span></span>`}${verb('Resize')}`)}
-				${row2('Memory', 'Holds 4 GB; what it does not use stays its own', rest ? '' : `<span class="use ok">${meter('ok', 35)}<span class="said"><span><b>${w.use.mem[0]}</b>/4 GB</span></span></span>`)}
-				${row2('Disk', 'Volume <span class="mono">3f9a2c1e</span>, published 2 min ago', `<span class="use ok">${meter('ok', 31)}<span class="said"><span><b>6.1</b>/20 GB</span></span></span>`)}
+				${row2('CPU', `Holds ${w.vcpus} vCPUs, and may borrow up to ${w.maxVcpus} vCPUs`, rest ? '' : `<span class="use">${spark(w)}<span class="said"><span><b>${now(w)}</b>/${w.vcpus} vCPUs</span></span></span>`, { verbs: verb('Edit') })}
+				${row2('Memory', `Holds ${w.gb} GB`, rest ? '' : `<span class="use ok">${meter('ok', Math.round((w.usedGb / w.gb) * 100))}<span class="said"><span><b>${w.usedGb}</b>/${w.gb} GB</span></span></span>`)}
+				${row2('Disk', `Volume ${mono(shortId(refunds.volume))} (<a href="#" class="link">Storage</a>)`, `${w.diskGb} GB`)}
+				${rest ? '' : row2('Last hour', 'No traffic', '', { verbs: verb('Charts') })}
 			</section>
 		</div><div>
-			${sectionHead('Its agent')}<section class="panel">
-				${row2('Add idempotency keys to refunds', `<span class="st ok">${mark('ok')}Finished 12 min ago</span>`, verb('Open its chat'))}
-				${row2('Branch', 'The head of <span class="link">#1532</span>', '<span class="said">agent/refund-keys</span>')}
+			${sectionHead('Protection')}<section class="panel">
+				${row2('Machine', rest ? 'A virtual machine of its own, once it runs' : 'A virtual machine of its own, with a kernel no other workspace shares', '', { k: rest ? 'idle' : 'ok' })}
+				${row2('Kernel', 'Not sealed: its size boots the plain kernel', 'Plain', { k: 'idle' })}
+				${row2('Live patches', 'None: only a workspace that boots shirudo takes them', '', { k: 'idle' })}
+				${row2('Network', rest ? 'Once it runs, what its policies allow and nothing else' : `It reaches what its policies allow; everything else is refused<br>${refused.name} refused in the last hour`, mono(allows), { k: rest ? 'idle' : 'warn', verbs: verb('Change') })}
 			</section>
-			${sectionHead('What happened', rest ? '7 events' : '6 events', '', go('All of it'))}
-			${log([...(state === 'suspended' ? [['14:12', 'Suspended by you, with its memory']] : state === 'stopped' ? [['14:12', 'Stopped by you: its disk is kept']] : []), ['14:03', '<span class="warn-t">Refused <span class="mono">registry.npmjs.org</span></span>'], ['13:58', 'Its agent finished and opened <span class="link">#1532</span>'], ['13:44', 'Started'],
-				['13:43', 'Resumed from a snapshot\'s memory'], ['13:20', 'Suspended after nobody used it'], ['11:36', 'Made on <span class="mono">builder</span>']])}
+			${sectionHead('What happened', count(refunds.happened.length + (rest ? 1 : 0), 'event'), '', go('All of it'))}
+			${log([...(rest ? [[at(refunds.putDown), `${suspended ? 'Suspended by you, with its memory' : 'Stopped by you: its disk is kept'}`]] : []), ...refunds.happened.map((e) => [at(e.minutes), e.says])])}
+			${sectionHead('What it is')}<section class="panel">
+				${row2('ID', 'Its id, as the CLI and the API take it', copied(mono(shortId(w.id)), 'its id'))}
+				${row2('Image', 'What it was made from', mono(refunds.image))}
+				${row2('Snapshot', `Taken ${span(snapshot.minutes)} ago`, copied(mono(shortId(snapshot.id)), 'its newest snapshot’s id'), { verbs: verb('Take') })}
+				${rest ? '' : row2('Suspends', 'Once idle, or once it has run as long as the installation allows', 'Not in the next 10 min', { verbs: verb('Keep') })}
+			</section>
 		</div></div>`;
 }
 
-// Settings: who the person is here, and every key that logs in as them.
+// Settings: who the person is here, every key that logs in as them, what their agents log in with and
+// how their next workspace begins.
 function settings(state) {
-	const key = (name, why, act) => row2(name, why, verb(act, true));
-	const section = (id, title, n, intro, add, rows) => `<section id="${id}">${sectionHead(title, n, '', add ? btn('sm', add) : undefined)}${intro ? `<p class="intro">${intro}</p>` : ''}<div class="panel">${rows.join('')}</div></section>`;
+	const print = ({ fingerprint: f }) => `${mono(`${f.slice(0, 13)}…${f.slice(-7)}`)}`;
+	const ends = ({ inMinutes: m }) => (m === undefined ? 'never runs out' : m < 12 * 60 ? `runs out in ${span(m)}` : `runs out ${day(-m, true)}`);
+	const [expiring, lasting] = keys.api, [session] = keys.terminal, until = at(-expiring.inMinutes);
+	const andMore = (scopes) => `${scopes[0]} and ${scopes.length - 1} more`;
+	const edit = verb('Edit') + verb('Delete', true);
+	const section = (id, title, n, intro, add, rows) => [id, title, `<section id="${id}">${sectionHead(title, n, '', add ? btn('sm', add) : undefined)}${intro ? `<p class="intro">${intro}</p>` : ''}<div class="panel">${rows.join('')}</div></section>`];
+	const sections = [
+		section('profile', 'Profile', '', '', '', [
+			row2('Name', 'From your identity provider, which is where it is changed', person.name),
+			row2('Email', 'Where this installation writes to you', person.email),
+			row2('ID', 'What the API and the audit log call you', mono(person.id), { verbs: verb('Copy') }),
+			row2('Role', 'What you may change across the installation', `${person.roles.slice(0, -1).join(', ')}, and ${person.roles.at(-1)}`)]),
+		section('ssh', 'SSH keys', count(keys.ssh.length, 'key'), 'Each logs in as you, to every workspace you own or are a guest of.', 'Add key',
+			keys.ssh.map((k) => row2(k.name, `${print(k)} · added ${k.minutes < 24 * 60 ? 'today' : day(k.minutes)} · ${ends(k)}`, '', { verbs: edit }))),
+		section('passkeys', 'Passkeys', count(keys.passkeys.length, 'passkey'), 'A passkey proves it is you before an SSH key, another passkey or a guest is added.', 'Add a passkey',
+			keys.passkeys.map((k) => row2(k.name, `added ${day(k.minutes)} · used today`, '', { verbs: edit }))),
+		section('api', 'API keys', count(keys.api.length, 'key'), `A key logs a script, a CI job or an agent in as you, with only the scopes it names. ${mono('spin login --token-stdin')} reads one.`, 'Make a key', [
+			row2(expiring.name, `${mono(expiring.prefix)} · ${andMore(expiring.scopes)} · <span class="warn-t">runs out today at ${until}</span>`, '', { verbs: verb('Revoke', true) }),
+			row2(lasting.name, `${mono(lasting.prefix)} · ${lasting.scopes.join(', ')} · ${ends(lasting)}`, '', { verbs: opens('Revoke', 'confirm-ci-deploy', { open: state === 'revoke', danger: true }) })
+				+ `<div class="opened" id="confirm-ci-deploy"${state === 'revoke' ? '' : ' hidden'}>${rowConfirm({ id: 'ci-deploy', level: 'consequences', takes: true, verb: 'Revoke', ask: `Revoke ${lasting.name}?`, does: 'Whatever logs in with it stops at its next call, and nothing brings it back.' })}</div>`]),
+		section('terminal', 'Terminal keys', count(keys.terminal.length, 'key'), 'Keys a workspace’s Terminal tab opens for twelve hours, which need nothing of you.', '', [
+			row2(session.name, `${mono(session.prefix)} · workspace:read and ${session.scopes - 1} more · made ${at(session.minutes)} · runs out today at ${at(-session.inMinutes)}`, '', { verbs: verb('Revoke', true) })]),
+		section('git', 'Git', '', 'The GitHub account your workspaces clone and push with, which logging in with GitHub does not connect.', '', [
+			row2('GitHub', `As ${mono(gitHub.account)} · connect again by ${day(-gitHub.inMinutes, true)}`, '', { verbs: verb('Disconnect', true) })]),
+		section('subscriptions', 'Subscriptions', '', 'Your Claude subscription and ChatGPT plan, for agents in the workspaces you keep alone where no team key is given.', '',
+			subscriptions.map((s) => row2(s.provider, `${s.client} · ${s.address ? `At ${mono(s.address)} · set ${span(s.minutes)} ago` : 'No plan'}`, '', { verbs: s.address ? verb('Edit') + verb('Check again') + verb('Delete', true) : verb('Edit') }))),
+		section('preferences', 'Your workspaces', '', 'How the next workspace you start begins.', '', [
+			row2('Default shell', 'Your login shell, when the workspace’s image has it', preferences.shell, { verbs: verb('Edit') }),
+			row2('Environment variables', 'Exported by every login shell, and seen by your tasks', mono(preferences.variables.join(', ')), { verbs: verb('Edit') }),
+			row2('VS Code settings', 'Set on the VS Code server of each workspace', mono(preferences.vscode.join(', ')), { verbs: verb('Edit') }),
+			row2('Startup Taskfile', 'Tasks run as a workspace is made, starts and stops', preferences.taskfile || '<span class="muted">None</span>', { verbs: verb('Edit') }),
+			row2('Dotfiles', 'A repository of yours, cloned into each workspace you start', mono(preferences.dotfiles.replace('https://', '')), { verbs: verb('Edit') })]),
+	];
 	return pageHead('Your account', 'Settings', 'Who you are here, and every key that logs in as you.')
-		+ spot({ eyebrow: ['warn', '1 key runs out today'], verdict: 'One API key runs out today.',
-			ex: '<b>session into payments-refunds</b> stops working at 18:40. Every other key holds.',
-			signal: ['ok', 'ok', 'ok', 'warn', 'ok'], figs: [['', 2, 'SSH keys'], ['', 1, 'Passkey'], ['', 2, 'API keys']] })
+		+ spot({ eyebrow: ['warn', '1 key runs out today'], verdict: 'One API key runs out today.', ex: `<b>${expiring.name}</b> stops working at ${until}. Every other key holds.`,
+			signal: ['ok', 'ok', 'ok', 'warn', 'ok'], figs: [['', keys.ssh.length, 'SSH keys'], ['', keys.passkeys.length, 'Passkey'], ['', keys.api.length, 'API keys']] })
 		+ sectionHead('Needs you', '1 key', 'Runs out today')
-		+ `<div class="cards">${card({ k: 'warn', word: 'Runs out today', t: '18:40', title: 'session into payments-refunds',
-			says: 'An API key with workspace:read and 5 more. Whatever logs in with it stops at 18:40.', foot: `${go('Make one to replace it')}<span class="said">sk_uV1odjP1</span>` })}</div>`
-		+ `<div class="with-rail"><div>
-			${section('profile', 'Profile', '', '', '', [
-				row2('Name', 'From your identity provider, which is where it is changed', 'E2E Admin'),
-				row2('Email', 'Where this installation writes to you', 'admin@e2e.test'),
-				row2('ID', 'What the API and the audit log call you', `<span class="said">e2e00000-0000-7000-8000-000000000001</span>${verb('Copy')}`)])}
-			${section('ssh', 'SSH keys', '2 keys', 'Each logs in as you, to every workspace you own or are a guest of.', 'Add key', [
-				key('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF</span> · added Dec 1 · never runs out', 'Delete'),
-				key('Browser terminal', '<span class="mono">SHA256:Xq3nT8vbKc2L</span> · added today · runs out in 11 h', 'Delete')])}
-			${section('passkeys', 'Passkeys', '1 passkey', 'A passkey proves it is you before an SSH key, another passkey or a guest is added.', 'Add a passkey', [
-				key('e2e', 'Platform authenticator · added Dec 1 · used today', 'Delete')])}
-			${section('api', 'API keys', '2 keys', 'A key logs a script, a CI job or an agent in as you, with only the scopes it names. <span class="mono">spin login --token-stdin</span> reads one.', 'Make a key', [
-				key('session into payments-refunds', '<span class="mono">sk_uV1odjP1</span> · workspace:read and 5 more · <span class="warn-t">runs out today at 18:40</span>', 'Revoke'),
-				row2('ci deploy', '<span class="mono">sk_9fQm2Lx7</span> · workspace:read, project:read · runs out Mar 1, 2027', `<button class="verb danger" aria-expanded="${state === 'revoke'}" aria-controls="confirm-ci-deploy">Revoke</button>`)
-					+ `<div class="opened" id="confirm-ci-deploy"${state === 'revoke' ? '' : ' hidden'}>${rowConfirm({ id: 'ci-deploy', level: 'consequences', takes: true, verb: 'Revoke', ask: 'Revoke ci deploy?', does: 'Whatever logs in with it stops at its next call, and nothing brings it back.' })}</div>`])}
-		</div><nav class="rail" aria-label="On this page">${label('On this page')}${[['profile', 'Profile'], ['ssh', 'SSH keys'], ['passkeys', 'Passkeys'], ['api', 'API keys']]
-			.map(([id, name], i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join('')}</nav></div>`;
+		+ `<div class="cards">${card({ k: 'warn', word: 'Runs out today', t: until, title: expiring.name,
+			says: `An API key with ${andMore(expiring.scopes)}. Whatever logs in with it stops at ${until}.`, foot: `${go('Make one to replace it')}${said(expiring.prefix)}` })}</div>`
+		+ `<div class="with-rail"><div>${sections.map(([, , drawn]) => drawn).join('')}</div>${railOf(sections)}</div>`;
 }
 
-// The Overview: whether workspaces start, what stops them, worst first, and each part of the fleet.
-function overview() {
-	const problem = (k, word, t, name, cause, impact, evidence, acts) => card({ k, word, t, title: name, mono: true,
-		says: `<dl class="kv"><dt>Cause</dt><dd>${cause}</dd><dt>Impact</dt><dd>${impact}</dd><dt>Evidence</dt><dd class="links">${evidence.map((e) => `<a href="#">${e}</a>`).join('')}</dd></dl>`,
-		foot: `<span class="acts">${acts}</span>` });
-	const check = (name, k, word, detail, act) => `<tr><td><span class="rank-name">${name}</span></td><td><span class="chip ${k}">${mark(k)}${word}</span></td><td class="wrap span">${detail}</td><td><div class="actions">${act ? verb(act) : ''}</div></td></tr>`;
-	return pageHead('Administration / 3 runners, 7 workspaces', 'Overview', 'What the installation is doing, worst first. Checked 4 s ago.', btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Check again"'))
-		+ spot({ eyebrow: ['warn', '2 problems'], verdict: 'Workspaces start, but only on <span class="mono">builder</span>, which is degraded.',
-			ex: 'Two runners are not connected, so <b class="mono">builder</b> takes all the work, with 4 GB free: a 16 GB workspace no longer fits.',
-			signal: ['warn', 'warn', 'ok', 'ok', 'ok'], figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['warn', 4, 'GB free']] })
-		+ sectionHead('Needs you', '2 problems', 'Worst first')
-		+ `<div class="cards">${problem('warn', 'Degraded', '14 s', 'builder',
-			'“Clock kept in time” fails: its clock may be 690.5 ms off its time source, more than 100 ms, and what runs on it may not run as it should.',
-			'4 running and 1 at rest with its disk only there: <span class="mono">payments-ledger</span>, <span class="mono">payments-refunds</span>, <span class="mono">webhooks</span>, <span class="mono">ranking-model</span>, <span class="mono">mobile-app</span>.',
-			['Its page', 'Its logs', 'Its traces', 'Runbook: Get a root shell on a runner'], btn('sm', 'Cordon or drain') + btn('sm', 'Ask for a root shell'))}${problem('err', 'Not connected', '6 min', 'e2e-host-a.local, e2e-host-b.local',
-			'Their command streams are down: they can be told nothing, so nothing on them starts or stops while they are away.',
-			'No workspace is on them, and <span class="mono">builder</span> is the only runner taking work: 10 of 16 cores and 28 of 32 GB are held.',
-			['Their pages', 'Their logs', 'Runbook: A host stopped reporting'], btn('sm', 'Cordon both'))}</div>`
-		+ sectionHead('The fleet', '5 checks', 'As the runners report it')
-		+ `<section class="panel"><table class="table"><thead><tr>${['Check', 'State', 'What it is', ''].map((h) => th(h)).join('')}</tr></thead><tbody>
-			${check('Runners', 'warn', '1 degraded, 2 not connected', '1 takes work: <span class="mono">builder</span>, degraded. None is healthy.', 'See runners')}
-			${check('Capacity', 'warn', 'Little room, on one runner', `<span class="use warn">${meter('warn', 88)}<span>28 of 32 GB and 10 of 16 cores held. 4 GB free, so a 16 GB workspace no longer fits.</span></span>`)}
-			${check('Workspaces', 'ok', 'None waiting for a runner', '4 running, 2 stopped, 1 failed', 'See workspaces')}
-			${check('Runner versions', 'ok', 'All on one release', '<span class="mono">v20261125.01</span>')}
-			${check('Services', 'ok', 'Fine', '<span class="muted">Database, log store, jobs, config file</span>')}
-		</tbody></table></section>`;
-}
+// The runners, in the words of their condition, and what the workspaces on one hold of it.
+const [builder, hostA, hostB] = fleet;
+const conditions = { degraded: ['warn', 'Degraded'], 'not-connected': ['err', 'Not connected'] };
+const on = (r) => machines.filter((w) => w.runner === r.name && w.state !== 'failed').sort((a, b) => runs(b) - runs(a));
+const held = (r) => on(r).filter(runs).reduce(({ vcpus, gb }, w) => ({ vcpus: vcpus + w.vcpus, gb: gb + w.gb }), { vcpus: 0, gb: 0 });
+const free = builder.gb - held(builder).gb;
+const heldSays = `${held(builder).vcpus} of ${builder.vcpus} vCPUs and ${held(builder).gb} of ${builder.gb} GB`;
+const gone = `${hostA.name}, ${hostB.name}`;
+const clockFails = `“Clock kept in time” fails: its clock may be ${builder.clockOffMs} ms off its time source.`;
+const cordoned = 'it takes no new workspace, and reads Draining until Activate takes it back.';
 
-// Runners: the hosts workspaces run on, what each holds, and what changed on them.
-function runners() {
-	const all = [
-		{ name: 'builder', k: 'warn', state: 'Degraded', why: '“Clock kept in time” fails', t: '14 s', pct: 88, held: ['10/16 cores', '28/32 GB'], n: 5, heard: '10 s', act: 'Drain' },
-		// Revoking it is irreversible and wide, so its verb waits for its name; cordoning the other,
-		// which Activate takes back, ran at once and says so in its row.
-		{ name: 'e2e-host-a.local', k: 'err', state: 'Not connected', why: 'Its command stream closed', t: '6 min', pct: 0, held: ['0/16 cores', '0/32 GB'], n: 0, heard: '6 min 46 s', act: 'Cordon',
-			confirm: { id: 'e2e-host-a', level: 'typed-name', name: 'e2e-host-a.local', verb: 'Revoke', ask: 'Revoke <span class="mono">e2e-host-a.local</span>?',
-				does: 'Revoke it when this machine should never connect again: it is being replaced, or it may be compromised. Its credentials are deleted and it is cut off for good. Activate does not undo this, and its capacity comes back only with a new machine.',
-				touches: [['Workspaces', 'None: no workspace is on it, and no disk is only here'], ['Capacity', '16 cores and 32 GB, for good']],
-				instead: 'To stop it taking new workspaces for a while, cordon it: Activate takes that back.', insteadVerb: 'Cordon instead', note: 'This cannot be undone.' } },
-		{ name: 'e2e-host-b.local', k: 'err', state: 'Not connected', why: 'Its command stream closed', t: '6 min', pct: 0, held: ['0/16 cores', '0/32 GB'], n: 0, heard: '6 min 46 s',
-			result: { level: 'none', k: 'ok', says: 'Cordoned at 14:31: it takes no new workspace, and reads Draining until Activate takes it back.', undo: 'Activate' } },
+const dollars = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+// The Overview: whether workspaces start, what stops them, worst first, and each part of the fleet. A
+// problem says its cause, and what it touches and where its evidence is open under it.
+function overview(state) {
+	const problem = ({ id, r, open, holds = '', evidence, impact, acts, under = '', ...rest }) => card({ ...rest, k: conditions[r.condition][0], word: conditions[r.condition][1], t: span(r.minutes), mono: true,
+		foot: `${holds && said(holds)}<span class="acts">${opens('Impact and evidence', id, { open })}${acts}</span>`,
+		under: `<div class="facts" id="${id}"${open ? '' : ' hidden'}>${fact('Impact', impact)}${fact('Evidence', `<span class="links">${evidence.map((e) => `<a href="#">${e}</a>`).join('')}</span>`)}</div>${under}` });
+	const check = (name, k, word, detail, act) => `<tr><td><span class="rank-name">${name}</span></td><td>${chip(k, word)}</td><td class="wrap span">${detail}</td><td><div class="actions">${act ? verb(act) : ''}</div></td></tr>`;
+	const checks = [
+		['Runners', 'warn', '1 degraded, 2 not connected', `1 takes work: ${mono(builder.name)}, degraded. <span class="warn-t">None is healthy.</span>`, 'See runners'],
+		['Capacity', 'warn', 'Little room, on one runner', `<span class="use warn">${meter('warn', Math.round((held(builder).gb / builder.gb) * 100))}<span>${held(builder).gb} of ${builder.gb} GB and ${held(builder).vcpus} of ${builder.vcpus} vCPUs held. ${free} GB free, so a 16 GB workspace no longer fits.</span></span>`],
+		['Failed workspaces', 'ok', 'Fine', `1 failed from what ran in it: ${mono('qboot-73')}`, 'See workspaces'],
+		['New workspaces', 'ok', 'Fine', 'What a new workspace is given is published, and runners take its signature. One starts where a runner has room for it.'],
+		['Waiting workspaces', 'ok', 'Fine', 'No workspace waits to start.'],
+		['Held workspaces', 'ok', 'Fine', 'No workspace is held because its machine’s guard refused what it attempted.'],
+		['Kernel proofs', 'ok', 'Fine', `No failed attestation among ${on(builder).filter(runs).length} running workspaces.`],
+		['Runner versions', 'ok', 'Fine', mono(release)],
+		['Services', 'ok', 'Fine', '<span class="muted">Database, log store, jobs, config file</span>'],
+		['Cost', 'warn', `${dollars(costs.spent)} so far`, `This month is forecast to spend more than its budget. <span class="muted">${dollars(costs.forecast)} forecast of ${dollars(costs.budget)}.</span>`, 'See costs'],
 	];
-	const on = [['ok', 'payments-ledger', '2 cores · 4 GB'], ['ok', 'payments-refunds', '2 cores · 4 GB'], ['ok', 'webhooks', '2 cores · 4 GB'], ['ok', 'ranking-model', '4 cores · 16 GB'], ['idle', 'mobile-app', 'its disk, at rest']];
-	const row = (r) => `<tr><td class="wrap"><span class="rank-name mono">${r.name}</span> <span class="said">default</span><span class="why">${r.why}</span></td>
-		<td><span class="st-for"><span class="chip ${r.k}">${mark(r.k)}${r.state}</span><span class="said">${r.t}</span></span></td>
-		<td class="span"><span class="use ${r.k === 'warn' ? 'warn' : 'ok'}">${meter(r.k === 'warn' ? 'warn' : 'ok', r.pct)}<span class="said">${r.held.map((h) => `<span>${h}</span>`).join('')}</span></span></td>
-		<td class="num desk">${r.n}</td><td class="desk wide"><span class="said">v20261125.01</span></td><td class="desk"><span class="said">${r.heard}</span></td>
-		<td><div class="actions">${r.act ? btn('sm', r.act) : ''}${r.confirm ? `<button class="verb danger" aria-expanded="true" aria-controls="confirm-${r.confirm.id}">${r.confirm.verb}</button>` : ''}${more(r.name)}</div></td></tr>`
-		+ (r.n ? `<tr class="sub"><td colspan="7"><div class="on">${label('On it')}${on.map(([k, name, held]) => `<span class="${k}">${mark(k)}<span class="mono">${name}</span><span class="said">${held}</span></span>`).join('')}</div></td></tr>` : '')
-		+ (r.confirm ? `<tr class="sub" id="confirm-${r.confirm.id}"><td colspan="7">${rowConfirm(r.confirm)}</td></tr>` : '')
-		+ (r.result ? `<tr class="sub"><td colspan="7">${rowConfirm(r.result)}</td></tr>` : '');
-	return pageHead('Administration / 3 runners', 'Runners', 'The hosts workspaces run on, and what each holds.', btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"'))
-		+ tabs([['Runners', 3], ['Registration tokens', 0], ['Versions']], 'Runners')
-		+ spot({ eyebrow: ['warn', '3 runners need you'], verdict: 'Only <span class="mono">builder</span> takes work, and it is degraded.',
-			ex: 'The other two are not connected, and <b class="mono">e2e-host-b.local</b> is cordoned. <b class="mono">builder</b> holds 10 of 16 cores and 28 of 32 GB: 4 GB free.',
-			signal: all.map((r) => r.k), figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['', 5, 'Workspaces']] })
-		+ sectionHead('Needs you', '3 runners', 'Worst first')
-		+ `<div class="cards">${card({ k: 'warn', word: 'Degraded', t: '14 s', title: 'builder', mono: true, says: '“Clock kept in time” fails: its clock may be 690.5 ms off its time source. It is the only runner taking work.',
-			foot: `<span class="said">5 workspaces</span><span class="acts">${more('builder')}${btn('sm', 'Drain')}</span>` })}${card({ k: 'err', word: 'Not connected', t: '6 min', title: 'e2e-host-a.local, e2e-host-b.local', mono: true,
-			says: 'Their command streams closed at 14:16, so they can be told nothing. No workspace is on them, and <span class="mono">e2e-host-b.local</span> is cordoned.', foot: `<span class="said">0 workspaces</span><span class="acts">${btn('sm', 'Cordon the other')}</span>` })}</div>`
-		+ sectionHead('All runners', '3 runners', 'Worst first')
-		+ `<section class="panel"><table class="table"><thead><tr>${th('Runner')}${th('State, for')}${th('Held')}${th('Workspaces', 'num')}${th('Version', 'wide')}${th('Heard from')}${th('')}</tr></thead><tbody>${all.map(row).join('')}</tbody></table></section>`
-		+ sectionHead('What changed', '5 events', '', go('What happened'))
-		+ log([['14:31:02', 'e2e-host-b.local', 'Cordoned by <span class="mono">admin@e2e.test</span>: it takes no new workspace'],
-			['14:22:51', 'builder', '<span class="warn-t">“Clock kept in time” started failing</span>: 690.5 ms off its time source'],
-			['14:16:05', 'e2e-host-b.local', 'Stopped reporting: its command stream closed'],
-			['14:16:04', 'e2e-host-a.local', 'Stopped reporting: its command stream closed'],
-			['09:12:40', 'builder', 'Registered on release <span class="mono">v20261125.01</span>']]);
+	return pageHead(`Administration / ${count(fleet.length, 'runner')}`, 'Overview', 'What the installation is doing, worst first. Checked 4 s ago.', refresh('Check again'))
+		+ spot({ eyebrow: ['warn', `${fleet.length} problems need you`], verdict: `Workspaces start, but only on ${mono(builder.name)}, which is degraded.`,
+			ex: `Two runners are not connected, so ${strong(builder.name)} takes all the work, with ${free} GB free: a 16 GB workspace no longer fits.`,
+			signal: checks.map(([, k]) => k), figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['warn', free, 'GB free']] })
+		+ sectionHead('Needs you', `${fleet.length} problems`, 'Worst first')
+		+ `<div class="cards">${problem({ id: 'evidence-builder', r: builder, open: state === 'evidence', title: builder.name, says: clockFails, holds: count(on(builder).length, 'workspace'),
+			impact: `${on(builder).filter(runs).length} running and 1 at rest with its disk only there: ${on(builder).map((w) => mono(w.name)).join(', ')}. What runs on it may not run as it should.`,
+			evidence: ['Its page', 'Its logs', 'Its traces', 'Runbook: Get a root shell on a runner'], acts: btn('sm', 'Cordon') + btn('sm', 'Drain') + btn('sm', 'Ask for a root shell') })}${problem({ id: 'evidence-gone', r: hostA, title: gone, why: true,
+			says: 'Their command streams are down: they can be told nothing, so nothing on them starts or stops until they are back.',
+			impact: `No workspace is on them, and ${mono(builder.name)} is the only runner taking work: ${heldSays} are held.`,
+			evidence: ['Their pages', 'Their logs', 'Runbook: A host stopped reporting'], acts: btn('sm', 'Cordon the other'),
+			under: rowConfirm({ level: 'none', k: 'ok', says: `${mono(hostB.name)} is cordoned: ${cordoned}`, undo: 'Activate' }) })}</div>`
+		+ sectionHead('The fleet', `${checks.length} checks`, 'As last checked')
+		+ `<section class="panel"><table class="table"><thead><tr>${['Check', 'State', 'What it is', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${checks.map((c) => check(...c)).join('')}</tbody></table></section>`;
 }
 
-// Network: the fleet's policies, each a row whose editor opens in it, and a new one at the top of the
-// list. The control plane declares them at revision 8. A policy is applied once every runner that
-// reports runs the revision it last changed in: builder runs 7 until its next heartbeat, and the two
-// runners not connected report nothing. Its views are the phases of the edit of github; the other
-// rows hold what the default shows, a draft row, a draft closed, and a policy saved and not
-// applied yet beside ones applied.
-const fleet = { declared: 8, runs: 7 };
-const github = {
-	draft: { dest: ['github.com', '*.githubusercontent.com', '140.82.112.0/20'], ports: ['443/tcp', '22/tcp'] },
-	failed: { dest: ['github.com', '*.githubusercontent.com', '140.82.112.0/33'], ports: ['443/tcp', '65536/tcp'] },
-	errors: [{ key: 'dest', says: 'It allows “140.82.112.0/33”, which is not a CIDR such as 10.0.0.0/8.' }, { key: 'ports', at: 1, says: 'The port “65536” is not a number from 1 to 65535.' }],
-	server: { by: 'ops@e2e.test', at: '14:29', values: { dest: ['github.com', '*.githubusercontent.com', 'ghcr.io'], ports: ['443/tcp'] } },
-};
+// Runners: the machines workspaces run on, what each holds, the root shells asked for on one, and what
+// changed on them. Revoking one is irreversible and wide, so its verb waits for its name; cordoning
+// one, which Activate takes back, ran at once and says so in its row.
+function runners(state) {
+	const revoke = { id: 'e2e-host-a', level: 'typed-name', name: hostA.name, verb: 'Revoke', ask: `Revoke ${mono(hostA.name)}?`,
+		does: 'Revoke it when this machine should never connect again: it is being replaced, or it may be compromised. Its credentials are deleted and it is cut off for good. Activate does not undo this, and its capacity comes back only with a new machine.',
+		touches: [['Workspaces', 'None: no workspace is on it, and no disk is only here'], ['Capacity', `${hostA.vcpus} vCPUs and ${hostA.gb} GB, for good`]],
+		instead: 'To stop it taking new workspaces for a while, cordon it: Activate takes that back.', insteadVerb: 'Cordon instead', note: 'This cannot be undone.' };
+	const row = (r) => {
+		const [k, word] = conditions[r.condition], { vcpus, gb } = held(r), its = on(r), warns = r === builder;
+		return `<tr><td class="wrap"><span class="rank-name mono">${r.name}</span> ${said('default')}<span class="why">${warns ? '“Clock kept in time” fails' : 'Runner closed its stream'}</span></td>
+		<td>${stateFor(k, word, span(r.minutes))}</td>
+		<td class="span"><span class="use ${warns ? 'warn' : 'ok'}">${meter(warns ? 'warn' : 'ok', Math.round((gb / r.gb) * 100))}<span class="said"><span>${vcpus}/${r.vcpus} vCPUs</span><span>${gb}/${r.gb} GB</span></span></span></td>
+		<td class="num desk">${its.length}</td><td class="desk wide">${said(release)}</td><td class="desk">${said(span(r.heard))}</td>
+		<td><div class="actions">${warns ? btn('sm', 'Drain') : r === hostA ? btn('sm', 'Cordon') + opens('Revoke', `confirm-${revoke.id}`, { open: state === 'revoke', danger: true }) : ''}${more(r.name)}</div></td></tr>`
+		+ (its.length ? `<tr class="sub"><td colspan="7"><div class="on">${label('On it')}${its.map((w) => `<span class="${runs(w) ? 'ok' : 'idle held'}">${mark(runs(w) ? 'ok' : 'idle held')}${mono(w.name)}${runs(w) ? '' : said('its disk, at rest')}</span>`).join('')}</div></td></tr>` : '')
+		+ (r === hostA ? `<tr class="sub" id="confirm-${revoke.id}"${state === 'revoke' ? '' : ' hidden'}><td colspan="7">${rowConfirm(revoke)}</td></tr>` : '')
+		+ (r.cordoned ? `<tr class="sub"><td colspan="7">${rowConfirm({ level: 'none', k: 'ok', says: `Cordoned: ${cordoned}`, undo: 'Activate' })}</td></tr>` : '');
+	};
+	const event = {
+		'check-failed': () => `<span class="err-t">Runner check failed</span><span class="muted">: its clock may be ${builder.clockOffMs} ms off its time source</span>`,
+		drained: (e) => `Runner drained by ${mono(e.by)}<span class="muted">: it takes no new workspace</span>`,
+		disconnected: () => '<span class="err-t">Runner disconnected</span><span class="muted">: its command stream closed</span>',
+		registered: () => `Runner registered<span class="muted">: on release ${mono(release)}</span>`,
+	};
+	return pageHead(`Administration / ${count(fleet.length, 'runner')}`, 'Runners', 'The machines workspaces run on, and what each holds.', refresh() + btn('primary', 'Add a runner', 'n'))
+		+ tabs([['Runners', fleet.length], ['Registration tokens', 0], ['Versions']], 'Runners')
+		+ spot({ eyebrow: ['warn', `${fleet.length} runners need you`], verdict: `Only ${mono(builder.name)} takes work, and it is degraded.`,
+			ex: `The other two are not connected, and ${strong(hostB.name)} is cordoned. ${strong(builder.name)} holds ${heldSays}: ${free} GB free.`,
+			signal: fleet.map((r) => conditions[r.condition][0]), figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['', on(builder).length, 'Workspaces']] })
+		+ sectionHead('Needs you', count(fleet.length, 'runner'), 'Worst first')
+		+ `<div class="cards">${card({ k: 'warn', word: 'Degraded', t: span(builder.minutes), title: builder.name, mono: true, says: `${clockFails} It is the only runner taking work.`,
+			foot: `${said(`${on(builder).length} workspaces`)}<span class="acts">${more(builder.name)}${btn('sm', 'Drain')}</span>` })}${card({ k: 'err', word: 'Not connected', t: span(hostA.minutes), title: gone, mono: true, why: true,
+			says: `Their command streams closed at ${at(hostA.minutes)}, so they can be told nothing. No workspace is on them, and ${mono(hostB.name)} is cordoned.`, foot: `${said('0 workspaces')}<span class="acts">${btn('sm', 'Cordon the other')}</span>` })}</div>`
+		+ sectionHead('All runners', count(fleet.length, 'runner'), 'Worst first')
+		+ `<section class="panel"><table class="table"><thead><tr>${th('Runner')}${th('State, for')}${th('Held')}${th('Workspaces', 'num')}${th('Version', 'wide')}${th('Heard from')}${th('')}</tr></thead><tbody>${fleet.map(row).join('')}</tbody></table></section>`
+		+ sectionHead('Root shells', count(shells.length, 'shell')) + '<p class="intro">Every runner’s root shells, with what each recorded, kept after its runner is removed.</p>'
+		+ `<section class="panel"><table class="table"><thead><tr>${th('Runner')}${th('Asked by')}${th('State')}${th('Reason')}${th('Minutes', 'num')}${th('When')}${th('')}</tr></thead><tbody>${shells.map((s) => `<tr>
+			<td>${mono(s.runner || s.id)}${s.runner ? '' : '<span class="why">removed</span>'}</td><td>${s.by}<span class="why">approved by ${s.approvedBy}</span></td>
+			<td class="wrap"><span class="st idle">${mark('idle')}Ended</span><span class="why">${s.incident ? 'an incident’s · ' : ''}runner retired</span></td><td class="wrap span">${s.reason}</td><td class="num desk">${s.forMinutes}</td><td class="desk">${span(s.minutes)} ago</td>
+			<td><div class="actions">${verb('Play')}${verb('Download')}</div></td></tr>`).join('')}</tbody></table></section>`
+		+ sectionHead('What changed', count(runnerEvents.length, 'event'), '', go('What happened'))
+		+ log(runnerEvents.map((e) => [at(e.minutes, true), e.runner, event[e.kind](e)]));
+}
+
+// Network: the installation's policies, each a row whose editor opens in it, and a new one at the top
+// of the list; what every workspace reaches; and what the runners refused. A policy is applied once
+// every runner that is connected runs it as it is declared. Its views are the phases of the edit of
+// github beside a draft row and a draft closed, and nothing edited, with diagnostics saved a moment ago.
 function network(state) {
-	const phase = state === 'open' ? 'editing' : state;
-	const policies = [
-		{ id: 'diagnostics', since: 3, confirmed: { dest: ['1.1.1.1/32'], ports: ['53/udp', 'ping'] }, under: 'No workspace runs under it' },
-		{ id: 'github', since: 5, confirmed: { dest: ['github.com', '*.githubusercontent.com'], ports: ['443/tcp'] }, under: 'The default · 4 workspaces',
-			edit: { phase, open: true, draft: phase === 'failed' ? github.failed : github.draft, errors: github.errors, server: github.server } },
-		{ id: 'goproxy', since: 8, confirmed: { dest: ['proxy.golang.org', 'sum.golang.org'], ports: ['443/tcp'] }, under: 'Saved 4 s ago · 3 workspaces' },
-		{ id: 'web', since: 2, confirmed: { dest: [], ports: ['80/tcp', '443/tcp'] }, under: '1 workspace', edit: { phase: 'editing', open: false, draft: { ports: ['443/tcp'] } } },
-	];
-	const applied = (p) => (p.since <= fleet.runs
-		? `<span class="chip ok">${mark('ok')}Applied</span><span class="said">revision ${p.since}</span>`
-		: `<span class="chip warn">${mark('warn')}Not applied yet</span><span class="said">revision ${p.since}, builder on ${fleet.runs}</span>`);
-	const rule = ({ dest, ports }) => `<span class="mono">${ports.join(', ')}</span> ${dest.length ? `to ${dest.map((d) => `<span class="mono">${d}</span>`).join(', ')}` : 'at every address'}`;
-	const row = (p) => rowEditor({ id: p.id, phase: 'idle', open: false, confirmed: p.confirmed, ...p.edit }, kinds.policy,
-		{ name: p.id, mono: true, sub: `${rule(p.confirmed)} · ${p.under}`, value: applied(p), more: more(p.id) });
-	const npm = rowEditor({ id: 'npm', made: true, phase: 'editing', open: true, draft: { name: 'npm', dest: ['registry.npmjs.org'], ports: ['443/tcp'] } }, kinds.policy,
-		{ name: 'npm', mono: true, sub: 'Asked for by payments-refunds, refused at 14:03' });
-	const offline = row2('<span class="mono">offline</span>', 'Reaches nothing past the workspace’s own namespace. Every runner has it, and it cannot be changed.', '<span class="said">every runner</span>');
-	return pageHead('Administration / 5 policies', 'Network', 'What a workspace may reach. A workspace’s policies add up, and everything else is refused.')
-		+ spot({ eyebrow: ['warn', '1 policy not applied yet'], verdict: '<span class="mono">goproxy</span> is saved, and not applied yet.',
-			ex: `<b class="mono">builder</b> takes revision ${fleet.declared} on its next heartbeat. <b class="mono">e2e-host-a.local</b> and <b class="mono">e2e-host-b.local</b> are not connected: what they enforce is known when they are back.`,
-			signal: ['ok', 'ok', 'warn', 'ok', 'ok'], figs: [['ok', 4, 'Applied'], ['warn', 1, 'Not applied yet'], ['', fleet.declared, 'Revision']] })
-		+ sectionHead('Policies', '5 policies', '3 drafts, yours')
-		+ `<section class="panel">${npm}${policies.slice(0, 3).map(row).join('')}${offline}${row(policies[3])}</section>`;
+	const rest = state === 'waiting', phase = state === 'open' ? 'editing' : state;
+	const { npm, githubRefused, githubSavedSince: theirs, web } = drafts;
+	const under = (p) => machines.filter((w) => w.policies.includes(p.name)).length;
+	const edits = rest ? {} : {
+		github: { phase, open: true, draft: phase === 'failed' ? githubRefused : drafts.github, errors: githubRefused.refused.map(({ field, ...e }) => ({ key: field, ...e })), server: { by: theirs.by, at: at(theirs.minutes), values: theirs } },
+		web: { phase: 'editing', open: false, draft: web },
+	};
+	const waits = (p) => rest && p.name === 'diagnostics', waiting = policies.filter(waits);
+	const rule = ({ destinations, ports }) => `${ports.map(mono).join(', ')} ${destinations.length ? `to ${destinations.map(mono).join(', ')}` : 'at every address'}`;
+	const row = (p) => (p.builtIn ? row2(mono(p.name), 'Reaches nothing past the workspace’s own namespace. Every runner has it, and it cannot be changed.', said('every runner'))
+		: rowEditor({ id: p.name, phase: 'idle', open: false, confirmed: p, ...edits[p.name] }, kinds.policy, { name: p.name, mono: true,
+			sub: `${rule(p)} · ${p.installationDefault ? 'The default · ' : ''}${under(p) ? count(under(p), 'workspace') : 'No workspace runs under it'}`, value: waits(p) ? chip('warn', 'Not applied yet') : chip('ok', 'Applied'), more: more(p.name) }));
+	return pageHead(`Administration / ${count(policies.length, 'policy', 'policies')}`, 'Network', 'What a workspace may reach. A workspace’s policies add up, and everything else is refused.', btn('primary', 'New policy', 'n', ` aria-expanded="${!rest}" aria-controls="row-npm" data-make`))
+		+ spot({ ...(rest ? { eyebrow: ['warn', `${waiting.length} policy not applied yet`], verdict: `${mono(waiting[0].name)} is saved, and not applied yet.` } : { eyebrow: ['ok', `${policies.length} policies applied`], verdict: 'Every policy is applied.' }),
+			ex: `${strong(builder.name)} ${rest ? 'takes it on its next heartbeat' : 'runs each as declared'}. ${strong(hostA.name)} and ${strong(hostB.name)} are not connected: what they enforce is known when they are back.`,
+			signal: policies.map((p) => (waits(p) ? 'warn' : 'ok')), figs: [['ok', policies.length - waiting.length, 'Applied'], [rest ? 'warn' : 'idle', waiting.length, 'Not applied yet'], ['', `1 of ${fleet.length}`, 'Runners connected']] })
+		+ sectionHead('Policies', count(policies.length, 'policy', 'policies')) + '<p class="intro">A rule lets a workspace reach destinations on ports, a name opening only the address the workspace’s own lookup got.</p>'
+		+ `<section class="panel">${rowEditor({ id: npm.name, made: true, phase: 'editing', open: !rest, draft: npm }, kinds.policy, { name: npm.name, mono: true, sub: '' })}${policies.map(row).join('')}</section>`
+		+ sectionHead('Every workspace', '', '', btn('sm', 'Add a site')) + '<p class="intro">What a workspace reaches where its team, its project and its owner say nothing; none of them undoes a block.</p>'
+		+ `<section class="panel">${row2('Network policies', 'What a workspace reaches where it has no policies of its own', mono(policies.find((p) => p.installationDefault).name), { verbs: verb('Edit') })}${blockedSites.map((s) => row2(mono(s), '', 'Blocked', { verbs: verb('Take back') })).join('')}</section>`
+		+ sectionHead('Refused and brokered', count(refusals.length, 'name')) + '<p class="intro">Each name the runners refused and each request they brokered, across workspaces, by who asked.</p>'
+		+ `<section class="panel"><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspace')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)}</td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
-// A new project, a page of its own: the repository, its name, its workspaces and its prebuilds, and
-// what Create makes. Its views are the draft open and the draft the server refused.
+// A new project, a page of its own: the team it is in, the repository, its name, its workspaces and its
+// prebuilds, and what Create makes. Its views are the draft open and the draft the server refused.
 function projectNew(state) {
 	const failed = state === 'failed';
-	const e = { id: 'project', made: true, phase: failed ? 'failed' : 'editing',
-		draft: failed
-			? { repo: 'https://github.com/e2e/invoice', ref: 'main', name: 'Invoices', slug: 'Invoices_2', size: 'medium · 2 cores, 4 GB', network: 'The installation’s default: github', image: 'The installation’s default', refs: 'main', keep: '1', every: '10' }
-			: { repo: 'https://github.com/e2e/invoices', ref: 'main', name: 'Invoices', slug: 'invoices', size: 'medium · 2 cores, 4 GB', network: 'The installation’s default: github', image: 'The installation’s default', refs: 'main', keep: '1', every: '10' },
-		errors: [{ key: 'repo', says: 'No repository at https://github.com/e2e/invoice that your GitHub account can read.' },
-			{ key: 'slug', says: 'A project’s slug is lower-case letters, digits and dashes, starting and ending with a letter or digit; not “Invoices_2”.' }] };
+	const { projectRefused, project: typed } = drafts;
+	const sizes = [`${size.name} · ${size.vcpus} vCPUs, ${size.gb} GB`, 'build · 8 vCPUs, 16 GB'];
+	const byDefault = `The installation’s default: ${policies.find((p) => p.installationDefault).name}`;
+	const e = { id: 'project', made: true, phase: failed ? 'failed' : 'editing', draft: { ...typed, ...(failed && projectRefused), team: 'Your personal team', size: sizes[0], network: byDefault }, errors: projectRefused.refused.map(({ field, says }) => ({ key: field, says })) };
 	return formPage(e, {
-		kind: kinds.project, back: 'Projects', eyebrow: 'Your work / a project', title: 'New project', leave: 'Back to projects',
+		kind: kinds.project, back: 'Projects', eyebrow: 'Teams / a project', title: 'New project',
 		line: 'The repository and the workspace that opens it. A private repository is cloned with the owner’s own GitHub account, which no workspace’s disk holds.',
 		kept: 'This draft lasts while you move in the console. A reload discards it.',
 		sections: [
-			['repository', 'Repository', '', [[{ key: 'repo', label: 'Repository', mono: true, hint: 'Such as https://github.com/org/repo.' }, { key: 'ref', label: 'Branch or tag', mono: true, hint: 'What a workspace opens at when none is given.' }]]],
-			['name', 'Name', '', [[{ key: 'name', label: 'Name', hint: 'What the console calls it.' }, { key: 'slug', label: 'Slug', mono: true, hint: 'What it is named by: <code>spin workspace create <span class="mono">--project</span> invoices</code>.' }]]],
+			['team', 'Team', 'Its members and the members of the teams below it see it and open workspaces of it; its team’s admins change it.', [{ key: 'team', label: 'Team', kind: 'select', options: ['Your personal team', ...teams.slice(0, 2).map((t) => t.name)] }]],
+			['repository', 'Repository', '', [[{ key: 'repository', label: 'Repository', mono: true, hint: 'Such as https://github.com/org/repo.' }, { key: 'ref', label: 'Branch or tag', mono: true, hint: 'What a workspace opens at when none is given.' }],
+				{ html: `<p class="hint">Or pick one of yours on GitHub, private ones included. ${verb('Pick a repository')}</p>` },
+				{ key: 'others', label: 'Other repositories', mono: true, hint: 'Where an agent in its workspaces also pushes and opens pull requests, separated by commas, or none for the repository alone.' }]],
+			['name', 'Name', '', [[{ key: 'name', label: 'Name', hint: 'What the console calls it.' }, { key: 'slug', label: 'Slug', mono: true, hint: `What it is named by: <code>spin workspace create ${mono('--project')} ${typed.slug}</code>.` }]]],
 			['workspaces', 'Its workspaces', 'What a workspace of this project is made with, unless its create names another.', [
-				[{ key: 'size', label: 'Size', kind: 'select', options: ['small · 1 core, 2 GB', 'medium · 2 cores, 4 GB', 'large · 4 cores, 16 GB'] }, { key: 'network', label: 'Network policy', kind: 'select', options: ['The installation’s default: github', 'github', 'goproxy', 'web'] }],
-				{ key: 'image', label: 'Disk image', kind: 'select', options: ['The installation’s default', 'ubuntu-24.04', 'go-1.27'] }]],
-			['prebuilds', 'Prebuilds', 'A ref built ahead each time it moves, so a workspace opened at it starts with its code and create tasks done. Builds run as you, with your GitHub account.', [
-				{ key: 'refs', label: 'Prebuilt refs', mono: true, hint: 'Branches or tags, separated by commas. None is no prebuild.' },
+				[{ key: 'size', label: 'Size', kind: 'select', options: sizes }, { key: 'network', label: 'Network policy', kind: 'select', hint: 'What a workspace of this project may reach beyond the installation.', options: [byDefault, ...policies.map((p) => p.name)] }],
+				{ html: `<div><p class="hint">A workspace reaches nothing its policy does not allow. ${opens('What a network policy is', 'what-a-policy-is')}</p>${disclosure('what-a-policy-is', 'What a network policy is', `<p>What the runners let this project’s workspaces reach: names, addresses and ports, allowed, and nothing else. ${mono('offline')} allows nothing past the installation. A workspace that cannot reach its repository fails on every boot, so a project on ${mono('github.com')} needs a policy that allows it.</p>`)}</div>` },
+				{ key: 'image', label: 'Disk image', kind: 'select', options: ['The installation’s default', refunds.image] }]],
+			['prebuilds', 'Prebuilds', 'A ref built ahead each time it moves, so a workspace opened at it starts with its code and create tasks done. Builds run in its team, as no person, and clone with nobody’s GitHub account.', [
+				{ key: 'prebuilds', label: 'Prebuilt refs', mono: true, hint: 'Branches or tags separated by commas, or none for no prebuild.' },
 				[{ key: 'keep', label: 'Kept per ref', mono: true, hint: '1 to 16.' }, { key: 'every', label: 'Rebuilt from the image every', mono: true, hint: '1 to 64 prebuilds of a ref.' }]]],
 		],
-		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `<span class="mono">${v.slug}</span>, a project of <span class="mono">${v.repo.replace('https://', '')}</span> at <span class="mono">${v.ref}</span>.`,
-			ex: `Its workspaces are medium, with 2 cores and 4 GB of their own, under <b class="mono">github</b>. A prebuild of <b class="mono">${v.refs}</b> is made each time it moves, by you.`,
-			figs: [['', 2, 'Cores'], ['', 4, 'GB'], ['', 1, 'Prebuilt ref']] }),
+		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `${mono(v.slug)}, a project of ${mono(v.repository.replace('https://', ''))} at ${mono(v.ref)}, in your personal team.`,
+			ex: `Its workspaces are ${size.name}, with ${size.vcpus} vCPUs and ${size.gb} GB of their own, under ${strong(policies.find((p) => p.installationDefault).name)}. A prebuild of ${strong(v.prebuilds)} is made each time it moves.`,
+			figs: [['', size.vcpus, 'vCPUs'], ['', size.gb, 'GB'], ['', 1, 'Prebuilt ref']] }),
 	});
 }
 
-// Jobs: what the leading control plane runs on a schedule. Running one now has effects, so its
-// confirmation says what it does and what it touches, under its row.
-function jobs() {
-	const runs = (s) => (s ? `<span class="runs" role="img" aria-label="Its last 16 runs: ${s.includes('x') ? `${s.split('x').length - 1} failed` : 'each succeeded'}">${[...s].map((c) => mark(c === 'x' ? 'err' : 'ok')).join('')}</span>` : '<span class="muted">None yet</span>');
-	const all = [
-		{ title: 'Vulnerability scan', k: 'err', state: 'Failed', t: '2 h', why: 'Failed its last 2 runs: trivy could not fetch its database.', runs: 'ooooooooooooooxx', act: btn('sm', 'Run again') },
-		{ title: 'Prebuilds', k: 'ok', state: 'Running', t: '12 s', why: 'Building <span class="mono">main</span> of payments, which moved 1 min ago.', runs: 'oooooooooooooooo', act: '' },
-		{ title: 'Storage collection', k: 'ok', state: 'Succeeded', t: '41 min', why: 'Deleted 1.1 GB that nothing held.', runs: 'oooooooooooooooo',
-			confirm: { id: 'storage-collection', level: 'consequences', verb: 'Run now', ask: 'Run storage collection now?',
-				does: 'It deletes what the store holds that no disk, snapshot or prebuild needs any more. It runs once now, beside its schedule, for the whole installation.',
-				touches: [['The store', '312 objects, 2.4 GB, that nothing holds'], ['Workspaces', 'None: what a workspace holds is kept']], note: 'The run is recorded in the audit log.' } },
-		{ title: 'Stuck workspaces', k: 'ok', state: 'Succeeded', t: '1 min', why: 'Found none.', runs: 'oooooooooooooooo' },
-		{ title: 'Usage sampling', k: 'ok', state: 'Succeeded', t: '12 s', why: 'Sampled 4 running workspaces.', runs: 'oooooooooooooooo' },
-		{ title: 'Notifications', k: 'ok', state: 'Succeeded', t: '54 s', why: 'Sent 2.', runs: 'oooooooooooooooo' },
-		{ title: 'Expired sessions', k: 'ok', state: 'Succeeded', t: '3 min', why: 'Ended 1.', runs: 'oooooooooooooooo' },
-		{ title: 'Trash erasure', k: 'idle', state: 'Not run yet', t: 'in 3 h', why: 'Due daily at 03:00.', runs: '' },
-	];
-	const row = (j) => `<tr><td><span class="st-for"><span class="chip ${j.k}">${mark(j.k)}${j.state}</span><span class="said">${j.t}</span></span></td>
-		<td class="wrap span"><span class="rank-name">${j.title}</span><span class="why">${j.why}</span></td><td class="desk">${runs(j.runs)}</td>
-		<td><div class="actions">${j.act ?? (j.confirm ? `<button class="verb" aria-expanded="true" aria-controls="confirm-${j.confirm.id}">Run now</button>` : verb('Run now'))}</div></td></tr>`
-		+ (j.confirm ? `<tr class="sub" id="confirm-${j.confirm.id}"><td colspan="4">${rowConfirm(j.confirm)}</td></tr>` : '');
-	return pageHead('What happened / 8 jobs', 'Jobs', 'What the leading control plane runs on a schedule, what needs somebody first.', btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"'))
-		+ spot({ eyebrow: ['err', '1 job failing'], verdict: 'Vulnerability scan failed its last 2 runs.',
-			ex: 'Every other job’s last run succeeded, and Prebuilds is running now. Trash erasure has not run yet: it is due at 03:00.',
-			signal: all.map((j) => j.k), figs: [['err', 1, 'Failing'], ['ok', 6, 'Succeeded'], ['idle', 1, 'Not run yet']] })
+// Jobs: what the leading control plane runs on a schedule, failing first, then running, then not run
+// yet. Running one now has effects, so its confirmation says what it does and what it touches, under
+// its row.
+function jobs(state) {
+	const outcome = { o: 'ok', x: 'err', r: 'idle going' };
+	const strip = (s) => (s ? `<span class="runs" role="img" aria-label="Its last 16 runs: ${s.includes('x') ? `${s.split('x').length - 1} failed` : 'none failed'}">${[...s].map((c) => mark(outcome[c])).join('')}</span>` : '<span class="muted">None yet</span>');
+	const status = (j) => ({ x: ['err', 'Failed'], r: ['ok', 'Running'], o: ['ok', 'Succeeded'] }[j.runs.at(-1)] ?? ['idle', 'Not run yet']);
+	const says = (j) => (j.failure ? `Failed its last 2 runs: ${j.failure}.` : j.usually ? `Running now; it usually takes ${j.usually} s.` : j.runs ? `${j.did}.` : `Due daily at ${at(-j.inMinutes)}.`);
+	const failing = jobList.find((j) => j.failure), due = jobList.find((j) => !j.runs);
+	const ask = { id: 'storage-collection', level: 'consequences', verb: 'Run now', ask: 'Run storage collection now?',
+		does: 'It deletes what the store holds that no disk, snapshot or prebuild needs any more. It runs once now, beside its schedule, for the whole installation.',
+		touches: [['The store', '312 objects, 1.1 GB, that nothing holds'], ['Workspaces', 'None: what a workspace holds is kept']], note: 'The run is recorded in the audit log.' };
+	const row = (j) => {
+		const asks = j.title === 'Storage collection';
+		return `<tr><td>${stateFor(...status(j), j.runs ? span(j.minutes) : `in ${span(j.inMinutes)}`)}</td>
+		<td class="wrap span"><span class="rank-name">${j.title}</span><span class="why">${says(j)}</span></td><td class="desk">${strip(j.runs)}</td>
+		<td><div class="actions">${j.failure ? btn('sm', 'Run again') : j.usually ? '' : asks ? opens('Run now', `confirm-${ask.id}`, { open: state === 'run' }) : verb('Run now')}</div></td></tr>`
+		+ (asks ? `<tr class="sub" id="confirm-${ask.id}"${state === 'run' ? '' : ' hidden'}><td colspan="4">${rowConfirm(ask)}</td></tr>` : '');
+	};
+	return pageHead(`What happened / ${jobList.length} jobs`, 'Jobs', 'What the leading control plane runs on a schedule, what needs somebody first.', refresh())
+		+ spot({ eyebrow: ['err', '1 job failing'], verdict: `${failing.title} failed its last 2 runs.`,
+			ex: `Every other job’s last run succeeded, and Prebuilds is running now. ${due.title} has not run yet: it is due at ${at(-due.inMinutes)}.`,
+			signal: jobList.map((j) => status(j)[0]), figs: [['err', 1, 'Failing'], ['ok', jobList.filter((j) => status(j)[0] === 'ok').length, 'Succeeded'], ['idle', 1, 'Not run yet']] })
 		+ sectionHead('Needs you', '1 job', 'Failing first')
-		+ `<div class="cards">${card({ k: 'err', word: 'Failed', t: '2 h', title: 'Vulnerability scan', says: 'trivy could not fetch its database: 503 Service Unavailable. Its last 2 runs failed.', why: true,
-			foot: `<span class="said">daily, next in 22 h</span><span class="acts">${btn('sm', 'Run again')}</span>` })}</div>`
-		+ sectionHead('All jobs', '8 jobs', 'Failing first')
-		+ `<section class="panel"><table class="table"><thead><tr>${th('Status')}${th('Job')}${th('Last 16 runs', 'desk')}${th('')}</tr></thead><tbody>${all.map(row).join('')}</tbody></table></section>`;
+		+ `<div class="cards">${card({ k: 'err', word: 'Failed', t: span(failing.minutes), title: failing.title, says: `${failing.failure}. Its last 2 runs failed.`, why: true,
+			foot: `${said(`daily, next in ${span(failing.inMinutes)}`)}<span class="acts">${btn('sm', 'Run again')}</span>` })}</div>`
+		+ sectionHead('All jobs', `${jobList.length} jobs`, 'Failing first')
+		+ `<section class="panel"><table class="table"><thead><tr>${th('Status')}${th('Job')}${th('Last 16 runs', 'desk')}${th('')}</tr></thead><tbody>${jobList.map(row).join('')}</tbody></table></section>`;
 }
 
-// Logs: what the installation's services wrote, searched. How a search is written opens under the
-// search, and the query and what it found stay where they are.
-function logs() {
+// Logs: what the installation's services wrote, newest first, and a search of it. How a search is
+// written opens under the search, and the query and what it found stay where they are.
+function logs(state) {
 	const term = (q, says) => `<dt><code>${q}</code></dt><dd>${says}</dd>`;
 	const help = disclosure('syntax', 'Search syntax', `<p>A query is terms joined by <code>AND</code>, <code>OR</code> and <code>NOT</code>, each <code>field:value</code>. Words with no field are searched in <code>body.message</code>. The window is the time: a query narrows it and never widens it.</p>
 		<div class="help-cols">
 			<div>${label('Examples')}<dl>${term('service_name:spin-*', 'What begins with it')}${term('severity_number:[13 TO 17]', 'A range, warn to error')}${term('NOT service_name:spin-runner', 'All but it')}${term('attributes.error:*', 'Where it is set')}</dl></div>
 			<div>${label('Fields')}<dl>${term('service_name', 'spin-controlplane, spin-runner, spin-proxy')}${term('severity_text', 'debug, info, warn, error, fatal')}${term('attributes.host_id', 'A runner, by its id')}${term('trace_id', 'One request, in hex')}</dl></div>
 			<div>${label('What trips people up')}<dl>${term('severity_text:ERROR', 'Finds nothing: values are lower-case')}${term('timeout dial', 'Two terms with nothing between them are an OR')}</dl></div>
-		</div>`);
-	const records = [['14:22:51.204', 'error', '“Clock kept in time” failed: its clock is 690.5 ms off its time source, more than 100 ms'],
-		['14:17:51.198', 'error', '“Clock kept in time” failed: its clock is 688.2 ms off its time source, more than 100 ms'],
-		['14:12:51.190', 'error', '“Clock kept in time” failed: its clock is 684.9 ms off its time source, more than 100 ms']];
-	return pageHead('What happened / the last 15 minutes', 'Logs', 'What the installation’s services wrote, newest first.')
-		+ spot({ eyebrow: ['err', '3 errors'], verdict: '3 errors in 15 minutes, each from <span class="mono">spin-runner</span> on <span class="mono">builder</span>.',
-			ex: 'Its clock is 690.5 ms off its time source. No other service wrote an error.', figs: [['err', 3, 'Errors'], ['warn', 12, 'Warnings'], ['', 1204, 'Records']] })
-		+ sectionHead('Search', '3 records', 'Newest first')
-		+ `<section class="panel"><div class="tools query"><input class="mono" aria-label="Search" value="severity_text:error AND service_name:spin-runner">
-			<div><button class="verb" aria-expanded="true" aria-controls="syntax">Search syntax</button><select aria-label="Window">${['Last 15 minutes', 'Last hour', 'Last 24 hours'].map((w) => `<option>${w}</option>`).join('')}</select>${btn('sm', 'Run')}</div></div>
+		</div>`, state === 'syntax');
+	const { errors, warnings, records, newest } = written, { service } = newest.find((r) => r.level === 'error');
+	const query = `severity_text:error AND service_name:${service}`, searched = state === 'syntax';
+	const found = searched ? newest.filter((r) => r.level === 'error') : newest, all = (searched ? errors : records).toLocaleString('en-US');
+	const pick = (what, ...options) => `<select aria-label="${what}">${options.map((o) => `<option>${o}</option>`).join('')}</select>`;
+	const level = { error: 'err', warn: 'warn', info: 'idle small' };
+	return pageHead('What happened / the last hour', 'Logs', 'What the installation’s services wrote, newest first.')
+		+ spot({ eyebrow: ['err', `${errors} errors`], verdict: `${errors} errors in the last hour, each from ${mono(service)}.`,
+			ex: 'No other service wrote an error.', figs: [['err', errors, 'Errors'], ['warn', warnings, 'Warnings'], ['', records.toLocaleString('en-US'), 'Records']] })
+		+ sectionHead('Search', `${all} records`, 'Newest first')
+		+ `<section class="panel"><div class="tools"><div>${pick('Runner', 'All runners', ...fleet.map((r) => r.name))}${pick('Workspace', 'All workspaces', ...machines.map((w) => w.name))}</div></div>
+			<div class="tools query"><input class="mono" aria-label="Search" ${searched ? `value="${query}"` : `placeholder="Search, such as ${query}"`}>
+			<div>${opens('Search syntax', 'syntax', { open: searched })}${pick('Window', 'Last hour', 'Last 15 minutes', 'Last 24 hours')}${btn('ghost sm', 'Live')}${btn('sm', 'Run')}</div></div>
 			${help}
-			<table class="table log"><tbody>${records.map(([t, sev, says]) => `<tr><td><span class="said">${t}</span></td><td><span class="mono">spin-runner</span></td><td><span class="chip err">${mark('err')}${sev}</span></td><td class="wrap span">${says}</td></tr>`).join('')}</tbody></table></section>`;
+			<table class="table log"><thead><tr>${['Time', 'Level', 'Source', 'Message'].map((h) => th(h)).join('')}</tr></thead><tbody>${found.map((r) => `<tr><td>${said(`${clock.slice(0, 10)} ${at(r.minutes, true)}`)}</td><td><span class="st ${level[r.level]}">${mark(level[r.level])}${r.level}</span></td><td>${mono(r.service)}${r.runner ? ` <span class="muted">on</span> <a href="#" class="link">${mono(r.runner)}</a>` : ''}</td><td class="wrap span"><span class="path">${r.message}</span></td></tr>`).join('')}</tbody></table>
+			<div class="tools foot"><span class="muted">Showing 1–${found.length} of ${all}</span>${searched ? '' : `<div>${btn('ghost sm', 'Newer', '', ' disabled')}${btn('ghost sm', 'Older')}</div>`}</div></section>`;
 }
 
-// Each screen: its name, what the navigation marks, the crumb, the page's one way to make something,
-// how it is drawn and its views, the first the one it opens on.
+// Each screen: its name, what the navigation marks and, under a place with pages, the page of it, the
+// team and the project the screen is of, whether it is Administration's, the crumb, how it is drawn
+// and its views, the first the one it opens on.
 export const screens = {
-	inbox: { name: 'Inbox', nav: 'Inbox', crumb: ['Your work', 'Inbox'], create: btn('', 'New task', 'c'), draw: inbox, states: [['needs', 'Needs you'], ['clear', 'All clear'], ['loading', 'Loading'], ['error', 'Error']] },
-	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project'], ['stop', 'Stop asked']] },
-	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace, states: [['running', 'Running'], ['menu', 'Menu open'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
-	'project-new': { name: 'New project', nav: 'Projects', crumb: ['Your work', 'Projects', 'New project'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
-	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys', 'Keys'], ['revoke', 'Revoke asked']] },
-	'admin-overview': { name: 'Admin overview', nav: 'Overview', crumb: ['Administration', 'Overview'], draw: overview },
-	'admin-runners': { name: 'Admin runners', nav: 'Runners', crumb: ['Administration', 'Runners'], create: btn('primary', 'Add a runner', 'n'), draw: runners },
-	'admin-network': { name: 'Admin network', nav: 'Network', crumb: ['Administration', 'Network'], create: btn('primary', 'New policy', 'n', ' aria-expanded="true" aria-controls="row-npm" data-make'), draw: network,
-		states: [['open', 'Open'], ['saving', 'Saving'], ['failed', 'Failed'], ['conflict', 'Conflict']] },
-	'admin-jobs': { name: 'Admin jobs', nav: 'What happened', crumb: ['Administration', 'What happened', 'Jobs'], draw: jobs },
-	'admin-logs': { name: 'Admin logs', nav: 'What happened', crumb: ['Administration', 'What happened', 'Logs'], draw: logs },
+	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
+		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['error', 'Did not load']] },
+	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: ['Payments', 'payments', refunds.name], draw: workspace,
+		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
+	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
+	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
+	'admin-overview': { name: 'Admin overview', nav: 'Overview', admin: true, crumb: ['Administration', 'Overview'], draw: overview, states: [['problems', 'Problems'], ['evidence', 'Evidence open']] },
+	'admin-runners': { name: 'Admin runners', nav: 'Runners', admin: true, crumb: ['Administration', 'Runners'], draw: runners, states: [['fleet', 'The fleet'], ['revoke', 'Revoke asked']] },
+	'admin-network': { name: 'Admin network', nav: 'Network', admin: true, crumb: ['Administration', 'Network'], draw: network, states: [['open', 'Open'], ['saving', 'Saving'], ['failed', 'Failed'], ['conflict', 'Conflict'], ['waiting', 'Not applied yet']] },
+	'admin-jobs': { name: 'Admin jobs', nav: 'What happened', page: 'Jobs', admin: true, crumb: ['Administration', 'What happened', 'Jobs'], draw: jobs, states: [['list', 'The list'], ['run', 'Run asked']] },
+	'admin-logs': { name: 'Admin logs', nav: 'What happened', page: 'Logs', admin: true, crumb: ['Administration', 'What happened', 'Logs'], draw: logs, states: [['newest', 'The newest'], ['syntax', 'Syntax open']] },
 };
 
 // What the surfaces do under a hand, once for a frame however often it is drawn. A verb with
 // aria-expanded opens what it controls in place and puts the focus on its first field, on a
-// confirmation's Cancel when there is none, or keeps it; pressed again, or Discard or Cancel in what
-// it opened, or Escape in a confirmation, it closes it and the focus goes back to the verb. A verb that makes something (data-make) only opens its draft row,
-// and Discard takes the row away. Nothing traps the focus: Tab leaves an open editor as it leaves
-// a row. Opening an editor takes a draft, which closing it keeps once anything in it changed: the
-// closed row then says Draft and its verb Resume. Discard drops it, and the row says what is saved
-// again. A typed-name confirmation's verb waits for the exact name. A form sends nowhere here.
+// confirmation's Cancel when there is none, or keeps it; pressed again, or Discard or Cancel in
+// what it opened, or Escape in a confirmation, it closes it and the focus goes back to the verb. A
+// verb that makes something (data-make) only opens its draft row, and Discard takes the row away.
+// Nothing traps the focus: Tab leaves an open editor as it leaves a row. Opening an editor takes a
+// draft, which closing it keeps once anything in it changed: the closed row then says Draft and its
+// verb Resume. Discard drops it, and the row says what is saved again. A typed-name confirmation's
+// verb waits for the exact name. While Alt is held each control's key is on its cap. A form sends
+// nowhere here.
 export function behave(root) {
 	const opener = (region) => root.querySelector(`[aria-controls="${region.id}"]`);
 	const regionOf = (el) => {
@@ -782,6 +823,10 @@ export function behave(root) {
 		if (event.key === 'Escape') event.target.closest('.row-confirm')?.querySelector('[data-close]')?.click();
 	});
 	root.addEventListener('submit', (event) => event.preventDefault());
+	const keysShown = (shown) => root.querySelector('.shell')?.classList.toggle('keys', shown);
+	addEventListener('keydown', (event) => { if (event.key === 'Alt') keysShown(true); });
+	addEventListener('keyup', (event) => { if (event.key === 'Alt') keysShown(false); });
+	addEventListener('blur', () => keysShown(false));
 }
 
 // An agent's terminal, for a page that shows the sixteen colours at work: [class, text] runs.

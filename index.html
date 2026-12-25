@@ -291,9 +291,9 @@ D  /etc/issue</pre>
 
 <section id="dashboard">
 	<span class="label">The dashboard</span>
-	<p class="muted">Workspaces and the Inbox as the console's destination draws them, from the same <code>lab.css</code> and <code>lab.js</code> as <a href="target.html">the target</a>, which has all six screens in both themes at a desktop's and a phone's width. Each leads with its verdict on the spot; what needs the person is a card; everything else is a row. A window here is as wide as this page, which is under a desktop's width (<code>layout.desktop</code>): the navigation is behind its button and a table's row is a block, as on a tablet.</p>
+	<p class="muted">Workspaces and one workspace as the console draws them, from the same <code>lab.css</code> and <code>lab.js</code> as <a href="target.html">the target</a>, which has every screen of it in both themes at a desktop's and a phone's width. Each leads with its verdict on the spot; what needs the person is a card; everything else is a row. A window here is as wide as this page, which is under a desktop's width (<code>layout.desktop</code>): the navigation is behind its button and a table's row is a block, as on a tablet.</p>
 	<div class="window"><div class="app" data-screen="workspaces"></div></div>
-	<div class="window"><div class="app" data-screen="inbox"></div></div>
+	<div class="window"><div class="app" data-screen="workspace"></div></div>
 </section>
 
 <section class="only-full" id="app">
@@ -345,7 +345,7 @@ D  /etc/issue</pre>
 		<span>h3</span><div class="h" style="font-size:var(--spin-text-h3)">Seeing what changed</div>
 		<span>h4</span><div class="h" style="font-size:var(--spin-text-h4)">With memory</div>
 		<span>reading · 16 px</span><div style="font-size:var(--spin-text-reading);line-height:var(--spin-line-height)">A snapshot is a point in a workspace's life that you can come back to: <span class="m">spin snapshot create demo</span></div>
-		<span>dense · 13 px</span><div style="font-size:var(--spin-text-dense);line-height:1.45">payments-refunds on <span class="m">builder</span>, running since <span class="m">14:02:11</span>, with 2 cores and 4 GB of its own</div>
+		<span>dense · 13 px</span><div style="font-size:var(--spin-text-dense);line-height:1.45">payments-refunds on <span class="m">builder</span>, running since <span class="m">14:02:11</span>, with 2 vCPUs and 4 GB of its own</div>
 	</div>
 	<p class="muted">Weight is rank, and each face ships at these three and no other.</p>
 	<div class="scale">
@@ -358,17 +358,17 @@ D  /etc/issue</pre>
 <section class="only-full" id="buttons">
 	<span class="label">Buttons</span>
 	<div class="rules">
-		<p class="muted">One filled action per view, in the accent and in words, with its key beside the word where the key works: the mark's cyan under a navy label in dark, the cyan deepened under a white one in light. Every other action is outlined, in the border (<code>--spin-control-border</code>) and not an input's 3:1 edge: its word says it is a button. A ghost is quieter still, for what a view offers beside its action. A row's next step is at its end, at rest: at most one outlined button, a verb written in <code>accent-text</code>, and its menu; a verb that takes something away turns to error under the pointer. An icon goes alone only where there is no room for words, with its label, and never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after an outlined Cancel; any other confirmation's verb is in the accent. Each state below is a token that <code>task palette</code> derives and holds (<code>--spin-accent-fill-hover</code>, <code>--spin-control-hover</code>, …): the label at 4.5:1 on its fill under the pointer and pressed, a hover told from rest. The focus ring is <code>accent-text</code>, the cyan's hue in either theme.</p>
+		<p class="muted">One filled action per view, in the accent and in words, last in its page's head: the mark's cyan under a navy label in dark, the cyan deepened under a white one in light. Every other action is outlined, in the border (<code>--spin-control-border</code>) and not an input's 3:1 edge: its word says it is a button. A ghost is quieter still, for what a view offers beside its action. A row's next step is at its end, at rest: at most one outlined button, a verb written in <code>accent-text</code>, and its menu; a verb that takes something away turns to error under the pointer. A control's key is on its cap while Alt is held, and never at rest. An icon goes alone only where there is no room for words, with its label, and never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after an outlined Cancel; any other confirmation's verb is in the accent. Each state below is a token that <code>task palette</code> derives and holds (<code>--spin-accent-fill-hover</code>, <code>--spin-control-hover</code>, …): the label at 4.5:1 on its fill under the pointer and pressed, a hover told from rest. The focus ring is <code>accent-text</code>, the cyan's hue in either theme.</p>
 		<div class="console app" id="button-states"></div>
 		<div class="console app" id="button-uses"></div>
-		<p class="muted" style="font-size:13px">Small (28) in a row, a card's foot and a toolbar; medium (32) in a page's head and its bar; large (36) on the site and in a dialog's footer; 44 on a touch screen, where a phone draws every control.</p>
+		<p class="muted" style="font-size:13px">Small (28) in a row, a card's foot and a toolbar; medium (32) in a page's head; large (36) on the site and in a dialog's footer; 44 on a touch screen, where a phone draws every control.</p>
 	</div>
 </section>
 
 <section class="only-full" id="states">
 	<span class="label">States</span>
 	<div class="rules">
-		<p class="muted">A state is its colour and its shape, never its hue alone: a filled circle is fine, a diamond wants a look, a square has failed, a ring is at rest. It is drawn on its tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it) three ways: a task's tile, its icon on the tint at the head of its row; a workspace's or a runner's chip, its mark on the tint and its word beside it; and a card's badge, its mark and its word in the label rank, in its colour. The shape holds 3:1 on its tint over a panel, a row under the pointer and a selected row. On the spot a state takes dark's colour in either theme (<code>--spin-spot-success</code> and the rest), since the spot is dark in either; <a href="#dashboard">the dashboard above</a> draws it.</p>
+		<p class="muted">A state is its colour and its shape, never its hue alone: a filled circle is fine, a diamond wants a look, a square has failed, a ring is at rest. It is drawn on its tint (<code>--spin-success-badge</code> and the rest, <code>tint.badge</code> over whatever is under it) in a workspace's or a runner's chip, its mark on the tint and its word beside it. A card's badge is its mark and its word in the label rank, in its colour, and a row of what agents left to review leads with the mark alone. The shape holds 3:1 on its tint over a panel, a row under the pointer and a selected row. On the spot a state takes dark's colour in either theme (<code>--spin-spot-success</code> and the rest), since the spot is dark in either; <a href="#dashboard">the dashboard above</a> draws it.</p>
 		<div class="console app" id="state-forms"></div>
 	</div>
 </section>
@@ -385,7 +385,7 @@ D  /etc/issue</pre>
 <section class="only-full" id="rows">
 	<span class="label">Rows</span>
 	<div class="rules">
-		<p class="muted">Everything that does not need the person is a row, as high as what it holds (<code>--spin-row</code>, <code>--spin-row-two</code>, <code>--spin-row-item</code>), a hairline between two, in one panel per section: a task with its state's tile, its name over what it is doing and where; a workspace with its chip and its last hour as GetWorkspaceUsage gives it, its own cores dashed and what it is lent above them; a setting or a fact as its name over the line that says what it governs, with its value and what changes it at its end; an event as its clock time and what happened. A row's next step is at its end, at rest, and the rest of the row opens the thing. The row under the pointer is a plane (<code>--spin-row-hover</code>), never an outline; the selected one is <code>--spin-selected</code> with a 3 px edge in the accent. A table leaves out its wide columns - a workspace's Where - under the target's 1440 px, and under a desktop's width (<code>layout.desktop</code>) its row is a block, as it is here; on a phone a row's value goes under its name.</p>
+		<p class="muted">Everything that does not need the person is a row, as high as what it holds (<code>--spin-row</code>, <code>--spin-row-two</code>, <code>--spin-row-item</code>), a hairline between two, in one panel per section: what an agent left to review with its state's mark, its name over why it is there, and where; a workspace with its chip and its last hour as GetWorkspaceUsage gives it, its own cores dashed and what it is lent above them; a setting or a fact as its name over the line that says what it governs, with its value and what changes it at its end; an event as its clock time and what happened. A row's next step is at its end, at rest, and the rest of the row opens the thing. The row under the pointer is a plane (<code>--spin-row-hover</code>), never an outline; the selected one is <code>--spin-selected</code> with a 3 px edge in the accent. A table leaves out its wide columns - a workspace's Where - under the target's 1440 px, and under a desktop's width (<code>layout.desktop</code>) its row is a block, as it is here; on a phone a row's value goes under its name.</p>
 		<div class="console app" id="row-kinds"></div>
 	</div>
 </section>
@@ -393,7 +393,7 @@ D  /etc/issue</pre>
 <section class="only-full" id="cards">
 	<span class="label">Cards</span>
 	<div class="rules">
-		<p class="muted">What needs the person, and only that, is a card under Needs you: its state and how long, what it is, its reason - in error's colour when something failed - and its next step at its foot, a link that says where it goes or a button that answers. Cards tile at least <code>--spin-width-card-min</code> wide, and one alone is no wider than <code>--spin-width-panel-min</code>. A selected card is its 2 px accent edge and nothing else, and it answers where it is: Approve and Deny in place of its link.</p>
+		<p class="muted">What needs the person, and only that, is a card under Needs you: its state and how long, what it is, its reason - in error's colour when something failed - and its next step at its foot, a link that says where it goes or a button that answers. Cards tile at least <code>--spin-width-card-min</code> wide, and one alone is no wider than <code>--spin-width-panel-min</code>. A selected card is its 2 px accent edge and nothing else, and its keys answer it where it is.</p>
 		<div class="console app" id="card-kinds"></div>
 	</div>
 </section>
@@ -407,9 +407,9 @@ D  /etc/issue</pre>
 		<h3>Documentation</h3>
 		<p class="muted">A Starlight page: one column at the reading measure, the sidebar at <code>--spin-sidebar</code>, headings in the mono. A claim links to the row of the status page that proves it.</p>
 		<h3>Application</h3>
-		<p class="muted">The console, read for what needs the person. A page is the navigation, a bar - where the person is, the theme, and the page's one way to make something - and the page, one centred column <code>--spin-width-page</code> wide, so its edges stay where the page before had them; an explorer takes the viewport. A page's head counts what it lists over its title, then gives its line; its views are one row of tabs under it. Then its verdict on the spot, what needs the person as cards, and everything else as rows, one panel per section. Settings are one page that scrolls, its sections listed in a rail beside them. Where the person is - the page, its tab, its place on it - is the selected tint. The name beside the mark is <code>--spin-wordmark</code>, which the catalog audit holds the sidebar to. Six screens are <a href="target.html">the target</a>, and every migration of the dashboard is measured against them.</p>
+		<p class="muted">The console, read for what needs the person. A page is the navigation, a bar - where the person is, and the theme - and the page, one centred column <code>--spin-width-page</code> wide, so its edges stay where the page before had them; an explorer takes the viewport. A page's head counts what it lists over its title, then gives its line, with its one filled action at its end; its views are one row of tabs under it. Then its verdict on the spot, what needs the person as cards, and everything else as rows, one panel per section. Settings are one page that scrolls, its sections listed in a rail beside them. Where the person is - the page, its tab, its place on it - is the selected tint. The name beside the mark is <code>--spin-wordmark</code>, which the catalog audit holds the sidebar to. Its screens are <a href="target.html">the target</a>, and every migration of the dashboard is measured against them.</p>
 		<h3>Actions</h3>
-		<p class="muted">One filled action per view, solid in the accent and in words: <em>New workspace</em> on the list, <em>Open in VS Code</em> on a workspace, <em>Approve</em> in the Inbox's inspector, where <em>New task</em> is outlined. A second action is outlined, in the border. A row's next step is drawn at rest at its end, and a card's at its foot. Never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after Cancel.</p>
+		<p class="muted">One filled action per view, solid in the accent and in words: <em>New workspace</em> on the list, <em>Open in VS Code</em> on a workspace, <em>Create project</em> on a form page, each in its page's head. A second action is outlined, in the border. A row's next step is drawn at rest at its end, and a card's at its foot. Never an icon and a word on every row. What destroys is in the destructive fill, in a confirmation, after Cancel.</p>
 		<h3>Elevation</h3>
 		<p class="muted">A menu, a dialog or a toast is on <code>overlay</code> with an edge in the border and <code>--spin-shadow-overlay</code>: a soft shadow in light; in dark a line of light along its top edge over a shadow pulled in from its sides, since one as wide as the dialog drew a second rectangle around it on the scrim. The scrim covers the whole viewport. A card and a panel rest on <code>--spin-shadow-card</code>, the spot on <code>--spin-shadow-spot</code> and a button on <code>--spin-shadow-control</code>. A card under the pointer deepens to <code>--spin-shadow-lift</code> and does not move.</p>
 	</div>
@@ -439,7 +439,7 @@ D  /etc/issue</pre>
 	<div id="palette"></div>
 </section>
 
-<div class="part only-full" id="checks"><span class="num">3</span><div><h2>Checks</h2><p class="muted">What holds the decisions: the same page at a phone's and a tablet's width, every pair of colors task palette measures, and the target's shooter, which holds the six screens and the two tests to the rules above.</p></div></div>
+<div class="part only-full" id="checks"><span class="num">3</span><div><h2>Checks</h2><p class="muted">What holds the decisions: the same page at a phone's and a tablet's width, every pair of colors task palette measures, and the target's shooter, which holds the target's screens and the two tests to the rules above.</p></div></div>
 
 <section class="only-full" id="widths">
 	<span class="label">Widths</span>
@@ -460,7 +460,8 @@ D  /etc/issue</pre>
 <script type="module">
 import { perception } from './dist/perception.js';
 import { icon } from './icons/lucide.js';
-import { badge, btn, card, go, item, log, mark, meter, more, needs, rest, row2, screens, shell, taskCard, terminal, th, verb, wss, wsRow } from './lab.js';
+import { badge, btn, card, go, log, mark, meter, more, reviewRow, row2, screens, shell, terminal, th, toReview, verb, workspaceRow } from './lab.js';
+import { workspaces } from './world.js';
 const q = new URLSearchParams(location.search);
 const mode = document.getElementById('mode'), see = document.getElementById('see');
 if (q.has('embed')) document.body.classList.add('embed');
@@ -488,41 +489,46 @@ scopeLight();
 // a machine's last hour reads its size from the tokens.
 const figure = (body, caption) => `<figure>${body}<figcaption>${caption}</figcaption></figure>`;
 function consoleFigures() {
-	for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = shell(screens[el.dataset.screen], screens[el.dataset.screen].draw(), mode.value);
+	for (const el of document.querySelectorAll('[data-screen]')) el.innerHTML = shell(screens[el.dataset.screen], undefined, mode.value);
 
 	const states = [['rest', '', ''], ['under the pointer', 'is-hover', ''], ['pressed', 'is-active', ''], ['focused', 'is-focus', ''], ['disabled', '', ' disabled']];
 	const rowOf = (name, kind, word) => `<b class="cap">${name}</b>` + states.map(([, s, attrs]) => `<span>${btn(`${kind} ${s}`, word, '', attrs)}</span>`).join('');
 	document.getElementById('button-states').innerHTML = `<div class="matrix"><span></span>${states.map(([s]) => `<span class="cap">${s}</span>`).join('')}
-		${rowOf('filled', 'primary', 'Open in VS Code')}${rowOf('outlined', '', 'Suspend')}${rowOf('ghost', 'ghost', 'Snooze')}</div>
+		${rowOf('filled', 'primary', 'Open in VS Code')}${rowOf('outlined', '', 'Suspend')}${rowOf('ghost', 'ghost', 'By project')}</div>
 		<div class="strip" style="margin-top:1rem"><span class="said">a row's verb</span>${verb('Change')}<button class="verb is-hover">Change</button><span class="said">and one that takes something away</span>${verb('Delete', true)}<button class="verb danger is-hover">Delete</button></div>`;
 	document.getElementById('button-uses').innerHTML = `<div class="shelf">
 		${figure(`<div class="strip">${btn('', 'Suspend')}${btn('primary', 'Open in VS Code')}${more('payments-refunds', '')}</div>`, "A page's head: its one fill, the rest outlined, and its menu")}
-		${figure(`<div class="strip">${btn('', 'New task', 'c')}${btn('primary', 'New workspace', 'n')}</div>`, "The bar's way to make something, with its key: outlined where the view's fill is elsewhere")}
+		${figure(`<div class="strip">${btn('sm', 'Start again', 's')}${btn('primary', 'New workspace', 'n')}</div>`, 'While Alt is held, each key on the cap of the control it works')}
 		${figure(`<div class="strip actions">${verb('Suspend')}${btn('sm', 'Open in VS Code')}${more('webhooks')}</div>`, "A row's next step: a verb, one outlined button, its menu")}
 		${figure(`<div class="strip">${go('Open #1532')}<span class="said">agent/refund-keys</span></div>`, "A card's next step, written as where it goes")}</div>`;
 
-	const kinds = [['ok', 'Running', 'loader', 'Finished'], ['warn', 'Agent waiting', 'rocket', 'Waiting for you'], ['err', 'Failed', 'triangle-alert', 'Workspace failed'], ['idle', 'Stopped', 'moon', 'Run stopped']];
+	const kinds = [['ok', 'Running'], ['warn', 'Agent waiting'], ['err', 'Failed'], ['idle', 'Stopped']];
 	document.getElementById('state-forms').innerHTML = `<div class="shelf">
 		${figure(`<div class="strip">${[...kinds, ['idle held', 'Suspended']].map(([k, w]) => `<span class="st ${k}">${mark(k)}${w}</span>`).join('')}</div>`, 'Its mark: a circle, a diamond, a square, a ring, two bars')}
-		${figure(`<div class="strip">${kinds.map(([k, , ic]) => `<span class="tile ${k}">${icon(ic)}</span>`).join('')}</div>`, "A task's tile, its icon on its tint")}
 		${figure(`<div class="strip">${kinds.map(([k, w]) => `<span class="chip ${k}">${mark(k)}${w}</span>`).join('')}</div>`, "A workspace's or a runner's chip, its word beside its mark")}
-		${figure(`<div class="strip">${kinds.map(([k, , , w]) => badge(k, w)).join('')}</div>`, "A card's badge, in the label rank and its colour")}</div>`;
+		${figure(`<div class="strip">${kinds.map(([k, w]) => badge(k, w)).join('')}</div>`, "A card's badge, in the label rank and its colour")}</div>`;
 
-	const ws = wss.filter((w) => ['webhooks', 'vmutils'].includes(w.name));
+	const ws = workspaces.filter((w) => ['webhooks', 'vmutils'].includes(w.name));
 	document.getElementById('row-kinds').innerHTML = `<div class="shelf">
-		${figure(`<section class="panel">${item(rest[1], true)}${item(rest[3])}</section>`, 'Tasks, each with its tile; the selected one on the tint, its edge in the accent')}
-		${figure(`<section class="panel">${row2('Network', 'What it may reach; everything else is refused', `<span class="said">github, goproxy</span>${verb('Change')}`)}
+		${figure(`<section class="panel review">${reviewRow(toReview[4], true)}${reviewRow(toReview[2])}</section>`, 'What agents left to review, each led by its mark; the selected one on the tint, its edge in the accent')}
+		${figure(`<section class="panel">${row2('Network', 'What it may reach; everything else is refused', '<span class="mono">github, goproxy</span>', { verbs: verb('Change') })}
 			${row2('Memory', 'Holds 4 GB; what it does not use stays its own', `<span class="use ok">${meter('ok', 35)}<span class="said"><span><b>1.4</b>/4 GB</span></span></span>`)}
-			${row2('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF</span> · added Dec 1 · never runs out', verb('Delete', true))}</section>`, 'Settings and facts, a name over what it governs')}
+			${row2('e2e user', '<span class="mono">SHA256:0jd+/Rd+AVMF</span> · added Dec 1 · never runs out', '', { verbs: verb('Edit') + verb('Delete', true) })}</section>`, 'Settings and facts, a name over what it governs, and the values on one line')}
 		</div>
 		<div class="shelf" style="margin-top:1.25rem">
-		${figure(`<section class="panel"><table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${ws.map((w) => wsRow(w)).join('')}</tbody></table></section>`, 'Workspaces, each with its chip and its last hour')}
+		${figure(`<section class="panel"><table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${ws.map((w) => workspaceRow(w)).join('')}</tbody></table></section>`, 'Workspaces, each with its chip and its last hour')}
 		</div>
 		<div class="shelf" style="margin-top:1.25rem">
-		${figure(log([['14:22:51', 'builder', '<span class="warn-t">“Clock kept in time” started failing</span>: 690.5 ms off its time source'], ['14:16:05', 'e2e-host-b.local', 'Stopped reporting: its command stream closed']]), 'Events, each at its clock time')}
+		${figure(log([['14:09:46', 'builder', '<span class="err-t">Runner check failed</span>: its clock may be 690.5 ms off its time source'], ['14:03:55', 'e2e-host-b.local', '<span class="err-t">Runner disconnected</span>: its command stream closed']]), 'Events, each at its clock time')}
+		</div>
+		<div class="shelf" style="margin-top:1.25rem">
+		${figure('<section class="empty"><div><h3 class="rank-name">No workspaces yet</h3><p>Each is a virtual machine of its own, and is ready in seconds.</p></div></section>', 'A section with nothing in it: what it will hold, on a dashed edge')}
+		${figure(`<section class="panel">${row2('Storage', 'What disks, snapshots and prebuilds hold', '$41.20')}${row2('Traffic', 'What workspaces sent past the installation', '$3.80')}<button class="fold">${icon('chevron-right')}31 that cost nothing</button></section>`, 'What a list keeps folded, a line at its end')}
 		</div>`;
 
-	document.getElementById('card-kinds').innerHTML = `<div class="cards">${taskCard(needs[0], true)}${taskCard(needs[2])}${card({ k: 'warn', word: 'Agent waiting', t: '4 min', title: 'payments-ledger', mono: true,
+	document.getElementById('card-kinds').innerHTML = `<div class="cards">${card({ k: 'err', word: 'Failed', t: '1 h', title: 'qboot-73', mono: true, why: true, says: 'Its machine’s kernel panicked, which ended the machine.', selected: true,
+		foot: `<span class="said">platform · builder</span><span class="acts">${more('qboot-73')}${btn('sm', 'Start again')}</span>` })}${card({ k: 'warn', word: 'Runs out today', t: '18:40', title: 'nightly-build',
+		says: 'An API key with workspace:read and 2 more. Whatever logs in with it stops at 18:40.', foot: `${go('Make one to replace it')}<span class="said">sk_Rk7bN2hW</span>` })}${card({ k: 'warn', word: 'Agent waiting', t: '4 min', title: 'payments-ledger', mono: true,
 		says: 'Asks you to approve a command, for <b>Migrate invoices to the new ledger</b>.', foot: `<span class="said">payments · builder</span><span class="acts">${more('payments-ledger')}${btn('sm', 'Open request')}</span>` })}</div>`;
 
 	// The ranks in each theme, each captioned with the size, leading and weight the browser set it
