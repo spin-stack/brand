@@ -321,31 +321,37 @@ warning = 0.28
 error = 0.14
 blue = 0.28
 
-# Elevation: what lifts a menu, a dialog or a toast off what is under it. In light, a soft shadow
-# under a white plane. In dark, a shadow is black on near-black: under a scrim it drew a darker
-# rectangle around the dialog that read as a second, smaller overlay. There the plane's own
-# lightness (overlay) and its border lift it, and the shadow is only a crisp edge.
+# Elevation: what lifts one plane off another. In light it is a shadow under a white plane. In dark a
+# shadow is black on near-black - under a card it took the page from 15 levels of 255 to 12 - so there
+# it is light: a line along the plane's top edge, a wash under that line that is gone 40 px down, and
+# under the spot, the mark's blue on the page. A black shadow stays under each for where it falls on
+# another plane. A role or a colour of [brand] by its name in rgb() is its channels: rgb(accent / 0.4).
+#
+# This one is a menu's, a dialog's and a toast's. In dark it was a ring alone, since under a scrim a
+# shadow drew a second rectangle around the dialog: that was a shadow as wide as the plane, and this
+# one is pulled in from its sides, so what shows is under it (2026-12-25).
 [elevation]
 light = "0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08)"
-dark = "0 0 0 1px rgb(0 0 0 / 0.4)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.1), 0 2px 6px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.8)"
 
 # A card and a panel rest a hair off the page (2026-12-25, the operator's call, which ends "planes
-# are flat"): in light two soft shadows a few pixels deep under the plane's hairline; in dark, where
-# a shadow is black on near-black, a light catching the plane's top edge over a short one. Small
-# enough that the hairline still says where the plane ends.
+# are flat"). Small enough that the hairline still says where the plane ends.
 [elevation.card]
 light = "0 1px 2px rgb(16 19 24 / 0.06), 0 8px 24px -12px rgb(16 19 24 / 0.18)"
-dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.6)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 40px 48px -40px rgb(raised / 0.9), 0 8px 24px -12px rgb(0 0 0 / 0.6)"
 
-# A card under the pointer, which rises motion.lift: the same light, further off the page.
+# A card under the pointer: the same light, further off the page, and `border` for its edge. It does not
+# move. A card that rose 2 px left the pointer that rested on its foot, fell back under it and rose
+# again (2026-12-25), and a shadow is under no pointer.
 [elevation.lift]
-light = "0 2px 4px rgb(16 19 24 / 0.06), 0 16px 32px -14px rgb(16 19 24 / 0.28)"
-dark = "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 16px 32px -14px rgb(0 0 0 / 0.8)"
+light = "0 2px 4px rgb(16 19 24 / 0.07), 0 14px 28px -12px rgb(16 19 24 / 0.26)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 96px 80px -56px rgb(raised), 0 16px 32px -14px rgb(0 0 0 / 0.8)"
 
-# The spot, the plane a page leads with, rests the furthest off it.
+# The spot, the plane a page leads with, rests the furthest off it. In light it is near-black on grey,
+# which needs little under it to stand off: at 45% its shadow was a smear.
 [elevation.spot]
-light = "0 1px 2px rgb(16 19 24 / 0.1), 0 18px 40px -18px rgb(16 19 24 / 0.45)"
-dark = "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.8)"
+light = "0 1px 2px rgb(16 19 24 / 0.1), 0 12px 28px -14px rgb(16 19 24 / 0.3)"
+dark = "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 64px -28px rgb(blue / 0.4)"
 
 # A button, and the option in force in a filter: one pixel of depth, so it reads as pressable.
 [elevation.control]
@@ -353,7 +359,7 @@ light = "0 1px 1px rgb(16 19 24 / 0.06)"
 dark = "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3)"
 
 # The filled button, a view's one action: its contact with the page, and a soft halo of its own
-# colour beneath it. A role by its name in rgb() is the theme's: rgb(accent / 0.4).
+# colour beneath it.
 [elevation.action]
 light = "0 1px 2px rgb(16 19 24 / 0.2), 0 4px 12px -4px rgb(accent / 0.45)"
 dark = "0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px -4px rgb(accent / 0.35)"
@@ -653,7 +659,6 @@ base = 200              # ms: a card, a tab, a menu opening
 slow = 400              # ms: a section coming into view
 draw = 700              # ms: a line of a drawing being drawn
 ease = "cubic-bezier(0.2, 0.7, 0.2, 1)" # out, quick then settling: it arrives rather than bounces
-lift = 2                # px: how far a card rises under the pointer, over `fast`; reduced motion, none
 # What moves on its own, and nothing else does (the prototype of 2026-12-04): each a period in ms
 # and how many times it runs, stopping within 5 s (the generator refuses one that does not),
 # written as --spin-<name> and

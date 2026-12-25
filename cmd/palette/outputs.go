@@ -30,9 +30,13 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	}
 	files := map[string][]byte{}
 
-	// Every output takes a shadow with its theme's own colours in it.
+	// Every output takes a shadow with its theme's own colours in it, and the mark's.
+	mark, err := parseNamed(p.Brand)
+	if err != nil {
+		return nil, fmt.Errorf("brand: %w", err)
+	}
 	for _, s := range []*shade{&p.Elevation.Card, &p.Elevation.Lift, &p.Elevation.Spot, &p.Elevation.Control, &p.Elevation.Action} {
-		s.Dark, s.Light = withRoles(s.Dark, dark), withRoles(s.Light, light)
+		s.Dark, s.Light = withColors(s.Dark, dark, mark), withColors(s.Light, light, mark)
 	}
 	j, err := json.MarshalIndent(map[string]any{
 		"brand": p.Brand, "dark": hexes(dark), "light": hexes(light), "terminal": hexes(term), "chart": chartJSON(p.Chart),
@@ -116,17 +120,21 @@ func shadowVars(p palette, prefix string, isDark bool) string {
 	return b.String()
 }
 
-var roleInRGB = regexp.MustCompile(`rgb\(([a-z_]+)`)
+var nameInRGB = regexp.MustCompile(`rgb\(([a-z_]+)`)
 
-// withRoles is a shadow with each role it names in rgb() as the theme's channels: rgb(accent / 0.4)
-// is rgb(10 111 163 / 0.4) in light. A role the theme has not panics.
-func withRoles(shadow string, c map[string]rgb) string {
-	return roleInRGB.ReplaceAllStringFunc(shadow, func(m string) string {
-		role, ok := c[strings.TrimPrefix(m, "rgb(")]
+// withColors is a shadow with each colour it names in rgb() as its channels, a role of the theme or
+// one of the mark's: rgb(accent / 0.4) is rgb(10 111 163 / 0.4) in light. A name neither has panics.
+func withColors(shadow string, roles, mark map[string]rgb) string {
+	return nameInRGB.ReplaceAllStringFunc(shadow, func(m string) string {
+		name := strings.TrimPrefix(m, "rgb(")
+		c, ok := roles[name]
 		if !ok {
-			panic("palette.toml's elevation names " + m + "), a role no theme has")
+			c, ok = mark[name]
 		}
-		return "rgb(" + role.channels()
+		if !ok {
+			panic("palette.toml's elevation names " + m + "), a colour neither a theme nor the mark has")
+		}
+		return "rgb(" + c.channels()
 	})
 }
 
@@ -399,8 +407,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		vars := [][2]string{
 			{"background", hsl(c["page"])}, {"foreground", hsl(c["text"])},
 			{"card", hsl(card)}, {"card-foreground", hsl(c["text"])},
-			// A menu's or a dialog's plane: overlay, the lightest step in dark, so that it is lifted
-			// by its own lightness rather than by a shadow; white in light.
+			// A menu's or a dialog's plane: overlay, the lightest step in dark, so that its own
+			// lightness lifts it as well as its shadow; white in light.
 			{"popover", hsl(c["overlay"])}, {"popover-foreground", hsl(c["text"])},
 			{"muted", hsl(c["raised"])}, {"muted-foreground", hsl(c["muted"])},
 			// A panel's header: the surface, a step off the page in either theme, so a thing's name
@@ -775,7 +783,6 @@ func motion(p palette) []motionVar {
 		{"duration-slow", ms(p.Motion.Slow), "0ms"},
 		{"duration-draw", ms(p.Motion.Draw), "0ms"},
 		{"ease", p.Motion.Ease, ""},
-		{"lift", fmt.Sprintf("%dpx", p.Motion.Lift), "0px"},
 	}
 	for _, m := range []struct {
 		name string
