@@ -15,9 +15,9 @@
 /* A key hint: the key that does what its control does, on a cap. */
 kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); height: var(--spin-kbd); padding: 0 var(--spin-space-2xs); border: 1px solid var(--spin-border); border-radius: var(--spin-radius-xs); background: var(--spin-surface); color: var(--spin-muted); font: var(--spin-weight-medium) var(--spin-rank-label-size)/1 var(--spin-font-mono); }
 
-/* Buttons: one fill per view, the rest outlined, a word, or an icon with its label. Each state is
-   a token palette.toml derives and holds; is-hover, is-active and is-focus draw one still, for a
-   page that shows each. */
+/* Buttons: one fill per view and one in an open confirmation, the rest outlined, a word, or an icon
+   with its label. Each state is a token palette.toml derives and holds; is-hover, is-active and
+   is-focus draw one still, for a page that shows each. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-control); color: var(--spin-text); font: inherit; font-weight: var(--spin-weight-medium); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--spin-shadow-control); transition: background-color var(--spin-duration-fast) var(--spin-ease); }
 .btn:is(:hover, :active, .is-hover, .is-active) { background: var(--spin-control-hover); }
 /* The fill runs under its border, sheen and all, so that it has no edge of another colour. */
@@ -34,6 +34,11 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 .btn[aria-pressed=true] { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
 .btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
 .btn:disabled, .btn.primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+/* What takes something away. One that waits for a name is its outline, and fills when the name is typed. */
+.btn.danger { border-color: transparent; background: var(--spin-destructive); color: var(--spin-on-destructive); }
+.btn.danger:is(:hover, .is-hover) { background: var(--spin-destructive-hover); }
+.btn.danger:is(:active, .is-active) { background: var(--spin-destructive-active); }
+.btn.danger:disabled { border-color: var(--spin-destructive); background: none; color: var(--spin-muted); opacity: 1; }
 
 /* The console as the prototype of 2026-12-04 draws it: the navigation, a bar over the page with
    where the person is and the page's one way to make something, and the page. A page leads with
@@ -374,8 +379,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.row-editor .verbs { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 
 	/* Editing in the row: the row stays as it was, the name in sight, and opens under it into its
-	   editor. What a row opens - an editor, a confirmation - is the page's plane inside the panel,
-	   with the 3 px edge in the accent a selected row has. An editor's fields, then what the draft
+	   editor, the page's plane inside the panel, with the 3 px edge in the accent a selected row
+	   has. An editor's fields, then what the draft
 	   means, then on one line what saving does, Discard and the one button that sends, outlined:
 	   several may be open at once, and the page keeps its one fill. */
 	:is(.row2, .row-editor) + .row-editor, .row-editor + .row2 { border-top: 1px solid var(--spin-hairline); }
@@ -408,22 +413,26 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* Clear of the shadow under the spot, which says what Create makes over it. */
 	.form-foot { margin-top: var(--spin-gap-section); }
 
-	/* A confirmation, under the row it acts on, on the page's plane with the accent's edge: what it
-	   does, what it touches, and Cancel beside its verb. Typed-name's verb is outlined in error and
-	   waits for the name; the safer thing is named over the name's field. None is the row's result,
-	   said in a line with what undoes it. */
-	.row-confirm { display: flex; flex-direction: column; gap: var(--spin-space-md); padding: var(--spin-inset-card); border-radius: 0 var(--spin-radius-sm) var(--spin-radius-sm) 0; background: var(--spin-page); box-shadow: inset 3px 0 0 var(--spin-accent); white-space: normal; }
-	.row-confirm h3 { margin: 0; }
-	.row-confirm > p { max-width: var(--spin-measure); margin: 0; color: var(--spin-muted); }
-	.row-confirm .kv { margin: 0; }
-	.head + .row-confirm { margin-bottom: var(--spin-space-md); }
-	.row-confirm .instead { color: var(--spin-text); }
+	/* A confirmation waits for an answer, and is the first thing seen on its page: a slab over the
+	   panel, lifted as a menu is, with an edge all round and a notch to the row or the head it acts
+	   on. It is in the accent, or in destructive when it takes something away. What it asks, what it
+	   does and what it touches, then Cancel and its verb, the one fill in it, at its end. None is the
+	   row's result, said in a line with what undoes it. */
+	.row-confirm { --c: var(--spin-accent); --tint: var(--spin-selected); position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--spin-space-lg) var(--spin-space-xl); padding: var(--spin-inset-card); border: 1px solid var(--c); border-radius: var(--spin-radius); background: var(--tint); box-shadow: var(--spin-shadow-overlay); white-space: normal; }
+	.row-confirm.takes { --c: var(--spin-destructive); --tint: var(--spin-confirm-danger); }
+	.row-confirm::before { content: ''; position: absolute; top: -6px; left: var(--spin-space-xl); width: 10px; height: 10px; border: solid var(--c); border-width: 1px 0 0 1px; border-radius: 2px 0 0; background: var(--tint); transform: rotate(45deg); }
+	.row-confirm .asks { display: flex; flex: 1 1 var(--spin-width-card-min); flex-direction: column; gap: var(--spin-space-md); min-width: 0; }
+	.row-confirm :is(h3, p, .kv) { margin: 0; }
+	.row-confirm p { max-width: var(--spin-measure); }
 	.row-confirm .instead .verb { margin-left: var(--spin-space-2xs); }
 	.row-confirm .field { max-width: var(--spin-width-panel-min); }
-	.row-confirm[data-level=none] { display: block; padding: 0; background: none; box-shadow: none; }
+	.row-confirm .acts { display: flex; gap: var(--spin-space-sm); margin-left: auto; }
+	.opened { margin: 0 var(--spin-inset-cell) var(--spin-inset-cell); }
+	.head + .row-confirm { margin-bottom: var(--spin-gap-head); }
+	.row-confirm[data-level=none] { display: block; padding: 0; border: 0; background: none; box-shadow: none; }
+	.row-confirm[data-level=none]::before { content: none; }
 	.row-confirm[data-level=none] .mark { margin-right: var(--spin-space-sm); vertical-align: 1px; }
 	.row-confirm[data-level=none] .verb { margin-left: var(--spin-space-xs); }
-	.btn.danger { border-color: var(--spin-error); color: var(--spin-error); }
 
 	/* Help beside its control: under the search it explains, on the page's plane, between the search
 	   and what it found, which stay. */
@@ -489,8 +498,9 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		& :is(input:not([type=checkbox], [type=radio]), select, textarea) { min-height: var(--spin-target-touch); font-size: var(--spin-text-reading); }
 		.editor { margin: 0 var(--spin-space-sm) var(--spin-space-sm); padding: var(--spin-space-md); }
 		.edit-foot .says { flex-basis: 100%; }
-		.edit-foot .acts { flex: 1; }
-		.edit-foot .acts .btn { flex: 1; }
+		.row-confirm { padding: var(--spin-space-md); }
+		:is(.edit-foot, .row-confirm) .acts { flex: 1; }
+		:is(.edit-foot, .row-confirm) .acts .btn { flex: 1; }
 		.tools.query > div > select { flex: 1; }
 	}
 	@media (prefers-reduced-motion: reduce) {
