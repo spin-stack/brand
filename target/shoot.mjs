@@ -1,5 +1,6 @@
-// Shoots target.html into target/ and checks what the destination fixes. It exits 1 on any of these,
-// after writing every image:
+// Shoots target.html into target/, writes the computed style of the patterns it draws to
+// dist/patterns.json, and checks what the destination fixes. It exits 1 on any of these, after
+// writing every image:
 //   - a colour written in the page: every colour is a --spin-* token;
 //   - a --spin-* token dist/tokens.css does not declare;
 //   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
@@ -31,13 +32,16 @@
 //     another level; or a level drawn on no screen;
 //   - a verb with aria-expanded that does not open what it controls with the focus on its first
 //     field, whose Tab is trapped in what it opened, or whose Discard or Cancel does not close it
-//     and give the focus back to it, the row saying what is saved again.
+//     and give the focus back to it, the row saying what is saved again;
+//   - a pattern of dist/patterns.json that its screen does not draw.
 // Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view at
 // 1440; an image is as tall as its page. Network, whose views are the phases of an edit, and a new
 // project are drawn in each view at both widths. Each is held, and not drawn, at 1280 and 768 px.
-// `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps.
+// `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps. With -check
+// it reads the patterns alone, writes nothing, and exits 1 when dist/patterns.json is not what it
+// read; `task check` runs that.
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 
@@ -278,6 +282,37 @@ const motion = () => document.getAnimations().map((a) => {
 	return { name: a.animationName ?? a.constructor.name, duration: t.duration, iterations: t.iterations };
 });
 
+// The patterns the dashboard's components are held to, by the screen each is read on, as it opens: a
+// pattern is the first element its selector finds in the frame, so what is around it is what the
+// console puts there - a verdict is on the spot, in the spot's text. Where a pattern has a state it
+// is the one that is fine (ok), and a figure is an amount, which has none.
+const patterns = {
+	inbox: {
+		card: '.card:not([aria-current])', 'card-selected': '.card[aria-current]', panel: '.panel', spot: '.spot',
+		'button-primary': '.btn.primary', 'button-secondary': '.btn:not(.primary, .ghost, .sm)', 'button-ghost': '.btn.ghost:not(.icon, .sm)',
+		verb: '.verb', avatar: '.avatar', kbd: '.btn:not(.primary) kbd',
+		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.card .rank-name', 'rank-label': '.head .rank-label',
+		// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
+		'rank-body': '.fact > span:nth-child(2)',
+		'nav-item': '.nav a:not([aria-current])', 'nav-item-current': '.nav a[aria-current]',
+	},
+	workspaces: { chip: '.chip.ok' },
+	workspace: { 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
+	'project-new': { input: '.field input:not(.mono)' },
+	'admin-runners': { 'button-danger': '.btn.danger' },
+};
+// What each is read at, which is what the dashboard reads its own at: a change here is one there. A
+// height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
+const properties = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
+	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
+const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'avatar', 'chip', 'kbd', 'meter-track'];
+const computed = ([selector, properties]) => {
+	const el = [...document.querySelectorAll(`#frame ${selector}`)].find((e) => e.getClientRects().length);
+	return el && Object.fromEntries(properties.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
+};
+// JSON with every object's keys in order, so that a change is a line of its diff.
+const ordered = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v);
+
 const browser = await chromium.launch();
 // Drawn at 2x, the density the operator's screen and most of the team's are: a 1x image shown on
 // one is enlarged and its type reads soft, which is the image's fault and not the face's.
@@ -296,6 +331,35 @@ const fillLine = (name, theme, fill) => {
 	return `, its fill's label ${ratio.toFixed(2)}:1`;
 };
 
+const finish = async () => {
+	await browser.close();
+	server.close();
+	console.log(problems.length ? `\n${problems.join('\n')}` : '\nno problems');
+	process.exit(problems.length ? 1 : 0);
+};
+
+// The patterns, before anything here moves the pointer or the focus. A typed-name confirmation is
+// given its name first: its verb is the console's one button in error, and it waits for the name.
+await page.emulateMedia({ reducedMotion: 'reduce' });
+const looks = {};
+for (const [screen, selectors] of Object.entries(patterns)) for (const theme of ['light', 'dark']) {
+	await open(`screen=${screen}&theme=${theme}`);
+	for (const field of await page.$$('#frame input[data-name]')) await field.fill(await field.getAttribute('data-name'));
+	for (const [name, selector] of Object.entries(selectors)) {
+		const style = await page.evaluate(computed, [selector, properties.filter((p) => p !== 'height' || heights.includes(name))]);
+		if (style) (looks[name] ??= {})[theme] = style;
+		else problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
+	}
+}
+const file = join(root, 'dist/patterns.json');
+const json = `${JSON.stringify({ version: 1, properties, patterns: looks }, ordered, 2)}\n`;
+if (process.argv.includes('-check')) {
+	if (json !== await readFile(file, 'utf8').catch(() => '')) problems.push('dist/patterns.json is not what target.html, lab.css, lab.js and dist/tokens.css draw now: run `task target`');
+	await finish();
+}
+await writeFile(file, json);
+console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
+
 // Each screen at each width, and the Inbox's and Workspaces' other views at a desktop's, drawn at its
 // end state, as reduced motion asks for it. A screen's first view is the one it opens on.
 const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
@@ -304,7 +368,6 @@ const views = [
 	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'],
 	...[['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
-await page.emulateMedia({ reducedMotion: 'reduce' });
 for (const [screen, state, width] of views) {
 	const px = width === 'phone' ? 390 : 1440;
 	await page.setViewportSize({ width: px, height: 900 });
@@ -456,7 +519,4 @@ for (const [url, theme, branded] of tests) {
 	problems.push(...out.map((f) => `${url}: ${f}`));
 	console.log(`${url}: ${out.length ? `${out.length} problems` : `the target's screen${branded ? ', in the palette\'s faces' : ', in grey'}`}`);
 }
-await browser.close();
-server.close();
-console.log(problems.length ? `\n${problems.join('\n')}` : '\nno problems');
-process.exit(problems.length ? 1 : 0);
+await finish();

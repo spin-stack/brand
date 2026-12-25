@@ -31,6 +31,8 @@ pin = "versions.yaml"
 packages = "dashboard/package.json"
 [consumer.copies]
 "dashboard/src/styles/brand.css" = "dist/dashboard.css"
+# How the console draws each pattern, which the dashboard's check holds its components to.
+"dashboard/preview/brand-patterns.json" = "dist/patterns.json"
 "dashboard/public/brand/mark-256.png" = "logos/mark-256.png"
 "dashboard/public/brand/mark-clear-256.png" = "logos/mark-clear-256.png"
 "dashboard/public/brand/mark-dark-256.png" = "logos/mark-dark-256.png"
