@@ -125,6 +125,7 @@ export const drafts = {
 	projectRefused: { repository: 'https://github.com/e2e/invoice', slug: 'Invoices_2',
 		refused: [{ field: 'repository', says: 'No repository at https://github.com/e2e/invoice that your GitHub account can read.' },
 			{ field: 'slug', says: 'A project’s slug is lower-case letters, digits and dashes, starting and ending with a letter or digit; not “Invoices_2”.' }] },
+	registry: { name: 'acme', address: 'oci://registry.acme.test/upatches', index: '', indexPrint: '', signer: '', signerPrint: '', credential: 'None, it answers anybody' },
 };
 
 // Every key that logs in as the person. nightly-build is the one that runs out today.
@@ -139,7 +140,16 @@ export const keys = {
 // What an agent logs in to a model with where no team key is given, and how the person's next
 // workspace begins.
 export const subscriptions = [{ provider: 'Anthropic', client: 'Claude Code', minutes: 3 * 24 * 60, address: 'https://api.anthropic.com' }, { provider: 'OpenAI', client: 'Codex' }];
-export const preferences = { shell: 'Zsh', variables: ['EDITOR', 'GOFLAGS'], vscode: ['editor.fontSize'], taskfile: '', dotfiles: 'https://github.com/e2e-admin/dotfiles' };
+export const preferences = { shell: 'Zsh', variables: ['EDITOR', 'GOFLAGS'], vscode: ['editor.fontSize'], taskfile: '', dotfiles: 'https://github.com/e2e-admin/dotfiles', perTask: false };
+// What the person is emailed about a workspace of theirs.
+export const notifications = [
+	{ name: 'Has an agent waiting for you', says: 'An agent asked you something and still waits a few minutes later', on: true },
+	{ name: 'Has an agent whose run failed', says: 'Mailed a few minutes later, unless you marked the task done by then', on: true },
+	{ name: 'Failed', says: 'It could not start or keep running, and is still failed a few minutes later', on: true },
+	{ name: 'Ran out of memory', says: 'A process in it, or its whole machine, was killed for memory', on: false },
+	{ name: 'Moved off a lost runner', says: 'Moved on its own, giving up what its runner had not published', on: true },
+	{ name: 'Held far more than it used for a week', says: 'A smaller size would fit what it used; nothing resizes it on its own', on: false },
+];
 export const github = { account: 'e2e-admin', inMinutes: 171 * 24 * 60 };
 
 // The control plane's jobs: when each last ran, or is due where it never has, and its last sixteen
@@ -176,3 +186,15 @@ export const logs = {
 		{ minutes: 12.8, level: 'info', service: 'spin-controlplane', message: 'GET /spin.v1.TaskService/ListTasks 200 in 9 ms' },
 	],
 };
+
+// What the audit log holds of the last day, newest first, its logins left out but for one that failed.
+export const audit = [
+	{ minutes: 3, by: 'admin@e2e.test', from: '10.0.0.12', action: 'Drained', kind: 'runner', name: 'e2e-host-b.local', says: 'Its clock and its network were to be looked at' },
+	{ minutes: 26, by: 'admin@e2e.test', from: '10.0.0.12', action: 'Resumed', kind: 'workspace', name: 'payments-refunds', says: 'On builder' },
+	{ minutes: 41, by: 'root@e2e.test', from: '203.0.113.9', action: 'Login', failed: true, says: 'No account of that address' },
+	{ minutes: 58, by: 'ops@e2e.test', from: '10.0.0.7', action: 'Declared', kind: 'network policy', name: 'goproxy', says: '2 destinations on 443/tcp' },
+	{ minutes: 72, by: 'admin@e2e.test', from: '10.0.0.12', action: 'Started', kind: 'workspace', name: 'webhooks', says: 'On builder' },
+	{ minutes: 184, by: 'admin@e2e.test', from: '10.0.0.12', action: 'Started', kind: 'workspace', name: 'ranking-model', says: 'On builder, lent 2 vCPUs' },
+	{ minutes: 300, by: 'ops@e2e.test', from: '10.0.0.7', action: 'Registered', kind: 'runner', name: 'builder', says: 'On release v20261125.01' },
+	{ minutes: 7 * 60 + 30, by: 'admin@e2e.test', from: '10.0.0.12', action: 'Made a key', kind: 'API key', name: 'sk_uV1odjP1', says: 'A terminal’s, for 12 hours' },
+];

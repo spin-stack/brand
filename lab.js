@@ -4,7 +4,7 @@
 // screens the recognition test shows name nothing of the product, which it shows with the mark and
 // the wordmark taken out; the shooter holds them to that.
 import { icon } from './icons/lucide.js';
-import { blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, keys, logs as written, person, policies, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
+import { audit as recorded, blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, keys, logs as written, person, policies, notifications, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
 
 export const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
 // The key that does what a control does: always in its aria-keyshortcuts, and on its cap only while
@@ -19,6 +19,15 @@ const refresh = (what = 'Refresh') => btn('ghost icon', icon('refresh-cw'), '', 
 // A menu open under the button that opens it: its verbs in groups, in words alone, and last the one
 // that takes something away.
 const menu = (what, groups) => `<span class="menu-at">${more(what, '', 'aria-haspopup="menu" aria-expanded="true" ')}<span class="menu-list" role="menu" aria-label="More for ${what}">${groups.map((g) => g.map(([word, danger]) => `<button role="menuitem"${danger ? ' class="danger"' : ''}>${word}</button>`).join('')).join('<hr>')}</span></span>`;
+// A select with the chevron that says it opens, a search with its glass, and a switch, whose tick is
+// drawn in its knob while it is on.
+const picks = (options, attrs) => `<span class="picks"><select${attrs}>${options.map(([o, chosen]) => `<option${chosen ? ' selected' : ''}>${o}</option>`).join('')}</select>${icon('chevron-down')}</span>`;
+const finds = (what, placeholder, value = '') => `<span class="finds">${icon('search')}<input type="search" aria-label="${what}" placeholder="${placeholder}" value="${value}"></span>`;
+export const toggle = (what, on, attrs = '') => `<button class="switch" type="button" role="switch" aria-checked="${on}" aria-label="${what}"${attrs}><i>${icon('check')}</i></button>`;
+// A list's filter: what it holds beside its choices, and one that is on or off.
+const pick = (what, ...options) => picks(options.map((o) => [o]), ` aria-label="${what}"`);
+const filterOf = (what, ...options) => `<label>${what}${picks(options.map((o) => [o]), '')}</label>`;
+const only = (what, on) => `<label><input type="checkbox"${on ? ' checked' : ''}>${what}</label>`;
 const label = (text, cls = '') => `<span class="rank-label ${cls}">${text}</span>`;
 const mono = (text) => `<span class="mono">${text}</span>`;
 const said = (text) => `<span class="said">${text}</span>`;
@@ -234,7 +243,7 @@ function workspaces(state) {
 			}).join('')}</div>`
 			+ sectionHead('To review', count(toReview.length, 'thread'), 'What agents left for you') + `<section class="panel review">${toReview.map((t) => reviewRow(t)).join('')}</section>`)
 		+ sectionHead(byProject || clear ? 'All workspaces' : 'Others', byProject ? holds(all.length) : clear ? counted : count(listed.length, 'workspace'), byProject ? 'By project' : 'Running and at rest')
-		+ `<section class="panel"><div class="tools"><span class="input">${icon('search')}Name or image</span>
+		+ `<section class="panel"><div class="tools">${finds('Filter workspaces', 'Name or image')}
 			<div><div class="seg" role="group" aria-label="Filter workspaces">${filters.map(([w, n], i) => `<button aria-pressed="${i === 0}">${w} ${label(n)}</button>`).join('')}</div>
 			${btn('ghost sm', 'By project', '', ` aria-pressed="${byProject}" data-state="${byProject ? 'list' : 'project'}"`)}</div></div>
 			<table class="table"><thead><tr>${['Workspace', 'State, for', 'Agent', 'Last hour', 'Where', ''].map((h) => th(h, h === 'Where' ? 'wide' : '')).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
@@ -288,28 +297,32 @@ function field(e, f) {
 	};
 	let control;
 	if (f.kind === 'lines') control = `<textarea id="${id}" rows="${Math.max(2, v.length)}"${aria()}>${v.join('\n')}</textarea>`;
-	else if (f.kind === 'select') control = `<select id="${id}"${aria(0, true)}>${f.options.map((o) => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+	else if (f.kind === 'select') control = picks(f.options.map((o) => [o, o === v]), ` id="${id}"${aria(0, true)}`);
+	else if (f.kind === 'file') control = `<input type="file" id="${id}"${aria(0, true)}>`;
 	else if (f.kind === 'check') return `<div class="field check"><input type="checkbox" id="${id}"${v ? ' checked' : ''}${aria(0, true)}><div><label for="${id}">${f.label}</label>${hint}</div></div>`;
 	else if (f.kind === 'choice') return `<fieldset class="field"${aria(0, true)}><legend>${f.label}</legend>${f.options.map(([o, says]) => `<label class="choice"><input type="radio" name="${id}" value="${o}"${o === v ? ' checked' : ''}><span><b>${o}</b><span>${says}</span></span></label>`).join('')}${hint}</fieldset>`;
 	else if (f.kind === 'ports') {
 		// A port per row, its protocol beside it, as the policy's rule lists them: 443/tcp, 53/udp, ping.
 		const rows = v.map((p, i) => {
 			const [n, proto] = p === 'ping' ? ['', 'Ping'] : p.split('/');
-			return `<div class="port"><select aria-label="Protocol of port ${i + 1}"${held(true)}>${['TCP', 'UDP', 'Ping'].map((o) => `<option${o.toLowerCase() === (proto ?? 'tcp').toLowerCase() ? ' selected' : ''}>${o}</option>`).join('')}</select>
+			return `<div class="port">${picks(['TCP', 'UDP', 'Ping'].map((o) => [o, o.toLowerCase() === (proto ?? 'tcp').toLowerCase()]), ` aria-label="Protocol of port ${i + 1}"${held(true)}`)}
 				<input id="${id}${i ? `-${i}` : ''}" class="mono" aria-label="Port ${i + 1}" value="${n}"${p === 'ping' ? ' placeholder="No port"' : ''}${aria(i)}><button class="verb" type="button"${held(true)}>Remove</button></div>`;
 		}).join('');
 		// Its rows are too wide to halve, so in a conflict theirs is under yours, each named as elsewhere.
 		return `<fieldset class="field"><legend>${f.label}</legend>${theirs ? badge('idle', 'Your draft') : ''}<div class="ports">${rows}</div>${said}${theirs ? beside(e, server) : ''}<span><button class="verb" type="button"${held(true)}>Add a port</button></span>${hint}</fieldset>`;
-	} else control = `<input id="${id}"${f.mono ? ' class="mono"' : ''} value="${v}"${f.placeholder ? ` placeholder="${f.placeholder}"` : ''}${aria()}>`;
+	} else control = `<input id="${id}"${f.mono ? ' class="mono"' : ''}${f.kind === 'number' ? ` type="number" min="${f.min}" max="${f.max}"` : ''} value="${v}"${f.placeholder ? ` placeholder="${f.placeholder}"` : ''}${aria()}>`;
 	const label = `<label for="${id}">${f.label}</label>`;
 	if (theirs) return `<div class="field">${label}<div class="vs"><div class="yours">${badge('idle', 'Your draft')}${control}${said}</div>${beside(e, server)}</div>${hint}</div>`;
 	return `<div class="field">${label}${control}${said}${hint}</div>`;
 }
 // The server's value of a field, beside the draft's, in a conflict.
 const beside = (e, server) => `<div class="theirs">${badge('warn', `Saved at ${e.server.at}`)}<span class="mono-lines">${(Array.isArray(server) ? server : [server]).map((x) => `<span class="mono">${x}</span>`).join('')}</span></div>`;
-// A form's rows: a field, two side by side, which a phone stacks, or what is said of them (html).
-const fieldRows = (e, rows) => rows.map((r) => (Array.isArray(r) ? `<div class="pair">${r.map((f) => field(e, f)).join('')}</div>` : r.html ?? field(e, r))).join('');
-const fieldsOf = (rows) => rows.flat().filter((f) => f.key);
+// A form's rows: a field, two side by side, which a phone stacks, what is said of them (html), or
+// what most leave as it is, folded under a line that says how it is (fold).
+const fieldRows = (e, rows) => rows.map((r) => (Array.isArray(r) ? `<div class="pair">${r.map((f) => field(e, f)).join('')}</div>`
+	: r.fold ? `<details class="unfold"${r.open ? ' open' : ''}><summary>${icon('chevron-right')}<span><b>${r.fold}</b><span>${r.says}</span></span></summary><div class="fields">${fieldRows(e, r.rows)}</div></details>`
+		: r.html ?? field(e, r))).join('');
+const fieldsOf = (rows) => rows.flatMap((r) => (r.rows ? fieldsOf(r.rows) : r)).filter((f) => f.key);
 // The server's refusal of more than one field, over them: each field it named, in its order, a link
 // to the field. A refusal of one field is said at that field alone.
 const errorSummary = (e, rows, notDone) => {
@@ -422,6 +435,7 @@ const kinds = {
 		sending: (e) => (e.made ? 'Publishing' : 'Saving'),
 	},
 	project: { made: 'created', send: () => 'Create project', sending: () => 'Creating' },
+	registry: { made: 'created', send: () => 'Create registry', sending: () => 'Creating' },
 };
 // What a policy lets a workspace reach: its destinations on its ports.
 const reach = ({ destinations, ports }) => `${destinations.length ? and(destinations.map(mono)) : 'every address'}, on ${ports.length ? and(ports.map(mono)) : 'every port'}`;
@@ -475,7 +489,7 @@ function workspace(state) {
 			<p class="intro">Publish a port to reach a service in your workspace at an HTTPS address, private to you until you change who reaches it.</p><section class="panel">
 				${rowEditor({ id: `port-${drafts.port.port}`, made: true, phase: 'editing', open: state === 'port', draft: { ...drafts.port, https: false } }, kinds.port, { name: `Port ${drafts.port.port}`, sub: drafts.port.note })}
 				${listening.map((p) => row2(`Port ${p}`, 'Listening, not published', '', { verbs: verb('Publish and open') })).join('')}
-				${ports.published.map((p) => rowEditor({ id: `port-${p.port}`, phase: 'idle', open: false, confirmed: p }, kinds.port, { name: `Port ${p.port}`, sub: `${p.note} · reached by its owner alone, logged in`,
+				${ports.published.map((p) => rowEditor({ id: `port-${p.port}`, phase: state === 'access' ? 'editing' : 'idle', open: state === 'access', confirmed: p }, kinds.port, { name: `Port ${p.port}`, sub: `${p.note} · reached by its owner alone, logged in`,
 					value: copied(`<a href="#" class="link mono out">${p.port}-${w.name}${icon('external-link')}</a>`, `port ${p.port}’s address`), more: more(`port ${p.port}`) })).join('')}
 			</section>
 			${sectionHead('Resources')}<section class="panel">
@@ -531,12 +545,15 @@ function settings(state) {
 			row2('GitHub', `As ${mono(gitHub.account)} · connect again by ${day(-gitHub.inMinutes, true)}`, '', { verbs: verb('Disconnect', true) })]),
 		section('subscriptions', 'Subscriptions', '', 'Your Claude subscription and ChatGPT plan, for agents in the workspaces you keep alone where no team key is given.', '',
 			subscriptions.map((s) => row2(s.provider, `${s.client} · ${s.address ? `At ${mono(s.address)} · set ${span(s.minutes)} ago` : 'No plan'}`, '', { verbs: s.address ? verb('Edit') + verb('Check again') + verb('Delete', true) : verb('Edit') }))),
+		section('notifications', 'Email me when a workspace of mine', '', 'Sent to the address you log in with.', '',
+			notifications.map(({ name, says, on }) => row2(name, says, toggle(name, on)))),
 		section('preferences', 'Your workspaces', '', 'How the next workspace you start begins.', '', [
 			row2('Default shell', 'Your login shell, when the workspace’s image has it', preferences.shell, { verbs: verb('Edit') }),
 			row2('Environment variables', 'Exported by every login shell, and seen by your tasks', mono(preferences.variables.join(', ')), { verbs: verb('Edit') }),
 			row2('VS Code settings', 'Set on the VS Code server of each workspace', mono(preferences.vscode.join(', ')), { verbs: verb('Edit') }),
 			row2('Startup Taskfile', 'Tasks run as a workspace is made, starts and stops', preferences.taskfile || '<span class="muted">None</span>', { verbs: verb('Edit') }),
-			row2('Dotfiles', 'A repository of yours, cloned into each workspace you start', mono(preferences.dotfiles.replace('https://', '')), { verbs: verb('Edit') })]),
+			row2('Dotfiles', 'A repository of yours, cloned into each workspace you start', mono(preferences.dotfiles.replace('https://', '')), { verbs: verb('Edit') }),
+			row2('A workspace per task', 'A task sent by the CLI or an API key opens its own workspace, as Start on a project always does', toggle('A workspace per task', preferences.perTask))]),
 	];
 	return pageHead('Your account', 'Settings', 'Who you are here, and every key that logs in as you.')
 		+ spot({ eyebrow: ['warn', '1 key runs out today'], verdict: 'One API key runs out today.', ex: `<b>${expiring.name}</b> stops working at ${until}. Every other key holds.`,
@@ -666,7 +683,7 @@ function network(state) {
 		+ sectionHead('Every workspace', '', '', btn('sm', 'Add a site')) + '<p class="intro">What a workspace reaches where its team, its project and its owner say nothing; none of them undoes a block.</p>'
 		+ `<section class="panel">${row2('Network policies', 'What a workspace reaches where it has no policies of its own', mono(policies.find((p) => p.installationDefault).name), { verbs: verb('Edit') })}${blockedSites.map((s) => row2(mono(s), '', 'Blocked', { verbs: verb('Take back') })).join('')}</section>`
 		+ sectionHead('Refused and brokered', count(refusals.length, 'name')) + '<p class="intro">Each name the runners refused and each request they brokered, across workspaces, by who asked.</p>'
-		+ `<section class="panel"><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspace')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)}</td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`;
+		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last 7 days', 'Last 30 days')}</div></div><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspace')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)}</td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 // A new project, a page of its own: the team it is in, the repository, its name, its workspaces and its
@@ -690,14 +707,34 @@ function projectNew(state) {
 			['workspaces', 'Its workspaces', 'What a workspace of this project is made with, unless its create names another.', [
 				[{ key: 'size', label: 'Size', kind: 'select', options: sizes }, { key: 'network', label: 'Network policy', kind: 'select', hint: 'What a workspace of this project may reach beyond the installation.', options: [byDefault, ...policies.map((p) => p.name)] }],
 				{ html: `<div><p class="hint">A workspace reaches nothing its policy does not allow. ${opens('What a network policy is', 'what-a-policy-is')}</p>${disclosure('what-a-policy-is', 'What a network policy is', `<p>What the runners let this project’s workspaces reach: names, addresses and ports, allowed, and nothing else. ${mono('offline')} allows nothing past the installation. A workspace that cannot reach its repository fails on every boot, so a project on ${mono('github.com')} needs a policy that allows it.</p>`)}</div>` },
-				{ key: 'image', label: 'Disk image', kind: 'select', options: ['The installation’s default', refunds.image] }]],
+				{ fold: 'More options', says: 'Its disk image is the installation’s default.', open: failed, rows: [{ key: 'image', label: 'Disk image', kind: 'select', options: ['The installation’s default', refunds.image] }] }]],
 			['prebuilds', 'Prebuilds', 'A ref built ahead each time it moves, so a workspace opened at it starts with its code and create tasks done. Builds run in its team, as no person, and clone with nobody’s GitHub account.', [
 				{ key: 'prebuilds', label: 'Prebuilt refs', mono: true, hint: 'Branches or tags separated by commas, or none for no prebuild.' },
-				[{ key: 'keep', label: 'Kept per ref', mono: true, hint: '1 to 16.' }, { key: 'every', label: 'Rebuilt from the image every', mono: true, hint: '1 to 64 prebuilds of a ref.' }]]],
+				[{ key: 'keep', label: 'Kept per ref', kind: 'number', min: 1, max: 16, mono: true, hint: '1 to 16.' }, { key: 'every', label: 'Rebuilt from the image every', kind: 'number', min: 1, max: 64, mono: true, hint: '1 to 64 prebuilds of a ref.' }]]],
 		],
 		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `${mono(v.slug)}, a project of ${mono(v.repository.replace('https://', ''))} at ${mono(v.ref)}, in your personal team.`,
 			ex: `Its workspaces are ${size.name}, with ${size.vcpus} vCPUs and ${size.gb} GB of their own, under ${strong(policies.find((p) => p.installationDefault).name)}. A prebuild of ${strong(v.prebuilds)} is made each time it moves.`,
 			figs: [['', size.vcpus, 'vCPUs'], ['', size.gb, 'GB'], ['', 1, 'Prebuilt ref']] }),
+	});
+}
+
+// A publisher's registry, a page of its own: whose kernel patches this installation loads, each
+// certificate beside the fingerprint its publisher stated, which the control plane holds it to.
+function registryNew() {
+	const { registry: typed } = drafts;
+	const certificate = (key, name, hint) => [{ key, label: name, kind: 'file', hint }, { key: `${key}Print`, label: 'Its fingerprint', mono: true, placeholder: '64 hex digits', hint: 'What the publisher stated, and not what the file says.' }];
+	return formPage({ id: 'registry', made: true, phase: 'editing', draft: typed }, {
+		kind: kinds.registry, back: 'Upatches', eyebrow: 'Upatches / a registry', title: 'New registry',
+		line: 'A publisher’s kernel patches, beyond the release’s own. What is pinned here decides whose code a workspace’s kernel loads.',
+		kept: 'This draft lasts while you move in the console. A reload discards it.',
+		sections: [
+			['registry', 'Registry', '', [[{ key: 'name', label: 'Name', hint: 'What this installation calls it: lower-case letters, digits and dashes.' }, { key: 'address', label: 'Address', mono: true, hint: 'As the publisher gives it.' }]]],
+			['certificates', 'Certificates', 'A package signed by any other key is refused.', [certificate('index', 'Index certificate', 'The publisher signs its list of packages with it.'), certificate('signer', 'Package signer', 'It signs the packages themselves.'), { html: `<span>${verb('Add a signer')}</span>` }]],
+			['credential', 'Pull credential', '', [{ key: 'credential', label: 'Credential', kind: 'select', hint: 'Kept sealed: nobody reads it back, here or anywhere else.', options: ['None, it answers anybody', 'A username and password', 'A token'] }]],
+		],
+		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `${mono(v.name)} waits for its two certificates.`,
+			ex: `Once both are chosen, a workspace whose policy names ${strong(v.name)} may load what its one signer signed, and no other package.`,
+			figs: [['', 0, 'Certificates'], ['', 1, 'Signer']] }),
 	});
 }
 
@@ -744,7 +781,6 @@ function logs(state) {
 	const { errors, warnings, records, newest } = written, { service } = newest.find((r) => r.level === 'error');
 	const query = `severity_text:error AND service_name:${service}`, searched = state === 'syntax';
 	const found = searched ? newest.filter((r) => r.level === 'error') : newest, all = (searched ? errors : records).toLocaleString('en-US');
-	const pick = (what, ...options) => `<select aria-label="${what}">${options.map((o) => `<option>${o}</option>`).join('')}</select>`;
 	const level = { error: 'err', warn: 'warn', info: 'idle small' };
 	return pageHead('What happened / the last hour', 'Logs', 'What the installation’s services wrote, newest first.')
 		+ spot({ eyebrow: ['err', `${errors} errors`], verdict: `${errors} errors in the last hour, each from ${mono(service)}.`,
@@ -758,6 +794,22 @@ function logs(state) {
 			<div class="tools foot"><span class="muted">Showing 1–${found.length} of ${all}</span>${searched ? '' : `<div>${btn('ghost sm', 'Newer', '', ' disabled')}${btn('ghost sm', 'Older')}</div>`}</div></section>`;
 }
 
+// The audit log: who did what, newest first, every entry with its outcome, so that what the verdict says
+// is checked row by row. Logins are left out until they are asked for, and one that failed is not.
+function audit() {
+	const failed = recorded.filter((e) => e.failed), people = new Set(recorded.filter((e) => !e.failed).map((e) => e.by));
+	return pageHead('What happened / the last 24 hours', 'Audit log', 'Who did what. Entries are written by the operations themselves, and cannot be edited.')
+		+ spot({ eyebrow: ['warn', `${failed.length} failed`], verdict: 'One login failed. Everything else was done.', ex: `Somebody tried ${strong(failed[0].by)} from ${mono(failed[0].from)}, an account this installation does not have.`,
+			figs: [['', recorded.length, 'Entries'], ['warn', failed.length, 'Failed'], ['', people.size, 'People']] })
+		+ sectionHead('Entries', count(recorded.length, 'entry', 'entries'), 'Newest first')
+		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last 7 days', 'Last 30 days', 'All time')}${pick('Action', 'Any action')}${pick('Resource', 'Any resource')}</div>
+			<div>${finds('Who', 'Anyone, by email')}</div><div class="only">${only('Hide logins', true)}${only('Show admins’ reads', false)}</div></div>
+			<table class="table log"><thead><tr>${['When', 'Who', 'What', 'Outcome', 'On'].map((h) => th(h)).join('')}${th('Details', 'wide')}</tr></thead><tbody>${recorded.map((e) => `<tr><td class="span">${said(`${clock.slice(0, 10)} ${at(e.minutes, true)}`)}</td>
+				<td class="span">${e.by} ${said(e.from)}</td><td class="lead">${e.action}</td><td class="lead"><span class="st ${e.failed ? 'err' : 'ok'}">${mark(e.failed ? 'err' : 'ok')}${e.failed ? 'Failed' : '<span class="muted">OK</span>'}</span></td>
+				<td class="span">${e.kind ? `<span class="muted">${e.kind}</span> ${mono(e.name)}` : '<span class="muted">—</span>'}</td><td class="wrap wide"><span class="muted">${e.says}</span></td></tr>`).join('')}</tbody></table>
+			<div class="tools foot"><span class="muted">Showing 1–${recorded.length} of ${recorded.length}</span></div></section>`;
+}
+
 // Each screen: its name, what the navigation marks and, under a place with pages, the page of it, the
 // team and the project the screen is of, whether it is Administration's, the crumb, how it is drawn
 // and its views, the first the one it opens on.
@@ -765,14 +817,16 @@ export const screens = {
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
 		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['error', 'Did not load']] },
 	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: ['Payments', 'payments', refunds.name], draw: workspace,
-		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
+		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
 	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
+	'registry-new': { name: 'New registry', nav: 'Installation', page: 'Upatches', admin: true, crumb: ['Administration', 'Installation', 'Upatches'], draw: registryNew },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', admin: true, crumb: ['Administration', 'Overview'], draw: overview, states: [['problems', 'Problems'], ['evidence', 'Evidence open']] },
 	'admin-runners': { name: 'Admin runners', nav: 'Runners', admin: true, crumb: ['Administration', 'Runners'], draw: runners, states: [['fleet', 'The fleet'], ['revoke', 'Revoke asked']] },
 	'admin-network': { name: 'Admin network', nav: 'Network', admin: true, crumb: ['Administration', 'Network'], draw: network, states: [['open', 'Open'], ['saving', 'Saving'], ['failed', 'Failed'], ['conflict', 'Conflict'], ['waiting', 'Not applied yet']] },
 	'admin-jobs': { name: 'Admin jobs', nav: 'What happened', page: 'Jobs', admin: true, crumb: ['Administration', 'What happened', 'Jobs'], draw: jobs, states: [['list', 'The list'], ['run', 'Run asked']] },
 	'admin-logs': { name: 'Admin logs', nav: 'What happened', page: 'Logs', admin: true, crumb: ['Administration', 'What happened', 'Logs'], draw: logs, states: [['newest', 'The newest'], ['syntax', 'Syntax open']] },
+	'admin-audit': { name: 'Admin audit', nav: 'What happened', page: 'Audit log', admin: true, crumb: ['Administration', 'What happened', 'Audit log'], draw: audit },
 };
 
 // What the surfaces do under a hand, once for a frame however often it is drawn. A verb with
@@ -804,7 +858,8 @@ export function behave(root) {
 	root.addEventListener('click', (event) => {
 		const b = event.target.closest('button');
 		if (!b || !root.contains(b)) return;
-		if (b.matches('[aria-controls][aria-expanded]')) show(b, b.hasAttribute('data-make') || b.getAttribute('aria-expanded') !== 'true');
+		if (b.matches('[role=switch]')) b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
+		else if (b.matches('[aria-controls][aria-expanded]')) show(b, b.hasAttribute('data-make') || b.getAttribute('aria-expanded') !== 'true');
 		else if (b.matches('[data-close]')) {
 			const region = regionOf(b);
 			if (!region) return;
