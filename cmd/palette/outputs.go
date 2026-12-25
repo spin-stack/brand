@@ -440,6 +440,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"muted-subtle", hsl(c["muted"].over(card, p.Tint.Badge))},
 			{"success", hsl(c["success"])}, {"success-foreground", hsl(on(c["success"]))},
 			{"warning", hsl(c["warning"])}, {"warning-foreground", hsl(on(c["warning"]))},
+			// A waiting meter's fill, which ends in 2 px of --warning.
+			{"warning-fill", hsl(c["warning_fill"])},
 		}
 		fmt.Fprintf(&b, "%s {\n", sel)
 		for _, v := range vars {

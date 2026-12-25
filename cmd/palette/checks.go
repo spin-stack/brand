@@ -159,9 +159,14 @@ func holds(p palette) ([]result, error) {
 				hold("text", "dark's "+st+" on "+on.name, darkColors[st], on.c, text)
 			}
 		}
-		// A meter: what it says is held, in its state's colour, on its track.
+		// A meter: where what it says is held ends, in its state's ink, on its track. A waiting one's
+		// fill is not its ink, and is told from the track and from the other two.
 		for _, st := range []string{"success", "warning", "error"} {
-			hold("non-text", st+" (what a meter says is held) on its track", c[st], c["border"], nonText)
+			hold("non-text", st+" (where what a meter says is held ends) on its track", c[st], c["border"], nonText)
+		}
+		apart("state", "warning_fill (a waiting meter) | its track", c["warning_fill"], c["border"], 0)
+		for _, st := range []string{"success", "error"} {
+			apart("meaning", "warning_fill (a waiting meter) | "+st, c["warning_fill"], c[st], meaningTritan)
 		}
 		// A machine's last hour: its line and its own cores' dashes on what it used and what it is
 		// lent, and on the panel.
@@ -437,7 +442,8 @@ func colors(m mode) (map[string]rgb, error) {
 		"border": m.Border, "hairline": m.Hairline, "border_strong": m.BorderStrong, "text": m.Text, "muted": m.Muted,
 		"accent": m.Accent, "accent_text": m.AccentText, "on_accent": m.OnAccent, "label": m.Label,
 		"success": m.Success, "warning": m.Warning, "error": m.Error, "destructive": m.Destructive,
-		"spot": m.Spot, "spot_text": m.SpotText, "spot_muted": m.SpotMuted, "spot_border": m.SpotBorder,
+		"warning_fill": m.WarningFill,
+		"spot":         m.Spot, "spot_text": m.SpotText, "spot_muted": m.SpotMuted, "spot_border": m.SpotBorder,
 	}
 	return parseNamed(named)
 }

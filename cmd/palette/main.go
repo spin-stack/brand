@@ -30,7 +30,9 @@ type mode struct {
 	OnAccent                string `toml:"on_accent"`
 	Label                   string
 	Success, Warning, Error string
-	Destructive             string
+	// Warning as a fill, a meter's, where the ink of light's is brown.
+	WarningFill string `toml:"warning_fill"`
+	Destructive string
 	// The spot, a page's verdict: its plane, its words, and its edge and rules.
 	Spot       string
 	SpotText   string `toml:"spot_text"`

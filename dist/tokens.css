@@ -21,6 +21,7 @@
 	--spin-surface: #121A2E;
 	--spin-text: #EAF0F6;
 	--spin-warning: #E3B04B;
+	--spin-warning-fill: #E3B04B;
 	--spin-accent-fill-hover: #21A6D1;
 	--spin-accent-fill-active: #1D90B4;
 	--spin-destructive-hover: #AC3146;
@@ -90,6 +91,7 @@
 	--spin-surface: #FFFFFF;
 	--spin-text: #111827;
 	--spin-warning: #845000;
+	--spin-warning-fill: #D98E04;
 	--spin-accent-fill-hover: #09628F;
 	--spin-accent-fill-active: #08547C;
 	--spin-destructive-hover: #A92A37;
