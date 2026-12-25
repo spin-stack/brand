@@ -264,7 +264,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.seg { display: flex; gap: var(--spin-space-3xs); padding: var(--spin-space-2xs); border-radius: var(--spin-radius-sm); background: var(--spin-page); }
 	.seg button { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-control-sm); padding: 0 var(--spin-space-md); border: 0; border-radius: var(--spin-radius-xs); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-medium); white-space: nowrap; cursor: pointer; }
 	.seg button[aria-pressed=true] { background: var(--spin-surface); color: var(--spin-text); font-weight: var(--spin-weight-strong); box-shadow: 0 0 0 1px var(--spin-hairline), var(--spin-shadow-control); }
-	.input { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: var(--spin-width-search); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-muted); }
+	.tools .finds { min-width: var(--spin-width-search); }
 
 	/* What a list keeps out of the way until it is asked for, a line at its end. */
 	.fold { display: flex; align-items: center; gap: var(--spin-space-sm); width: 100%; padding: var(--spin-space-md) var(--spin-inset-cell); border: 0; border-top: 1px solid var(--spin-hairline); background: none; color: var(--spin-muted); font-weight: var(--spin-weight-strong); text-align: left; cursor: pointer; }
@@ -362,32 +362,77 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spin-space-lg); align-items: start; }
 	.field { display: flex; flex-direction: column; gap: var(--spin-space-2xs); min-width: 0; margin: 0; padding: 0; border: 0; }
 	.field > :is(label, legend) { padding: 0; font-weight: var(--spin-weight-strong); }
-	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-text); font: inherit; }
+	& :where(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-width: 0; min-height: var(--spin-control-md); padding: 0 var(--spin-space-md); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); background: var(--spin-field); color: var(--spin-text); font: inherit; appearance: none; }
 	& textarea { display: block; padding: var(--spin-space-xs) var(--spin-space-md); font-family: var(--spin-font-mono); white-space: pre-wrap; resize: vertical; }
 	& ::placeholder { color: var(--spin-muted); opacity: 1; }
 	& input.mono { font-family: var(--spin-font-mono); }
 	& :is(input, select, textarea):focus-visible { outline: 2px solid var(--spin-accent-text); outline-offset: 1px; }
 	/* A value that cannot change, disabled or held while its save is in flight: it steps back, onto a
 	   quieter ground in a quieter edge, and is still read. */
-	& :is(input, textarea)[readonly], & :is(input, select, textarea):disabled { border-color: var(--spin-control-border); background: var(--spin-field-disabled); color: var(--spin-muted); }
+	& :is(input, textarea)[readonly], & :is(input, select, textarea):disabled { border-color: var(--spin-control-border); background: var(--spin-field-disabled); color: var(--spin-muted); opacity: 1; }
 	& [aria-invalid=true] { border-color: var(--spin-error); }
-	& input:is([type=checkbox], [type=radio]) { width: var(--spin-space-lg); height: var(--spin-space-lg); margin: var(--spin-space-3xs) 0 0; flex: none; accent-color: var(--spin-accent); }
+	/* What a field holds beside its words, a control icon in muted at its edge: a select's chevron after
+	   its value, a search's glass before what is typed and its clear after it. A number has no arrows,
+	   which the keys still step, and a file's name follows the button that picks it. */
+	.finds, .picks { position: relative; display: block; min-width: 0; color: var(--spin-muted); }
+	:is(.finds, .picks) > svg { position: absolute; top: calc(50% - var(--spin-control-icon) / 2); pointer-events: none; }
+	.finds > svg { left: var(--spin-space-md); }
+	.finds > input { padding-left: calc(var(--spin-space-md) + var(--spin-control-icon) + var(--spin-space-sm)); }
+	.picks > svg { right: var(--spin-space-md); }
+	.picks > select { padding-right: calc(var(--spin-space-md) + var(--spin-control-icon) + var(--spin-space-sm)); text-overflow: ellipsis; cursor: pointer; }
+	& input::-webkit-search-cancel-button { appearance: none; width: var(--spin-control-icon); height: var(--spin-control-icon); background: var(--spin-muted); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain; cursor: pointer; }
+	& input::-webkit-inner-spin-button { appearance: none; }
+	& input[type=file] { padding-left: var(--spin-space-2xs); color: var(--spin-muted); cursor: pointer; }
+	& ::file-selector-button { height: calc(var(--spin-control-md) - 2 * var(--spin-space-2xs) - 2px); margin: var(--spin-space-2xs) var(--spin-space-sm) var(--spin-space-2xs) 0; padding: 0 var(--spin-space-sm); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-xs); background: var(--spin-control); color: var(--spin-text); font: inherit; font-weight: var(--spin-weight-medium); cursor: pointer; }
+	& input:disabled::file-selector-button { background: none; color: var(--spin-muted); cursor: not-allowed; }
+	/* A choice: an empty box or ring in an input's edge, and in the accent once it is made, with a mark
+	   in it that says so without the colour - a tick, a bar for some of what it stands for, a dot. */
+	& input:is([type=checkbox], [type=radio]) { appearance: none; display: grid; place-content: center; width: var(--spin-space-lg); height: var(--spin-space-lg); margin: var(--spin-space-3xs) 0 0; flex: none; border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-xs); background: var(--spin-surface); color: var(--spin-on-accent); cursor: pointer; }
+	& input[type=radio] { border-radius: 50%; }
+	& input:is(:checked, [type=checkbox]:indeterminate) { border-color: var(--spin-accent); background: var(--spin-accent); }
+	& input:is(:checked, [type=checkbox]:indeterminate)::after { content: ''; width: var(--spin-space-xs); height: var(--spin-space-xs); border-radius: 50%; background: currentColor; }
+	& input[type=checkbox]:checked::after { box-sizing: border-box; width: 10px; height: 6px; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 0; background: none; transform: translateY(-1px) rotate(-45deg); }
+	& input[type=checkbox]:indeterminate::after { width: 8px; height: 2px; border: 0; border-radius: 1px; background: currentColor; transform: none; }
+	/* A switch turns what it names on and off as it is pressed: off a ring in an empty track, on the
+	   accent with a tick in its knob, which has moved to the other end. */
+	.switch { position: relative; display: inline-flex; align-items: center; width: calc(2 * var(--spin-space-xl) - var(--spin-space-2xs)); height: var(--spin-space-xl); padding: var(--spin-space-3xs); flex: none; border: 1px solid var(--spin-border-strong); border-radius: calc(var(--spin-space-xl) / 2); background: var(--spin-surface); color: var(--spin-accent); cursor: pointer; }
+	.switch i { display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--spin-muted); border-radius: 50%; }
+	.switch svg { width: 12px; height: 12px; stroke-width: 3; visibility: hidden; }
+	.switch[aria-checked=true] { border-color: var(--spin-accent); background: var(--spin-accent); }
+	.switch[aria-checked=true] i { border-color: var(--spin-on-accent); background: var(--spin-on-accent); transform: translateX(20px); }
+	.switch[aria-checked=true] svg { visibility: visible; }
+	/* One that cannot be changed keeps its shape and its mark, on a disabled field's ground and in its
+	   edge, the mark a step quieter than what it is beside: in dark that ground is the panel's own. */
+	& input:is([type=checkbox], [type=radio]):disabled, .switch:disabled { border-color: var(--spin-control-border); background: var(--spin-field-disabled); color: var(--spin-border-strong); cursor: not-allowed; }
+	.switch:disabled i { border-color: var(--spin-border-strong); background: none; }
+	& :is(input:is([type=checkbox], [type=radio]), .switch):focus-visible { outline-offset: 2px; }
+	/* What a form keeps folded, under a line that says what it holds as it is. */
+	.unfold > summary { display: flex; align-items: flex-start; gap: var(--spin-space-sm); width: fit-content; border-radius: var(--spin-radius-xs); list-style: none; cursor: pointer; }
+	.unfold > summary::-webkit-details-marker { display: none; }
+	.unfold > summary > svg { margin-top: var(--spin-space-3xs); color: var(--spin-muted); }
+	.unfold[open] > summary > svg { transform: rotate(90deg); }
+	.unfold > summary b { display: block; font-weight: var(--spin-weight-medium); }
+	.unfold > summary span span { color: var(--spin-muted); }
+	.unfold > .fields { margin-top: var(--spin-space-lg); }
 	.fields .hint { margin: 0; color: var(--spin-muted); overflow-wrap: anywhere; }
 	.field .error { display: flex; align-items: baseline; gap: var(--spin-space-xs); margin: 0; color: var(--spin-error); }
 	.field .error .mark { transform: translateY(-1px); }
 	.field.check { flex-direction: row; gap: var(--spin-space-sm); }
 	.choice { display: flex; gap: var(--spin-space-sm); padding: var(--spin-space-xs) 0; cursor: pointer; }
+	.field > .choice { font-weight: inherit; }
 	.choice b { display: block; }
 	.choice span span { display: block; color: var(--spin-muted); }
 	.ports { display: flex; flex-direction: column; gap: var(--spin-space-xs); }
 	.port { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--spin-space-xs); align-items: center; }
-	.port select { width: auto; }
 	.fields .verb { margin-left: calc(-1 * var(--spin-space-xs)); }
 
 	/* A draft, in words: New · not created yet on a thing not made, Draft · not saved on one open,
 	   and Draft on one closed. It is the person's and not yet the installation's, so it is where they
 	   are, the selected tint with its words in accent_text, and not a state's colour. */
 	.draft-says { display: inline-block; padding: var(--spin-space-2xs) var(--spin-space-sm); border-radius: var(--spin-radius-xs); background: var(--spin-selected); color: var(--spin-accent-text); white-space: nowrap; }
+	/* In a column, what a draft's row says beside its name goes under it rather than narrow it. */
+	.row-editor[data-draft] > .row2 { flex-wrap: wrap; }
+	.row-editor[data-draft] > .row2 .k { flex-basis: var(--spin-width-search); }
 	.row-editor:not([data-draft]) > .row2 .draft-says, .row-editor:has(> .editor[hidden]) .open-only { display: none; }
 
 	/* Editing in the row: the row stays as it was, the name in sight, and opens under it into its
@@ -456,7 +501,10 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.help-cols dd { margin: 0 0 var(--spin-space-sm); color: var(--spin-muted); }
 	.tools.query { flex-wrap: nowrap; }
 	.tools.query > input { flex: 1; }
-	.tools select { width: auto; }
+	.tools label { display: inline-flex; align-items: center; gap: var(--spin-space-sm); color: var(--spin-muted); white-space: nowrap; }
+	.tools label > input[type=checkbox] { margin: 0; }
+	.tools > div:has(> label > input) { column-gap: var(--spin-space-lg); }
+	.tools label:has(> input[type=checkbox]) { color: inherit; cursor: pointer; }
 
 	/* Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
 	   as a block. A column of navigation beside a table of six columns needs a desktop: on a tablet
@@ -472,6 +520,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child) { width: auto; height: auto; padding: 0; border: 0; }
 		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
 		.table td.hour:has(.none) { display: none; }
+		.table td.lead { order: -1; }
 		.actions { justify-content: flex-start; }
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws
@@ -503,9 +552,14 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.fig .rank-label { white-space: normal; }
 		.cols, .with-rail { grid-template-columns: minmax(0, 1fr); }
 		.tools { flex-direction: column; align-items: stretch; }
-		.input { min-width: 0; }
+		.tools .finds { flex: 1; min-width: 0; }
+		.tools > div > :is(.picks, label:has(select)), .tools .picks { flex: 1 1 auto; }
+		.tools label { min-height: var(--spin-target-touch); }
+		.switch::before { content: ''; position: absolute; inset: calc((var(--spin-space-xl) - var(--spin-target-touch)) / 2) 0; }
 		.row2 { flex-wrap: wrap; gap: var(--spin-space-2xs) var(--spin-space-lg); }
 		.row2 .k { flex-basis: 100%; }
+		/* A switch stays at its row's end, where a thumb is. */
+		.row2:has(> .v > .switch) { flex-wrap: nowrap; }
 		.row2 .v { justify-content: flex-start; }
 		.row2 .verbs { justify-content: flex-start; min-width: 0; }
 		.row2 .v > .verbs:first-child { margin-left: calc(-1 * var(--spin-space-xs)); }
@@ -521,7 +575,6 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.row-confirm { padding: var(--spin-space-md); }
 		:is(.edit-foot, .row-confirm) .acts { flex: 1; }
 		:is(.edit-foot, .row-confirm) .acts .btn { flex: 1; }
-		.tools.query > div > select { flex: 1; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.head h1 .cur { animation: none; }

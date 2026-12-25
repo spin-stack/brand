@@ -296,8 +296,11 @@ const motion = () => document.getAnimations().map((a) => {
 // in the view its state= names: a pattern is the first element its selector finds in the frame, so what
 // is around it is what the console puts there - a verdict is on the spot, in the spot's text. Where a
 // pattern has a state it is the one that is fine (ok) unless its name ends in another, and a figure is
-// an amount, which has none. One whose name ends in -hover is read with the pointer on it, and so after
-// the rest of its screen.
+// an amount, which has none. What else its name says is done to it first, or to the control it is in:
+// -hover, -focus-visible and -disabled at its end, and before that :pressed, :checked, :indeterminate,
+// :invalid and :read-only. forms is one selector in each of the forms named. A selector may end in what
+// is drawn in its element, ::after.
+const forms = (name, selector, ...states) => Object.fromEntries(['', ...states].map((state) => [name + state, selector]));
 const patterns = {
 	workspaces: {
 		card: '.card', panel: '.panel', 'spot-warning': '.spot', 'spot-say': '.spot .say',
@@ -314,7 +317,16 @@ const patterns = {
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
 	workspace: { 'button-secondary': '.head .btn:not(.primary, .ghost)', tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
 	'workspace&state=menu': { menu: '.menu-list', 'menu-item': '.menu-list button' },
-	'project-new': { input: '.field input:not(.mono)' },
+	'project-new': { input: '.field input:not(.mono)', ...forms('unfold', '.unfold > summary', '-focus-visible'), 'unfold-chevron': '.unfold > summary > svg',
+		...forms('input-select', '.field select', '-focus-visible', '-disabled'), 'select-chevron': '.field .picks > svg' },
+	settings: { ...forms('switch', '.switch[aria-checked=false]', '-focus-visible', '-disabled', ':checked', ':checked-focus-visible', ':checked-disabled'),
+		...forms('switch-knob', '.switch[aria-checked=false] i', '-disabled', ':checked', ':checked-disabled') },
+	'workspace&state=access': { ...forms('radio', '.choice input:not(:checked)', '-focus-visible', '-disabled', ':checked', ':checked-focus-visible', ':checked-disabled'),
+		...forms('radio-mark', '.choice input:not(:checked)::after', ':checked', ':checked-disabled') },
+	'registry-new': { ...forms('input-file', 'input[type=file]', '-focus-visible', '-disabled'), ...forms('file-button', 'input[type=file]::file-selector-button', '-disabled') },
+	'admin-audit': { ...forms('input-search', '.finds input', '-focus-visible', '-disabled'), 'search-glass': '.finds > svg',
+		...forms('checkbox', '.tools label input:not(:checked)', '-focus-visible', '-disabled', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-focus-visible`, `${is}-disabled`])),
+		...forms('checkbox-mark', '.tools label input:not(:checked)::after', ...[':checked', ':indeterminate'].flatMap((is) => [is, `${is}-disabled`])) },
 	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
 	// No element is of class rank-body: the frame sets it, and text with no rank of its own is in it.
 	'admin-overview&state=evidence': { 'rank-body': '.fact > span:nth-child(2)', 'meter-fill-warning': '.meter.warn i' },
@@ -326,9 +338,26 @@ const patterns = {
 const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
 	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
 const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track'];
-const computed = ([selector, properties]) => {
+// Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
+// pointer and the focus; and reads it, then leaves it as it was.
+const put = ([selector, states]) => {
 	const el = [...document.querySelectorAll(`#frame ${selector}`)].find((e) => e.getClientRects().length);
-	return el && Object.fromEntries(properties.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
+	if (!el) return false;
+	const control = el.closest('button, a, input, select, textarea, summary') ?? el;
+	const says = { pressed: { ariaPressed: 'true' }, checked: control.matches('[role=switch]') ? { ariaChecked: 'true' } : { checked: true }, indeterminate: { indeterminate: true }, invalid: { ariaInvalid: 'true' }, 'read-only': { readOnly: true }, disabled: { disabled: true } };
+	const now = Object.assign({}, ...states.map((s) => says[s]));
+	window.held = { el, control, was: Object.fromEntries(Object.keys(now).map((k) => [k, control[k]])) };
+	Object.assign(control, now);
+	control.setAttribute('data-held', '');
+	return true;
+};
+const computed = ([part, properties]) => {
+	const { el, control, was } = window.held;
+	const style = getComputedStyle(el, part);
+	const out = Object.fromEntries(properties.map((p) => [p, style.getPropertyValue(p)]));
+	control.removeAttribute('data-held');
+	Object.assign(control, was);
+	return out;
 };
 // JSON with every object's keys in order, so that a change is a line of its diff.
 const ordered = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v);
@@ -361,14 +390,29 @@ const finish = async () => {
 // given its name first: its verb is the console's destructive button, and it is its outline until then.
 await page.emulateMedia({ reducedMotion: 'reduce' });
 const looks = {};
+const devtools = await page.context().newCDPSession(page);
+for (const domain of ['DOM', 'CSS']) await devtools.send(`${domain}.enable`);
+// The pointer or the keyboard's focus on the element put marked, without moving either.
+const force = async (states) => {
+	const { root: { nodeId: top } } = await devtools.send('DOM.getDocument');
+	const { nodeId } = await devtools.send('DOM.querySelector', { nodeId: top, selector: '[data-held]' });
+	await devtools.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: states });
+	return () => devtools.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+};
 for (const [screen, selectors] of Object.entries(patterns)) for (const theme of ['light', 'dark']) {
 	await open(`screen=${screen}&theme=${theme}`);
 	for (const field of await page.$$('#frame input[data-name]:visible')) await field.fill(await field.getAttribute('data-name'));
 	for (const [name, selector] of Object.entries(selectors)) {
-		if (name.endsWith('-hover')) await page.hover(`#frame ${selector}`);
-		const style = await page.evaluate(computed, [selector, properties.filter((p) => p !== 'height' || heights.includes(name))]);
-		if (style) (looks[name] ??= {})[theme] = style;
-		else problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
+		const [host, part] = selector.split('::');
+		const states = [...name.matchAll(/:(pressed|checked|indeterminate|invalid|read-only)|-(disabled)$/g)].map((m) => m[1] ?? m[2]);
+		if (!await page.evaluate(put, [host, states])) {
+			problems.push(`${screen}, ${theme}: draws no ${name}, ${selector}`);
+			continue;
+		}
+		const pointed = name.match(/-(hover|focus-visible)$/)?.[1];
+		const release = pointed && await force([pointed]);
+		(looks[name] ??= {})[theme] = await page.evaluate(computed, [part && `::${part}`, properties.filter((p) => p !== 'height' || heights.includes(name))]);
+		await release?.();
 	}
 }
 const file = join(root, 'dist/patterns.json');
@@ -382,10 +426,10 @@ console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
 
 // Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
 // A screen's first view is the one it opens on.
-const screens = ['workspaces', 'workspace', 'project-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs'];
+const screens = ['workspaces', 'workspace', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	...['clear', 'loading', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspace', 'menu', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
+	...['clear', 'loading', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'],
 	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 for (const [screen, state, width] of views) {

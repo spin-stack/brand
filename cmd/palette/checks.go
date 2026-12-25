@@ -219,7 +219,8 @@ func holds(p palette) ([]result, error) {
 		hold("text", "muted (what a field takes) on a field", c["muted"], st.field, text)
 		hold("text", "muted (its value) on a disabled field", c["muted"], st.fieldDisabled, text)
 		hold("non-text", "border_strong (a field's edge) on it", c["border_strong"], st.field, nonText)
-		for _, s := range []string{"page", "raised"} {
+		hold("non-text", "border_strong (a disabled choice's mark) on it", c["border_strong"], st.fieldDisabled, nonText)
+		for _, s := range []string{"page", "surface", "raised"} {
 			hold("non-text", "border_strong on "+s, c["border_strong"], c[s], nonText)
 			// The ring is accent_text, not the accent: a 2 px ring is a line, and the accent is a
 			// fill's colour, light's under 4.5:1 on raised (palette.toml's [light]).
