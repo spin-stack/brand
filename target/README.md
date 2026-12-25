@@ -46,7 +46,9 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 - **The spot holds no control.** Its figures are not buttons and do not light under the pointer, and an Inbox that did not load puts Try again in the page's head.
 - **Figures are not zero-padded** ("8", not "08"), and a task named in a verdict is in the sans, since it is a title and not an id. A workspace's name on its card is in the mono, since it is an id.
 - **Type follows the ranks.** The inspector's title is the section rank (16, sans), not 19 px mono. A card's title is the name rank (14). 700 is 600, and the prototype's 12 px metadata is 13, the mono at the body's size.
-- **Planes are flat.** No card or panel has a shadow, and an input's edge is `border_strong`, at 3:1.
+- **Planes rest a hair off the page** (2026-12-25, which ends "planes are flat"). A card, a panel and the spot carry `--spin-shadow-card`, a button and a filter's option in force `--spin-shadow-control`, each a few pixels deep and per theme (`[elevation]`). An input stays flat, its edge `border_strong`, at 3:1.
+- **The person's avatar is the one gradient** (`[avatar]`, `--spin-avatar`): their initials in white, held at 4.5:1 on every stop. It says who, never a state.
+- **A machine's last hour fades to its floor.** The area of what it used is deepest under its line, the line's joins are round, and now is a point in a ring.
 - **Tints are palette.toml's.** A tile is its colour at 12%, not 13%, which light's warning on a badge over a raised surface would not hold. The spot's colours are palette.toml's, and the idle segment is `spot_muted`.
 - **Motion stops.** A working task's mark breathes twice when its step changes, not forever. The shimmer and the flash on a changed step are dropped.
 - **Nothing is cut off.** A table's agent cell wraps to two lines rather than ending in an ellipsis.

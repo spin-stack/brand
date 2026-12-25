@@ -200,14 +200,17 @@ export const wss = [
 	{ name: 'vmutils', k: 'idle', state: 'Stopped', proj: '', run: '', t: '2 days', agent: 'Done <span class="muted">· Pin vmutils</span>', acts: btn('sm', 'Start') },
 ];
 const now = (use) => use.s.at(-1).toFixed(1);
+let sparks = 0;
 function spark({ own, max, s }) {
+	const fade = `spark-fade-${sparks++}`;
 	const css = getComputedStyle(document.documentElement);
 	const [W, H] = ['--spin-usage-width', '--spin-usage-height'].map((v) => parseFloat(css.getPropertyValue(v)));
 	const y = (v) => H - (v / max) * H;
 	const line = s.map((v, i) => `${i ? 'L' : 'M'}${((i * W) / (s.length - 1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
 	return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="CPU over the last hour, now ${s.at(-1).toFixed(1)} of ${own} cores${s.some((v) => v > own) ? ', lent more at times' : ''}">
-		<rect class="lent" x="0" y="0" width="${W}" height="${y(own)}"/><line class="own" x1="0" x2="${W}" y1="${y(own)}" y2="${y(own)}"/>
-		<path class="area" d="${line} L${W} ${H} L0 ${H} Z"/><path class="line" d="${line}"/><circle class="now" cx="${W}" cy="${y(s.at(-1))}" r="2"/></svg>`;
+		<defs><linearGradient class="fade" id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs>
+		<rect class="lent" x="0" y="0" width="${W}" height="${y(own)}" rx="2"/><line class="own" x1="0" x2="${W}" y1="${y(own)}" y2="${y(own)}"/>
+		<path class="area" fill="url(#${fade})" d="${line} L${W} ${H} L0 ${H} Z"/><path class="line" d="${line}"/><circle class="now" cx="${W}" cy="${y(s.at(-1))}" r="2"/></svg>`;
 }
 const useCell = (w) => {
 	if (!w.use) return '<span class="muted none" aria-label="Not running">—</span>';
