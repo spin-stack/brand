@@ -6,7 +6,7 @@ variables), the agent client the dashboard frames (the T3 Code fork's variables)
 else (`dist/tokens.json`).
 
 **[See it](https://spin-stack.github.io/brand/)**: `index.html` is the laboratory.
-It draws the site's landing and a docs page; the console's Workspaces and Inbox; where the app as
+It draws the site's landing and a docs page; the console's Workspaces and one workspace; where the app as
 it is is shown; the mark's guide - sizes, clear space, the lockup, the grounds it goes on and what
 it is not; the type scale in both faces, a dashboard page's ranks and the three weights; the
 console's buttons in each state, its states, rows and cards; the palette by what each color is
@@ -14,22 +14,23 @@ for; and the same page at a phone's and a tablet's width - in dark or light and 
 protanopia, deuteranopia or tritanopia, with every pair the palette is held to.
 
 [`target.html`](https://spin-stack.github.io/brand/target.html) is the console's destination:
-six screens every migration of the dashboard is measured against (`target/README.md`). Two pages
+nine screens of the app as it is, in the look the dashboard is held to (`target/README.md`). Two pages
 beside it are tests a team runs by opening them, with nothing to install and nothing sent
 anywhere: each counts its answers in the browser it is opened in.
 [`five-seconds.html`](https://spin-stack.github.io/brand/five-seconds.html) is the check
 `palette.toml` names for a page's verdict: the destination's Workspaces for five seconds, in dark
 or in light, then "what did you see first?" - the panel with its verdict, or its one filled
 button. [`recognition.html`](https://spin-stack.github.io/brand/recognition.html) shows the
-destination's Inbox, Workspaces and Overview with the mark and the name taken out, in the brand
+destination's Workspaces, Overview and Runners with the mark and the name taken out, in the brand
 and in the grey of the same lightness with a system font, and asks whose product it is and which
 you would work in all day. `lab.css` and `lab.js` are the console every one of these pages draws:
-its components, inside an element of class `app`, and its screens.
+its components, inside an element of class `app`, and its screens. `world.js` is what they draw, one
+installation at one moment, as data the dashboard's own fixtures can be held to.
 
 | Source | What it makes |
 |---|---|
 | `palette.toml` | `dist/`: `tokens.css` (every role as `--spin-*`), `starlight.css` (the website's `--sl-color-*`), `dashboard.css` (shadcn's HSL variables, light on `:root`, dark on `.dark`, and the dashboard's radius, scrim, dense type scale, a page's ranks of type, heading tracking, motion and a terminal's black surface and sixteen ANSI colours as `--terminal-*`), `t3code.css` (the agent client's own variables, the roots its theme derives the rest from, on `html:root` and `html.dark:root`, with the dashboard's corner and the faces), `tokens.json`, and for this repository's own pages `fonts.css` (the two faces' `@font-face` rules, the one place they are declared), `perception.js` and `simulate.svg` |
-| `lab.css`, `lab.js` | `dist/patterns.json`: the computed style of each pattern the console draws - a card, a button, the avatar, a rank of type - in both themes, read off `target.html`'s screens in the Chromium that shoots them (`task target`). The dashboard's check compares its own components with it (`target/README.md`, The patterns) |
+| `lab.css`, `lab.js`, `world.js` | `dist/patterns.json`: the computed style of each pattern the console draws - a card, a button, the avatar, a rank of type - in both themes, read off `target.html`'s screens in the Chromium that shoots them (`task target`). The dashboard's check compares its own components with it (`target/README.md`, The patterns) |
 | spin's `dashboard/e2e/catalog.spec.ts` | `screens/`: every route, tab, dialog and menu of the app in both themes at 1440 and 390 px, and what each draws that this palette does not have - a colour, a face, a size, a radius, contrast, overflow, a target too small (`task screens SCREENS=<dir>`). The catalog and the audit are committed; the images, hundreds a release, are an archive on a release of this repository that `screens.json` names and Pages unpacks. [See them](https://spin-stack.github.io/brand/screens.html) |
 | `assets/mark.png` | `logos/`: the stack of disks, cut from the mark as it was drawn (1024 px on a clear ground): the tile on the brand's navy (512, 256; the touch icon at 180, the favicon at 64 and 32) for a dark ground, and clear (512, 256) for any ground: the drawing has nothing under the stack, so `mark-dark-*` (512, 256), the name the dark page asks for, is the clear mark. Each is the drawing reduced; a size it would have to enlarge fails |
 
