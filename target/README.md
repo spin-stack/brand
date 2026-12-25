@@ -68,9 +68,23 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 - **Help is inside the panel it helps,** between the query and the records, so the query and its syntax are read together and the query stays in its field.
 - **Its faces and colours are not taken.** The console's are palette.toml's, and its records are what spin's API gives: a job's last runs, a log's severity, a runner's state.
 
+## The patterns
+
+`dist/patterns.json` is what spin's dashboard is held to: for each pattern of the console, the style Chromium computes for it in light and in dark, at 1440 px and the comfortable density, with the faces loaded. `target/shoot.mjs` says which element of which screen each pattern is (`patterns`) and what it is read at (`properties`). The values are `getComputedStyle`'s own strings. The dashboard draws the same patterns with its components, reads them the same way, and fails on a difference it does not explain.
+
+A pattern is read where the console puts it, so what it inherits is the console's:
+
+- `rank-verdict` and `rank-figure` are on the spot, in its text, which is light in either theme. The figure is an amount, which has no state.
+- `rank-body` is a fact's value in the inspector. No element is of that class: the frame sets the rank, and text with no rank of its own is in it.
+- `chip`, `meter-track` and `meter-fill` are in the state that is fine, `ok`.
+- `input` is a form's text field, and not a list's search field (`.input`), which is drawn in the muted colour and holds a key hint.
+- `button-danger` is a typed-name confirmation's verb once the name is typed. It is outlined in error (18), at rest, as every button here is.
+- `kbd` is the hint on an outlined button. On the filled one it takes the fill's label.
+- `height` is there only for a button, the avatar, a chip, a key hint and a meter's track.
+
 ## Rerun the shooter
 
-`task target` builds the shooter's image (`target/Dockerfile`: the Playwright image `versions.yaml` pins, with playwright-core installed from `target/pnpm-lock.yaml` through Socket Firewall), serves the repository to its Chromium, writes `target/<screen>[.<view>][.phone].<theme>.png`, and checks the rules above. The run prints one line per image and ends with `no problems`. `task target:check`, which Gate runs, also fails when an image it draws is not the one committed: the shooter is the same byte for byte from run to run and machine to machine, so a difference is a change nobody redrew. The shooter exits 1 on any of these:
+`task target` builds the shooter's image (`target/Dockerfile`: the Playwright image `versions.yaml` pins, with playwright-core installed from `target/pnpm-lock.yaml` through Socket Firewall), serves the repository to its Chromium, writes `dist/patterns.json` and `target/<screen>[.<view>][.phone].<theme>.png`, and checks the rules above. The run prints one line per image and ends with `no problems`. `task target:check`, which Gate runs, also fails when an image it draws is not the one committed: the shooter is the same byte for byte from run to run and machine to machine, so a difference is a change nobody redrew. `task check` fails when `dist/patterns.json` is not what the shooter reads now (`task patterns:check` alone, in seconds). The shooter exits 1 on any of these:
 
 - a colour written in the page rather than taken from a `--spin-*` token, or a token `dist/tokens.css` does not declare;
 - text under 13 px other than the label rank or a key hint;
@@ -88,6 +102,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 - an edit drawn otherwise than its phase (15): saving whose button does not say so and takes a second press; refused without the server's words at each field, a summary when there are several, and the focus on the first; a conflict without the server's value beside the draft, and Review;
 - a confirmation at none of the three levels or not holding what its level asks (20), an irreversible and wide verb at a level under typed-name, or a level drawn on no screen;
 - a typed-name verb that a name one letter short enables, or the exact name does not;
-- a verb with `aria-expanded` that does not open what it controls with the focus on its first field, whose Tab is trapped in it, or whose Discard or Cancel does not close it and give the focus back, the row saying what is saved again.
+- a verb with `aria-expanded` that does not open what it controls with the focus on its first field, whose Tab is trapped in it, or whose Discard or Cancel does not close it and give the focus back, the row saying what is saved again;
+- a pattern of `dist/patterns.json` that its screen does not draw.
 
 Open `target.html` in a browser to switch screen, view, width and theme by hand. `?screen=workspaces&state=project&width=phone&theme=dark` opens one directly, and `width=1024` draws the frame at any width in px.

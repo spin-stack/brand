@@ -1,8 +1,9 @@
 version: '3'
 
-# Spinbox's colors, type, layout and mark: palette.toml and assets/mark.png are the sources, and
-# dist/ and logos/ are what they make, committed, for the website, the dashboard and anything else
-# that draws Spinbox to copy. `task check` holds them to the sources.
+# Spinbox's colors, type, layout and mark, and how its console draws them: palette.toml,
+# assets/mark.png, lab.css and lab.js are the sources, and dist/ and logos/ are what they make,
+# committed, for the website, the dashboard and anything else that draws Spinbox to copy.
+# `task check` holds them to the sources.
 
 # versions, bump, release, lint:workflows and consumers are go-tools' (its
 # internal/tasks/tasks.yml), as in every spin-stack repository; go-tools' `task` names the file.
@@ -73,10 +74,21 @@ tasks:
         } > cmd/palette/testdata/t3code.vars
 
   target:
-    desc: Draw target.html's screens into target/ in the Playwright image versions.yaml pins, and check every rule target/README.md lists - it exits 1 on any. The image installs playwright-core through Socket Firewall (target/Dockerfile).
+    desc: Draw target.html's screens into target/ and write the computed style of its patterns to dist/patterns.json, in the Playwright image versions.yaml pins, and check every rule target/README.md lists - it exits 1 on any.
+    cmds:
+      - task: target:image
+      - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work brand-target node /work/target/shoot.mjs
+
+  target:image:
+    desc: Build the shooter's image, the Playwright image versions.yaml pins with playwright-core installed through Socket Firewall (target/Dockerfile).
     cmds:
       - docker build -f target/Dockerfile $(versions args golang node playwright) --secret id=github_token,env=GITHUB_TOKEN -t brand-target .
-      - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work brand-target node /work/target/shoot.mjs
+
+  patterns:check:
+    desc: Fail if dist/patterns.json is not what target.html, lab.css, lab.js and dist/tokens.css draw now - it writes nothing, and `task target` writes the file.
+    cmds:
+      - task: target:image
+      - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work:ro brand-target node /work/target/shoot.mjs -check
 
   target:check:
     desc: What CI runs of the target - draw it, and fail if what is committed in target/ is not what target.html, lab.css, lab.js and dist/ draw now.
@@ -92,7 +104,7 @@ tasks:
         fi
 
   check:
-    desc: What CI runs - fail if a pair is below its floor, dist/ or logos/ is not what the sources make, a workflow step is not one task, a workflow does not lint or uses an action by a tag, or an install skips Socket Firewall.
+    desc: What CI runs - fail if a pair is below its floor, dist/ or logos/ is not what the sources make, a workflow step is not one task, a workflow does not lint or uses an action by a tag, or an install skips Socket Firewall. It needs docker, since a browser makes dist/patterns.json.
     cmds:
       # The Task running this one, which taskgate asks for the task names. go-tools' commands are on
       # its PATH: go-tools' cmd/task runs the Task go-tools pins with them.
@@ -104,6 +116,7 @@ tasks:
       - go run ./cmd/palette -check
       - go run ./cmd/mark -check
       - go run ./cmd/screens -check
+      - task: patterns:check
 
   screens:download:
     desc: Unpack the screens' images into screens/img from the release screens/screens.json names - they are not in git, and the published page serves them from there.
