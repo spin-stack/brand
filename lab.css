@@ -181,28 +181,35 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its
 	   own, lit from two corners ([glow]), with the one texture in the palette over that light. The
 	   light its verdict begins in says what the verdict does: calm, something waits, something
-	   failed. It holds words and figures, never a control. */
-	.spot { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background-color: var(--spin-spot); background-image: var(--spin-spot-glow); color: var(--spin-spot-text); box-shadow: var(--spin-shadow-spot); }
+	   failed. It holds words and figures, never a control. It is as tall as what it may hold, an
+	   eyebrow with the strip of what it counts at its other end, a line of verdict and two of what
+	   explains it, whatever it says, so that a page being read holds the place its answer takes. */
+	.spot { min-height: calc(2 * var(--spin-inset-spot) + var(--spin-rank-label-lh) + var(--spin-space-md) + var(--spin-rank-verdict-lh) + var(--spin-space-xs) + 2 * var(--spin-rank-body-lh) + 2px); display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--spin-spot-border); border-radius: var(--spin-radius); background-color: var(--spin-spot); background-image: var(--spin-spot-glow); color: var(--spin-spot-text); box-shadow: var(--spin-shadow-spot); }
 	.spot.light-warning { background-image: var(--spin-spot-glow-warning); }
 	.spot.light-error { background-image: var(--spin-spot-glow-error); }
 	.spot .ok { --c: var(--spin-spot-success); } .spot .warn { --c: var(--spin-spot-warning); } .spot .err { --c: var(--spin-spot-error); } .spot .idle { --c: var(--spin-spot-muted); }
 	.spot.failed { border-color: var(--spin-spot-error); }
-	.spot .say { padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
+	.spot .say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--spin-space-xl); align-content: start; padding: var(--spin-inset-spot); background-image: linear-gradient(var(--spin-spot-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spin-spot-grid) 1px, transparent 1px); background-size: var(--spin-spot-grid-size) var(--spin-spot-grid-size); }
+	.spot .say > :not(.eyebrow, .signal) { grid-column: 1 / -1; }
 	.spot .eyebrow { display: flex; align-items: center; gap: var(--spin-space-sm); color: var(--spin-spot-accent); }
 	.spot .eyebrow.ok, .spot .eyebrow.err { color: var(--c); }
 	.spot h2 { margin: var(--spin-space-md) 0 var(--spin-space-xs); }
 	.spot p { max-width: var(--spin-measure); margin: 0; color: var(--spin-spot-muted); }
 	.spot p b { color: var(--spin-spot-text); font-weight: var(--spin-weight-medium); white-space: nowrap; }
-	.signal { display: flex; flex-wrap: wrap; gap: var(--spin-space-2xs); margin-top: var(--spin-space-xl); }
-	.signal i { width: var(--spin-signal-width); height: var(--spin-signal-height); border-radius: calc(var(--spin-signal-height) / 2); background: var(--c); }
+	.signal { display: flex; grid-area: 1 / 2; align-items: center; justify-content: flex-end; gap: var(--spin-space-2xs); }
+	.signal i { flex: 0 1 var(--spin-signal-width); height: var(--spin-signal-height); border-radius: calc(var(--spin-signal-height) / 2); background: var(--c); }
 	.figs { display: flex; border-left: 1px solid var(--spin-spot-border); }
 	.fig { display: flex; flex-direction: column; justify-content: space-between; gap: var(--spin-space-lg); min-width: var(--spin-width-figure); padding: var(--spin-inset-spot) var(--spin-space-lg); }
 	.fig + .fig { border-left: 1px solid var(--spin-spot-border); }
 	.fig b { color: var(--c, var(--spin-spot-text)); }
 	.fig.idle b { color: var(--spin-spot-text); }
 	.fig .rank-label { display: flex; align-items: center; gap: var(--spin-space-xs); color: var(--spin-spot-muted); white-space: nowrap; }
-	.skel { display: block; border-radius: var(--spin-radius-xs); background: var(--spin-raised); }
-	.spot .skel { background: var(--spin-spot-border); }
+	/* Where words will be, a bar in the line they take: its rank's class gives it the line. */
+	.skel { display: flex; align-items: center; height: 1lh; }
+	.skel::before { content: ''; width: 100%; height: .75em; border-radius: var(--spin-radius-xs); background: var(--spin-raised); }
+	.spot .skel::before { background: var(--spin-spot-border); }
+	.spot .skel.rank-verdict { margin: var(--spin-space-md) 0 var(--spin-space-xs); }
+	.nav > .skel { height: var(--spin-control-md); margin: 0 var(--spin-space-sm); }
 
 	/* A section: its heading, how many it holds, and on the right what orders it or what adds to
 	   it. */
@@ -545,7 +552,10 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.head { flex-direction: column; align-items: flex-start; }
 		.head .acts { justify-content: flex-start; }
 		.head .acts > .verb:first-child { order: 1; }
-		.spot { grid-template-columns: minmax(0, 1fr); }
+		/* On a phone a verdict takes two lines and what explains it three, as most do. */
+		.spot { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+		.spot .say { grid-template-columns: minmax(0, 1fr); min-height: calc(2 * var(--spin-inset-spot) + var(--spin-rank-label-lh) + var(--spin-space-md) + 2 * var(--spin-rank-verdict-lh) + var(--spin-space-xs) + 3 * var(--spin-rank-body-lh)); }
+		.signal { grid-area: auto; justify-content: flex-start; margin-top: var(--spin-space-lg); }
 		.figs { border-top: 1px solid var(--spin-spot-border); border-left: 0; }
 		.fig { flex: 1; gap: var(--spin-space-sm); min-width: min-content; padding: var(--spin-space-md) var(--spin-space-lg); }
 		.fig .rank-figure { white-space: nowrap; }

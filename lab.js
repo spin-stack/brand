@@ -81,10 +81,22 @@ const teamsNav = ([team, project]) => `<nav class="nav" aria-label="Teams"><span
 		<div class="nav" id="${id}">${t.teams.map((s) => `<div class="team under">${navLink(s, 'users')}</div>`).join('')}${t.projects.map((p) => navPage(p, t.name === team && p === project)).join('')}</div>`;
 }).join('')}</nav>`;
 
+// Where a line of a rank will be while it is read, a bar of a width in it.
+const skel = (width, rank = 'body') => `<i class="skel rank-${rank}" style="width:${width}"></i>`;
+// The frame before anything has said who the person is: what every page of the console has - its mark,
+// its bar, the places its navigation will name - and no page, since what they may open is not known.
+const coldShell = () => `<div class="shell" aria-busy="true" aria-label="Loading">
+	<aside class="side"><div class="brand"><img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span></div>
+		<span class="search"></span>
+		<div class="nav">${skel('64px', 'label')}${['96px', '64px', '112px', '80px', '96px'].map((w) => skel(w)).join('')}</div>
+	</aside>
+	<main class="main"><header class="bar"><div class="crumb">${skel('160px')}</div></header></main>
+</div>`;
+
 // A screen in its frame, in one of its views: the navigation, the bar and the page. brand is whether
 // the navigation says whose console it is: with it off, a block stands where the mark was and another
 // where the wordmark was. The view keys is Alt held, which shows each control's key.
-export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => `<div class="shell${state === 'keys' ? ' keys' : ''}">
+export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => (state === 'cold' ? coldShell() : `<div class="shell${state === 'keys' ? ' keys' : ''}">
 	<aside class="side" aria-label="Navigation">
 		<div class="brand">${brand ? '<img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span>' : '<i class="no-mark"></i><i class="no-word rank-section"></i>'}</div>
 		<button class="search" aria-keyshortcuts="Meta+K">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
@@ -103,7 +115,7 @@ export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw },
 		</header>
 		<div class="content">${draw(state)}</div>
 	</main>
-</div>`;
+</div>`);
 
 // A page's head: what it counts over its title, its line, and its actions, the one it is for last
 // and filled.
@@ -112,19 +124,22 @@ const pageHead = (eyebrow, title, line, acts = '') => `<header class="head"><div
 const tabs = (items, current) => `<nav class="tabs" aria-label="Views">${items.map(([name, n]) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${name}${n === undefined ? '' : label(n)}</a>`).join('')}</nav>`;
 
 // A page's verdict on the spot: what it is about, the sentence, what explains it, a segment per
-// thing the page counts, and the counts beside it, each [state, figure, label]; a figure with no
+// thing the page counts where they are enough to have a shape, and the counts beside it, each [state, figure, label]; a figure with no
 // state is an amount, in the spot's text. The light it is in follows the eyebrow's state.
 const spotLight = { warn: ' light-warning', err: ' light-error' };
+const shape = 5;
 export const spot = ({ eyebrow: [ek, et], verdict, ex, signal = [], figs = [], failed }) => `<section class="spot${spotLight[ek] ?? ''}${failed ? ' failed' : ''}" aria-label="Verdict">
 	<div class="say"><div class="eyebrow rank-label ${ek === 'warn' ? '' : ek}">${mark(ek)}${et}</div><h2 class="rank-verdict">${verdict}</h2><p>${ex}</p>
-	${signal.length ? `<div class="signal" aria-hidden="true">${signal.map((k) => `<i class="${k}"></i>`).join('')}</div>` : ''}</div>
+	${signal.length >= shape ? `<div class="signal" aria-hidden="true">${signal.map((k) => `<i class="${k}"></i>`).join('')}</div>` : ''}</div>
 	${figs.length ? `<div class="figs">${figs.map(([k, n, what]) => `<div class="fig ${k}"><b class="rank-figure">${n}</b><span class="rank-label">${k ? mark(k) : ''}${what}</span></div>`).join('')}</div>` : ''}
 </section>`;
-const skel = (width, height = 'var(--spin-rank-body-lh)', style = '') => `<span class="skel" style="width:${width};height:${height};${style}"></span>`;
-// A page being read: the spot and the rows it will have, in their places.
-const loadingSpot = () => `<section class="spot" aria-label="Verdict" aria-busy="true"><div class="say">${skel('30%', 'var(--spin-rank-label-lh)')}${skel('60%', 'var(--spin-rank-verdict-lh)', 'margin:var(--spin-space-md) 0 var(--spin-space-xs)')}${skel('40%')}</div>
-	<div class="figs">${`<div class="fig">${skel('40%', 'var(--spin-rank-figure-lh)')}${skel('70%', 'var(--spin-rank-label-lh)')}</div>`.repeat(3)}</div></section>`;
-const loadingRows = (n) => `<section class="panel rows" aria-label="Loading" aria-busy="true">${`<div class="row2"><div class="k">${skel('30%', 'var(--spin-rank-name-lh)')}${skel('55%', 'var(--spin-rank-body-lh)', 'margin-top:var(--spin-space-3xs)')}</div></div>`.repeat(n)}</section>`;
+// A page being read: the spot and the rows it will have, in their places, each as tall as what it
+// waits for.
+const loadingSpot = () => `<section class="spot" aria-label="Verdict" aria-busy="true"><div class="say">${skel('30%', 'label')}${skel('60%', 'verdict')}${skel('80%')}</div>
+	<div class="figs">${`<div class="fig">${skel('40%', 'figure')}${skel('70%', 'label')}</div>`.repeat(3)}</div></section>`;
+const loadingRows = (n) => `<section class="panel rows" aria-label="Loading" aria-busy="true">${Array.from({ length: n }, (_, i) => `<div class="row2"><div class="k">${skel(['28%', '20%', '24%'][i % 3], 'name')}${skel(['52%', '44%', '58%'][i % 3])}</div><div class="v">${skel('80px')}</div></div>`).join('')}</section>`;
+// A page whose object is not read: its title, which the link to it said, and its views, over the same.
+const pageLoading = (title, views) => `<header class="head" aria-busy="true"><div>${skel('128px')}<h1 class="rank-title">${title}<span class="cur" aria-hidden="true">_</span></h1>${skel('320px')}</div></header>${views}${loadingSpot()}<div class="sec-head">${skel('160px', 'section')}</div>${loadingRows(5)}`;
 
 // A workspace's state as its chip, and what a start of one at rest is called.
 const states = { failed: ['err', 'Failed', 'Start again'], running: ['ok', 'Running'], suspended: ['idle held', 'Suspended', 'Resume'], stopped: ['idle', 'Stopped', 'Start'] };
@@ -454,6 +469,8 @@ const shortId = (id) => id.slice(-8);
 // being published or its menu open, with the confirmation a stop asks open under its head, or at rest:
 // suspended with its memory or stopped with its disk, each saying which and drawing no use.
 function workspace(state) {
+	const views = tabs([['Overview'], ['Terminal'], ['Logs'], ['Settings']], 'Overview');
+	if (state === 'reading') return pageLoading(refunds.name, views);
 	const w = machines.find((x) => x.name === refunds.name), thread = taskOf(w, tasks);
 	const rest = ['suspended', 'stopped'].includes(state), suspended = state === 'suspended';
 	const { runner, checkout, refused, ports, snapshots: [snapshot] } = refunds;
@@ -465,7 +482,7 @@ function workspace(state) {
 		verb('What it needs') + (rest ? btn('primary', states[state][2], 's') : btn('', 'Suspend') + btn('primary', 'Open in VS Code', 'v'))
 		+ (state === 'menu' ? menu(w.name, [[['Open a terminal'], ['Share'], ['Publish a port'], ['Take a snapshot']], [['Clone'], ['Move'], ['Stop']], [['Delete', true]]]) : more(w.name, '')))
 		+ (state === 'stop' ? `<div class="asked">${rowConfirm(stopOf(w))}</div>` : '')
-		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['Settings']], 'Overview')
+		+ views
 		+ (rest ? spot({ eyebrow: [states[state][0], states[state][1]], verdict: suspended ? 'Suspended with its memory. Resume picks up where it was.' : 'Stopped. Its disk is kept, and Start boots it again.',
 			ex: `${left} ${suspended ? 'Its processes, its terminal and its agent are as they were' : 'Its processes ended, and what they wrote to its disk is there'}. One thing still wants you. Checked at ${at(0, true)}.` })
 		: spot({ eyebrow: ['warn', '1 thing wants you'], verdict: 'Running, and one thing wants you. It does not stop it.',
@@ -640,8 +657,7 @@ function runners(state) {
 	return pageHead(`Administration / ${count(fleet.length, 'runner')}`, 'Runners', 'The machines workspaces run on, and what each holds.', refresh() + btn('primary', 'Add a runner', 'n'))
 		+ tabs([['Runners', fleet.length], ['Registration tokens', 0], ['Versions']], 'Runners')
 		+ spot({ eyebrow: ['warn', `${fleet.length} runners need you`], verdict: `Only ${mono(builder.name)} takes work, and it is degraded.`,
-			ex: `The other two are not connected, and ${strong(hostB.name)} is cordoned. ${strong(builder.name)} holds ${heldSays}: ${free} GB free.`,
-			signal: fleet.map((r) => conditions[r.condition][0]), figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['', on(builder).length, 'Workspaces']] })
+			ex: `The other two are not connected, and ${strong(hostB.name)} is cordoned. ${strong(builder.name)} holds ${heldSays}: ${free} GB free.`, figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['', on(builder).length, 'Workspaces']] })
 		+ sectionHead('Needs you', count(fleet.length, 'runner'), 'Worst first')
 		+ `<div class="cards">${card({ k: 'warn', word: 'Degraded', t: span(builder.minutes), title: builder.name, mono: true, says: `${clockFails} It is the only runner taking work.`,
 			foot: `${said(`${on(builder).length} workspaces`)}<span class="acts">${more(builder.name)}${btn('sm', 'Drain')}</span>` })}${card({ k: 'err', word: 'Not connected', t: span(hostA.minutes), title: gone, mono: true, why: true,
@@ -712,9 +728,9 @@ function projectNew(state) {
 				{ key: 'prebuilds', label: 'Prebuilt refs', mono: true, hint: 'Branches or tags separated by commas, or none for no prebuild.' },
 				[{ key: 'keep', label: 'Kept per ref', kind: 'number', min: 1, max: 16, mono: true, hint: '1 to 16.' }, { key: 'every', label: 'Rebuilt from the image every', kind: 'number', min: 1, max: 64, mono: true, hint: '1 to 64 prebuilds of a ref.' }]]],
 		],
-		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `${mono(v.slug)}, a project of ${mono(v.repository.replace('https://', ''))} at ${mono(v.ref)}, in your personal team.`,
-			ex: `Its workspaces are ${size.name}, with ${size.vcpus} vCPUs and ${size.gb} GB of their own, under ${strong(policies.find((p) => p.installationDefault).name)}. A prebuild of ${strong(v.prebuilds)} is made each time it moves.`,
-			figs: [['', size.vcpus, 'vCPUs'], ['', size.gb, 'GB'], ['', 1, 'Prebuilt ref']] }),
+		summary: (v) => ({ eyebrow: ['idle', 'Not created yet'], verdict: `${mono(v.slug)}, in your personal team.`,
+			ex: `Its workspaces open ${mono(v.repository.replace('https://', ''))} at ${mono(v.ref)}, under ${strong(policies.find((p) => p.installationDefault).name)}, from a prebuild made each time ${strong(v.prebuilds)} moves.`,
+			figs: [['', size.vcpus, 'vCPUs each'], ['', size.gb, 'GB each']] }),
 	});
 }
 
@@ -815,9 +831,9 @@ function audit() {
 // and its views, the first the one it opens on.
 export const screens = {
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
-		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['error', 'Did not load']] },
+		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['cold', 'Before the session'], ['error', 'Did not load']] },
 	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: ['Payments', 'payments', refunds.name], draw: workspace,
-		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
+		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped'], ['reading', 'Being read']] },
 	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
 	'registry-new': { name: 'New registry', nav: 'Installation', page: 'Upatches', admin: true, crumb: ['Administration', 'Installation', 'Upatches'], draw: registryNew },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
