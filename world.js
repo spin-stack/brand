@@ -165,12 +165,32 @@ export const jobs = [
 	{ title: 'Usage sampling', runs: 'oooooooooooooooo', minutes: 0.2, did: 'Sampled 4' },
 ];
 
-// What the installation has spent this month, in dollars, what it is forecast to and its budget.
-export const costs = { spent: 211.44, forecast: 1585.8, budget: 900 };
+// What the installation has spent this month, in dollars, what it is forecast to and its budget; and
+// each month's bill, oldest first and this one last, with the estimate of what of it was runners
+// nobody held and bytes no workspace keeps. A month before there was a budget has none.
+export const costs = {
+	spent: 211.44, forecast: 1585.8, budget: 900,
+	months: [
+		{ name: 'Jan', total: 402.1, idle: 96, unstored: 2 }, { name: 'Feb', total: 455.72, idle: 88, unstored: 4 }, { name: 'Mar', total: 610.35, idle: 131, unstored: 11 },
+		{ name: 'Apr', total: 588.04, idle: 74, unstored: 19 }, { name: 'May', total: 702.6, idle: 92, unstored: 24 }, { name: 'Jun', total: 816.18, idle: 120, unstored: 36 },
+		{ name: 'Jul', total: 904.47, idle: 141, unstored: 52 }, { name: 'Aug', total: 1020.9, idle: 166, unstored: 71 }, { name: 'Sep', total: 1145.26, idle: 158, unstored: 12, budget: 900 },
+		{ name: 'Oct', total: 1310, idle: 180, unstored: 8, budget: 900 }, { name: 'Nov', total: 1188, idle: 152, unstored: 8, budget: 900 }, { name: 'Dec', total: 211.44, idle: 14, unstored: 3, budget: 900 },
+	],
+};
 
-// What the installation's services wrote in the last hour: how much of it, and its newest records.
+// What the installation's services wrote: how many records at each level in each minute of the last
+// hour and in each half hour of the last day, oldest first, a level at the places it was written at
+// where those are few; and the newest records.
 export const logs = {
-	records: 1204, warnings: 12, errors: 3,
+	hour: {
+		error: { 49: 1, 54: 1, 59: 1 }, warn: { 4: 1, 11: 1, 12: 1, 18: 1, 23: 1, 24: 1, 25: 1, 37: 1, 44: 1, 51: 1, 55: 1, 58: 1 },
+		info: [25, 22, 20, 15, 16, 22, 16, 20, 15, 22, 18, 15, 16, 20, 21, 21, 23, 16, 22, 20, 15, 17, 26, 23, 28, 23, 26, 23, 23, 17, 23, 25, 17, 22, 16, 19, 22, 17, 16, 18, 19, 16, 23, 16, 15, 23, 26, 22, 20, 20, 21, 21, 19, 18, 18, 17, 18, 16, 18, 22],
+	},
+	day: {
+		fatal: { 24: 2 }, error: { 9: 3, 24: 96, 25: 41, 46: 1, 47: 2 }, warn: { 3: 4, 8: 6, 9: 14, 15: 3, 23: 44, 24: 130, 25: 72, 26: 18, 33: 7, 39: 5, 44: 4, 46: 8, 47: 4 },
+		info: [608, 590, 604, 572, 547, 549, 495, 476, 478, 448, 407, 420, 346, 334, 356, 351, 327, 367, 329, 373, 360, 361, 375, 345, 346, 369, 347, 363, 356, 362, 354, 329, 368, 406, 444, 483, 504, 488, 508, 569, 584, 573, 606, 610, 624, 612, 606, 583],
+		debug: { 24: 164, 25: 388, 26: 401, 27: 120 }, none: { 10: 22, 11: 38, 12: 31, 24: 61, 25: 22, 26: 14, 34: 40, 35: 52, 36: 47 },
+	},
 	newest: [
 		{ minutes: 0.1, level: 'info', service: 'spin-controlplane', message: 'GET /spin.v1.WorkspaceService/ListWorkspaces 200 in 14 ms' },
 		{ minutes: 0.4, level: 'info', service: 'spin-proxy', message: 'routed payments-refunds.e2e.test to builder' },

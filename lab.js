@@ -67,6 +67,26 @@ const span = (minutes) => {
 const at = (minutes, seconds) => new Date(Date.parse(clock) - minutes * 60_000).toISOString().slice(11, seconds ? 19 : 16);
 const day = (minutes, year) => new Date(Date.parse(clock) - minutes * 60_000).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: year ? 'numeric' : undefined });
 
+// A chart: what it counts, stacked as bars over rules a hairline wide, its axes' words in the axis
+// rank. A part is [what it is, how much], from the foot up, and takes the fill of the class it names.
+// Each thing the legend keys is said beside its fill, which is a shape as well where it is no bar.
+const swatch = (k) => `<i class="swatch ${k}" aria-hidden="true"></i>`;
+const stack = (parts, top) => {
+	const held = parts.filter(([, n]) => n), whole = held.reduce((sum, [, n]) => sum + n, 0);
+	return `<span class="stack" style="height:${(100 * whole) / top}%">${held.map(([k, n]) => `<i class="part ${k}" style="flex-grow:${n}"></i>`).join('')}</span>`;
+};
+// Its rules are at `ticks`, values from 0 to the plot's height; its foot's words at `places`, each a
+// fraction along it, an end's kept inside it. What it says at one place, read, is over the plot beside a band behind its bar.
+const plot = ({ kind = '', what, stacks, ticks, places, end = '', over = '', read }) => `<div class="plot ${kind}">
+	<div class="y rank-axis" aria-hidden="true">${ticks.map((t) => `<span>${t}</span>`).join('')}</div>
+	<div class="area" role="slider" tabindex="0" aria-label="${what}" aria-valuemin="1" aria-valuemax="${stacks.length}" aria-valuenow="${(read?.at ?? stacks.length - 1) + 1}"${read ? ` aria-valuetext="${read.name}: ${read.rows.map(([, value, name]) => `${value} ${name}`).join(', ')}"` : ''}>
+		${read ? `<i class="band" style="left:${(100 * read.at) / stacks.length}%;width:${100 / stacks.length}%"></i>` : ''}${ticks.map((_, i) => `<i class="rule" style="bottom:${(100 * i) / (ticks.length - 1)}%"></i>`).join('')}
+		<div class="stacks">${stacks.join('')}</div>${over}
+		${read ? `<div class="readout" style="--at:${(read.at + 0.5) / stacks.length}"><p class="rank-axis">${read.name}</p><dl>${read.rows.map(([k, value, name]) => `<div><dt>${swatch(k)}${name}</dt><dd class="rank-axis">${value}</dd></div>`).join('')}</dl></div>` : ''}
+	</div>
+	<div class="end rank-axis" aria-hidden="true">${end}</div>
+	<div class="x rank-axis" aria-hidden="true">${places.map(([word, x]) => `<span style="--at:${x};--back:${x === 0 || x === 1 ? x : 0.5}">${word}</span>`).join('')}</div></div>`;
+
 // The navigation: the person's work, then their teams and what is in each, or, in Administration,
 // the installation's places. A place with pages lists them while one of them is open.
 const work = [['Workspaces', 'monitor'], ['Agents', 'bot']];
@@ -794,18 +814,32 @@ function logs(state) {
 			<div>${label('Fields')}<dl>${term('service_name', 'spin-controlplane, spin-runner, spin-proxy')}${term('severity_text', 'debug, info, warn, error, fatal')}${term('attributes.host_id', 'A runner, by its id')}${term('trace_id', 'One request, in hex')}</dl></div>
 			<div>${label('What trips people up')}<dl>${term('severity_text:ERROR', 'Finds nothing: values are lower-case')}${term('timeout dial', 'Two terms with nothing between them are an OR')}</dl></div>
 		</div>`, state === 'syntax');
-	const { errors, warnings, records, newest } = written, { service } = newest.find((r) => r.level === 'error');
-	const query = `severity_text:error AND service_name:${service}`, searched = state === 'syntax';
-	const found = searched ? newest.filter((r) => r.level === 'error') : newest, all = (searched ? errors : records).toLocaleString('en-US');
-	const level = { error: 'err', warn: 'warn', info: 'idle small' };
-	return pageHead('What happened / the last hour', 'Logs', 'What the installation’s services wrote, newest first.')
-		+ spot({ eyebrow: ['err', `${errors} errors`], verdict: `${errors} errors in the last hour, each from ${mono(service)}.`,
-			ex: 'No other service wrote an error.', figs: [['err', errors, 'Errors'], ['warn', warnings, 'Warnings'], ['', records.toLocaleString('en-US'), 'Records']] })
+	const { newest } = written, { service } = newest.find((r) => r.level === 'error');
+	const query = `severity_text:error AND service_name:${service}`, searched = state === 'syntax', aDay = state === 'day';
+	const { counts, minutes, step, top, read } = aDay ? { counts: written.day, minutes: 30, step: '30m', top: 900, read: 24 } : { counts: written.hour, minutes: 1, step: '1m', top: searched ? 2 : 30 };
+	const names = ['fatal', 'error', 'warn', 'info', 'debug', 'none'].filter((l) => counts[l]);
+	const total = (l) => Object.values(counts[l] ?? {}).reduce((a, b) => a + b, 0), figure = (n) => n.toLocaleString('en-US');
+	const shown = searched ? ['error'] : names, places = counts.info.length, whole = places * minutes;
+	const all = figure(shown.reduce((sum, l) => sum + total(l), 0)), records = figure(names.reduce((sum, l) => sum + total(l), 0));
+	const found = searched ? newest.filter((r) => r.level === 'error') : newest;
+	const level = { error: 'err', warn: 'warn', info: 'idle small' }, named = (l) => (l === 'none' ? 'no level' : l);
+	const frequency = `<div class="chart"><div class="chart-head">${btn('ghost sm', `${icon('chevron-down')}Frequency`, '', ' aria-expanded="true" aria-controls="frequency"')}
+		<ul class="legend" aria-label="Levels">${names.map((l) => `<li><button class="key" aria-pressed="${shown.includes(l)}">${swatch(l)}${named(l)} ${said(shown.includes(l) ? figure(total(l)) : 'hidden')}</button></li>`).join('')}</ul>${said(`${step} buckets`)}</div>
+		<div id="frequency">${plot({ what: `Records over time, by ${step}`, ticks: [0, 1, 2, 3].slice(0, searched ? 3 : 4).map((i) => (i * top) / (searched ? 2 : 3)),
+			stacks: Array.from({ length: places }, (_, i) => stack(shown.toReversed().map((l) => [l, counts[l][i] ?? 0]), top)),
+			places: [0, 0.25, 0.5, 0.75, 1].map((x) => [at(whole * (1 - x)), x]),
+			read: aDay && { at: read, name: `${at(whole - read * minutes)} to ${at(whole - (read + 1) * minutes)}`, rows: shown.filter((l) => counts[l][read]).map((l) => [l, figure(counts[l][read]), named(l)]) } })}</div></div>`;
+	return pageHead(`What happened / the last ${aDay ? 'day' : 'hour'}`, 'Logs', 'What the installation’s services wrote, newest first.')
+		+ (aDay ? spot({ eyebrow: ['err', `${total('fatal')} fatal`], verdict: `${mono('spin-proxy')} stopped at ${at(whole - read * minutes - 8)}, and is back.`,
+			ex: `It ran out of memory, and was running again 4 s later. ${counts.error[read] + counts.error[read + 1]} of the day’s ${total('error')} errors are from the hour after it.`,
+			figs: [['err', total('fatal') + total('error'), 'Errors'], ['warn', total('warn'), 'Warnings'], ['', records, 'Records']] })
+			: spot({ eyebrow: ['err', `${total('error')} errors`], verdict: `${total('error')} errors in the last hour, each from ${mono(service)}.`,
+				ex: 'No other service wrote an error.', figs: [['err', total('error'), 'Errors'], ['warn', total('warn'), 'Warnings'], ['', records, 'Records']] }))
 		+ sectionHead('Search', `${all} records`, 'Newest first')
 		+ `<section class="panel"><div class="tools"><div>${pick('Runner', 'All runners', ...fleet.map((r) => r.name))}${pick('Workspace', 'All workspaces', ...machines.map((w) => w.name))}</div></div>
 			<div class="tools query"><input class="mono" aria-label="Search" ${searched ? `value="${query}"` : `placeholder="Search, such as ${query}"`}>
-			<div>${opens('Search syntax', 'syntax', { open: searched })}${pick('Window', 'Last hour', 'Last 15 minutes', 'Last 24 hours')}${btn('ghost sm', 'Live')}${btn('sm', 'Run')}</div></div>
-			${help}
+			<div>${opens('Search syntax', 'syntax', { open: searched })}${aDay ? pick('Window', 'Last 24 hours', 'Last hour', 'Last 15 minutes') : pick('Window', 'Last hour', 'Last 15 minutes', 'Last 24 hours')}${btn('ghost sm', 'Live')}${btn('sm', 'Run')}</div></div>
+			${help}${frequency}
 			<table class="table log"><thead><tr>${['Time', 'Level', 'Source', 'Message'].map((h) => th(h)).join('')}</tr></thead><tbody>${found.map((r) => `<tr><td>${said(`${clock.slice(0, 10)} ${at(r.minutes, true)}`)}</td><td><span class="st ${level[r.level]}">${mark(level[r.level])}${r.level}</span></td><td>${mono(r.service)}${r.runner ? ` <span class="muted">on</span> <a href="#" class="link">${mono(r.runner)}</a>` : ''}</td><td class="wrap span"><span class="path">${r.message}</span></td></tr>`).join('')}</tbody></table>
 			<div class="tools foot"><span class="muted">Showing 1–${found.length} of ${all}</span>${searched ? '' : `<div>${btn('ghost sm', 'Newer', '', ' disabled')}${btn('ghost sm', 'Older')}</div>`}</div></section>`;
 }
@@ -826,6 +860,32 @@ function audit() {
 			<div class="tools foot"><span class="muted">Showing 1–${recorded.length} of ${recorded.length}</span></div></section>`;
 }
 
+// Costs: what the installation spends, a year of it by the month, under what this month is forecast to.
+// A month's bar is its bill, of which two parts bought nothing: runners nobody held at the foot and
+// bytes no workspace keeps over them. What this month is forecast to is an empty bar over what it has
+// spent, and the budget a dashed line from the month it was set.
+function costsPage(state) {
+	const { spent, forecast, budget, months } = costs, now = months.at(-1), top = 1600;
+	const money = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }), round = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+	const parts = (m) => [['idle', m.idle], ['unstored', m.unstored], ['rest', m.total - m.idle - m.unstored]];
+	const since = months.findIndex((m) => m.budget), read = months.length - 2;
+	const key = (k, word) => `<li><span class="key">${swatch(k)}${word}</span></li>`;
+	const chart = `<div class="chart"><div class="chart-head"><ul class="legend" aria-label="Series">${key('rest', 'Total')}${key('idle', 'Idle runners')}${key('unstored', 'Unstored')}${key('forecast', 'Forecast')}${key('budget', 'Budget')}</ul></div>
+		${plot({ kind: 'tall', what: 'What each month cost, by month', ticks: [0, 400, 800, 1200, 1600].map(round), places: months.map((m, i) => [m.name, (i + 0.5) / months.length]),
+			stacks: months.map((m) => (m === now ? `<span class="place">${stack(parts(m), top)}<i class="forecast" style="height:${(100 * forecast) / top}%"></i></span>` : `<span class="place">${stack(parts(m), top)}</span>`)),
+			over: `<i class="budget" style="left:${(100 * since) / months.length}%;bottom:${(100 * budget) / top}%"></i>`, end: `<span style="--at:${budget / top}">${round(budget)}</span>`,
+			read: state === 'read' && { at: read, name: `${months[read].name} ${clock.slice(0, 4)}`, rows: [['rest', money(months[read].total), 'total'], ['idle', money(months[read].idle), 'idle runners'], ['unstored', money(months[read].unstored), 'unstored'], ['budget', money(budget), 'budget']] } })}</div>`;
+	const rows = months.toReversed().slice(0, 4).map((m) => `<tr><td><span class="rank-name">${m.name} ${clock.slice(0, 4)}</span>${m === now ? ' <span class="muted">so far</span>' : ''}</td><td class="num">${money(m.total)}</td><td class="num desk">${money(m.idle)}</td><td class="num desk">${money(m.unstored)}</td><td class="num desk">${m.budget ? money(m.budget) : '<span class="muted">None</span>'}</td></tr>`).join('');
+	return pageHead('Installation / this month', 'Costs', 'What the cloud bills for this installation, as it was last read.', refresh())
+		+ spot({ eyebrow: ['warn', 'Over its budget'], verdict: `This month is forecast to pass its budget by ${round(forecast - budget)}.`,
+			ex: `${money(spent)} so far. Runners nobody held are ${money(now.idle)} of it, and bytes no workspace keeps ${money(now.unstored)}.`,
+			figs: [['', round(spent), 'So far'], ['warn', round(forecast), 'Forecast'], ['', round(budget), 'Budget']] })
+		+ sectionHead('The year', count(months.length, 'month'), 'Newest first')
+		+ '<p class="intro">Each month’s bill, beside an estimate of the runners nobody held and the bytes no workspace keeps.</p>'
+		+ `<section class="panel">${chart}<table class="table short"><thead><tr>${th('Month')}${th('Total', 'num')}${th('Idle runners', 'num')}${th('Unstored', 'num')}${th('Budget', 'num')}</tr></thead><tbody>${rows}</tbody></table>
+			<button class="fold">${icon('chevron-down')}${count(months.length - 4, 'earlier month')}</button></section>`;
+}
+
 // Each screen: its name, what the navigation marks and, under a place with pages, the page of it, the
 // team and the project the screen is of, whether it is Administration's, the crumb, how it is drawn
 // and its views, the first the one it opens on.
@@ -841,7 +901,8 @@ export const screens = {
 	'admin-runners': { name: 'Admin runners', nav: 'Runners', admin: true, crumb: ['Administration', 'Runners'], draw: runners, states: [['fleet', 'The fleet'], ['revoke', 'Revoke asked']] },
 	'admin-network': { name: 'Admin network', nav: 'Network', admin: true, crumb: ['Administration', 'Network'], draw: network, states: [['open', 'Open'], ['saving', 'Saving'], ['failed', 'Failed'], ['conflict', 'Conflict'], ['waiting', 'Not applied yet']] },
 	'admin-jobs': { name: 'Admin jobs', nav: 'What happened', page: 'Jobs', admin: true, crumb: ['Administration', 'What happened', 'Jobs'], draw: jobs, states: [['list', 'The list'], ['run', 'Run asked']] },
-	'admin-logs': { name: 'Admin logs', nav: 'What happened', page: 'Logs', admin: true, crumb: ['Administration', 'What happened', 'Logs'], draw: logs, states: [['newest', 'The newest'], ['syntax', 'Syntax open']] },
+	'admin-logs': { name: 'Admin logs', nav: 'What happened', page: 'Logs', admin: true, crumb: ['Administration', 'What happened', 'Logs'], draw: logs, states: [['newest', 'The newest'], ['day', 'A day, read'], ['syntax', 'Syntax open']] },
+	'admin-costs': { name: 'Admin costs', nav: 'Installation', page: 'Costs', admin: true, crumb: ['Administration', 'Installation', 'Costs'], draw: costsPage, states: [['year', 'The year'], ['read', 'A month read']] },
 	'admin-audit': { name: 'Admin audit', nav: 'What happened', page: 'Audit log', admin: true, crumb: ['Administration', 'What happened', 'Audit log'], draw: audit },
 };
 

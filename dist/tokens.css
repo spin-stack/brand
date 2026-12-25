@@ -72,6 +72,13 @@
 	--spin-trace-service-6: #FFD353;
 	--spin-trace-service-7: #B66F03;
 	--spin-trace-service-8: #0A8B7D;
+	--spin-chart-bar: #7180A0;
+	--spin-chart-quiet: #596685;
+	--spin-chart-level-fatal: #FFE6F2;
+	--spin-chart-level-error: #F48ABB;
+	--spin-chart-level-warn: #F5D07A;
+	--spin-chart-level-info: #7180A0;
+	--spin-chart-level-debug: #596685;
 }
 :root[data-theme='light'] {
 	--spin-accent: #0A6FA3;
@@ -146,6 +153,13 @@
 	--spin-trace-service-6: #573900;
 	--spin-trace-service-7: #4B1803;
 	--spin-trace-service-8: #007A80;
+	--spin-chart-bar: #67748E;
+	--spin-chart-quiet: #8893AA;
+	--spin-chart-level-fatal: #33021F;
+	--spin-chart-level-error: #9A1F60;
+	--spin-chart-level-warn: #C48900;
+	--spin-chart-level-info: #67748E;
+	--spin-chart-level-debug: #8893AA;
 }
 :root {
 	--spin-brand-blue: #2F6BE3;
@@ -249,6 +263,12 @@
 	--spin-rank-figure-weight: 600;
 	--spin-rank-figure-tracking: -0.06em;
 	--spin-rank-figure-case: none;
+	--spin-rank-axis-font: var(--spin-font-mono);
+	--spin-rank-axis-size: 13px;
+	--spin-rank-axis-lh: 20px;
+	--spin-rank-axis-weight: 400;
+	--spin-rank-axis-tracking: 0em;
+	--spin-rank-axis-case: none;
 	--spin-measure: 72ch;
 	--spin-sidebar: 17rem;
 	--spin-sidebar-app: 240px;

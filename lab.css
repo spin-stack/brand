@@ -318,7 +318,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.table { width: 100%; border-collapse: collapse; }
 	.table th { padding: var(--spin-space-sm); border-bottom: 1px solid var(--spin-hairline); background: var(--spin-page); text-align: left; white-space: nowrap; }
 	.table td { height: var(--spin-row-item); padding: var(--spin-space-xs) var(--spin-space-sm); vertical-align: middle; white-space: nowrap; }
-	.table.log td { height: var(--spin-row); }
+	.table:is(.log, .short) td { height: var(--spin-row); }
 	.table.log td:not(:last-child) { width: 1%; }
 	.table :is(th, td):first-child { padding-left: var(--spin-inset-cell); }
 	.table :is(th, td):last-child { padding-right: var(--spin-inset-cell); }
@@ -354,6 +354,60 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.use .said b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 	/* A job's last runs, a state's mark each, oldest first. */
 	.runs { display: inline-flex; gap: var(--spin-space-3xs); }
+
+	/* A chart in a panel: its legend over its plot, which is a value axis, the area the bars stand in,
+	   what is said at its end, and the words along its foot. */
+	.chart { display: grid; gap: var(--spin-space-md); padding: var(--spin-space-md) var(--spin-inset-cell); border-bottom: 1px solid var(--spin-hairline); }
+	.chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-2xs) var(--spin-space-lg); }
+	.chart-head > .btn { margin-left: calc(-1 * var(--spin-space-sm)); }
+	.chart-head > .btn[aria-expanded=false] svg { transform: rotate(-90deg); }
+	.chart-head > .said { margin-left: auto; }
+	.legend { display: flex; flex-wrap: wrap; gap: 0 var(--spin-space-xs); margin: 0; padding: 0; list-style: none; }
+	.legend:first-child { margin-left: calc(-1 * var(--spin-space-xs)); }
+	.key { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-xs); background: none; white-space: nowrap; }
+	button.key { cursor: pointer; }
+	button.key:hover { background: var(--spin-row-hover); }
+	/* A level the search leaves out keeps its place, struck through. */
+	.key[aria-pressed=false] { color: var(--spin-muted); text-decoration: line-through; }
+	/* What a bar's part and its key are drawn in: a level by its name; what is counted; an amount's part
+	   that is told from the rest by the text's ink. What was not counted is an empty bar: a record with
+	   no level, and what is only forecast, whose edge is broken. */
+	:is(.part, .swatch) { background: var(--c); }
+	:is(.part, .swatch).fatal { --c: var(--spin-chart-level-fatal); } :is(.part, .swatch).error { --c: var(--spin-chart-level-error); } :is(.part, .swatch).warn { --c: var(--spin-chart-level-warn); }
+	:is(.part, .swatch):is(.info, .rest) { --c: var(--spin-chart-bar); } :is(.part, .swatch):is(.debug, .unstored) { --c: var(--spin-chart-quiet); } :is(.part, .swatch).idle { --c: var(--spin-text); }
+	:is(.part, .swatch).none, .forecast { border: 1px solid var(--spin-chart-quiet); background: none; }
+	.forecast { border-style: dashed; }
+	.swatch { width: var(--spin-space-md); height: var(--spin-space-sm); flex: none; border-radius: 1px; }
+	.swatch.budget, .area .budget { height: 2px; background: repeating-linear-gradient(90deg, var(--spin-text) 0 5px, transparent 5px 9px); }
+	.swatch.budget { width: 14px; border-radius: 0; }
+	.plot { --tall: 96px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--spin-space-2xs); }
+	.rank-axis { font: var(--spin-rank-axis-weight) var(--spin-rank-axis-size)/var(--spin-rank-axis-lh) var(--spin-rank-axis-font); letter-spacing: var(--spin-rank-axis-tracking); text-transform: var(--spin-rank-axis-case); color: var(--spin-muted); white-space: nowrap; }
+	.plot .y { display: flex; flex-direction: column-reverse; justify-content: space-between; margin: calc(-.5 * var(--spin-rank-axis-lh)) var(--spin-space-sm) calc(-.5 * var(--spin-rank-axis-lh)) 0; text-align: right; }
+	.plot.tall { --tall: 144px; }
+	.area { position: relative; height: var(--tall); border-radius: var(--spin-radius-xs); }
+	.area > :is(.band, .rule, .budget) { position: absolute; }
+	.rule { left: 0; right: 0; height: 1px; background: var(--spin-border); }
+	.band { inset: 0 auto; background: var(--spin-raised); }
+	.area .budget { right: 0; transform: translateY(1px); }
+	.stacks { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: var(--spin-space-3xs); }
+	/* A bar is as tall as what it counts, its parts a pixel of the panel apart. A part is two pixels at
+	   the least, since one error in a thousand records is what the chart is read for. */
+	.stack { display: flex; flex: 1; flex-direction: column-reverse; gap: 1px; min-width: 0; overflow: hidden; border-radius: 2px 2px 0 0; }
+	.part { flex-basis: 0; min-height: 2px; }
+	.place { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: center; height: 100%; }
+	.place > * { flex: 0 1 calc(2 * var(--spin-space-xl)); }
+	.place > .forecast { position: absolute; bottom: 0; width: calc(2 * var(--spin-space-xl)); max-width: 100%; border-bottom: 0; border-radius: 2px 2px 0 0; }
+	.plot .end span { display: block; margin: calc((1 - var(--at)) * var(--tall) - var(--spin-rank-axis-lh) / 2) 0 0 var(--spin-space-sm); color: var(--spin-text); }
+	.plot .x { position: relative; grid-column: 2; height: var(--spin-rank-axis-lh); }
+	.x span { position: absolute; left: calc(var(--at) * 100%); transform: translateX(calc(var(--back) * -100%)); }
+	/* What a chart says at one place, under the pointer or at the arrow keys: on what floats' plane,
+	   over the plot's foot, and never past its ends. */
+	.readout { position: absolute; top: calc(100% + var(--spin-space-2xs)); left: calc(var(--at) * 100%); z-index: 1; width: max-content; padding: var(--spin-space-sm) var(--spin-space-md); border: 1px solid var(--spin-border); border-radius: var(--spin-radius); background: var(--spin-overlay); box-shadow: var(--spin-shadow-overlay); transform: translateX(calc(var(--at) * -100%)); }
+	.readout :is(p, dl, dd) { margin: 0; }
+	.readout dl { display: grid; grid-template-columns: auto auto; gap: 0 var(--spin-space-xl); }
+	.readout dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+	.readout dt { display: flex; align-items: center; gap: var(--spin-space-xs); }
+	.readout dd { color: var(--spin-text); text-align: right; }
 
 	/* An action happens where its object is (target/README.md, 14 to 18): editing in the row, a
 	   draft row, a form page, a confirmation in the row and help beside its field. What a surface
@@ -524,7 +578,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
 		.table tbody tr + tr { border-top: 1px solid var(--spin-hairline); }
 		.table tbody tr.sub { padding-top: 0; border-top: 0; }
-		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child) { width: auto; height: auto; padding: 0; border: 0; }
+		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child), .table:is(.log, .short) td { width: auto; height: auto; padding: 0; border: 0; }
 		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
 		.table td.hour:has(.none) { display: none; }
 		.table td.lead { order: -1; }
@@ -561,6 +615,9 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.fig .rank-figure { white-space: nowrap; }
 		.fig .rank-label { white-space: normal; }
 		.cols, .with-rail { grid-template-columns: minmax(0, 1fr); }
+		/* A chart's key is under what folds it, and of twelve months every other one is named. */
+		.chart-head > .btn ~ .legend { flex-basis: 100%; order: 1; }
+		.plot.tall .x span:nth-child(odd) { display: none; }
 		.tools { flex-direction: column; align-items: stretch; }
 		.tools .finds { flex: 1; min-width: 0; }
 		.tools > div > :is(.picks, label:has(select)), .tools .picks { flex: 1 1 auto; }
