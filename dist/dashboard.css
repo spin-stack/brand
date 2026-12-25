@@ -237,7 +237,7 @@
 	--spin-rank-section-size: 16px;
 	--spin-rank-section-lh: 24px;
 	--spin-rank-section-weight: 600;
-	--spin-rank-section-tracking: -0.02em;
+	--spin-rank-section-tracking: -0.025em;
 	--spin-rank-section-case: none;
 	--spin-rank-name-font: var(--spin-font-sans);
 	--spin-rank-name-size: 14px;
@@ -254,8 +254,8 @@
 	--spin-rank-label-font: var(--spin-font-mono);
 	--spin-rank-label-size: 11px;
 	--spin-rank-label-lh: 16px;
-	--spin-rank-label-weight: 600;
-	--spin-rank-label-tracking: 0.06em;
+	--spin-rank-label-weight: 500;
+	--spin-rank-label-tracking: 0.05em;
 	--spin-rank-label-case: uppercase;
 	--spin-rank-figure-font: var(--spin-font-mono);
 	--spin-rank-figure-size: 30px;
@@ -286,12 +286,12 @@
 }
 :root, [data-density='comfortable'] {
 	--spin-inset-page: 32px;
-	--spin-gap-head: 24px;
-	--spin-gap-section: 32px;
-	--spin-gap: 12px;
-	--spin-inset-card: 16px;
+	--spin-gap-head: 32px;
+	--spin-gap-section: 44px;
+	--spin-gap: 16px;
+	--spin-inset-card: 20px;
 	--spin-inset-spot: 24px;
-	--spin-inset-cell: 16px;
+	--spin-inset-cell: 20px;
 	--spin-row: 36px;
 	--spin-row-two: 52px;
 	--spin-row-item: 64px;
@@ -299,12 +299,12 @@
 }
 [data-density='compact'] {
 	--spin-inset-page: 24px;
-	--spin-gap-head: 16px;
-	--spin-gap-section: 20px;
-	--spin-gap: 8px;
-	--spin-inset-card: 12px;
+	--spin-gap-head: 20px;
+	--spin-gap-section: 28px;
+	--spin-gap: 12px;
+	--spin-inset-card: 16px;
 	--spin-inset-spot: 16px;
-	--spin-inset-cell: 12px;
+	--spin-inset-cell: 16px;
 	--spin-row: 32px;
 	--spin-row-two: 44px;
 	--spin-row-item: 52px;
