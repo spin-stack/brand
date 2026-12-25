@@ -109,9 +109,10 @@ insets, its gaps, a row of one line, of two and with its tile, and the tile (`--
 each must be seen against: `hairline` separates on the page and is held against the page alone,
 `border` is a line between two surfaces and a secondary button's outline (`--spin-control-border`,
 `--control-border`), and `border_strong` is an input's edge at 3:1. `palette.toml` says the rules
-that are behaviour: one filled action per view; selected, and where you are, as one tint
-(`--spin-selected`) with the accent beside it; a card only for what needs the person; an icon alone
-only with its caption; a page's verdict on the spot - a dark plane in either theme, lit from two
+that are behaviour: one filled action per view, and one in an open confirmation, a slab over its panel
+on the selected tint or, when it takes something away, on `--spin-confirm-danger`; selected, and where
+you are, as one tint (`--spin-selected`) with the accent beside it; a card only for what needs the
+person; an icon alone only with its caption; a page's verdict on the spot - a dark plane in either theme, lit from two
 corners, with the one texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its
 chip, its mark on its tint (`--spin-*-badge`); what is typed into on a ground of its own
 (`--spin-field`), which steps back when it cannot be (`--spin-field-disabled`); a meter that warns in
@@ -122,9 +123,10 @@ with the input and has no spot. Its verdict is then said by the sections it is a
 bears on the request is said under the input, so a failure is never left unsaid. The input's button
 is that page's one filled action. A project's page is one (spin-stack/spin#3546).
 Elevation is six shadows by what they lift, each per theme (`[elevation]`): what floats over the
-page (`--spin-shadow-overlay`), what a card and a panel rest on (`--spin-shadow-card`), a card under
-the pointer (`--spin-shadow-lift`), the spot (`--spin-shadow-spot`), a button's pixel of depth
-(`--spin-shadow-control`) and the filled button's halo in its own colour (`--spin-shadow-action`).
+page, a menu or an open confirmation (`--spin-shadow-overlay`), what a card and a panel rest on
+(`--spin-shadow-card`), a card under the pointer (`--spin-shadow-lift`), the spot
+(`--spin-shadow-spot`), a button's pixel of depth (`--spin-shadow-control`) and the filled button's
+halo in its own colour (`--spin-shadow-action`).
 In light each is a shadow; in dark, where a shadow is black on near-black, it is a light along the
 plane's top edge, and under the spot the mark's blue on the page.
 Four things are drawn with a gradient and nothing else is: the light on the spot

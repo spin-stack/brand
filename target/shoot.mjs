@@ -4,8 +4,8 @@
 //   - a colour written in the page: every colour is a --spin-* token;
 //   - a --spin-* token dist/tokens.css does not declare;
 //   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
-//   - two filled buttons in one view, or a fill whose label is under 4.5:1 (WCAG 2.2), or light's
-//     fill not being the cyan, #0A6FA3;
+//   - two filled buttons in one view outside its open confirmations, or a fill whose label is under
+//     4.5:1 (WCAG 2.2), or light's fill not being the cyan, #0A6FA3, or destructive;
 //   - a view without one spot, or with two;
 //   - a card outside a Needs you section, or one without its next step;
 //   - text cut off, or text, a control or a drawing run past its box or the page's edge;
@@ -27,13 +27,14 @@
 //     when there are several, and the focus on the first, conflict without the server's value
 //     beside the draft and Review;
 //   - a confirmation at none of the three levels, or not holding what its level asks: none said
-//     in its row as its result, consequences with what it touches and Cancel beside its verb,
-//     typed-name with its verb waiting for the exact name and the safer thing named; an
+//     in its row as its result, consequences with what it does and Cancel beside its verb, the one
+//     fill in it, typed-name with its verb waiting for the exact name and the safer thing named; an
 //     irreversible and wide verb (revoke a runner, delete a team, force-delete, delete all) at
 //     another level; or a level drawn on no screen;
 //   - a verb with aria-expanded that does not open what it controls with the focus on its first
-//     field, whose Tab is trapped in what it opened, or whose Discard or Cancel does not close it
-//     and give the focus back to it, the row saying what is saved again;
+//     field, or on Cancel in a confirmation with none, that moves as it opens a confirmation, whose Tab
+//     is trapped in what it opened, or whose Discard or Cancel, or Escape in a confirmation, does not
+//     close it and give the focus back to it, the row saying what is saved again;
 //   - a pattern of dist/patterns.json that its screen does not draw.
 // Each screen is drawn whole, at 1440 and 390 px wide, and the Inbox and Workspaces in each view at
 // 1440; an image is as tall as its page. Network, whose views are the phases of an edit, and a new
@@ -120,7 +121,7 @@ const faces = async (scope) => {
 	return out;
 };
 
-// What every view holds, run in the page on the console's frame: its text sizes, its one fill, its
+// What every view holds, run in the page on the console's frame: its text sizes, its fills, its
 // one spot, its cards and that nothing is cut off. The tokens are the frame's, which are the
 // root's but in the recognition test's grey, which gives the frame faces of its own.
 const read = (scope) => {
@@ -142,9 +143,9 @@ const read = (scope) => {
 		if (size < 13 && !allowed) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
 	}
 	if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
-	const fills = [...frame.querySelectorAll('.btn.primary')].filter((b) => b.getClientRects().length);
-	if (fills.length > 1) out.push(`${fills.length} filled buttons: ${fills.map((b) => b.textContent.trim()).join(', ')}`);
-	const fill = fills[0] && getComputedStyle(fills[0]);
+	const fills = [...frame.querySelectorAll('.btn:is(.primary, .danger):not(:disabled)')].filter((b) => b.getClientRects().length);
+	const outside = fills.filter((b) => !b.closest('.row-confirm'));
+	if (outside.length > 1) out.push(`${outside.length} filled buttons: ${outside.map((b) => b.textContent.trim()).join(', ')}`);
 	// A machine's last hour is drawn at the size its tokens give, which a rule for icons once took.
 	const usage = parseFloat(root.getPropertyValue('--spin-usage-width'));
 	for (const s of frame.querySelectorAll('svg.spark')) {
@@ -195,7 +196,7 @@ const read = (scope) => {
 		const name = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 24) || el.className.baseVal || el.className;
 		if (r.right > b.right + 1 || r.left < b.left - 1) out.push(`past its box: "${name}" runs ${Math.round(Math.max(r.right - b.right, b.left - r.left))} px out of its ${box.className || box.tagName}`);
 	}
-	return { out, fill: fill && { bg: fill.backgroundColor, fg: fill.color } };
+	return { out, fills: fills.map((b) => ({ word: b.firstChild.textContent.trim(), danger: b.matches('.danger'), bg: getComputedStyle(b).backgroundColor, fg: getComputedStyle(b).color })) };
 };
 
 // What the surfaces hold in a view, run in the page: a draft says so in words, each edit is drawn
@@ -267,12 +268,14 @@ const surfaces = (scope) => {
 			out.push(`${ask} is a confirmation at no level: "${level}"`);
 			continue;
 		}
-		if (!text(c.querySelector('.kv dd')) || !c.querySelector('[data-close]') || !verb) out.push(`${ask} does not say what it touches, or has no Cancel beside its verb`);
+		if (!text(c.querySelector('h3 + p')) || !seen(c.querySelector('[data-close]')) || !verb) out.push(`${ask} does not say what it does, or has no Cancel beside its verb`);
+		const filled = [...c.querySelectorAll('.btn:is(.primary, .danger)')];
+		if (filled.length !== 1 || filled[0] !== verb) out.push(`${ask} is filled at ${filled.map(text).join(', ') || 'nothing'}, not at its verb alone`);
 		if (level === 'typed-name') {
 			const input = c.querySelector('input[data-name]');
 			if (!input || !verb?.disabled) out.push(`${ask} asks for no name, or its verb does not wait for it`);
 			if (!text(c.querySelector('.instead'))) out.push(`${ask} does not name the safer thing`);
-		} else if (/^(Revoke|Delete team|Force delete|Delete all)/.test(text(verb))) out.push(`${ask} is irreversible and wide, and does not wait for the name`);
+		} else if (/^(Delete team|Force delete|Delete all)/.test(text(verb)) || (text(verb) === 'Revoke' && c.closest('.table'))) out.push(`${ask} is irreversible and wide, and does not wait for the name`);
 	}
 	return out;
 };
@@ -304,18 +307,20 @@ const patterns = {
 	'inbox&state=clear': { spot: '.spot' },
 	'inbox&state=error': { 'spot-error': '.spot' },
 	workspaces: { chip: '.chip.ok', 'table-head': '.table th:nth-child(2)' },
+	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
 	workspace: { tab: '.tabs a:not([aria-current])', 'tab-current': '.tabs a[aria-current]', 'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure' },
 	'workspace&state=menu': { menu: '.menu-list', 'menu-item': '.menu-list button' },
 	'project-new': { input: '.field input:not(.mono)' },
 	'admin-network&state=saving': { 'input-disabled': '.port input[readonly]' },
 	'admin-overview': { 'meter-fill-warning': '.meter.warn i' },
 	'admin-runners': { 'button-danger': '.btn.danger' },
+	'admin-jobs': { confirm: '.row-confirm:not(.takes)', 'confirm-verb': '.row-confirm [data-confirm]' },
 };
 // What each is read at, which is what the dashboard reads its own at: a change here is one there. A
 // height is read for a button, the avatar, a chip, a key hint and a meter's track alone.
 const properties = ['color', 'background-color', 'background-image', 'background-size', 'border-top-color', 'border-top-width', 'border-top-left-radius', 'box-shadow',
 	'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'height', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
-const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'avatar', 'chip', 'kbd', 'meter-track'];
+const heights = ['button-primary', 'button-secondary', 'button-ghost', 'button-danger', 'confirm-verb', 'confirm-cancel', 'avatar', 'chip', 'kbd', 'meter-track'];
 const computed = ([selector, properties]) => {
 	const el = [...document.querySelectorAll(`#frame ${selector}`)].find((e) => e.getClientRects().length);
 	return el && Object.fromEntries(properties.map((p) => [p, getComputedStyle(el).getPropertyValue(p)]));
@@ -333,13 +338,12 @@ const open = async (query) => {
 	await page.goto(at(query));
 	await page.waitForSelector('body[data-ready="1"]');
 };
-const fillLine = (name, theme, fill) => {
-	if (!fill) return '';
+const fillLine = (name, theme, fills) => fills.map((fill) => {
 	const ratio = contrast(fill.bg, fill.fg);
-	if (ratio < 4.5) problems.push(`${name}: the fill's label is ${ratio.toFixed(2)}:1`);
-	if (theme === 'light' && fill.bg !== 'rgb(10, 111, 163)') problems.push(`${name}: the fill is ${fill.bg}, not the cyan`);
-	return `, its fill's label ${ratio.toFixed(2)}:1`;
-};
+	if (ratio < 4.5) problems.push(`${name}: the fill's label, ${fill.word}, is ${ratio.toFixed(2)}:1`);
+	if (theme === 'light' && fill.bg !== (fill.danger ? 'rgb(192, 48, 63)' : 'rgb(10, 111, 163)')) problems.push(`${name}: ${fill.word}'s fill is ${fill.bg}, not ${fill.danger ? 'destructive' : 'the cyan'}`);
+	return `, ${fill.word} filled, its label ${ratio.toFixed(2)}:1`;
+}).join('');
 
 const finish = async () => {
 	await browser.close();
@@ -349,7 +353,7 @@ const finish = async () => {
 };
 
 // The patterns, before anything else here moves the pointer or the focus. A typed-name confirmation is
-// given its name first: its verb is the console's one button in error, and it waits for the name.
+// given its name first: its verb is the console's destructive button, and it is its outline until then.
 await page.emulateMedia({ reducedMotion: 'reduce' });
 const looks = {};
 for (const [screen, selectors] of Object.entries(patterns)) for (const theme of ['light', 'dark']) {
@@ -377,7 +381,7 @@ const screens = ['inbox', 'workspaces', 'workspace', 'project-new', 'settings', 
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	['inbox', 'clear', 'desktop'], ['inbox', 'loading', 'desktop'], ['inbox', 'error', 'desktop'], ['workspaces', 'project', 'desktop'], ['workspace', 'menu', 'desktop'],
-	...[['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
+	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 for (const [screen, state, width] of views) {
 	const px = width === 'phone' ? 390 : 1440;
@@ -385,7 +389,7 @@ for (const [screen, state, width] of views) {
 	for (const theme of ['light', 'dark']) {
 		const name = [screen, state, width === 'phone' ? 'phone' : '', theme].filter(Boolean).join('.');
 		await open(`screen=${screen}&width=${width}&theme=${theme}${state ? `&state=${state}` : ''}`);
-		const { out, fill } = await page.evaluate(read, '#frame');
+		const { out, fills } = await page.evaluate(read, '#frame');
 		out.push(...(await page.evaluate(surfaces, '#frame')));
 		out.push(...(await page.evaluate(faces, '#frame')));
 		const still = await page.evaluate(motion);
@@ -394,7 +398,7 @@ for (const [screen, state, width] of views) {
 		const png = await page.screenshot({ path: join(root, 'target', `${name}.png`), fullPage: true });
 		const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
 		if (w !== px * scale) problems.push(`${name}.png is ${w} px wide, not ${px * scale}`);
-		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fill)}`);
+		console.log(`target/${name}.png ${w}x${h}${fillLine(name, theme, fills)}`);
 	}
 }
 // Between the two widths an image is drawn at, a frame is held to the same and drawn nowhere: at the
@@ -412,10 +416,11 @@ for (const px of [1280, 768]) {
 	console.log(`${px} px: ${problems.length > before ? `${problems.length - before} problems` : `the ${screens.length} screens hold`}, none drawn`);
 }
 // What a hand does to the surfaces, on each screen as it opens: a typed-name confirmation's verb
-// waits for the exact name; a verb with aria-expanded opens what it controls in place with the
-// focus on its first field, or keeps the focus where it has none; Tab from the last thing in what it
-// opened leaves it; and Discard or Cancel, or the verb where there is neither, closes it and gives
-// the focus back to the verb, a row then saying what is saved. And each level is drawn somewhere.
+// waits for the exact name; a verb with aria-expanded opens what it controls in place with the focus on
+// its first field, or on Cancel in a confirmation with none, or keeps the focus where it has neither,
+// and stays under the pointer as it opens a confirmation; Tab from the last thing in what it opened leaves it; and Discard or Cancel, or the verb
+// where there is neither, closes it and gives the focus back to the verb, a row then saying what is
+// saved, as Escape does in a confirmation. And each level is drawn somewhere.
 await page.setViewportSize({ width: 1440, height: 900 });
 const levels = new Set();
 for (const screen of screens) {
@@ -436,31 +441,37 @@ for (const screen of screens) {
 		const verb = `#frame [aria-controls="${id}"]`;
 		const now = () => page.evaluate(([v, id]) => {
 			const b = document.querySelector(v), region = document.getElementById(id), at = document.activeElement;
-			const first = region.querySelector('input, select, textarea');
+			const field = region.querySelector('input, select, textarea'), first = field ?? region.querySelector('[data-close]');
 			const row = region.closest('.row-editor');
-			return { open: b.getAttribute('aria-expanded') === 'true', shown: region.getClientRects().length > 0, field: !!first,
-				focus: at === b ? 'the verb' : at === first ? 'its first field' : region.contains(at) ? 'inside it' : `${at.tagName.toLowerCase()} "${(at.textContent || at.getAttribute('aria-label') || '').trim().slice(0, 24)}"`,
+			return { open: b.getAttribute('aria-expanded') === 'true', shown: region.getClientRects().length > 0, first: field ? 'its first field' : first ? 'Cancel' : 'the verb',
+				top: Math.round(b.getBoundingClientRect().top + scrollY), asks: !!region.querySelector('.row-confirm'),
+				focus: at === b ? 'the verb' : at === first ? (field ? 'its first field' : 'Cancel') : region.contains(at) ? 'inside it' : `${at.tagName.toLowerCase()} "${(at.textContent || at.getAttribute('aria-label') || '').trim().slice(0, 24)}"`,
 				name: b.textContent.trim() || b.getAttribute('aria-label'), word: b.textContent.trim(), editor: !!row && !b.hasAttribute('data-make'),
 				drafted: !!row && !row.classList.contains('draft-row') && (row.querySelector(':scope > .row2 .draft-says')?.getClientRects().length ?? 0) > 0 };
 		}, [verb, id]);
-		const close = async (s) => {
+		const close = async (s, escape) => {
 			const cancel = await page.$(`#${id} [data-close]:not([disabled])`);
-			await (cancel ? cancel.click() : page.click(verb));
+			await (escape ? page.keyboard.press('Escape') : cancel ? cancel.click() : page.click(verb));
 			const after = await now();
 			if (after.open || after.shown || after.focus !== 'the verb') problems.push(`${screen}: closing what "${s.name}" opened leaves it ${after.shown ? 'shown' : 'hidden'}, the focus on ${after.focus}`);
 			if (cancel && after.editor && (after.drafted || after.word !== 'Edit')) problems.push(`${screen}: Discard on "${s.name}" leaves its row ${after.drafted ? 'saying Draft' : `with ${after.word}`}, not saying what is saved with Edit`);
 		};
 		let s = await now();
 		if (s.open) await close(s);
+		const { top } = await now();
 		await page.click(verb);
 		s = await now();
-		const want = s.field ? 'its first field' : 'the verb';
 		if (!s.open || !s.shown) problems.push(`${screen}: pressing "${s.name}" does not open what it controls`);
-		else if (s.focus !== want) problems.push(`${screen}: pressing "${s.name}" puts the focus on ${s.focus}, not ${want}`);
+		else if (s.focus !== s.first) problems.push(`${screen}: pressing "${s.name}" puts the focus on ${s.focus}, not ${s.first}`);
+		if (s.asks) {
+			if (Math.abs(s.top - top) > 1) problems.push(`${screen}: "${s.name}" moves ${s.top - top} px as it opens a confirmation`);
+			await close(s, true);
+			if (!(await now()).open) await page.click(verb);
+		}
 		await page.evaluate((id) => [...document.getElementById(id).querySelectorAll('a[href], button:not([disabled]), input, select, textarea')].filter((el) => el.getClientRects().length).at(-1)?.focus(), id);
 		await page.keyboard.press('Tab');
 		const tab = await now();
-		if (tab.focus === 'inside it' || tab.focus === 'its first field') problems.push(`${screen}: Tab from the end of what "${s.name}" opened stays in it`);
+		if (['inside it', 'its first field', 'Cancel'].includes(tab.focus)) problems.push(`${screen}: Tab from the end of what "${s.name}" opened stays in it`);
 		await close(s);
 	}
 	console.log(`${screen}: ${ids.length ? `${ids.length} surfaces opened and closed in place` : 'opens nothing in place'}${problems.length > before ? `, ${problems.length - before} problems` : ''}`);
@@ -530,10 +541,10 @@ const tests = [
 for (const [url, theme, branded] of tests) {
 	await page.goto(`http://127.0.0.1:4331/${url}`, { waitUntil: 'load' });
 	await page.evaluate(() => document.fonts.ready);
-	const { out, fill } = await page.evaluate(read, '.view .app');
+	const { out, fills } = await page.evaluate(read, '.view .app');
 	if (branded) {
 		out.push(...(await page.evaluate(faces, '.view')));
-		fillLine(url, theme, fill);
+		fillLine(url, theme, fills);
 	}
 	if (url.startsWith('recognition')) out.push(...(await page.evaluate(() => {
 		const view = document.querySelector('.view');

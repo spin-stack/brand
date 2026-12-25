@@ -243,7 +243,7 @@ function workspaces(state) {
 			const ws = by.get(p), need = ws.filter((w) => w.needs).length;
 			return `<tr class="group"><td colspan="6" class="rank-label">${p || 'Not on a project'}<span>${ws.length} ${ws.length === 1 ? 'workspace' : 'workspaces'}${need ? ` · ${need} ${need === 1 ? 'needs' : 'need'} you` : ''}</span></td></tr>${ws.map((w) => wsRow(w, true)).join('')}`;
 		}).join('');
-	} else rows = others.map((w) => wsRow(w, false)).join('');
+	} else rows = others.map((w) => wsRow(w, false) + (state === 'stop' && w.name === 'webhooks' ? `<tr class="sub" id="confirm-stop-${w.name}"><td colspan="6">${rowConfirm(stopOf(w))}</td></tr>` : '')).join('');
 	const filters = [['All', shown.length], [`${mark('ok')}Running`, count('ok')], [`${mark('idle held')}Suspended`, count('idle held')], [`${mark('idle')}Stopped`, count('idle')], ...(byProject ? [[`${mark('err')}Failed`, count('err')]] : [])];
 	return pageHead('Your machines / 7 workspaces in 4 projects', 'Workspaces', 'Each one a virtual machine of its own, and what runs in it.',
 		btn('ghost icon', icon('refresh-cw'), '', ' aria-label="Refresh"') + btn('ghost', 'Trash <span class="mono">1</span>'))
@@ -395,16 +395,19 @@ export function formPage(e, f) {
 //   typed-name    irreversible and wide - revoke a runner, delete a team, force-delete a
 //                 workspace, delete all: its verb waits for the exact name, and the safer thing
 //                 (cordon, stop) is named beside it.
-// Its verb is outlined, as a row's Save is, and the irreversible one in error.
+// One whose action takes something away says so (takes), and its verb is in the destructive fill;
+// any other's is in the accent.
 export function rowConfirm(c) {
 	if (c.level === 'none') return `<div class="row-confirm" data-level="none" role="status">${mark(c.k)}<span>${c.says}</span>${verb(c.undo)}</div>`;
 	const q = `confirm-${c.id}-q`;
-	return `<div class="row-confirm" data-level="${c.level}" role="group" aria-labelledby="${q}">
-		<h3 class="rank-name" id="${q}">${c.ask}</h3><p>${c.does}</p>
-		<dl class="kv">${c.touches.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-		${c.level === 'typed-name' ? `<p class="instead">${c.instead}${verb(c.insteadVerb)}</p>
-			<div class="field"><label for="confirm-${c.id}-name">Type <span class="mono">${c.name}</span> to confirm</label><input id="confirm-${c.id}-name" class="mono" data-name="${c.name}" autocomplete="off" spellcheck="false"></div>` : ''}
-		<div class="edit-foot"><p class="says">${c.note}</p><div class="acts">${btn('ghost', 'Cancel', '', ' type="button" data-close')}${btn(c.level === 'typed-name' ? 'danger' : '', c.verb, '', ` type="button" data-confirm${c.level === 'typed-name' ? ' disabled' : ''}`)}</div></div>
+	const typed = c.level === 'typed-name';
+	const takes = typed || c.takes;
+	return `<div class="row-confirm${takes ? ' takes' : ''}" data-level="${c.level}" role="group" aria-labelledby="${q}">
+		<div class="asks"><h3 class="rank-section" id="${q}">${c.ask}</h3><p>${c.does}</p>
+			${c.touches ? `<dl class="kv">${c.touches.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${c.note ? `<p>${c.note}</p>` : ''}
+			${typed ? `<p class="instead">${c.instead}${verb(c.insteadVerb)}</p>
+			<div class="field"><label for="confirm-${c.id}-name">Type <span class="mono">${c.name}</span> to confirm</label><input id="confirm-${c.id}-name" class="mono" data-name="${c.name}" autocomplete="off" spellcheck="false"></div>` : ''}</div>
+		<div class="acts">${btn('', 'Cancel', '', ' type="button" data-close')}${btn(takes ? 'danger' : 'primary', c.verb, '', ` type="button" data-confirm${typed ? ' disabled' : ''}`)}</div>
 	</div>`;
 }
 
@@ -441,18 +444,20 @@ const kinds = {
 // What a policy lets a workspace reach: its destinations on its ports.
 const reach = ({ dest, ports }) => `${dest.length ? and(dest.map((d) => `<span class="mono">${d}</span>`)) : 'every address'}, on ${ports.length ? and(ports.map((p) => `<span class="mono">${p}</span>`)) : 'every port'}`;
 
+// What a stop asks, in a workspace's row and under its page's head: it takes what its processes hold.
+const stopOf = (w) => ({ id: `stop-${w.name}`, level: 'consequences', takes: true, verb: 'Stop', ask: `Stop <span class="mono">${w.name}</span>?`,
+	does: 'Stop asks its machine to shut down, and a start boots its disk again. To keep its processes as they are, suspend it instead: Resume picks up where it was.',
+	touches: [['Gone', 'Its running processes, and what they have not written to its disk'], ['Kept', 'Its disk, its snapshots and its name']] });
+
 // payments-refunds, one workspace: what wants the person, where it runs, what it holds, its agent and
 // what happened to it. Running, with the confirmation a stop asks open under its head, or at rest:
 // suspended with its memory or stopped with its disk, each saying which and drawing no use.
 function workspace(state) {
 	const w = wss.find((x) => x.name === 'payments-refunds');
 	const rest = state === 'suspended' || state === 'stopped';
-	const stop = { id: 'stop', level: 'consequences', verb: 'Stop', ask: 'Stop <span class="mono">payments-refunds</span>?',
-		does: 'Stop asks its machine to shut down, and a start boots its disk again. To keep its processes as they are, suspend it instead: Resume picks up where it was.',
-		touches: [['Gone', 'Its running processes, and what they have not written to its disk'], ['Kept', 'Its disk, its snapshots and its name']], note: 'Start boots it again from its disk.' };
 	return pageHead('Workspace / payments', 'payments-refunds', `On <span class="mono">builder</span>, with 2 cores and 4 GB of its own. ${state === 'suspended' ? 'Suspended for 2 min' : state === 'stopped' ? 'Stopped for 2 min' : 'Running for 26 min'}.`,
 		(rest ? btn('primary', state === 'suspended' ? 'Resume' : 'Start') : btn('', 'Suspend') + btn('primary', 'Open in VS Code')) + (state === 'menu' ? menu('payments-refunds', [[['Open a terminal'], ['Share'], ['Publish a port'], ['Take a snapshot']], [['Clone'], ['Move'], ['Stop']], [['Delete', true]]]) : more('payments-refunds', '')))
-		+ (state === 'stop' ? rowConfirm(stop) : '')
+		+ (state === 'stop' ? rowConfirm(stopOf(w)) : '')
 		+ tabs([['Overview'], ['Terminal'], ['Logs'], ['History'], ['Settings']], 'Overview')
 		+ (state === 'suspended' ? spot({ eyebrow: ['idle held', 'Suspended'], verdict: 'Suspended with its memory. Resume picks up where it was.',
 			ex: 'You suspended it at 14:12. Its processes, its terminal and its agent are as they were, and two things still want you. Checked at 14:14:02.', figs: [['', 6.1, 'Of 20 GB disk']] })
@@ -493,7 +498,7 @@ function workspace(state) {
 }
 
 // Settings: who the person is here, and every key that logs in as them.
-function settings() {
+function settings(state) {
 	const key = (name, why, act) => row2(name, why, verb(act, true));
 	const section = (id, title, n, intro, add, rows) => `<section id="${id}">${sectionHead(title, n, '', add ? btn('sm', add) : undefined)}${intro ? `<p class="intro">${intro}</p>` : ''}<div class="panel">${rows.join('')}</div></section>`;
 	return pageHead('Your account', 'Settings', 'Who you are here, and every key that logs in as you.')
@@ -515,7 +520,8 @@ function settings() {
 				key('e2e', 'Platform authenticator · added Dec 1 · used today', 'Delete')])}
 			${section('api', 'API keys', '2 keys', 'A key logs a script, a CI job or an agent in as you, with only the scopes it names. <span class="mono">spin login --token-stdin</span> reads one.', 'Make a key', [
 				key('session into payments-refunds', '<span class="mono">sk_uV1odjP1</span> · workspace:read and 5 more · <span class="warn-t">runs out today at 18:40</span>', 'Revoke'),
-				key('ci deploy', '<span class="mono">sk_9fQm2Lx7</span> · workspace:read, project:read · runs out Mar 1, 2027', 'Revoke')])}
+				row2('ci deploy', '<span class="mono">sk_9fQm2Lx7</span> · workspace:read, project:read · runs out Mar 1, 2027', `<button class="verb danger" aria-expanded="${state === 'revoke'}" aria-controls="confirm-ci-deploy">Revoke</button>`)
+					+ `<div class="opened" id="confirm-ci-deploy"${state === 'revoke' ? '' : ' hidden'}>${rowConfirm({ id: 'ci-deploy', level: 'consequences', takes: true, verb: 'Revoke', ask: 'Revoke ci deploy?', does: 'Whatever logs in with it stops at its next call, and nothing brings it back.' })}</div>`])}
 		</div><nav class="rail" aria-label="On this page">${label('On this page')}${[['profile', 'Profile'], ['ssh', 'SSH keys'], ['passkeys', 'Passkeys'], ['api', 'API keys']]
 			.map(([id, name], i) => `<a href="#${id}"${i === 0 ? ' aria-current="location"' : ''}>${name}</a>`).join('')}</nav></div>`;
 }
@@ -718,10 +724,10 @@ function logs() {
 // how it is drawn and its views, the first the one it opens on.
 export const screens = {
 	inbox: { name: 'Inbox', nav: 'Inbox', crumb: ['Your work', 'Inbox'], create: btn('', 'New task', 'c'), draw: inbox, states: [['needs', 'Needs you'], ['clear', 'All clear'], ['loading', 'Loading'], ['error', 'Error']] },
-	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project']] },
+	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], create: btn('primary', 'New workspace', 'n'), draw: workspaces, states: [['list', 'One list'], ['project', 'By project'], ['stop', 'Stop asked']] },
 	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: ['Your work', 'Workspaces', 'payments-refunds'], draw: workspace, states: [['running', 'Running'], ['menu', 'Menu open'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped']] },
 	'project-new': { name: 'New project', nav: 'Projects', crumb: ['Your work', 'Projects', 'New project'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
-	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings },
+	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys', 'Keys'], ['revoke', 'Revoke asked']] },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', crumb: ['Administration', 'Overview'], draw: overview },
 	'admin-runners': { name: 'Admin runners', nav: 'Runners', crumb: ['Administration', 'Runners'], create: btn('primary', 'Add a runner', 'n'), draw: runners },
 	'admin-network': { name: 'Admin network', nav: 'Network', crumb: ['Administration', 'Network'], create: btn('primary', 'New policy', 'n', ' aria-expanded="true" aria-controls="row-npm" data-make'), draw: network,
@@ -731,9 +737,9 @@ export const screens = {
 };
 
 // What the surfaces do under a hand, once for a frame however often it is drawn. A verb with
-// aria-expanded opens what it controls in place and puts the focus on its first field, or keeps it
-// when there is none; pressed again, or Discard or Cancel in what it opened, it closes it and the
-// focus goes back to the verb. A verb that makes something (data-make) only opens its draft row,
+// aria-expanded opens what it controls in place and puts the focus on its first field, on a
+// confirmation's Cancel when there is none, or keeps it; pressed again, or Discard or Cancel in what
+// it opened, or Escape in a confirmation, it closes it and the focus goes back to the verb. A verb that makes something (data-make) only opens its draft row,
 // and Discard takes the row away. Nothing traps the focus: Tab leaves an open editor as it leaves
 // a row. Opening an editor takes a draft, which closing it keeps once anything in it changed: the
 // closed row then says Draft and its verb Resume. Discard drops it, and the row says what is saved
@@ -752,7 +758,7 @@ export function behave(root) {
 		if (row && open) row.setAttribute('data-draft', '');
 		if (row && !open && !row.hasAttribute('data-changed')) row.removeAttribute('data-draft');
 		if (row && !verb.hasAttribute('data-make')) verb.textContent = open ? 'Close' : row.hasAttribute('data-draft') ? 'Resume' : 'Edit';
-		(open && region.querySelector('input, select, textarea') || verb).focus();
+		(open && (region.querySelector('input, select, textarea') ?? region.querySelector('[data-close]')) || verb).focus();
 	};
 	root.addEventListener('click', (event) => {
 		const b = event.target.closest('button');
@@ -771,6 +777,9 @@ export function behave(root) {
 		const t = event.target;
 		t.closest('.row-editor')?.setAttribute('data-changed', '');
 		if (t.matches('[data-name]')) t.closest('.row-confirm').querySelector('[data-confirm]').disabled = t.value !== t.dataset.name;
+	});
+	root.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') event.target.closest('.row-confirm')?.querySelector('[data-close]')?.click();
 	});
 	root.addEventListener('submit', (event) => event.preventDefault());
 }
