@@ -37,9 +37,10 @@ func (r result) String() string {
 // and links at AA, and what a person must see to operate a control - an input's edge, the focus
 // ring, an indicator - at 3:1 (1.4.11).
 const (
-	bodyText = 7.0
-	text     = 4.5
-	nonText  = 3.0
+	bodyText  = 7.0
+	text      = 4.5
+	largeText = 3.0 // from 24 px, or 18.66 px at 700: a figure, at 30
+	nonText   = 3.0
 )
 
 // Distance tiers, after CONSTRUCT's (spin-stack/brand's THEMING.md says why each): as drawn, and
@@ -144,19 +145,35 @@ func holds(p palette) ([]result, error) {
 			}
 		}
 		// The spot: its words on it, and a state and its accent on it in dark's colour, on the spot as
-		// it is and where each of its lights is strongest.
-		accent, blue, at, err := spotLights(p, darkColors, m.name == "dark")
+		// it is and where each of its lights is strongest. What is written in a light depends on which:
+		// the eyebrow is where the verdict begins, in the accent, or in success or error where the
+		// verdict is that; a segment of the signal is any state; and a figure is, behind the last.
+		lights, err := lightsOf(p, darkColors, m.name == "dark")
 		if err != nil {
-			return nil, fmt.Errorf("brand.blue: %w", err)
+			return nil, err
 		}
 		for _, on := range []struct {
-			name string
-			c    rgb
-		}{{"spot", c["spot"]}, {"spot lit by its accent", accent.over(c["spot"], at.Accent)}, {"spot lit by the mark's blue", blue.over(c["spot"], at.Blue)}} {
-			hold("text", "spot_text on "+on.name, c["spot_text"], on.c, bodyText)
-			hold("text", "spot_muted (what explains, a label) on "+on.name, c["spot_muted"], on.c, text)
-			for _, st := range []string{"success", "warning", "error", "accent_text"} {
-				hold("text", "dark's "+st+" on "+on.name, darkColors[st], on.c, text)
+			name                    string
+			l                       light
+			words, segments, figure []string
+		}{
+			{"spot", light{c["spot"], 1}, []string{"success", "warning", "error", "accent_text"}, nil, nil},
+			{"spot lit by its accent", lights.calm, []string{"success", "accent_text"}, []string{"warning", "error"}, nil},
+			{"spot where something waits", lights.warning, []string{"accent_text"}, []string{"success", "warning", "error"}, nil},
+			{"spot where something failed", lights.failed, []string{"error"}, []string{"success", "warning"}, nil},
+			{"spot lit behind its figures", lights.figures, nil, nil, []string{"success", "warning", "error"}},
+		} {
+			lit := on.l.c.over(c["spot"], on.l.at)
+			hold("text", "spot_text on "+on.name, c["spot_text"], lit, bodyText)
+			hold("text", "spot_muted (what explains, a label) on "+on.name, c["spot_muted"], lit, text)
+			for _, st := range on.words {
+				hold("text", "dark's "+st+" on "+on.name, darkColors[st], lit, text)
+			}
+			for _, st := range on.segments {
+				hold("non-text", "dark's "+st+" (a segment) on "+on.name, darkColors[st], lit, nonText)
+			}
+			for _, st := range on.figure {
+				hold("text", "dark's "+st+" (a figure) on "+on.name, darkColors[st], lit, largeText)
 			}
 		}
 		// A meter: where what it says is held ends, in its state's ink, on its track. A waiting one's

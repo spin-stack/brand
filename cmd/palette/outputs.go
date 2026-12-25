@@ -131,15 +131,24 @@ func withRoles(shadow string, c map[string]rgb) string {
 }
 
 // lightVars is what a theme draws with light, each a background-image under the name a consumer has
-// it by: the spot's glow and its grid's hairlines, and the filled button's sheen. They are written
-// whole, and as translucent as they are, so that the grid is a light over the glow.
+// it by: the spot's glow - calm, and -warning and -error, where something waits or failed - its
+// grid's hairlines, and the filled button's sheen. They are written whole, and as translucent as they
+// are, so that the grid is a light over the glow.
 func lightVars(p palette, spotGlow, spotGrid, actionSheen string, dark map[string]rgb, isDark bool) string {
-	accent, blue, at, err := spotLights(p, dark, isDark)
+	lights, err := lightsOf(p, dark, isDark)
 	if err != nil {
-		panic("palette.toml's brand.blue: " + err.Error())
+		panic("palette.toml's " + err.Error())
 	}
-	return fmt.Sprintf("\t--%s: radial-gradient(90%% 160%% at 0%% 0%%, rgb(%s / %g), transparent 62%%), radial-gradient(60%% 120%% at 100%% 100%%, rgb(%s / %g), transparent 70%%);\n", spotGlow, accent.channels(), at.Accent, blue.channels(), at.Blue) +
-		fmt.Sprintf("\t--%s: rgb(%s / %g);\n", spotGrid, accent.channels(), p.Tint.SpotGrid) +
+	var b strings.Builder
+	for _, g := range []struct {
+		name string
+		l    light
+	}{{spotGlow, lights.calm}, {spotGlow + "-warning", lights.warning}, {spotGlow + "-error", lights.failed}} {
+		fmt.Fprintf(&b, "\t--%s: radial-gradient(90%% 160%% at 0%% 0%%, rgb(%s / %g), transparent 62%%), radial-gradient(60%% 120%% at 100%% 100%%, rgb(%s / %g), transparent 70%%);\n",
+			g.name, g.l.c.channels(), g.l.at, lights.figures.c.channels(), lights.figures.at)
+	}
+	return b.String() +
+		fmt.Sprintf("\t--%s: rgb(%s / %g);\n", spotGrid, lights.calm.c.channels(), p.Tint.SpotGrid) +
 		fmt.Sprintf("\t--%s: linear-gradient(rgb(255 255 255 / %g) 1px, rgb(255 255 255 / %g) 1px, transparent);\n", actionSheen, p.Tint.SheenEdge, p.Tint.Sheen)
 }
 
