@@ -77,6 +77,7 @@ on_accent = "#0B1220"   # the label on the solid accent: navy, at the page's dep
 label = "#8FB3C6"       # a slate: a small label that names a section, quieter than a state
 success = "#4CC38A"
 warning = "#E3B04B"
+warning_fill = "#E3B04B" # what waits as a fill and not as a word, a meter's: here the ink is amber already
 error = "#EE7BB0"       # leans pink to magenta: a deutan tells it from success by its blue
 destructive = "#C4384F" # the fill of a destructive action, its label white
 # The spot: one plane per page for its verdict - the sentence that says whether anything needs the
@@ -133,6 +134,9 @@ on_accent = "#FFFFFF"   # the label on the solid accent: 5.50:1 on the fill, 8.1
 label = "#33586E"       # the slate, darkened to read on white
 success = "#0F6844"
 warning = "#845000"
+warning_fill = "#D98E04" # a meter's amber. The ink is dark enough to be read on white, and as a fill is
+                         # brown (2026-12-25). No amber holds 3:1 on the meter's track, so where the
+                         # fill ends is 2 px of the ink, which does
 error = "#9A1F60"       # magenta-leaning, as dark's: a deutan tells it from success by its blue
 destructive = "#C0303F"
 # The spot, inverted: the mark's navy, the one surface it is, under its frost - on a grey page the
