@@ -19,6 +19,7 @@
 	--row-hover: 218.8 37.8% 91.2%;
 	--row-action-hover: 0.0 0.0% 100.0%;
 	--selected: 200.4 45.4% 90.7%;
+	--confirm-danger: 353.8 53.3% 94.7%;
 	--spot: 220.9 39.3% 11.0%;
 	--spot-foreground: 210.0 40.0% 94.1%;
 	--spot-muted: 216.4 19.5% 66.9%;
@@ -98,6 +99,7 @@
 	--row-hover: 221.1 39.3% 17.5%;
 	--row-action-hover: 221.0 35.0% 22.9%;
 	--selected: 207.6 55.5% 18.3%;
+	--confirm-danger: 319.1 31.1% 19.2%;
 	--spot: 221.1 39.3% 17.5%;
 	--spot-foreground: 210.0 40.0% 94.1%;
 	--spot-muted: 216.4 19.5% 66.9%;

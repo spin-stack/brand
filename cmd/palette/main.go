@@ -214,6 +214,8 @@ type palette struct {
 		Sheen     float64
 		SheenEdge float64 `toml:"sheen_edge"`
 	}
+	// The destructive over the surface, per theme, under a confirmation that takes something away.
+	Confirm struct{ Dark, Light float64 }
 	// The light on the spot, per theme.
 	Glow struct{ Dark, Light glow }
 	// What lifts a menu or a dialog off what is under it, per theme: a CSS box-shadow. The rest are

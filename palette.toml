@@ -298,6 +298,15 @@ kbd = 0.45
 sheen = 0.10
 sheen_edge = 0.28
 
+# What a confirmation that takes something away stands on (--spin-confirm-danger): the destructive at
+# this alpha over the surface, under an edge in the destructive itself. One that takes nothing stands
+# on tint.selected under an edge in the accent, since it is where the person is. A confirmation was the
+# page's plane inside its panel, darker than its row, and was lost under it (2026-12-25). Dark's alpha
+# is the stronger, since a red over navy at light's is a mauve that says nothing.
+[confirm]
+light = 0.10
+dark = 0.26
+
 # The spot is lit (2026-12-25, the operator's call, which ends "no gradient") from two corners, each
 # light at this alpha over the spot where it is strongest and gone before the middle. From the bottom
 # right, behind its last figure, the mark's blue. From the top left, where its verdict begins, what the
@@ -327,7 +336,7 @@ blue = 0.28
 # under the spot, the mark's blue on the page. A black shadow stays under each for where it falls on
 # another plane. A role or a colour of [brand] by its name in rgb() is its channels: rgb(accent / 0.4).
 #
-# This one is a menu's, a dialog's and a toast's. In dark it was a ring alone, since under a scrim a
+# This one is a menu's, a dialog's, a toast's and an open confirmation's. In dark it was a ring alone, since under a scrim a
 # shadow drew a second rectangle around the dialog: that was a shadow as wide as the plane, and this
 # one is pulled in from its sides, so what shows is under it (2026-12-25).
 [elevation]
@@ -611,9 +620,10 @@ xl = 24
 # thing on a navy page: two of them and neither is the action, and either can be read before the
 # page's title (spin-stack/brand#46). Light's, the cyan
 # deepened since 2026-12-01, is the one saturated fill on a grey page and keeps the same rule. A
-# verb that acts in place - Save, Create, a confirmation's verb - is outlined, since several may be
-# open at once, and one that takes something away is outlined in the error colour (2026-12-05,
-# spin-stack/brand#87). The console's one dialog, that the session ended, is a view of its own,
+# verb that acts in place - Save, Create - is outlined, since several may be open at once (2026-12-05,
+# spin-stack/brand#87). A confirmation's verb is the exception: an open one waits for an answer, so its
+# verb is filled, in the accent or, when it takes something away, in the destructive, beside an
+# outlined Cancel (2026-12-25). The console's one dialog, that the session ended, is a view of its own,
 # since the scrim takes the page behind it away.
 #
 # A secondary button is outlined with `border`, not `border_strong`: its word says it is a button,
