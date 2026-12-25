@@ -278,9 +278,9 @@ scrim = 0.64
 # every fill here now is lighter than ink and darkens, light's cyan included.
 fill = 0.12
 # A state's tint (running, waiting, failed, at rest), so that a state reads as a thing and not as an
-# 8 px mark or coloured words. Drawn three ways, each the state's colour at this alpha over whatever
-# is under it. A state's tile: its icon on its tint, layout.density's tile square, at the head of a
-# row that is a task. A row's state chip: the state's mark on its tint, its word beside it in the
+# 8 px mark or coloured words. Three ways, each the state's colour at this alpha over whatever
+# is under it, and the target draws the second. A state's tile: its icon on its tint, layout.density's
+# tile square, at the head of a row. A row's state chip: the state's mark on its tint, its word beside it in the
 # text's colour. Icon and mark hold 3:1 on the tint over the panel, a row under the pointer and a
 # selected row. And a badge, in a header or a toast: the state's word in its colour on its tint,
 # 4.5:1 over every surface - which is why the tile is 12% and not the prototype's 13% of
@@ -386,7 +386,7 @@ text = "#FFFFFF"
 ring = 0.45
 
 # Type. Geist and Geist Mono, which the operator chose on 2026-12-04 over the faces before them,
-# comparing four pairings on the Inbox and Workspaces of the prototype of that day
+# comparing four pairings on the prototype of that day
 # (spin-stack/brand#76): one family in two widths, so a name and its id beside it read as one voice.
 # Served by the site that uses them from fonts/, and declared once for this repository's pages in
 # dist/fonts.css: a sans for reading and the app's sections, and a mono for what a machine says -
@@ -493,8 +493,8 @@ width_figure = 118      # px
 # a look, a square failed - this many px across (the diamond a px less, so its points do not reach
 # past the circle's edge).
 mark = 8                # px
-# What a fact's label takes, a column of its own so the values start at one x (the inspector's
-# facts); and a list's search field in its panel's toolbar.
+# What a fact's label takes, a column of its own so the values start at one x (a problem's
+# impact and evidence); and a list's search field in its panel's toolbar.
 width_key = 96          # px
 width_search = 240      # px
 # Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
@@ -545,18 +545,19 @@ width_panel_min = 560   # px
 # reason, its context and its next step, in a grid of cards each at least this wide - four across a
 # desktop's column, three where three need the person, one on a phone. Everything else is a row.
 width_card_min = 240    # px
-# The Inbox's inspector: the selected task, what it asks and its facts, beside the list.
+# What is selected in a list, beside it. No screen of the target draws one since the Inbox went
+# (2026-12-25); the token stays for a consumer that has one.
 width_inspector = 400   # px
 # A list of many - tasks, workspaces, runners, snapshots - is rows in one panel: a list is read by
 # scanning down it. A row is as high as what it holds (layout.density): one line, a log's line or a
-# fact; two lines, a setting or a detail, a name over what it governs; or a row with its tile or its
-# last hour, a task or a workspace, its name over what it is doing. A hairline between rows, which
+# fact; two lines, a setting or a detail, a name over what it governs; or a row with its last
+# hour, a workspace. A hairline between rows, which
 # at two lines is what tells one from the next, and one under the column heads.
 # The row under the pointer, or holding the keyboard's focus, is a plane - `raised` in either
 # theme, the step past the panel a section's rows sit on (the checker holds it from the page and
 # from the surface at the hover tier) - and never an outline. A selected row is --spin-selected
-# with a 3 px edge in the accent at its leading edge ([tint]). A task's state is its tile, a
-# workspace's its chip ([tint].badge).
+# with a 3 px edge in the accent at its leading edge ([tint]). A row's state is its
+# chip ([tint].badge), or its mark.
 #
 # A row carries its next step at rest, at the end of the row: at most one outlined button, a verb
 # written as words in accent_text, and its menu - Stop, Open in VS Code and the menu on a running
@@ -672,9 +673,9 @@ ease = "cubic-bezier(0.2, 0.7, 0.2, 1)" # out, quick then settling: it arrives r
 # What moves on its own, and nothing else does (the prototype of 2026-12-04): each a period in ms
 # and how many times it runs, stopping within 5 s (the generator refuses one that does not),
 # written as --spin-<name> and
-# --spin-<name>-times. The title's cursor blinks on load, so a page says it has just arrived; and the
-# mark of a working task breathes each time its step changes, which is the agent saying it did
-# something - the prototype's breathed for as long as the task worked, which WCAG 2.2.2 asks a way to
+# --spin-<name>-times. The title's cursor blinks on load, so a page says it has just arrived, and is
+# all that moves on the target. breathe is for the mark of a working task each time its step changes,
+# which is the agent saying it did something - the prototype's breathed for as long as the task worked, which WCAG 2.2.2 asks a way to
 # stop. Under reduced motion neither moves: the cursor stays, the mark is still.
 blink = { period = 1100, times = 3 }
 breathe = { period = 2000, times = 2 }
