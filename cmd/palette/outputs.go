@@ -32,7 +32,7 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	j, err := json.MarshalIndent(map[string]any{
 		"brand": p.Brand, "dark": hexes(dark), "light": hexes(light), "terminal": hexes(term), "chart": chartJSON(p.Chart),
 		"trace": map[string][]string{"dark": hexList(darkServices), "light": hexList(lightServices)},
-		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "elevation": p.Elevation, "motion": p.Motion,
+		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
 	}, "", "  ")
 	if err != nil {
 		return nil, err
@@ -89,6 +89,27 @@ func serviceVars(p palette, prefix string, isDark bool) string {
 	return b.String()
 }
 
+// shadowVars is a theme's three elevations as --<prefix>-{overlay,card,control}: what lifts a menu
+// or a dialog, what a card, a panel and the spot rest on, and a button's pixel of depth.
+func shadowVars(p palette, prefix string, isDark bool) string {
+	e := p.Elevation
+	overlay, card, control := e.Light, e.Card.Light, e.Control.Light
+	if isDark {
+		overlay, card, control = e.Dark, e.Card.Dark, e.Control.Dark
+	}
+	return fmt.Sprintf("\t--%[1]s-overlay: %[2]s;\n\t--%[1]s-card: %[3]s;\n\t--%[1]s-control: %[4]s;\n", prefix, overlay, card, control)
+}
+
+// avatarVars is a person's avatar, the same in either theme: its gradient as a background, and
+// the colour of the initials on it.
+func avatarVars(a avatar, fill, on string) string {
+	stops := make([]string, len(a.Stops))
+	for i, s := range a.Stops {
+		stops[i] = strings.ToUpper(s)
+	}
+	return fmt.Sprintf("\t--%s: linear-gradient(%ddeg, %s);\n\t--%s: %s;\n", fill, a.Angle, strings.Join(stops, ", "), on, strings.ToUpper(a.Text))
+}
+
 // chartVars is the chart's series and statuses as --spin-chart-*, the same in either theme.
 func chartVars(c chart) string {
 	var b strings.Builder
@@ -122,7 +143,7 @@ func sortedKeys(m map[string]rgb) []string {
 func tokensCSS(p palette, dark, light map[string]rgb) string {
 	var b strings.Builder
 	b.WriteString(header)
-	block := func(sel string, c map[string]rgb, shadow string, isDark bool) {
+	block := func(sel string, c map[string]rgb, isDark bool) {
 		fmt.Fprintf(&b, "%s {\n", sel)
 		for _, k := range sortedKeys(c) {
 			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", strings.ReplaceAll(k, "_", "-"), c[k].hex())
@@ -148,7 +169,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		} {
 			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v[0], v[1])
 		}
-		fmt.Fprintf(&b, "\t--spin-shadow-overlay: %s;\n", shadow)
+		b.WriteString(shadowVars(p, "spin-shadow", isDark))
 		// A state's badge, chip and tile: its colour at tint.badge over whatever is under it.
 		for _, k := range []string{"success", "warning", "error", "accent-text", "muted"} {
 			fmt.Fprintf(&b, "\t--spin-%s-badge: color-mix(in srgb, var(--spin-%s) %g%%, transparent);\n", k, k, p.Tint.Badge*100)
@@ -163,8 +184,8 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	}
 	// .spin-dark is a part that is dark in either theme - a terminal, a drawing on the navy - and
 	// takes the dark roles in place of the page's.
-	block(":root, .spin-dark", dark, p.Elevation.Dark, true)
-	block(":root[data-theme='light']", light, p.Elevation.Light, false)
+	block(":root, .spin-dark", dark, true)
+	block(":root[data-theme='light']", light, false)
 	b.WriteString(":root {\n")
 	names := make([]string, 0, len(p.Brand))
 	for k := range p.Brand {
@@ -176,6 +197,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	}
 	b.WriteString(terminalVars(p, "spin-terminal"))
 	b.WriteString(chartVars(p.Chart))
+	b.WriteString(avatarVars(p.Avatar, "spin-avatar", "spin-on-avatar"))
 	fmt.Fprintf(&b, "\t--spin-wordmark: %q;\n", p.Type.Wordmark)
 	fmt.Fprintf(&b, "\t--spin-font-sans: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans)
 	fmt.Fprintf(&b, "\t--spin-font-mono: '%s', %s;\n", p.Type.Mono, p.Type.FallbackMono)
@@ -365,11 +387,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		for _, v := range vars {
 			fmt.Fprintf(&b, "\t--%s: %s;\n", v[0], v[1])
 		}
-		shadow := p.Elevation.Light
-		if isDark {
-			shadow = p.Elevation.Dark
-		}
-		fmt.Fprintf(&b, "\t--shadow-overlay: %s;\n", shadow)
+		b.WriteString(shadowVars(p, "shadow", isDark))
 		// A trace's services, by the names the dashboard's trace-model.ts picks them by.
 		b.WriteString(serviceVars(p, "trace-service", isDark))
 		b.WriteString("}\n")
@@ -381,6 +399,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	// Tailwind's names onto these. --radius is shadcn's, a card's corner; a control's and what sits
 	// in one are their own (layout's corners by what they hold).
 	b.WriteString(":root {\n")
+	b.WriteString(avatarVars(p.Avatar, "avatar", "avatar-foreground"))
 	fmt.Fprintf(&b, "\t--radius: %dpx;\n", p.Layout.Radius)
 	b.WriteString(radiusVars(p))
 	b.WriteString(controlVars(p))

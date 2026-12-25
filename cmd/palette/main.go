@@ -82,6 +82,32 @@ type chart struct {
 	}
 }
 
+// avatar is a person's avatar: initials in Text on a gradient at Angle degrees through Stops, one
+// set for both themes.
+type avatar struct {
+	Angle int
+	Stops []string
+	Text  string
+}
+
+// colors is the avatar's stops and its text, parsed.
+func (a avatar) colors() (stops []rgb, text rgb, err error) {
+	if len(a.Stops) < 2 {
+		return nil, rgb{}, fmt.Errorf("avatar: %d stops, a gradient needs two", len(a.Stops))
+	}
+	for _, s := range a.Stops {
+		c, err := parseHex(s)
+		if err != nil {
+			return nil, rgb{}, fmt.Errorf("avatar: %w", err)
+		}
+		stops = append(stops, c)
+	}
+	if text, err = parseHex(a.Text); err != nil {
+		return nil, rgb{}, fmt.Errorf("avatar text: %w", err)
+	}
+	return stops, text, nil
+}
+
 // chartStatuses are a threshold's steps, in the order a value climbs through them.
 var chartStatuses = []string{"good", "warning", "critical"}
 
@@ -174,8 +200,13 @@ type palette struct {
 		Kbd      float64
 	}
 	// What lifts a menu or a dialog off what is under it, per theme: a CSS box-shadow.
-	Elevation struct{ Dark, Light string }
-	Type      struct {
+	// A card's and a control's rest are the same per theme, a few pixels deep.
+	Elevation struct {
+		Dark, Light   string
+		Card, Control struct{ Dark, Light string }
+	}
+	Avatar avatar
+	Type   struct {
 		Sans, Mono      string
 		FallbackSans    string            `toml:"fallback_sans"`
 		FallbackMono    string            `toml:"fallback_mono"`

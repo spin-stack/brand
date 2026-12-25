@@ -56,6 +56,8 @@
 	--warning: 36.4 100.0% 25.9%;
 	--warning-foreground: 0.0 0.0% 100.0%;
 	--shadow-overlay: 0 12px 32px rgb(16 19 24 / 0.14), 0 2px 6px rgb(16 19 24 / 0.08);
+	--shadow-card: 0 1px 2px rgb(16 19 24 / 0.05), 0 4px 12px -4px rgb(16 19 24 / 0.08);
+	--shadow-control: 0 1px 1px rgb(16 19 24 / 0.06);
 	--trace-service-1: #4B56E8;
 	--trace-service-2: #5839A6;
 	--trace-service-3: #0A6490;
@@ -122,6 +124,8 @@
 	--warning: 39.9 73.1% 59.2%;
 	--warning-foreground: 220.9 55.0% 7.8%;
 	--shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.4);
+	--shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.36);
+	--shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.3);
 	--trace-service-1: #4085F9;
 	--trace-service-2: #8E72AE;
 	--trace-service-3: #27BFE8;
@@ -132,6 +136,8 @@
 	--trace-service-8: #0A8B7D;
 }
 :root {
+	--avatar: linear-gradient(135deg, #2F6BE3, #7A5FE0, #C0448F);
+	--avatar-foreground: #FFFFFF;
 	--radius: 8px;
 	--spin-radius-xs: 4px;
 	--spin-radius-sm: 6px;
@@ -237,7 +243,7 @@
 	--spin-rank-label-size: 11px;
 	--spin-rank-label-lh: 16px;
 	--spin-rank-label-weight: 600;
-	--spin-rank-label-tracking: 0.09em;
+	--spin-rank-label-tracking: 0.06em;
 	--spin-rank-label-case: uppercase;
 	--spin-rank-figure-font: var(--spin-font-mono);
 	--spin-rank-figure-size: 30px;
