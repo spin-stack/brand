@@ -4,7 +4,7 @@
 // screens the recognition test shows name nothing of the product, which it shows with the mark and
 // the wordmark taken out; the shooter holds them to that.
 import { icon } from './icons/lucide.js';
-import { audit as recorded, blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, keys, logs as written, person, policies, notifications, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
+import { audit as recorded, blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, kernelRefusals, keys, logs as written, person, policies, notifications, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
 
 export const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
 // The key that does what a control does: always in its aria-keyshortcuts, and on its cap only while
@@ -616,36 +616,42 @@ const cordoned = 'it takes no new workspace, and reads Draining until Activate t
 const dollars = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
 // The Overview: whether workspaces start, what stops them, worst first, and each part of the fleet. A
-// problem says its cause, and what it touches and where its evidence is open under it.
+// problem says its cause, and what it touches and where its evidence is open under it. The workspace
+// Network says is still held is one of them, since the two pages are of one moment (target/README.md's
+// 8): it has its card (4), and its row's verb goes to what it attempted (5).
 function overview(state) {
-	const problem = ({ id, r, open, holds = '', evidence, impact, acts, under = '', ...rest }) => card({ ...rest, k: conditions[r.condition][0], word: conditions[r.condition][1], t: span(r.minutes), mono: true,
+	const problem = ({ id, condition: [k, word], minutes, open, holds = '', evidence, impact, acts = '', under = '', ...rest }) => card({ ...rest, k, word, t: span(minutes),
 		foot: `${holds && said(holds)}<span class="acts">${opens('Impact and evidence', id, { open })}${acts}</span>`,
 		under: `<div class="facts" id="${id}"${open ? '' : ' hidden'}>${fact('Impact', impact)}${fact('Evidence', `<span class="links">${evidence.map((e) => `<a href="#">${e}</a>`).join('')}</span>`)}</div>${under}` });
 	const check = (name, k, word, detail, act) => `<tr><td><span class="rank-name">${name}</span></td><td>${chip(k, word)}</td><td class="wrap span">${detail}</td><td><div class="actions">${act ? verb(act) : ''}</div></td></tr>`;
+	const hold = kernelRefusals.find((r) => r.hold === 'held'), problems = fleet.length + 1;
+	const holdCause = `1 workspace is held because its machine’s guard refused what it attempted, ${mono(hold.workspace)} since ${at(hold.minutes)}.`;
 	const checks = [
 		['Runners', 'warn', '1 degraded, 2 not connected', `1 takes work: ${mono(builder.name)}, degraded. <span class="warn-t">None is healthy.</span>`, 'See runners'],
 		['Capacity', 'warn', 'Little room, on one runner', `<span class="use warn">${meter('warn', Math.round((held(builder).gb / builder.gb) * 100))}<span>${held(builder).gb} of ${builder.gb} GB and ${held(builder).vcpus} of ${builder.vcpus} vCPUs held. ${free} GB free, so a 16 GB workspace no longer fits.</span></span>`],
+		['Held workspaces', 'warn', 'Degraded', holdCause, 'See refusals'],
 		['Failed workspaces', 'ok', 'Fine', `1 failed from what ran in it: ${mono('qboot-73')}`, 'See workspaces'],
 		['New workspaces', 'ok', 'Fine', 'What a new workspace is given is published, and runners take its signature. One starts where a runner has room for it.'],
 		['Waiting workspaces', 'ok', 'Fine', 'No workspace waits to start.'],
-		['Held workspaces', 'ok', 'Fine', 'No workspace is held because its machine’s guard refused what it attempted.'],
 		['Kernel proofs', 'ok', 'Fine', `No failed attestation among ${on(builder).filter(runs).length} running workspaces.`],
 		['Runner versions', 'ok', 'Fine', mono(release)],
 		['Services', 'ok', 'Fine', '<span class="muted">Database, log store, jobs, config file</span>'],
 		['Cost', 'warn', `${dollars(costs.spent)} so far`, `This month is forecast to spend more than its budget. <span class="muted">${dollars(costs.forecast)} forecast of ${dollars(costs.budget)}.</span>`, 'See costs'],
 	];
 	return pageHead(`Administration / ${count(fleet.length, 'runner')}`, 'Overview', 'What the installation is doing, worst first. Checked 4 s ago.', refresh('Check again'))
-		+ spot({ eyebrow: ['warn', `${fleet.length} problems need you`], verdict: `Workspaces start, but only on ${mono(builder.name)}, which is degraded.`,
+		+ spot({ eyebrow: ['warn', `${problems} problems need you`], verdict: `Workspaces start, but only on ${mono(builder.name)}, which is degraded.`,
 			ex: `Two runners are not connected, so ${strong(builder.name)} takes all the work, with ${free} GB free: a 16 GB workspace no longer fits.`,
 			signal: checks.map(([, k]) => k), figs: [['warn', 1, 'Degraded'], ['err', 2, 'Not connected'], ['warn', free, 'GB free']] })
-		+ sectionHead('Needs you', fleet.length, 'Worst first')
-		+ `<div class="cards">${problem({ id: 'evidence-builder', r: builder, open: state === 'evidence', title: builder.name, says: clockFails, holds: count(on(builder).length, 'workspace'),
+		+ sectionHead('Needs you', problems, 'Worst first')
+		+ `<div class="cards">${problem({ id: 'evidence-builder', condition: conditions[builder.condition], minutes: builder.minutes, open: state === 'evidence', title: builder.name, mono: true, says: clockFails, holds: count(on(builder).length, 'workspace'),
 			impact: `${on(builder).filter(runs).length} running and 1 at rest with its disk only there: ${on(builder).map((w) => mono(w.name)).join(', ')}. What runs on it may not run as it should.`,
-			evidence: ['Its page', 'Its logs', 'Its traces', 'Runbook: Get a root shell on a runner'], acts: btn('sm', 'Cordon') + btn('sm', 'Drain') + btn('sm', 'Ask for a root shell') })}${problem({ id: 'evidence-gone', r: hostA, title: gone, why: true,
+			evidence: ['Its page', 'Its logs', 'Its traces', 'Runbook: Get a root shell on a runner'], acts: btn('sm', 'Cordon') + btn('sm', 'Drain') + btn('sm', 'Ask for a root shell') })}${problem({ id: 'evidence-gone', condition: conditions[hostA.condition], minutes: hostA.minutes, title: gone, mono: true, why: true,
 			says: 'Their command streams are down: they can be told nothing, so nothing on them starts or stops until they are back.',
 			impact: `No workspace is on them, and ${mono(builder.name)} is the only runner taking work: ${heldSays} are held.`,
 			evidence: ['Their pages', 'Their logs', 'Runbook: A host stopped reporting'], acts: btn('sm', 'Cordon the other'),
-			under: rowConfirm({ level: 'none', k: 'ok', says: `${mono(hostB.name)} is cordoned: ${cordoned}`, undo: 'Activate' }) })}</div>`
+			under: rowConfirm({ level: 'none', k: 'ok', says: `${mono(hostB.name)} is cordoned: ${cordoned}`, undo: 'Activate' }) })}${problem({ id: 'evidence-held', condition: ['warn', 'Degraded'], minutes: hold.minutes, title: 'Held workspaces', says: holdCause, holds: '1 workspace',
+			impact: `Nobody can start, move or delete one until a security administrator releases it. 1 held: ${mono(hold.workspace)}.`,
+			evidence: ['Runbook: Quarantine a workspace, read what it was refused, release it'] })}</div>`
 		+ sectionHead('The fleet', checks.length, 'As last checked')
 		+ `<section class="panel"><table class="table"><thead><tr>${['Check', 'State', 'What it is', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${checks.map((c) => check(...c)).join('')}</tbody></table></section>`;
 }
@@ -694,10 +700,23 @@ function runners(state) {
 		+ log(runnerEvents.map((e) => [at(e.minutes, true), e.runner, event[e.kind](e)]));
 }
 
+// What was attempted and a kernel refused, by the reason its protection gives.
+const attempts = {
+	daemon_connect: 'An agent tried to use the workspace’s container daemon, which acts as root',
+	device_rebind: 'A program tried to take a device from its driver, or to give it another',
+	file_ioctl: 'An agent tried to type into a terminal in its person’s place',
+};
+
 // Network: the installation's policies, each a row whose editor opens in it, and a new one at the top
-// of the list; what every workspace reaches; and what the runners refused. A policy is applied once
-// every runner that is connected runs it as it is declared. Its views are the phases of the edit of
-// github beside a draft row and a draft closed, and nothing edited, with diagnostics saved a moment ago.
+// of the list; what every workspace reaches; what the runners refused; and what the kernels of
+// workspaces' machines did. A policy is applied once every runner that is connected runs it as it is
+// declared. Its views are the phases of the edit of github beside a draft row and a draft closed, and
+// nothing edited, with diagnostics saved a moment ago.
+//
+// What was refused is a table under the filters that say what it counts, each a select of the console's
+// own (target/README.md's 22). A workspace still held has its state's chip (10) and its row's one verb,
+// which goes to what releases it (5); one that never was, or was released, asks nothing and is said in
+// words. What was attempted is said whole, in as many lines as it takes (8).
 function network(state) {
 	const rest = state === 'waiting', phase = state === 'open' ? 'editing' : state;
 	const { npm, githubRefused, githubSavedSince: theirs, web } = drafts;
@@ -711,6 +730,12 @@ function network(state) {
 	const row = (p) => (p.builtIn ? row2(mono(p.name), 'Reaches nothing past the workspace’s own namespace. Every runner has it, and it cannot be changed.', said('every runner'))
 		: rowEditor({ id: p.name, phase: 'idle', open: false, confirmed: p, ...edits[p.name] }, kinds.policy, { name: p.name, mono: true,
 			sub: `${rule(p)} · ${p.installationDefault ? 'The default · ' : ''}${under(p) ? count(under(p), 'workspace') : 'No workspace runs under it'}`, value: waits(p) ? chip('warn', 'Not applied yet') : chip('ok', 'Applied'), more: more(p.name) }));
+	const kindSays = { lookup: 'Lookup' };
+	const holdSays = { held: chip('err', 'Held'), released: '<span class="muted">Released</span>' };
+	const refusedRow = ({ workspace, owner, prebuildOf, minutes, hold, reasons }) => `<tr><td><span class="rank-name mono">${workspace}</span><span class="why">${owner ?? `prebuild of ${prebuildOf}`}</span></td>
+		<td class="wrap span"><span class="muted">${reasons.length > 1 ? `${reasons.length} reasons, most often: ` : ''}${attempts[reasons[0].reason]}</span></td>
+		<td class="num desk">${reasons.reduce((n, r) => n + r.count, 0).toLocaleString('en-US')}</td><td${hold ? '' : ' class="desk"'}>${holdSays[hold] ?? '<span class="muted">No</span>'}</td>
+		<td class="wide">${said(`${day(minutes, true)}, ${at(minutes)}`)}</td><td><div class="actions">${hold === 'held' ? verb('Review hold') : ''}</div></td></tr>`;
 	return pageHead(`Administration / ${count(policies.length, 'policy', 'policies')}`, 'Network', 'What a workspace may reach. A workspace’s policies add up, and everything else is refused.', btn('primary', `${icon('plus')}New policy`, 'n', ` aria-expanded="${!rest}" aria-controls="row-npm" data-make`))
 		+ spot({ ...(rest ? { eyebrow: ['warn', `${waiting.length} policy not applied yet`], verdict: `${mono(waiting[0].name)} is saved, and not applied yet.` } : { eyebrow: ['ok', `${policies.length} policies applied`], verdict: 'Every policy is applied.' }),
 			ex: `${strong(builder.name)} ${rest ? 'takes it on its next heartbeat' : 'runs each as declared'}. ${strong(hostA.name)} and ${strong(hostB.name)} are not connected: what they enforce is known when they are back.`,
@@ -720,7 +745,10 @@ function network(state) {
 		+ sectionHead('Every workspace', '', '', btn('sm', 'Add a site')) + '<p class="intro">What a workspace reaches where its team, its project and its owner say nothing; none of them undoes a block.</p>'
 		+ `<section class="panel">${row2('Network policies', 'What a workspace reaches where it has no policies of its own', mono(policies.find((p) => p.installationDefault).name), { verbs: verb('Edit') })}${blockedSites.map((s) => row2(mono(s), '', 'Blocked', { verbs: verb('Take back') })).join('')}</section>`
 		+ sectionHead('Refused and brokered', refusals.length) + '<p class="intro">Each name the runners refused and each request they brokered, across workspaces, by who asked.</p>'
-		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last 7 days', 'Last 30 days')}</div></div><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspace')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)}</td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`;
+		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last hour', 'Last 7 days')}</div></div><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspaces')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)} <span class="muted">${kindSays[r.kind]}</span></td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`
+		+ sectionHead('Refused by kernel protection', kernelRefusals.length) + '<p class="intro">What workspaces attempted and their machines’ kernels refused: those still held first, then the most refused. Reported since keeps what was reported from then on, each count still of a workspace’s whole boot.</p>'
+		+ `<section class="panel"><div class="tools"><div>${filterOf('Reported since', 'Any time', 'The last 7 days', 'The last 24 hours', 'The last hour')}${filterOf('Added up by', 'Workspace', 'Reason', 'Source', 'Owner')}</div></div>
+			<table class="table"><thead><tr>${th('Workspace')}${th('Attempted')}${th('Times in those boots', 'num')}${th('Held')}${th('Last reported', 'wide')}${th('')}</tr></thead><tbody>${kernelRefusals.map(refusedRow).join('')}</tbody></table></section>`;
 }
 
 // A new project, a page of its own: the team it is in, the repository, its name, its workspaces and its

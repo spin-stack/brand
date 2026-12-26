@@ -115,7 +115,7 @@ A pattern is read where the console puts it, so what it inherits is the console'
 
 ## The world
 
-Every screen is one installation at one moment, 14:10:00 on 2026-12-05, and `world.js` holds it: the person, their teams, the workspaces, what each agent does, the runners, the policies, the drafts, the keys, the jobs and the logs, each fact once. It is data and nothing else, with no markup, no DOM and no import, and its times are minutes before the clock, or after it. `lab.js` says each in words and draws it.
+Every screen is one installation at one moment, 14:10:00 on 2026-12-05, and `world.js` holds it: the person, their teams, the workspaces, what each agent does, the runners, the policies, what was refused, the drafts, the keys, the jobs and the logs, each fact once. It is data and nothing else, with no markup, no DOM and no import, and its times are minutes before the clock, or after it. `lab.js` says each in words and draws it.
 
 The fixtures behind the preview of spin's dashboard are the same world, answered by its API, so that a page drawn here and the app's own can be compared. A test there can import `world.js` at the commit it pins and hold its fixtures to it: a name, a state, a time or a figure that differs is one of the two having moved.
 

@@ -108,7 +108,17 @@ export const policies = [
 ];
 export const blockedSites = ['pastebin.com'];
 // What the runners refused in the last day, by name.
-export const refusals = [{ name: 'registry.npmjs.org', by: 'agent', count: 3, workspace: 'payments-refunds' }];
+export const refusals = [{ name: 'registry.npmjs.org', kind: 'lookup', by: 'agent', count: 3, workspace: 'payments-refunds' }];
+// What the kernels of workspaces' machines refused, by workspace: the one still held first, then the
+// most refused. Each reason is by the name the kernel's protection gives it, the most refused first,
+// and its count is of those workspaces' whole boots; `minutes` is how long ago the last was reported.
+// `hold` is whether the installation held the workspace for it, and whether it still does.
+export const kernelRefusals = [
+	{ workspace: 'fraud-rules', owner: 'owner@e2e.test', minutes: 41, hold: 'held', reasons: [{ reason: 'daemon_connect', count: 12 }, { reason: 'ptrace_access_check', count: 3 }, { reason: 'socket_create', count: 1 }] },
+	{ workspace: 'ledger-export', owner: 'owner@e2e.test', minutes: 6, reasons: [{ reason: 'daemon_connect', count: 1840 }] },
+	{ workspace: 'prebuild-7f3a', prebuildOf: 'payments', minutes: 9 * 60, reasons: [{ reason: 'device_rebind', count: 7 }] },
+	{ workspace: 'ranking-model', owner: person.email, minutes: 26 * 60, hold: 'released', reasons: [{ reason: 'file_ioctl', count: 2 }] },
+];
 
 // What the person typed and did not save, and what the server answered: a new policy, github and web
 // changed, a port and a project not made yet. `refused` is a draft the server refused, field by
