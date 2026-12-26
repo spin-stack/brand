@@ -143,18 +143,37 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* The keyboard's ring is inside what fills its column edge to edge. */
 	:is(.nav, .tabs, .rail) a:focus-visible, .menu-list button:focus-visible { outline-offset: -2px; }
 	.nav a[aria-current] { background: linear-gradient(var(--spin-accent), var(--spin-accent)) 0 50% / 3px var(--spin-control-icon) no-repeat var(--spin-selected); }
-	/* The person's teams, each folded by the button beside it, with the teams under it and its projects
-	   in lines of their own: a project, as a page of one of Administration's places, is its name alone,
-	   and the one the person is in is named in accent_text, without the tint its page has. */
+	/* What a thing is, before its name: a team's icon or a project's, the same wherever one is named,
+	   and quieter than the name, which is what is read. */
+	.kind { display: inline-flex; vertical-align: top; align-items: center; gap: var(--spin-space-xs); min-width: 0; }
+	.kind > svg { flex: none; width: var(--spin-control-icon); height: var(--spin-control-icon); color: var(--spin-muted); }
+	/* The person's teams as a tree. A row is as wide as the navigation, so where the person is has one
+	   edge whatever its level, and what is in it steps in: the icon and its gap a level, which puts a
+	   row's icon under the name of the team it is in. A team open over what it holds, the teams below
+	   it and then its projects, has a line from its icon down them, and one folded says how many
+	   projects of its own it holds. The button that folds it is in its row, at the end. */
 	.nav .of { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
 	.nav .of a { display: inline; height: auto; padding: 0; color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
 	.nav .of a:hover { background: none; text-decoration: underline; }
-	.team { display: flex; align-items: center; }
-	.team > a { flex: 1; min-width: 0; }
-	.team.under { margin-left: var(--spin-space-md); }
-	.team > .btn[aria-expanded=false] svg { transform: rotate(-90deg); }
+	.tree { --step: calc(var(--spin-control-icon) + var(--spin-space-sm)); }
+	:is(.tree, .tree ul) { display: flex; flex-direction: column; gap: var(--spin-space-3xs); margin: 0; padding: 0; list-style: none; }
+	.tree .node { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+	.tree .node > a { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: subgrid; gap: 0; height: var(--spin-control-sm); }
+	.tree .name { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; margin-left: calc(var(--level) * var(--step)); }
+	.tree .name > span { overflow: hidden; text-overflow: ellipsis; }
+	.tree .node:hover > a:not([aria-current]) { background: var(--spin-row-hover); color: var(--spin-text); }
+	.tree .fold { grid-area: 1 / 2; display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-xs); min-width: var(--spin-control-sm); height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-sm); background: none; color: var(--spin-muted); font: var(--spin-weight-regular) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-font-mono); cursor: pointer; }
+	.tree .fold:hover { background: var(--spin-row-action-hover); color: var(--spin-text); }
+	.tree .fold[aria-expanded=false] svg { transform: rotate(-90deg); }
+	.tree .fold[aria-expanded=true] span { display: none; }
+	.tree .fold:focus-visible { outline-offset: -2px; }
+	.tree .in { position: relative; display: flex; flex-direction: column; gap: var(--spin-space-2xs); margin-top: var(--spin-space-3xs); }
+	.tree .in::before { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 calc(var(--spin-space-sm) + (var(--spin-control-icon) - 1px) / 2 + var(--level) * var(--step)); width: 1px; background: var(--spin-border); pointer-events: none; }
+	/* A page of one of Administration's places is its name alone. Open, it is named in accent_text,
+	   without the tint its place has; so is the project of the workspace a page is about. */
 	.nav .page { height: var(--spin-control-sm); padding-left: calc(var(--spin-space-sm) + var(--spin-control-icon) + var(--spin-space-sm)); }
-	.nav .page[aria-current] { background: none; }
+	.nav a[aria-current=location]:not(:hover), .nav .of a[aria-current] { background: none; }
+	.nav a[aria-current=location]:hover { background: var(--spin-row-hover); }
 	.nav .n { display: inline-flex; align-items: center; gap: var(--spin-space-xs); margin-left: auto; color: var(--spin-text); }
 	.side .foot { display: flex; flex-direction: column; gap: var(--spin-space-md); margin-top: auto; }
 	/* The person: their initials on the avatar's gradient, in its ring ([avatar]). A tracked label
@@ -170,7 +189,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.bar { display: flex; align-items: center; gap: var(--spin-space-md); height: var(--spin-bar); padding: 0 var(--spin-inset-page); border-bottom: 1px solid var(--spin-hairline); }
 	.bar .menu { display: none; }
 	.crumb { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; color: var(--spin-muted); }
-	.crumb svg { display: block; }
+	.crumb > span > svg { display: block; }
 	.crumb b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 	.bar .acts { display: flex; align-items: center; gap: var(--spin-space-sm); margin-left: auto; }
 	.content { max-width: var(--spin-width-page); margin: 0 auto; padding: var(--spin-inset-page) var(--spin-inset-page) calc(2 * var(--spin-inset-page)); }
@@ -186,6 +205,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.head .acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spin-space-sm); }
 	.asked { margin-bottom: var(--spin-gap-head); }
 	.tabs { display: flex; gap: var(--spin-space-2xs); margin: calc(-1 * var(--spin-space-sm)) 0 var(--spin-gap-head); }
+	/* A page whose views are of its list alone has them under its verdict. */
+	.spot + .tabs { margin: var(--spin-gap-head) 0 0; }
 	.tabs .rank-label { margin-left: var(--spin-space-2xs); }
 
 	/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its
@@ -342,6 +363,20 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.table tbody tr:not(.group, .sub):hover td { background: var(--spin-row-hover); }
 	.table .num { text-align: right; }
 	.table td.wrap { white-space: normal; text-wrap: pretty; }
+	/* A team or a project in a list: its icon, its name, and a line under the name of what it is or
+	   where. A team under a team steps in as it does in the navigation, by the same line from the icon
+	   of the team it is in, which runs through each row under that team. */
+	.table.kinds { --step: calc(var(--spin-control-icon) + var(--spin-space-sm)); --line: calc((var(--spin-control-icon) - 1px) / 2); }
+	.table.kinds td { height: var(--spin-row-two); }
+	.table.kinds .num { width: calc(3 * var(--spin-space-2xl)); }
+	.table.kinds td:first-child { position: relative; }
+	.table.kinds td:first-child::before { content: ''; position: absolute; inset: 0 auto 0 calc(var(--spin-inset-cell) + var(--line)); width: calc(var(--level, 0) * var(--step)); background: repeating-linear-gradient(90deg, var(--spin-border) 0 1px, transparent 1px var(--step)); pointer-events: none; }
+	.thing { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spin-space-sm); margin-left: calc(var(--level, 0) * var(--step)); }
+	.thing > svg { width: var(--spin-control-icon); height: var(--spin-rank-name-lh); color: var(--spin-muted); }
+	.thing > :not(svg) { grid-column: 2; }
+	.thing > .says { color: var(--spin-muted); }
+	.thing.over::after { content: ''; position: absolute; inset: var(--spin-rank-name-lh) auto calc(-1 * var(--spin-space-xs)) var(--line); width: 1px; background: var(--spin-border); }
+	.table .none { color: var(--spin-muted); }
 	.table .rank-name + .said { margin-left: var(--spin-space-2xs); }
 	.table td .why { display: block; color: var(--spin-muted); }
 	.table tr.group td { height: auto; padding: var(--spin-space-sm) var(--spin-inset-cell); background: var(--spin-page); }
@@ -600,6 +635,16 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
 		.table td.hour:has(.none) { display: none; }
 		.table td.lead { order: -1; }
+		/* A team's or a project's facts are a line under its name, each figure with what it counts. */
+		.table.kinds tr { position: relative; display: flex; flex-wrap: wrap; gap: var(--spin-space-3xs) var(--spin-space-md); padding-left: calc(var(--spin-space-lg) + (var(--level, 0) + 1) * var(--step)); }
+		.table.kinds :is(td, td:last-child, .num) { flex: none; width: auto; height: auto; }
+		.table.kinds td:first-child { position: static; flex: 0 0 calc(100% + (var(--level, 0) + 1) * var(--step)); margin-left: calc(-1 * (var(--level, 0) + 1) * var(--step)); }
+		.table.kinds td:has(> .actions) { flex-basis: 100%; }
+		.table.kinds .actions > .verb:first-child { margin-left: calc(-1 * var(--spin-space-xs)); }
+		.table.kinds td:first-child::before { left: calc(var(--spin-space-lg) + var(--line)); }
+		.table.kinds .thing { position: static; }
+		.table.kinds .thing.over::after { inset: calc(var(--spin-space-md) + var(--spin-rank-name-lh)) auto 0 calc(var(--spin-space-lg) + var(--level, 0) * var(--step) + var(--line)); }
+		.table.kinds .num::after { content: ' ' attr(data-of); color: var(--spin-muted); }
 		.actions { justify-content: flex-start; }
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws

@@ -14,7 +14,7 @@ for; and the same page at a phone's and a tablet's width - in dark or light and 
 protanopia, deuteranopia or tritanopia, with every pair the palette is held to.
 
 [`target.html`](https://spin-stack.github.io/brand/target.html) is the console's destination:
-twelve screens of the app as it is, in the look the dashboard is held to (`target/README.md`). Two pages
+fourteen screens of the app as it is, in the look the dashboard is held to (`target/README.md`). Two pages
 beside it are tests a team runs by opening them, with nothing to install and nothing sent
 anywhere: each counts its answers in the browser it is opened in.
 [`five-seconds.html`](https://spin-stack.github.io/brand/five-seconds.html) is the check
