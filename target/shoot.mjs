@@ -484,13 +484,29 @@ for (const theme of ['light', 'dark']) {
 	(looks['panel-rule'] ??= {})[theme] = { border: rule };
 }
 const file = join(root, 'dist/patterns.json');
-const json = `${JSON.stringify({ version: 1, chromium: browser.version(), properties, patterns: looks }, ordered, 2)}\n`;
+// Written once: a property's commonest light value is its default, a look's light says where it differs
+// from that, and its dark where it differs from its light. null is a property the look is not read at.
+const commonest = (values) => {
+	const count = new Map();
+	for (const v of values) count.set(v, (count.get(v) ?? 0) + 1);
+	return [...count].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+};
+// A look a theme did not draw is a problem said above, and is not written.
+const both = Object.fromEntries(Object.entries(looks).filter(([, { light, dark }]) => light && dark));
+const named = [...new Set(Object.values(both).flatMap(({ light }) => Object.keys(light)))];
+const defaults = Object.fromEntries(named.map((p) => [p, commonest(Object.values(both).map(({ light }) => light[p]))]).filter(([, v]) => v !== undefined));
+const apart = (style, from) => Object.fromEntries([...new Set([...Object.keys(style), ...Object.keys(from)])].filter((p) => style[p] !== from[p]).map((p) => [p, style[p] ?? null]));
+const once = Object.fromEntries(Object.entries(both).map(([name, { light, dark }]) => [name, { light: apart(light, defaults), dark: apart(dark, light) }]));
+const over = (from, style) => Object.fromEntries(Object.entries({ ...from, ...style }).filter(([, v]) => v !== null));
+const whole = Object.fromEntries(Object.entries(once).map(([name, { light, dark }]) => [name, { light: over(defaults, light), dark: over(over(defaults, light), dark) }]));
+if (JSON.stringify(whole, ordered) !== JSON.stringify(both, ordered)) problems.push('dist/patterns.json: what is written once does not read back as what was drawn');
+const json = `${JSON.stringify({ version: 2, chromium: browser.version(), properties, defaults, patterns: once }, ordered, 2)}\n`;
 if (process.argv.includes('-check')) {
 	if (json !== await readFile(file, 'utf8').catch(() => '')) problems.push('dist/patterns.json is not what target.html, lab.css, lab.js, world.js and dist/tokens.css draw now: run `task target`');
 	await finish();
 }
 await writeFile(file, json);
-console.log(`dist/patterns.json: ${Object.keys(looks).length} patterns`);
+console.log(`dist/patterns.json: ${Object.keys(once).length} patterns`);
 
 // Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
 // A screen's first view is the one it opens on.
