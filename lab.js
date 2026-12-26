@@ -881,7 +881,7 @@ function costsPage(state) {
 		+ spot({ eyebrow: ['warn', 'Over its budget'], verdict: `This month is forecast to pass its budget by ${round(forecast - budget)}.`,
 			ex: `${money(spent)} so far. Runners nobody held are ${money(now.idle)} of it, and bytes no workspace keeps ${money(now.unstored)}.`,
 			figs: [['', round(spent), 'So far'], ['warn', round(forecast), 'Forecast'], ['', round(budget), 'Budget']] })
-		+ sectionHead('The year', months.length, 'Newest first')
+		+ sectionHead('The year', '', 'Newest first')
 		+ '<p class="intro">Each month’s bill, beside an estimate of the runners nobody held and the bytes no workspace keeps.</p>'
 		+ `<section class="panel">${chart}<table class="table short"><thead><tr>${th('Month')}${th('Total', 'num')}${th('Idle runners', 'num')}${th('Unstored', 'num')}${th('Budget', 'num')}</tr></thead><tbody>${rows}</tbody></table>
 			<button class="fold">${icon('chevron-down')}${count(months.length - 4, 'earlier month')}</button></section>`;
