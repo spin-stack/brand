@@ -162,30 +162,6 @@ func (c chart) colors() ([]rgb, map[string]rgb, error) {
 	return series, statuses, nil
 }
 
-// trace is the colours that tell a trace's services apart, a set for each theme (palette.toml
-// says why they are not the chart's series).
-type trace struct{ Dark, Light []string }
-
-// colors is each theme's services in their order. The two sets are one list of slots - the
-// dashboard picks a slot by a name's hash, whatever the theme - so they are as long as each other.
-func (t trace) colors() (dark, light []rgb, err error) {
-	if len(t.Dark) < 2 || len(t.Dark) != len(t.Light) {
-		return nil, nil, fmt.Errorf("%d services in dark and %d in light, want the same and at least two", len(t.Dark), len(t.Light))
-	}
-	for i := range t.Dark {
-		d, err := parseHex(t.Dark[i])
-		if err != nil {
-			return nil, nil, fmt.Errorf("dark service %d: %w", i+1, err)
-		}
-		l, err := parseHex(t.Light[i])
-		if err != nil {
-			return nil, nil, fmt.Errorf("light service %d: %w", i+1, err)
-		}
-		dark, light = append(dark, d), append(light, l)
-	}
-	return dark, light, nil
-}
-
 // rank is one rank of a dashboard page's type, as palette.toml writes it: a face, a size - a step
 // of the dense scale, or a fluid heading with its leading - a weight, a tracking in em, and whether
 // it is set in capitals.
@@ -206,7 +182,7 @@ var ranks = []string{"title", "verdict", "section", "name", "body", "label", "fi
 // outputs write them: every density sets every one, so a page drawn in either has each.
 var (
 	densities    = []string{"comfortable", "compact"}
-	densitySizes = []string{"inset_page", "gap_head", "gap_section", "gap", "inset_card", "inset_spot", "inset_cell", "row", "row_two", "row_item", "tile"}
+	densitySizes = []string{"inset_page", "gap_head", "gap_section", "gap", "inset_card", "inset_spot", "inset_cell", "row", "row_two", "row_item"}
 )
 
 // spaceSteps is the steps a component's parts are spaced by ([layout.space]), smallest first.
@@ -220,7 +196,6 @@ type palette struct {
 	Dark  mode
 	Light mode
 	Chart chart
-	Trace trace
 	// A terminal's roles and its sixteen ANSI colours, the same in either theme.
 	Terminal terminal
 	Tint     struct {
@@ -287,7 +262,6 @@ type palette struct {
 		WidthAside             int `toml:"width_aside"`
 		WidthPanelMin          int `toml:"width_panel_min"`
 		WidthCardMin           int `toml:"width_card_min"`
-		WidthInspector         int `toml:"width_inspector"`
 		// Each density's sizes by the names in densitySizes, and the space steps by spaceSteps.
 		Density map[string]map[string]int
 		Space   map[string]int
@@ -300,8 +274,8 @@ type palette struct {
 	Motion struct {
 		Fast, Base, Slow, Draw int
 		Ease                   string
-		// What moves on its own: the title's cursor, and a working task's mark.
-		Blink, Breathe movement
+		// What moves on its own: the title's cursor.
+		Blink movement
 	}
 }
 

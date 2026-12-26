@@ -219,49 +219,6 @@ used = 0.26
 width = 84
 height = 30
 
-# A trace's services, in the dashboard: a span's bar on its row, the dot beside a service's name,
-# the lines of the span tree, and the count of a span's children, written in the colour on the page
-# or in the page's colour on it. Not [chart].series, whose rule is another: a chart gives its series
-# in order and holds each from the next, and a service takes the same colour on every page and in
-# every trace by its name's hash, so any two of these meet and every pair is held. One hex cannot
-# be the count's ink on both pages either (4.5:1 on navy and on white ask for opposite lightness),
-# and the dashboard is CSS, so each theme has its own, slot by slot the same hue.
-#
-# Each holds 4.5:1 on the page, which is also the count's label on it, and 3:1 on raised, a
-# selected row. Every pair is told apart at the service tier, under meaning's: a service's name is
-# printed beside its colour in every row and legend, so the hue is a second cue. Each is held from
-# error at the meaning tier, since a failed span takes error in a service's place, and error leans
-# pink: no pink. And from destructive, since a red bar reads as a failure whoever drew it: no red.
-#
-# Light's blue, steel blue and teal were darkened when light's page went grey (2026-12-01): on it
-# the blue and the teal fell under 4.5:1, and the teal darkened met the steel blue for a tritan
-# and error for a deutan, so the steel blue moved too.
-#
-# Eight: on white a colour dark enough for the count has little room left, and the sets of ten
-# that held the service tier there did it with a near-black and a magenta, the text's colour and
-# error's. Two services whose names hash to one slot share it, and the name tells them apart.
-[trace]
-dark = [
-  "#4085F9", # blue
-  "#8E72AE", # violet
-  "#27BFE8", # the mark's cyan
-  "#5CEFC0", # mint
-  "#93A96D", # sage
-  "#FFD353", # yellow
-  "#B66F03", # ochre
-  "#0A8B7D", # teal
-]
-light = [
-  "#4B56E8", # blue
-  "#5839A6", # violet
-  "#0A6490", # the cyan, darkened to a steel blue
-  "#106F39", # green
-  "#565B00", # olive
-  "#573900", # the yellow, darkened to a brown
-  "#4B1803", # umber
-  "#007A80", # teal
-]
-
 # The accent over a surface, for what is selected or hovered on the site (the current page in the
 # sidebar, a hovered link): an alpha, so one value serves every surface. In dark the tint is cyan
 # over navy; in light it is the cyan over white, a pale blue (2026-12-01; the navy's was a grey, and
@@ -288,13 +245,12 @@ scrim = 0.64
 # every fill here now is lighter than ink and darkens, light's cyan included.
 fill = 0.12
 # A state's tint (running, waiting, failed, at rest), so that a state reads as a thing and not as an
-# 8 px mark or coloured words. Three ways, each the state's colour at this alpha over whatever
-# is under it, and the target draws the second. A state's tile: its icon on its tint, layout.density's
-# tile square, at the head of a row. A row's state chip: the state's mark on its tint, its word beside it in the
-# text's colour. Icon and mark hold 3:1 on the tint over the panel, a row under the pointer and a
-# selected row. And a badge, in a header or a toast: the state's word in its colour on its tint,
-# 4.5:1 over every surface - which is why the tile is 12% and not the prototype's 13% of
-# 2026-12-04: at 13% light's warning on its badge over raised is 4.47:1.
+# 8 px mark or coloured words. Two ways, each the state's colour at this alpha over whatever is under
+# it, and the target draws the first. A row's state chip: the state's mark on its tint, its word
+# beside it in the text's colour, the mark 3:1 on the tint over the panel, a row under the pointer
+# and a selected row. And a badge, in a header or a toast: the state's word in its colour on its
+# tint, 4.5:1 over every surface - which is why it is 12% and not the prototype's 13% of 2026-12-04:
+# at 13% light's warning on its badge over raised is 4.47:1.
 badge = 0.12
 # The spot's one texture: a grid of hairlines layout.spot_grid apart, the spot's accent at this alpha
 # over the spot ([dark] says where the spot is and why it alone has one).
@@ -512,7 +468,7 @@ width_search = 240      # px
 # Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
 # pressed or typed into, and what sits inside a control is squarer than the control.
 radius_xs = 4           # px: what sits in a control - a key hint, a filter's option in its group
-radius_sm = 6           # px: what is pressed or typed into - a button, an input, a state's tile, a
+radius_sm = 6           # px: what is pressed or typed into - a button, an input, a
                         # navigation item, code. A state's chip is a pill, round at half its height:
                         # it is neither, and a corner like a button's said it was pressed
 radius = 8              # px: what holds things - a card, a panel, the spot, a menu, a dialog
@@ -557,9 +513,6 @@ width_panel_min = 560   # px
 # reason, its context and its next step, in a grid of cards each at least this wide - four across a
 # desktop's column, three where three need the person, one on a phone. Everything else is a row.
 width_card_min = 240    # px
-# What is selected in a list, beside it. No screen of the target draws one since the Inbox went
-# (2026-12-25); the token stays for a consumer that has one.
-width_inspector = 400   # px
 # A list of many - tasks, workspaces, runners, snapshots - is rows in one panel: a list is read by
 # scanning down it. A row is as high as what it holds (layout.density): one line, a log's line or a
 # fact; two lines, a setting or a detail, a name over what it governs; or a row with its last
@@ -596,8 +549,7 @@ inset_spot = 24         # inside the spot
 inset_cell = 20         # a row's, a table's and a toolbar's inset at either end
 row = 36                # a row of one line
 row_two = 52            # a row of two lines: two 20 px lines and 6 px over and under
-row_item = 64           # a row with its tile or its last hour
-tile = 32               # a state's tile, its icon controls.icon
+row_item = 64           # a row with a machine's last hour
 [layout.density.compact]
 inset_page = 24
 gap_head = 20
@@ -609,7 +561,6 @@ inset_cell = 16
 row = 32
 row_two = 44
 row_item = 52
-tile = 24
 # The steps a component's own parts are spaced by - an icon from its word, a title from its line, a
 # card's head from its name - in px, written as --spin-space-<step>. A space no step names is a
 # number a page wrote for itself.
@@ -684,12 +635,8 @@ base = 200              # ms: a card, a tab, a menu opening
 slow = 400              # ms: a section coming into view
 draw = 700              # ms: a line of a drawing being drawn
 ease = "cubic-bezier(0.2, 0.7, 0.2, 1)" # out, quick then settling: it arrives rather than bounces
-# What moves on its own, and nothing else does (the prototype of 2026-12-04): each a period in ms
-# and how many times it runs, stopping within 5 s (the generator refuses one that does not),
-# written as --spin-<name> and
-# --spin-<name>-times. The title's cursor blinks on load, so a page says it has just arrived, and is
-# all that moves on the target. breathe is for the mark of a working task each time its step changes,
-# which is the agent saying it did something - the prototype's breathed for as long as the task worked, which WCAG 2.2.2 asks a way to
-# stop. Under reduced motion neither moves: the cursor stays, the mark is still.
+# What moves on its own, and nothing else does (the prototype of 2026-12-04): a period in ms and how
+# many times it runs, stopping within 5 s (the generator refuses one that does not), written as
+# --spin-blink and --spin-blink-times. The title's cursor blinks on load, so a page says it has just
+# arrived. Under reduced motion it stays.
 blink = { period = 1100, times = 3 }
-breathe = { period = 2000, times = 2 }
