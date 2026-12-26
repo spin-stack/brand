@@ -145,9 +145,8 @@ func holds(p palette) ([]result, error) {
 		for _, s := range []string{"page", "surface"} {
 			hold("non-text", "destructive (the edge of a confirmation that takes) on "+s, c["destructive"], c[s], nonText)
 		}
-		// A row's state chip: the state's mark on its tint, wherever a row
-		// is - its panel, under the pointer, selected - and at rest, muted's. Its word is beside it
-		// on the row, in the text's colour.
+		// A row's state chip: the state's mark on its tint, wherever a row is - its panel, under the
+		// pointer, selected - and at rest, muted's. Its word is beside it, in the text's colour.
 		for _, g := range []struct {
 			name string
 			c    rgb

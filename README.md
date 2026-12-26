@@ -96,8 +96,8 @@ Sizes are variables in every output, so that a consumer has no number of its own
 a control's three heights (28, 32 and 36 px, `--spin-control-*`) and a key hint's cap
 (`--spin-kbd`); three corners by what they hold (`--spin-radius-xs`, `-sm` and `--spin-radius`);
 the steps a component's parts are spaced by (`--spin-space-*`); a page's frame - the bar over it
-(`--spin-bar`), the least a card is (`--spin-width-card-min`), a fact's label (`--spin-width-key`), a search field
-(`--spin-width-search`); a state's mark (`--spin-mark`), the spot's signal and figures
+(`--spin-bar`), the least a card is (`--spin-width-card-min`), a fact's label
+(`--spin-width-key`), a search field (`--spin-width-search`); a state's mark (`--spin-mark`), the spot's signal and figures
 (`--spin-signal-*`, `--spin-width-figure`) and a machine's last hour (`--spin-usage-width`,
 `--spin-usage-height`); and the two sidebars, the docs' in rem (`--spin-sidebar`, and
 Starlight's `--sl-sidebar-width`) and the app's in px (`--spin-sidebar-app`). What a page gives in

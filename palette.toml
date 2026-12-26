@@ -468,8 +468,8 @@ width_search = 240      # px
 # Corners by what they hold (the prototype of 2026-12-04): what holds things is rounder than what is
 # pressed or typed into, and what sits inside a control is squarer than the control.
 radius_xs = 4           # px: what sits in a control - a key hint, a filter's option in its group
-radius_sm = 6           # px: what is pressed or typed into - a button, an input, a
-                        # navigation item, code. A state's chip is a pill, round at half its height:
+radius_sm = 6           # px: what is pressed or typed into - a button, an input, a navigation
+                        # item, code. A state's chip is a pill, round at half its height:
                         # it is neither, and a corner like a button's said it was pressed
 radius = 8              # px: what holds things - a card, a panel, the spot, a menu, a dialog
 radius_lg = 12          # px: the site's dialogs and hero figures

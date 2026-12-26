@@ -395,6 +395,13 @@ const computed = ([part, properties]) => {
 	const moved = [translate !== 'none' && `translate(${translate.replace(' ', ',')})`, rotate !== 'none' && `rotate(${rotate})`, scale !== 'none' && `scale(${scale.replace(' ', ',')})`, transform !== 'none' && transform];
 	const { a, b, c, d, e, f } = new DOMMatrix(moved.filter(Boolean).join(' ') || 'none');
 	out.transform = [a, b, c, d, e, f].map((n) => Math.round(n * 1000) / 1000).join(' ');
+	// What has no words says nothing of the text around it: a mark is one mark in a label and in a row.
+	const words = part ? style.content !== '""' : el.matches('input:not([type=checkbox], [type=radio]), select, textarea') || el.textContent.trim();
+	if (!words) {
+		const unseen = (p) => /^(font|line-height|letter-spacing|text-transform)/.test(p) || (p === 'color' && !el.matches('svg, :has(svg)'))
+			|| (p === 'outline-color' && out['outline-style'] === 'none') || (/^border.*color$/.test(p) && out[p.replace('color', 'width')] === '0px');
+		for (const p of Object.keys(out).filter(unseen)) delete out[p];
+	}
 	control.removeAttribute('data-held');
 	Object.assign(control, was);
 	return out;

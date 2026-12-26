@@ -108,7 +108,7 @@ A pattern is read where the console puts it, so what it inherits is the console'
 - `confirm` is the slab of a confirmation that takes nothing away and `confirm-danger` of one that does, `confirm-ask` its question, `confirm-verb` the filled verb of the first, and `confirm-cancel` the way out of either.
 - `kbd` is the cap on an outlined button while Alt is held. On the filled one it takes the fill's label.
 - `card-selected` is the card the keys are on, read in the same view.
-- `width` and `height` are there only where the pattern fixes them and not what it holds (`sized`), and `transform` is the matrix of all that moves it, to three decimals.
+- `width` and `height` are there only where the pattern fixes them and not what it holds (`sized`), and `transform` is the matrix of all that moves it, to three decimals. What has no words, a mark or a meter, says nothing of the text it is in, so it is one look wherever it is.
 - `gap-*` is how far a part of a page is under the one over it (`in px`): a head under the way back, the tabs, what is under them, a section, a panel under its heading, the spot. `panel-edge` is how far a row's first word is from its panel's edge, `panel-rule` the rule over a row, and `panel-form` a form's panel, which is inset itself.
 
 `chromium` is the version that computed it all. A look is one of that version's: read in another, a difference may be the browser's.
