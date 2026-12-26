@@ -9,12 +9,29 @@ export const clock = '2026-12-05T14:10:00Z';
 
 export const person = { id: '0194f0c2-7a10-7000-8000-00000000a0a0', name: 'E2E Admin', email: 'admin@e2e.test', initials: 'EA', roles: ['Operator', 'security admin', 'auditor'] };
 
-// The person's teams as the navigation lists them, each with the teams under it and its projects.
+// The person's teams, each over the teams below it and its projects, with how many people and
+// workspaces it has. Each count is its own: a team below it counts for itself.
 export const teams = [
-	{ name: 'Payments', teams: ['Refunds', 'Payments sandbox'], projects: ['payments'] },
-	{ name: 'Platform', teams: [], projects: ['payments'] },
-	{ name: 'Personal', teams: [], projects: ['mobile', 'platform', 'search'] },
+	{ name: 'Payments', path: '/payments', owner: person.email, members: 4, workspaces: 3, projects: ['payments'], teams: [
+		{ name: 'Refunds', path: '/payments/refunds', owner: person.email, members: 2, workspaces: 1, projects: ['chargebacks', 'refunds-api'], teams: [] },
+		{ name: 'Payments sandbox', path: '/payments/sandbox', owner: person.email, members: 1, workspaces: 0, projects: [], teams: [] },
+	] },
+	{ name: 'Platform', path: '/platform', owner: 'ops@e2e.test', members: 6, workspaces: 5, projects: ['payments'], teams: [] },
+	{ name: 'Personal', path: '', owner: person.email, members: 1, workspaces: 7, projects: ['mobile', 'platform', 'search'], teams: [] },
 ];
+
+// What Payments' own page lists: its project, with how many of its workspaces are the person's, and
+// its people, the last asked in and not in yet.
+export const payments = {
+	projects: [{ name: 'payments', says: 'The ledger, refunds and invoices', repository: 'github.com/acme/payments', ref: 'main', yours: 2, prebuilds: 2 }],
+	members: [
+		{ name: person.name, email: person.email, role: 'Owner' },
+		{ name: 'Maya Chen', email: 'maya@e2e.test', role: 'Admin' },
+		{ name: 'Tom Okafor', email: 'tom@e2e.test', role: 'Member' },
+		{ name: 'Priya Raman', email: 'priya@e2e.test', role: 'Member' },
+	],
+	invited: { email: 'sam@contractor.example', role: 'Member', inMinutes: 5 * 24 * 60 },
+};
 
 // The size a workspace is made at unless its project names another: what it holds, and what it may
 // borrow.

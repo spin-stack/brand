@@ -2085,6 +2085,25 @@
         "row-gap": "8px"
       }
     },
+    "crumb-icon": {
+      "dark": {
+        "color": "rgb(154, 167, 187)"
+      },
+      "light": {
+        "border-bottom-left-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "color": "rgb(81, 92, 114)",
+        "font-family": null,
+        "font-size": null,
+        "height": "16px",
+        "letter-spacing": null,
+        "line-height": null,
+        "text-transform": null,
+        "width": "16px"
+      }
+    },
     "draft": {
       "dark": {
         "background-color": "rgb(21, 49, 73)",
@@ -3838,6 +3857,272 @@
         "line-height": null,
         "text-transform": null,
         "width": "84px"
+      }
+    },
+    "nav-branch": {
+      "dark": {
+        "border-bottom-color": "rgb(154, 167, 187)",
+        "border-left-color": "rgb(154, 167, 187)",
+        "border-right-color": "rgb(154, 167, 187)",
+        "border-top-color": "rgb(154, 167, 187)",
+        "color": "rgb(154, 167, 187)",
+        "outline-color": "rgb(154, 167, 187)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(81, 92, 114)",
+        "border-left-color": "rgb(81, 92, 114)",
+        "border-right-color": "rgb(81, 92, 114)",
+        "border-top-color": "rgb(81, 92, 114)",
+        "color": "rgb(81, 92, 114)",
+        "column-gap": "0px",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(81, 92, 114)",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-branch-current": {
+      "dark": {
+        "background-color": "rgb(21, 49, 73)",
+        "background-image": "linear-gradient(rgb(38, 189, 237), rgb(38, 189, 237))",
+        "border-bottom-color": "rgb(84, 207, 245)",
+        "border-left-color": "rgb(84, 207, 245)",
+        "border-right-color": "rgb(84, 207, 245)",
+        "border-top-color": "rgb(84, 207, 245)",
+        "color": "rgb(84, 207, 245)",
+        "outline-color": "rgb(84, 207, 245)"
+      },
+      "light": {
+        "background-color": "rgb(221, 235, 242)",
+        "background-image": "linear-gradient(rgb(10, 111, 163), rgb(10, 111, 163))",
+        "background-position": "0px 50%",
+        "background-repeat": "no-repeat",
+        "background-size": "3px 16px",
+        "border-bottom-color": "rgb(2, 79, 106)",
+        "border-left-color": "rgb(2, 79, 106)",
+        "border-right-color": "rgb(2, 79, 106)",
+        "border-top-color": "rgb(2, 79, 106)",
+        "color": "rgb(2, 79, 106)",
+        "column-gap": "0px",
+        "font-weight": "600",
+        "height": "28px",
+        "outline-color": "rgb(2, 79, 106)",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-branch-current-focus-visible": {
+      "dark": {
+        "background-color": "rgb(21, 49, 73)",
+        "background-image": "linear-gradient(rgb(38, 189, 237), rgb(38, 189, 237))",
+        "border-bottom-color": "rgb(84, 207, 245)",
+        "border-left-color": "rgb(84, 207, 245)",
+        "border-right-color": "rgb(84, 207, 245)",
+        "border-top-color": "rgb(84, 207, 245)",
+        "color": "rgb(84, 207, 245)",
+        "outline-color": "rgb(84, 207, 245)"
+      },
+      "light": {
+        "background-color": "rgb(221, 235, 242)",
+        "background-image": "linear-gradient(rgb(10, 111, 163), rgb(10, 111, 163))",
+        "background-position": "0px 50%",
+        "background-repeat": "no-repeat",
+        "background-size": "3px 16px",
+        "border-bottom-color": "rgb(2, 79, 106)",
+        "border-left-color": "rgb(2, 79, 106)",
+        "border-right-color": "rgb(2, 79, 106)",
+        "border-top-color": "rgb(2, 79, 106)",
+        "color": "rgb(2, 79, 106)",
+        "column-gap": "0px",
+        "font-weight": "600",
+        "height": "28px",
+        "outline-color": "rgb(2, 79, 106)",
+        "outline-offset": "-2px",
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-branch-focus-visible": {
+      "dark": {
+        "border-bottom-color": "rgb(154, 167, 187)",
+        "border-left-color": "rgb(154, 167, 187)",
+        "border-right-color": "rgb(154, 167, 187)",
+        "border-top-color": "rgb(154, 167, 187)",
+        "color": "rgb(154, 167, 187)",
+        "outline-color": "rgb(84, 207, 245)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(81, 92, 114)",
+        "border-left-color": "rgb(81, 92, 114)",
+        "border-right-color": "rgb(81, 92, 114)",
+        "border-top-color": "rgb(81, 92, 114)",
+        "color": "rgb(81, 92, 114)",
+        "column-gap": "0px",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(2, 79, 106)",
+        "outline-offset": "-2px",
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-branch-hover": {
+      "dark": {
+        "background-color": "rgb(27, 38, 62)",
+        "border-bottom-color": "rgb(234, 240, 246)",
+        "border-left-color": "rgb(234, 240, 246)",
+        "border-right-color": "rgb(234, 240, 246)",
+        "border-top-color": "rgb(234, 240, 246)",
+        "color": "rgb(234, 240, 246)",
+        "outline-color": "rgb(234, 240, 246)"
+      },
+      "light": {
+        "background-color": "rgb(224, 230, 241)",
+        "border-bottom-color": "rgb(17, 24, 39)",
+        "border-left-color": "rgb(17, 24, 39)",
+        "border-right-color": "rgb(17, 24, 39)",
+        "border-top-color": "rgb(17, 24, 39)",
+        "column-gap": "0px",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(17, 24, 39)",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-branch-of": {
+      "dark": {
+        "border-bottom-color": "rgb(84, 207, 245)",
+        "border-left-color": "rgb(84, 207, 245)",
+        "border-right-color": "rgb(84, 207, 245)",
+        "border-top-color": "rgb(84, 207, 245)",
+        "color": "rgb(84, 207, 245)",
+        "outline-color": "rgb(84, 207, 245)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(2, 79, 106)",
+        "border-left-color": "rgb(2, 79, 106)",
+        "border-right-color": "rgb(2, 79, 106)",
+        "border-top-color": "rgb(2, 79, 106)",
+        "color": "rgb(2, 79, 106)",
+        "column-gap": "0px",
+        "font-weight": "600",
+        "height": "28px",
+        "outline-color": "rgb(2, 79, 106)",
+        "padding-left": "8px",
+        "padding-right": "8px",
+        "row-gap": "0px"
+      }
+    },
+    "nav-fold": {
+      "dark": {
+        "border-bottom-color": "rgb(154, 167, 187)",
+        "border-left-color": "rgb(154, 167, 187)",
+        "border-right-color": "rgb(154, 167, 187)",
+        "border-top-color": "rgb(154, 167, 187)",
+        "color": "rgb(154, 167, 187)",
+        "outline-color": "rgb(154, 167, 187)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(81, 92, 114)",
+        "border-left-color": "rgb(81, 92, 114)",
+        "border-right-color": "rgb(81, 92, 114)",
+        "border-top-color": "rgb(81, 92, 114)",
+        "color": "rgb(81, 92, 114)",
+        "column-gap": "6px",
+        "font-family": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(81, 92, 114)",
+        "padding-left": "6px",
+        "padding-right": "6px",
+        "row-gap": "6px",
+        "width": "28px"
+      }
+    },
+    "nav-fold-focus-visible": {
+      "dark": {
+        "border-bottom-color": "rgb(154, 167, 187)",
+        "border-left-color": "rgb(154, 167, 187)",
+        "border-right-color": "rgb(154, 167, 187)",
+        "border-top-color": "rgb(154, 167, 187)",
+        "color": "rgb(154, 167, 187)",
+        "outline-color": "rgb(84, 207, 245)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(81, 92, 114)",
+        "border-left-color": "rgb(81, 92, 114)",
+        "border-right-color": "rgb(81, 92, 114)",
+        "border-top-color": "rgb(81, 92, 114)",
+        "color": "rgb(81, 92, 114)",
+        "column-gap": "6px",
+        "font-family": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(2, 79, 106)",
+        "outline-offset": "-2px",
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "padding-left": "6px",
+        "padding-right": "6px",
+        "row-gap": "6px",
+        "width": "28px"
+      }
+    },
+    "nav-fold-hover": {
+      "dark": {
+        "background-color": "rgb(38, 51, 79)",
+        "border-bottom-color": "rgb(234, 240, 246)",
+        "border-left-color": "rgb(234, 240, 246)",
+        "border-right-color": "rgb(234, 240, 246)",
+        "border-top-color": "rgb(234, 240, 246)",
+        "color": "rgb(234, 240, 246)",
+        "outline-color": "rgb(234, 240, 246)"
+      },
+      "light": {
+        "background-color": "rgb(255, 255, 255)",
+        "border-bottom-color": "rgb(17, 24, 39)",
+        "border-left-color": "rgb(17, 24, 39)",
+        "border-right-color": "rgb(17, 24, 39)",
+        "border-top-color": "rgb(17, 24, 39)",
+        "column-gap": "6px",
+        "font-family": "\"Geist Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+        "font-weight": "400",
+        "height": "28px",
+        "outline-color": "rgb(17, 24, 39)",
+        "padding-left": "6px",
+        "padding-right": "6px",
+        "row-gap": "6px",
+        "width": "28px"
+      }
+    },
+    "nav-guide": {
+      "dark": {
+        "background-color": "rgb(49, 62, 90)",
+        "color": "rgb(234, 240, 246)"
+      },
+      "light": {
+        "background-color": "rgb(196, 204, 217)",
+        "border-bottom-left-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "font-family": null,
+        "font-size": null,
+        "letter-spacing": null,
+        "line-height": null,
+        "text-transform": null,
+        "width": "1px"
       }
     },
     "nav-item": {
@@ -5724,6 +6009,67 @@
         "padding-right": "20px",
         "padding-top": "8px",
         "text-transform": null
+      }
+    },
+    "thing-guide": {
+      "dark": {
+        "background-color": "rgb(49, 62, 90)",
+        "color": "rgb(234, 240, 246)"
+      },
+      "light": {
+        "background-color": "rgb(196, 204, 217)",
+        "border-bottom-left-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "font-family": null,
+        "font-size": null,
+        "letter-spacing": null,
+        "line-height": null,
+        "text-transform": null,
+        "width": "1px"
+      }
+    },
+    "thing-icon": {
+      "dark": {
+        "color": "rgb(154, 167, 187)"
+      },
+      "light": {
+        "border-bottom-left-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "color": "rgb(81, 92, 114)",
+        "font-family": null,
+        "font-size": null,
+        "height": "22px",
+        "letter-spacing": null,
+        "line-height": null,
+        "text-transform": null,
+        "width": "16px"
+      }
+    },
+    "thing-says": {
+      "dark": {
+        "border-bottom-color": "rgb(154, 167, 187)",
+        "border-left-color": "rgb(154, 167, 187)",
+        "border-right-color": "rgb(154, 167, 187)",
+        "border-top-color": "rgb(154, 167, 187)",
+        "color": "rgb(154, 167, 187)",
+        "outline-color": "rgb(154, 167, 187)"
+      },
+      "light": {
+        "border-bottom-color": "rgb(81, 92, 114)",
+        "border-bottom-left-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-left-color": "rgb(81, 92, 114)",
+        "border-right-color": "rgb(81, 92, 114)",
+        "border-top-color": "rgb(81, 92, 114)",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "color": "rgb(81, 92, 114)",
+        "font-weight": "400",
+        "outline-color": "rgb(81, 92, 114)"
       }
     },
     "unfold": {

@@ -608,9 +608,11 @@ xl = 24
 # is no room for words - a toolbar, a row's menu - and only with a caption: its name and its key,
 # shown at once when the pointer or the focus reaches it, never after a delay. An icon whose
 # caption waits is a guess. A caption covers nothing a person reads. Never an icon and a word on
-# every row: a row's next step is words ([layout]). A third party's logo as an icon - an editor's,
-# a forge's - is drawn as that party's brand terms say (its colours, its clear space, unaltered), or
-# a generic glyph is used in its place.
+# every row for what it does: a row's next step is words ([layout]). What a row is may be an icon
+# before its name: a team's and a project's, one drawing for a kind on every page, in the muted
+# colour (target/README.md, 25). A third party's logo as an icon - an editor's, a forge's - is drawn
+# as that party's brand terms say (its colours, its clear space, unaltered), or a generic glyph is
+# used in its place.
 #
 # A key hint: the key that does what its control does, on a cap beside the control's word - New task
 # c, Approve a, the search's ⌘K - where the key works on that page. The key's name as the key shows

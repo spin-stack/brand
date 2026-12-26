@@ -329,6 +329,10 @@ const patterns = {
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
 	workspace: { ...button('secondary', '.head .btn:not(.primary, .ghost)'), ...forms('tab', '.tabs a:not([aria-current])', '-hover', '-focus-visible'), ...forms('tab-current', '.tabs a[aria-current]', '-focus-visible'),
 		'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure', 'panel-ask': '.panel.ask', ...forms('help', '.help', '-hover', '-focus-visible'), 'help-icon': '.help > svg', ...forms('input-lines', 'textarea:not(.mono)', '-focus-visible', '-disabled') },
+	'workspace&state=running': { 'nav-branch-of': '.tree a[aria-current=location]', 'crumb-icon': '.crumb .kind > svg' },
+	teams: { 'thing-icon': '.thing > svg', 'thing-says': '.thing > .says', 'thing-guide': '.thing.over::after' },
+	team: { ...forms('nav-branch', '.tree .node > a:not([aria-current])', '-hover', '-focus-visible'), ...forms('nav-branch-current', '.tree a[aria-current=page]', '-focus-visible'),
+		...forms('nav-fold', '.tree .fold', '-hover', '-focus-visible'), 'nav-guide': '.tree .in::before' },
 	'workspace&state=stop': { 'spot-asked': '.spot', 'spot-asked-verdict': '.spot .rank-verdict', 'spot-asked-eyebrow': '.spot .eyebrow' },
 	'workspace&state=suspended': marks('.spot ', { suspended: 'held' }),
 	'workspace&state=menu': { menu: '.menu-list', ...forms('menu-item', '.menu-list button', '-hover', '-focus-visible'), 'menu-icon': '.menu-list button > svg', 'menu-icon-danger': '.menu-list .danger > svg' },
@@ -370,8 +374,8 @@ const properties = ['color', 'opacity', 'background-color', 'background-image', 
 	...sides.flatMap((side) => [`border-${side}-color`, `border-${side}-width`, `padding-${side}`]), 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
 	'box-shadow', 'outline-style', 'outline-width', 'outline-color', 'outline-offset', 'clip-path', 'transform', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'row-gap', 'column-gap', 'width', 'height'];
 const sized = {
-	width: /^(avatar|mark|(checkbox|radio|switch)(?!-mark-)|(select|unfold)-chevron|search-glass|menu-icon|help|meter-track|chart-swatch)/,
-	height: /^(button|confirm-(verb|cancel)|avatar|chip|mark|kbd|draft|meter-track|spot(-warning|-error|-failed|-asked)?$|skeleton|nav-item|tab(-|$)(?!le)|filter-|verb|menu-i|help|input(?!-lines)|file-button|checkbox|radio|switch|(select|unfold)-chevron|search-glass|chart-(plot|rule|budget|swatch|key))/,
+	width: /^(avatar|mark|nav-(fold|guide)|(thing|crumb)-icon|thing-guide|(checkbox|radio|switch)(?!-mark-)|(select|unfold)-chevron|search-glass|menu-icon|help|meter-track|chart-swatch)/,
+	height: /^(button|confirm-(verb|cancel)|avatar|chip|mark|kbd|draft|meter-track|spot(-warning|-error|-failed|-asked)?$|skeleton|nav-(item|branch|fold)|(thing|crumb)-icon|tab(-|$)(?!le)|filter-|verb|menu-i|help|input(?!-lines)|file-button|checkbox|radio|switch|(select|unfold)-chevron|search-glass|chart-(plot|rule|budget|swatch|key))/,
 };
 // Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
 // pointer and the focus; and reads it, then leaves it as it was.
@@ -510,7 +514,7 @@ console.log(`dist/patterns.json: ${Object.keys(once).length} patterns`);
 
 // Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
 // A screen's first view is the one it opens on.
-const screens = ['workspaces', 'workspace', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
+const screens = ['workspaces', 'workspace', 'teams', 'team', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
@@ -567,7 +571,8 @@ for (const screen of screens) {
 	await open(`screen=${screen}&theme=light`);
 	const before = problems.length;
 	for (const level of await page.$$eval('#frame .row-confirm', (cs) => cs.map((c) => c.dataset.level))) levels.add(level);
-	const ids = await page.$$eval('#frame [aria-controls][aria-expanded]', (vs) => vs.filter((v) => v.getClientRects().length).map((v) => v.getAttribute('aria-controls')));
+	// What is in another, a team in a team, before what it is in: each is left closed.
+	const ids = (await page.$$eval('#frame [aria-controls][aria-expanded]', (vs) => vs.filter((v) => v.getClientRects().length).map((v) => v.getAttribute('aria-controls')))).reverse();
 	for (const id of ids) {
 		const verb = `#frame [aria-controls="${id}"]`;
 		const now = () => page.evaluate(([v, id]) => {

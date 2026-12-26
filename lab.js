@@ -4,7 +4,7 @@
 // screens the recognition test shows name nothing of the product, which it shows with the mark and
 // the wordmark taken out; the shooter holds them to that.
 import { icon } from './icons/lucide.js';
-import { audit as recorded, blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, kernelRefusals, keys, logs as written, person, policies, notifications, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
+import { audit as recorded, blockedSites, clock, costs, drafts, github as gitHub, jobs as jobList, kernelRefusals, keys, logs as written, payments, person, policies, notifications, preferences, refunds, refusals, release, runnerEvents, runners as fleet, shells, size, subscriptions, tasks, teams, trash, workspaces as machines } from './world.js';
 
 export const mark = (k) => `<i class="mark ${k}" aria-hidden="true"></i>`;
 // The key that does what a control does: always in its aria-keyshortcuts, and on its cap only while
@@ -97,11 +97,21 @@ const places = [['Overview', 'activity'], ['Runners', 'server'], ['Network', 'gl
 	['Installation', 'sliders-horizontal', ['Installation settings', 'Integrations', 'Extensions', 'Costs', 'Upatches', 'Vulnerabilities']]];
 const navLink = (name, ic, current, n) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`;
 const navPage = (name, current) => `<a href="#" class="page"${current ? ' aria-current="location"' : ''}>${name}</a>`;
-const teamsNav = ([team, project]) => `<nav class="nav" aria-label="Teams"><span class="of">${label('Teams')}<a href="#">All</a></span>${teams.map((t) => {
-	const id = `team-${t.name.toLowerCase()}`;
-	return `<div class="team">${navLink(t.name, 'users')}<button class="btn ghost icon sm" aria-expanded="true" aria-controls="${id}" aria-label="${t.name}'s teams and projects">${icon('chevron-down')}</button></div>
-		<div class="nav" id="${id}">${t.teams.map((s) => `<div class="team under">${navLink(s, 'users')}</div>`).join('')}${t.projects.map((p) => navPage(p, t.name === team && p === project)).join('')}</div>`;
-}).join('')}</nav>`;
+// A team and a project, each its kind's icon before its name wherever one is named.
+const glyphs = { team: 'users', project: 'folder-git' };
+const named = (kind, name) => `<span class="kind">${icon(glyphs[kind])}${name}</span>`;
+// The teams as a tree: each over the teams below it, then its projects. The page's own team or project
+// is `current`, the project the page is of but not about is `of`, [team, project], and `folded` are the
+// teams the person folded, each saying how many projects of its own it holds.
+const holding = (t) => and([t.projects.length && count(t.projects.length, 'project'), t.teams.length && count(t.teams.length, 'team')].filter(Boolean));
+const node = (kind, name, level, at, fold) => `<div class="node" style="--level:${level}"><a href="#"${at ? ` aria-current="${at}"` : ''}><span class="name">${icon(glyphs[kind])}<span>${name}</span></span></a>${fold ? `<button class="fold" aria-expanded="${fold.open}" aria-controls="${fold.id}" aria-label="${fold.says}">${fold.n ? `<span>${fold.n}</span>` : ''}${icon('chevron-down')}</button>` : ''}</div>`;
+const branch = (t, level, on) => {
+	const id = `team-${t.name.toLowerCase().replaceAll(' ', '-')}`, says = holding(t), open = !on.folded.includes(t.name);
+	const list = (what, items) => (items.length ? `<ul aria-label="${what} in ${t.name}">${items.join('')}</ul>` : '');
+	return `<li>${node('team', t.name, level, t.name === on.current && 'page', says && { id, open, n: t.projects.length, says: `${says} in ${t.name}` })}
+		${says && `<div class="in" id="${id}" style="--level:${level}"${open ? '' : ' hidden'}>${list('Teams', t.teams.map((s) => branch(s, level + 1, on)))}${list('Projects', t.projects.map((p) => `<li>${node('project', p, level + 1, on.of.join() === [t.name, p].join() && 'location')}</li>`))}</div>`}</li>`;
+};
+const teamsNav = (on) => `<nav class="nav" aria-label="Teams"><span class="of">${label('Teams')}<a href="#"${on.current === 'All teams' ? ' aria-current="page"' : ''}>All</a></span><ul class="tree">${teams.map((t) => branch(t, 0, on)).join('')}</ul></nav>`;
 
 // Where a line of a rank will be while it is read, a bar of a width in it.
 const skel = (width, rank = 'body') => `<i class="skel rank-${rank}" style="width:${width}"></i>`;
@@ -115,15 +125,17 @@ const coldShell = () => `<div class="shell" aria-busy="true" aria-label="Loading
 	<main class="main"><header class="bar"><div class="crumb">${skel('160px')}</div></header></main>
 </div>`;
 
+// A step of the bar's path: a word, or [kind, name] for a team or a project, after its icon.
+const step = (c) => (Array.isArray(c) ? named(...c) : c);
 // A screen in its frame, in one of its views: the navigation, the bar and the page. brand is whether
 // the navigation says whose console it is: with it off, a block stands where the mark was and another
 // where the wordmark was. The view keys is Alt held, which shows each control's key.
-export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => (state === 'cold' ? coldShell() : `<div class="shell${state === 'keys' ? ' keys' : ''}">
+export const shell = ({ nav: current, page: open, of = [], folded = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => (state === 'cold' ? coldShell() : `<div class="shell${state === 'keys' ? ' keys' : ''}">
 	<aside class="side" aria-label="Navigation">
 		<div class="brand">${brand ? '<img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span>' : '<i class="no-mark"></i><i class="no-word rank-section"></i>'}</div>
 		<button class="search" aria-keyshortcuts="Meta+K">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
 		<nav class="nav" aria-label="Your work">${label('Your work')}${work.map(([name, ic]) => navLink(name, ic, current, name === 'Workspaces' && !['clear', 'loading', 'error'].includes(state) && needing.length)).join('')}</nav>
-		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav(of)}
+		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav({ current, of, folded })}
 		<div class="foot">
 			<nav class="nav" aria-label="You">${admin ? '' : navLink('Administration', 'sliders-horizontal')}${navLink('Settings', 'settings-2', current)}</nav>
 			<div class="who"><span class="avatar rank-label">${person.initials}</span><div><b>${person.name}</b><span>${person.email}</span></div></div>
@@ -132,7 +144,7 @@ export const shell = ({ nav: current, page: open, of = [], admin, crumb, draw },
 	<main class="main">
 		<header class="bar">
 			<button class="btn ghost icon menu" aria-label="Open the navigation">${icon('menu')}</button>
-			<div class="crumb">${crumb.slice(0, -1).map((c) => `<span class="desk">${c}</span><span class="desk">${icon('chevron-right')}</span>`).join('')}<b>${crumb.at(-1)}</b></div>
+			<div class="crumb">${crumb.slice(0, -1).map((c) => `<span class="desk">${step(c)}</span><span class="desk">${icon('chevron-right')}</span>`).join('')}<b>${step(crumb.at(-1))}</b></div>
 			<div class="acts">${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}</div>
 		</header>
 		<div class="content">${draw(state)}</div>
@@ -915,14 +927,46 @@ function costsPage(state) {
 			<button class="fold">${icon('chevron-down')}${count(months.length - 4, 'earlier month')}</button></section>`;
 }
 
+// The person's teams in rows, each over the teams below it, and a team's own page. A row is its icon and
+// its name over its path, who owns it, and what it holds of its own: a team below counts for itself.
+const flat = (ts, level = 0) => ts.flatMap((t) => [[t, level], ...flat(t.teams, level + 1)]);
+const thing = (kind, name, says, { tag, over } = {}) => `<div class="thing${over ? ' over' : ''}">${icon(glyphs[kind])}<span><a href="#" class="rank-name">${name}</a>${tag ? ` <span class="muted">${tag}</span>` : ''}</span>${says && `<span class="says">${says}</span>`}</div>`;
+const figure = (n, one) => `<td class="num${n ? '' : ' none'}" data-of="${n === 1 ? one : `${one}s`}">${n}</td>`;
+const teamRows = (ts) => `<table class="table kinds"><thead><tr>${th('Name')}${th('Owner')}${th('Projects', 'num')}${th('Workspaces', 'num')}${th('Members', 'num')}</tr></thead><tbody>${flat(ts).map(([t, level]) => `<tr style="--level:${level}">
+	<td>${thing('team', t.path ? t.name : person.name, t.path && path(t.path), { tag: !t.path && t.name, over: t.teams.length })}</td><td class="muted">${t.owner === person.email ? 'You' : t.owner}</td>${figure(t.projects.length, 'project')}${figure(t.workspaces, 'workspace')}${figure(t.members, 'member')}</tr>`).join('')}</tbody></table>`;
+function teamsPage() {
+	const all = flat(teams).map(([t]) => t), owned = all.filter((t) => t.path && t.owner === person.email).length;
+	return pageHead(count(all.length, 'team'), 'Teams', 'The teams you are in, each over the teams below it.', refresh() + btn('primary', `${icon('plus')}New team`, 'n'))
+		+ spot({ eyebrow: ['idle', count(all.length, 'team')], verdict: `You are in ${count(all.length, 'team')}, and own ${owned} of them.`, ex: 'A team’s members share its network policies, model keys and secrets. What wants you in one is on its page.',
+			figs: [['', all.length, 'Teams'], ['', owned, 'You own'], ['', all.reduce((n, t) => n + t.workspaces, 0), 'Workspaces']] })
+		+ tabs([['Yours'], ['Every team']], 'Yours')
+		+ sectionHead('Your teams', all.length) + `<section class="panel">${teamRows(teams)}</section>`;
+}
+function teamPage() {
+	const [team] = teams, { projects, members, invited } = payments, until = day(-invited.inMinutes, true), below = flat(team.teams);
+	const role = (m) => row2(m.name, `${m.email}${m.email === person.email ? ' · you' : ''}`, m.role, { verbs: m.email === person.email ? ' ' : verb('Edit') + more(m.name) });
+	return `<a href="#" class="back">${icon('arrow-left')}Back to teams</a>`
+		+ pageHead(`Team / ${team.path}`, team.name, 'Its members share its network policies, model keys and secrets.', '<a href="#" class="link">In the timeline</a>') + tabs([['Overview'], ['Settings']], 'Overview')
+		+ spot({ eyebrow: ['warn', '2 things want you'], verdict: 'One invitation waits for a first login.', ex: `${invited.email} joins when they log in, until ${until}. ${count(team.members, 'member')} and ${count(team.workspaces, 'workspace')}.`,
+			figs: [['', team.members, 'Members'], ['warn', 1, 'Invited'], ['', team.workspaces, 'Workspaces']] })
+		+ sectionHead('Teams', below.length) + `<p class="intro">Each is given this team’s network policies, model keys and secrets. What it counts is its own.</p><section class="panel">${teamRows(team.teams)}</section>`
+		+ sectionHead('Projects', projects.length, '', btn('sm', 'New project')) + '<p class="intro">Each a repository and the workspace that opens it, seen by this team’s members and by those of the teams below it.</p>'
+		+ `<section class="panel"><table class="table kinds"><thead><tr>${th('Name')}${th('Repository')}${th('Workspaces')}${th('')}</tr></thead><tbody>${projects.map((p) => `<tr><td>${thing('project', p.name, p.says)}</td>
+			<td>${mono(`<span class="muted">${p.repository}</span> ${p.ref}`)}</td><td class="muted">${p.yours} of yours · ${count(p.prebuilds, 'prebuild')} ready</td><td><div class="actions">${verb('New workspace')}</div></td></tr>`).join('')}</tbody></table></section>`
+		+ sectionHead('Members', members.length, '', btn('sm', 'Add member')) + '<p class="intro">Each creates workspaces in the team and uses what it shares, and gets into a workspace only when its owner invites them.</p>'
+		+ `<section class="panel">${row2('Everybody in the installation', 'Are not members by themselves: the team has who was added to it.', '', { verbs: verb('Add everybody') })}${members.map(role).join('')}${row2(invited.email, `Invited until ${until}`, invited.role, { k: 'warn', verbs: verb('Take back') })}</section>`;
+}
+
 // Each screen: its name, what the navigation marks and, under a place with pages, the page of it, the
-// team and the project the screen is of, whether it is Administration's, the crumb, how it is drawn
-// and its views, the first the one it opens on.
+// team and the project the screen is of, the teams folded in it, whether it is Administration's, the
+// crumb, how it is drawn and its views, the first the one it opens on.
 export const screens = {
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
 		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['cold', 'Before the session'], ['error', 'Did not load']] },
-	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: ['Payments', 'payments', refunds.name], draw: workspace,
+	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: [['team', 'Payments'], ['project', 'payments'], refunds.name], draw: workspace,
 		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped'], ['reading', 'Being read']] },
+	teams: { name: 'Teams', nav: 'All teams', crumb: ['Teams'], draw: teamsPage },
+	team: { name: 'Team', nav: 'Payments', folded: ['Refunds', 'Personal'], crumb: [['team', 'Payments']], draw: teamPage },
 	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
 	'registry-new': { name: 'New registry', nav: 'Installation', page: 'Upatches', admin: true, crumb: ['Administration', 'Installation', 'Upatches'], draw: registryNew },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
