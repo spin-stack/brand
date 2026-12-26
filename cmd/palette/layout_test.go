@@ -61,14 +61,13 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 		"spin-control-sm": px(p.Controls.Sm), "spin-control-md": px(p.Controls.Md), "spin-control-lg": px(p.Controls.Lg),
 		"spin-kbd": px(p.Controls.Kbd), "spin-sidebar-app": px(p.Layout.SidebarApp), "spin-bar": px(p.Layout.Bar),
 		"spin-radius-xs": px(p.Layout.RadiusXs), "spin-radius-sm": px(p.Layout.RadiusSm), "spin-radius": px(p.Layout.Radius),
-		"spin-width-card-min": px(p.Layout.WidthCardMin), "spin-width-inspector": px(p.Layout.WidthInspector),
+		"spin-width-card-min": px(p.Layout.WidthCardMin),
 		"spin-spot-grid-size": px(p.Layout.SpotGrid),
 		"spin-signal-width":   px(p.Layout.Signal[0]), "spin-signal-height": px(p.Layout.Signal[1]),
 		"spin-width-figure": px(p.Layout.WidthFigure), "spin-mark": px(p.Layout.Mark),
 		"spin-width-key": px(p.Layout.WidthKey), "spin-width-search": px(p.Layout.WidthSearch),
 		"spin-usage-width": px(p.Chart.Usage.Width), "spin-usage-height": px(p.Chart.Usage.Height),
 		"spin-blink": fmt.Sprintf("%dms", p.Motion.Blink.Period), "spin-blink-times": fmt.Sprint(p.Motion.Blink.Times),
-		"spin-breathe": fmt.Sprintf("%dms", p.Motion.Breathe.Period), "spin-breathe-times": fmt.Sprint(p.Motion.Breathe.Times),
 	}
 	for _, k := range spaceSteps {
 		app["spin-space-"+k] = px(p.Layout.Space[k])
@@ -161,11 +160,11 @@ func TestASizeLeftOutOrAMovementThatDoesNotStopIsRefused(t *testing.T) {
 		plant func(*palette)
 		write func(palette) string
 	}{
-		"compact without its row":   {func(p *palette) { delete(p.Layout.Density["compact"], "row") }, densityBlocks},
-		"a density nothing writes":  {func(p *palette) { p.Layout.Density["roomy"] = p.Layout.Density["compact"] }, densityBlocks},
-		"a space step missing":      {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
-		"a blink for 6 s":           {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, motionVars},
-		"a breathe that never runs": {func(p *palette) { p.Motion.Breathe = movement{Period: 2000} }, motionVars},
+		"compact without its row":  {func(p *palette) { delete(p.Layout.Density["compact"], "row") }, densityBlocks},
+		"a density nothing writes": {func(p *palette) { p.Layout.Density["roomy"] = p.Layout.Density["compact"] }, densityBlocks},
+		"a space step missing":     {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
+		"a blink for 6 s":          {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, motionVars},
+		"a blink that never runs":  {func(p *palette) { p.Motion.Blink.Times = 0 }, motionVars},
 	} {
 		t.Run(what, func(t *testing.T) {
 			p := readPalette(t)

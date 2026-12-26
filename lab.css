@@ -82,8 +82,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.said { font: var(--spin-weight-medium) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-font-mono); color: var(--spin-muted); white-space: nowrap; }
 
 	/* A state is its colour and its shape beside its word: a filled circle fine, a ring at rest, a
-	   diamond wanting a look, a square failed. Its tint is its colour at tint.badge, under a tile or
-	   a chip. */
+	   diamond wanting a look, a square failed. Its tint is its colour at tint.badge, under a
+	   chip. */
 	.ok { --c: var(--spin-success); --tint: var(--spin-success-badge); }
 	.warn { --c: var(--spin-warning); --tint: var(--spin-warning-badge); }
 	.err { --c: var(--spin-error); --tint: var(--spin-error-badge); }
@@ -350,7 +350,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.table tbody tr.sub td { height: auto; padding-bottom: var(--spin-space-md); border-top: 0; }
 	.on { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spin-space-xs) var(--spin-space-lg); }
 	.on > span { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
-	/* A state on its tile, a pill: its mark sits in the middle of the round end. */
+	/* A state on its tint, a pill: its mark sits in the middle of the round end. */
 	.chip { display: inline-flex; align-items: center; gap: var(--spin-space-xs); height: var(--spin-space-xl); padding: 0 var(--spin-space-md) 0 var(--spin-space-sm); border-radius: calc(var(--spin-space-xl) / 2); background: var(--tint); font-weight: var(--spin-weight-medium); white-space: nowrap; }
 	.st-for { display: inline-flex; align-items: center; gap: var(--spin-space-sm); }
 	.where span { display: block; }

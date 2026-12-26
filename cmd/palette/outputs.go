@@ -24,10 +24,6 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	darkServices, lightServices, err := p.Trace.colors()
-	if err != nil {
-		return nil, err
-	}
 	files := map[string][]byte{}
 
 	// Every output takes a shadow with its theme's own colours in it, and the mark's.
@@ -40,8 +36,7 @@ func outputs(p palette, results []result) (map[string][]byte, error) {
 	}
 	j, err := json.MarshalIndent(map[string]any{
 		"brand": p.Brand, "dark": hexes(dark), "light": hexes(light), "terminal": hexes(term), "chart": chartJSON(p.Chart),
-		"trace": map[string][]string{"dark": hexList(darkServices), "light": hexList(lightServices)},
-		"tint":  p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "confirm": p.Confirm, "glow": p.Glow, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
+		"tint": p.Tint, "type": p.Type, "layout": p.Layout, "controls": p.Controls, "confirm": p.Confirm, "glow": p.Glow, "elevation": p.Elevation, "avatar": p.Avatar, "motion": p.Motion,
 	}, "", "  ")
 	if err != nil {
 		return nil, err
@@ -70,32 +65,6 @@ func chartJSON(c chart) map[string]any {
 		"series": series, "good": strings.ToUpper(c.Good),
 		"warning": strings.ToUpper(c.Warning), "critical": strings.ToUpper(c.Critical),
 	}
-}
-
-func hexList(c []rgb) []string {
-	out := make([]string, 0, len(c))
-	for _, v := range c {
-		out = append(out, v.hex())
-	}
-	return out
-}
-
-// serviceVars is a theme's trace services as --<prefix>-1 and on, in hex: the dashboard sets
-// them as a background, a border and a colour as they are.
-func serviceVars(p palette, prefix string, isDark bool) string {
-	dark, light, err := p.Trace.colors()
-	if err != nil {
-		panic("palette.toml's trace: " + err.Error())
-	}
-	services := light
-	if isDark {
-		services = dark
-	}
-	var b strings.Builder
-	for i, s := range services {
-		fmt.Fprintf(&b, "\t--%s-%d: %s;\n", prefix, i+1, s.hex())
-	}
-	return b.String()
 }
 
 // shadowVars is a theme's elevations as --<prefix>-<what>: what lifts a menu or a dialog, what a
@@ -266,7 +235,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		b.WriteString(shadowVars(p, "spin-shadow", isDark))
 		b.WriteString(lightVars(p, "spin-spot-glow", "spin-spot-grid", "spin-action-sheen", dark, isDark))
 		fmt.Fprintf(&b, "\t--spin-avatar-ring: %s;\n", avatarRing(p, c))
-		// A state's badge, chip and tile: its colour at tint.badge over whatever is under it.
+		// A state's badge and chip: its colour at tint.badge over whatever is under it.
 		for _, k := range []string{"success", "warning", "error", "accent-text", "muted"} {
 			fmt.Fprintf(&b, "\t--spin-%s-badge: color-mix(in srgb, var(--spin-%s) %g%%, transparent);\n", k, k, p.Tint.Badge*100)
 		}
@@ -275,7 +244,6 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 		fmt.Fprintf(&b, "\t--spin-usage-used: color-mix(in srgb, var(--spin-success) %g%%, transparent);\n", p.Chart.Usage.Used*100)
 		fmt.Fprintf(&b, "\t--spin-accent-hover: %s;\n", c["accent"].over(c["page"], p.Tint.Hover).hex())
 		fmt.Fprintf(&b, "\t--spin-accent-selected: %s;\n", c["accent"].over(c["page"], p.Tint.Selected).hex())
-		b.WriteString(serviceVars(p, "spin-trace-service", isDark))
 		b.WriteString(barVars(p, "spin-chart", isDark))
 		b.WriteString("}\n")
 	}
@@ -478,8 +446,9 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 			{"accent", hsl(neutral)}, {"accent-foreground", hsl(c["text"])},
 			{"destructive", hsl(c["destructive"])}, {"destructive-foreground", hsl(on(c["destructive"]))},
 			{"error", hsl(c["error"])}, {"label", hsl(c["label"])},
-			// A badge's, a chip's and a tile's fill: the state at tint.badge over the card it sits
-			// on; at rest, muted's.
+			// A badge's and a chip's fill: the state at tint.badge over the card it sits on; at
+			// rest, muted's. On a row selected or under the pointer it is the state itself at
+			// --badge-alpha, over what the row is.
 			{"success-subtle", hsl(c["success"].over(card, p.Tint.Badge))},
 			{"warning-subtle", hsl(c["warning"].over(card, p.Tint.Badge))},
 			{"error-subtle", hsl(c["error"].over(card, p.Tint.Badge))},
@@ -496,8 +465,7 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		b.WriteString(shadowVars(p, "shadow", isDark))
 		b.WriteString(lightVars(p, "spot-glow", "spot-grid", "action-sheen", dark, isDark))
 		fmt.Fprintf(&b, "\t--avatar-ring: %s;\n", avatarRing(p, c))
-		// A trace's services, by the names the dashboard's trace-model.ts picks them by.
-		b.WriteString(serviceVars(p, "trace-service", isDark))
+		fmt.Fprintf(&b, "\t--badge-alpha: %g%%;\n", p.Tint.Badge*100)
 		b.WriteString(barVars(p, "chart", isDark))
 		b.WriteString("}\n")
 	}
@@ -706,7 +674,7 @@ func fontsCSS(p palette) string {
 }
 
 // appSizeVars is the app's sizes that do not change with its density: the navigation's width, the
-// bar over a page, how wide a page, a panel, a card, the inspector, the rail beside a page's
+// bar over a page, how wide a page, a panel, a card, the rail beside a page's
 // sections, a fact's label and a search field may be, the spot's grid and signal, a state's mark and
 // a machine's last hour. A size a consumer has no variable for is one it writes itself, and then it
 // drifts.
@@ -721,7 +689,7 @@ func appSizeVars(p palette) string {
 		{"width-page", p.Layout.WidthPage},
 		// The least a panel or a card is as they tile across the column.
 		{"width-panel-min", p.Layout.WidthPanelMin}, {"width-card-min", p.Layout.WidthCardMin},
-		{"width-inspector", p.Layout.WidthInspector}, {"width-aside", p.Layout.WidthAside},
+		{"width-aside", p.Layout.WidthAside},
 		{"width-key", p.Layout.WidthKey}, {"width-search", p.Layout.WidthSearch},
 		// The spot: its grid, its signal's segments and the least width of a figure beside it.
 		{"spot-grid-size", p.Layout.SpotGrid},
@@ -815,15 +783,11 @@ func motion(p palette) []motionVar {
 		{"duration-draw", ms(p.Motion.Draw), "0ms"},
 		{"ease", p.Motion.Ease, ""},
 	}
-	for _, m := range []struct {
-		name string
-		m    movement
-	}{{"blink", p.Motion.Blink}, {"breathe", p.Motion.Breathe}} {
-		if m.m.Period <= 0 || m.m.Times <= 0 || m.m.Period*m.m.Times >= 5000 {
-			panic(fmt.Sprintf("palette.toml's motion.%s runs %d times of %d ms: each thing that moves on its own stops within 5 s", m.name, m.m.Times, m.m.Period))
-		}
-		vars = append(vars, motionVar{m.name, ms(m.m.Period), ""}, motionVar{m.name + "-times", fmt.Sprint(m.m.Times), "0"})
+	blink := p.Motion.Blink
+	if blink.Period <= 0 || blink.Times <= 0 || blink.Period*blink.Times >= 5000 {
+		panic(fmt.Sprintf("palette.toml's motion.blink runs %d times of %d ms: what moves on its own stops within 5 s", blink.Times, blink.Period))
 	}
+	vars = append(vars, motionVar{"blink", ms(blink.Period), ""}, motionVar{"blink-times", fmt.Sprint(blink.Times), "0"})
 	return vars
 }
 

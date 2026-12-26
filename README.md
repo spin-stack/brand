@@ -80,10 +80,6 @@ does not ship (`cmd/palette`'s tests).
   next, and each status from the others, at the meaning tier. The console's own bars are each
   theme's: what is counted, neutral, and a log's levels, each 3:1 on the panel, 1.4:1 from what
   it is stacked on, and a hue of its own.
-- **A trace's services** (`[trace]`, `tokens.json`'s `trace`, `--trace-service-1` to `-8` in
-  `dashboard.css`): eight for each theme, which the dashboard picks by a service name's hash.
-  Each holds 4.5:1 on the page and 3:1 on a selected row, every pair is held apart, and each is
-  held from `error` and from red, which are a failed span's.
 - **No meaning by hue alone**: a status carries a shape too (the preview's states: a dot, a
   diamond, a square), since a floor for colour-vision deficiencies is a floor, not comfort.
 
@@ -100,15 +96,14 @@ Sizes are variables in every output, so that a consumer has no number of its own
 a control's three heights (28, 32 and 36 px, `--spin-control-*`) and a key hint's cap
 (`--spin-kbd`); three corners by what they hold (`--spin-radius-xs`, `-sm` and `--spin-radius`);
 the steps a component's parts are spaced by (`--spin-space-*`); a page's frame - the bar over it
-(`--spin-bar`), the least a card is (`--spin-width-card-min`), the inspector
-(`--spin-width-inspector`), a fact's label (`--spin-width-key`), a search field
+(`--spin-bar`), the least a card is (`--spin-width-card-min`), a fact's label (`--spin-width-key`), a search field
 (`--spin-width-search`); a state's mark (`--spin-mark`), the spot's signal and figures
 (`--spin-signal-*`, `--spin-width-figure`) and a machine's last hour (`--spin-usage-width`,
 `--spin-usage-height`); and the two sidebars, the docs' in rem (`--spin-sidebar`, and
 Starlight's `--sl-sidebar-width`) and the app's in px (`--spin-sidebar-app`). What a page gives in
 room is its density, comfortable on the root and compact under `[data-density='compact']`: its
-insets, its gaps, a row of one line, of two and with its tile, and the tile (`--spin-row`,
-`--spin-row-two`, `--spin-row-item`, `--spin-tile` and the rest). Three lines, by what
+insets, its gaps, a row of one line, of two and with a last hour (`--spin-row`,
+`--spin-row-two`, `--spin-row-item` and the rest). Three lines, by what
 each must be seen against: `hairline` separates on the page and is held against the page alone,
 `border` is a line between two surfaces and a secondary button's outline (`--spin-control-border`,
 `--control-border`), and `border_strong` is an input's edge at 3:1. `palette.toml` says the rules
@@ -116,8 +111,9 @@ that are behaviour: one filled action per view, and one in an open confirmation,
 on the selected tint or, when it takes something away, on `--spin-confirm-danger`; selected, and where
 you are, as one tint (`--spin-selected`) with the accent beside it; a card only for what needs the
 person; an icon alone only with its caption; a page's verdict on the spot - a dark plane in either theme, lit from two
-corners, with the one texture in the palette, its grid (`--spin-spot-*`); a state as its tile or its
-chip, its mark on its tint (`--spin-*-badge`); a menu's line under the pointer a step past the menu (`--spin-menu-hover`); what is typed into on a ground of its own
+corners, with the one texture in the palette, its grid (`--spin-spot-*`); a state as its chip,
+its mark on its tint (`--spin-*-badge`); a menu's line under the pointer a step past the menu
+(`--spin-menu-hover`); what is typed into on a ground of its own
 (`--spin-field`), which steps back when it cannot be (`--spin-field-disabled`); a meter that warns in
 amber, ending in 2 px of the warning's ink (`--spin-warning-fill`); and a machine's last hour in its
 row (`--spin-usage-*`).
@@ -140,9 +136,8 @@ where each light is strongest, the button's label at the top of its sheen, and t
 4.5:1 on every stop (`--spin-on-avatar`).
 Motion is four durations and one easing (`--spin-duration-*`, `--spin-ease`): a movement says
 what something does or that it answered a hand, runs once, and is its end state under reduced
-motion. A card under the pointer takes a deeper shadow and stays where it is. Two things move on their own, each
-stopping within 5 s: the title's cursor (`--spin-blink`) and a working task's mark
-(`--spin-breathe`).
+motion. A card under the pointer takes a deeper shadow and stays where it is. One thing moves on
+its own and stops within 5 s, the title's cursor (`--spin-blink`).
 
 ## Where it goes
 

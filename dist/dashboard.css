@@ -71,14 +71,7 @@
 	--spot-grid: rgb(84 207 245 / 0.045);
 	--action-sheen: linear-gradient(rgb(255 255 255 / 0.28) 1px, rgb(255 255 255 / 0.1) 1px, transparent);
 	--avatar-ring: 0 0 0 2px #FFFFFF, 0 0 0 3px rgb(47 107 227 / 0.45);
-	--trace-service-1: #4B56E8;
-	--trace-service-2: #5839A6;
-	--trace-service-3: #0A6490;
-	--trace-service-4: #106F39;
-	--trace-service-5: #565B00;
-	--trace-service-6: #573900;
-	--trace-service-7: #4B1803;
-	--trace-service-8: #007A80;
+	--badge-alpha: 12%;
 	--chart-bar: #67748E;
 	--chart-quiet: #8893AA;
 	--chart-level-fatal: #33021F;
@@ -159,14 +152,7 @@
 	--spot-grid: rgb(84 207 245 / 0.045);
 	--action-sheen: linear-gradient(rgb(255 255 255 / 0.28) 1px, rgb(255 255 255 / 0.1) 1px, transparent);
 	--avatar-ring: 0 0 0 2px #121A2E, 0 0 0 3px rgb(47 107 227 / 0.45);
-	--trace-service-1: #4085F9;
-	--trace-service-2: #8E72AE;
-	--trace-service-3: #27BFE8;
-	--trace-service-4: #5CEFC0;
-	--trace-service-5: #93A96D;
-	--trace-service-6: #FFD353;
-	--trace-service-7: #B66F03;
-	--trace-service-8: #0A8B7D;
+	--badge-alpha: 12%;
 	--chart-bar: #7180A0;
 	--chart-quiet: #596685;
 	--chart-level-fatal: #FFE6F2;
@@ -204,7 +190,6 @@
 	--spin-width-page: 1600px;
 	--spin-width-panel-min: 560px;
 	--spin-width-card-min: 240px;
-	--spin-width-inspector: 400px;
 	--spin-width-aside: 280px;
 	--spin-width-key: 96px;
 	--spin-width-search: 240px;
@@ -317,8 +302,6 @@
 	--spin-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 	--spin-blink: 1100ms;
 	--spin-blink-times: 3;
-	--spin-breathe: 2000ms;
-	--spin-breathe-times: 2;
 	--spin-space-3xs: 2px;
 	--spin-space-2xs: 4px;
 	--spin-space-xs: 6px;
@@ -339,7 +322,6 @@
 	--spin-row: 36px;
 	--spin-row-two: 52px;
 	--spin-row-item: 64px;
-	--spin-tile: 32px;
 }
 [data-density='compact'] {
 	--spin-inset-page: 24px;
@@ -352,7 +334,6 @@
 	--spin-row: 32px;
 	--spin-row-two: 44px;
 	--spin-row-item: 52px;
-	--spin-tile: 24px;
 }
 @media (prefers-reduced-motion: reduce) {
 	:root {
@@ -361,6 +342,5 @@
 		--spin-duration-slow: 0ms;
 		--spin-duration-draw: 0ms;
 		--spin-blink-times: 0;
-		--spin-breathe-times: 0;
 	}
 }
