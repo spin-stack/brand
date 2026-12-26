@@ -111,6 +111,8 @@ A pattern is read where the console puts it, so what it inherits is the console'
 - `width` and `height` are there only where the pattern fixes them and not what it holds (`sized`), and `transform` is the matrix of all that moves it, to three decimals. What has no words, a mark or a meter, says nothing of the text it is in, so it is one look wherever it is.
 - `gap-*` is how far a part of a page is under the one over it (`in px`): a head under the way back, the tabs, what is under them, a section, a panel under its heading, the spot. `panel-edge` is how far a row's first word is from its panel's edge, `panel-rule` the rule over a row, and `panel-form` a form's panel, which is inset itself.
 
+It is written once. `defaults` holds each property's commonest value in light. A pattern's `light` holds only what differs from `defaults`, and its `dark` only what differs from its own light, so an empty `dark` is a pattern drawn alike in both. `null` is a property the pattern is not read at. A reader fills a pattern in as `defaults`, then its `light`, then its `dark`, and drops what is `null`; the shooter does that itself and fails if the result is not what it drew. `version` is 2; 1 wrote every value of every pattern in both themes.
+
 `chromium` is the version that computed it all. A look is one of that version's: read in another, a difference may be the browser's.
 
 ## The world
