@@ -35,7 +35,14 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 .btn.icon { width: var(--spin-control-md); padding: 0; }
 .btn.icon.sm { width: var(--spin-control-sm); }
 /* A button pressed in says so under the pointer as well. */
-.btn[aria-pressed=true], .btn[aria-pressed=true]:is(:hover, :active, .is-hover, .is-active) { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }.btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
+.btn[aria-pressed=true], .btn[aria-pressed=true]:is(:hover, :active, .is-hover, .is-active) { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
+/* What wants the person, where the page is a screen they work in and nothing may move it: closed, it
+   has its state's ground and edge, so that it is told from every other button of the page. Open, it
+   is a button like them, since what it opened says it. */
+.btn.waits:not([aria-expanded=true]) { border-color: var(--c); background: var(--tint); }
+.btn.waits:not([aria-expanded=true]):is(:hover, .is-hover) { box-shadow: inset 0 0 0 1px var(--c); }
+.btn.waits b { color: var(--c); font-weight: inherit; }
+.btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
 /* One that cannot be pressed is itself at half strength, and the view's fill is none: neutral, since a
    pale fill still reads as the one to press. */
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
@@ -210,6 +217,12 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A page whose views are of its list alone has them under its verdict. */
 	.spot + .tabs { margin: var(--spin-gap-head) 0 0; }
 	.tabs .rank-label { margin-left: var(--spin-space-2xs); }
+	/* A terminal and a desktop: what wants the person is at the end of the page's places, whose
+	   height it does not change, and the screen stays where it is. */
+	.places { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spin-space-md); }
+	.places .btn { flex-shrink: 1; min-width: 0; margin-top: calc(-1 * var(--spin-space-sm)); }
+	.places .few { display: none; }
+	.live { height: calc(12 * var(--spin-row-item)); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-terminal-background); }
 
 	/* The spot: the verdict and the counts it rests on, the one plane a page has that is not its
 	   own, lit from two corners ([glow]), with the one texture in the palette over that light. The
@@ -668,7 +681,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A phone (layout.phone, under layout.tablet): every section one column, a row's value under its
 	   name, and no key hints, since a phone has no keys. */
 	@container app (width < 48rem) {
-		.crumb .desk, kbd, .sec-note, .rail { display: none; }
+		.crumb .desk, kbd, .sec-note, .rail, .places .btn > .says { display: none; }
+		.places .few { display: inline; }
 		/* A page's places are reached by moving them, and the one it is on is in view. */
 		.tabs { overflow-x: auto; scrollbar-width: none; }
 		.bar { padding: 0 var(--spin-space-lg); }

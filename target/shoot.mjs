@@ -162,9 +162,10 @@ const read = (scope) => {
 		const w = s.getBoundingClientRect().width;
 		if (s.getClientRects().length && Math.abs(w - usage) > 0.5) out.push(`a last hour is ${w} px wide, not --spin-usage-width's ${usage}`);
 	}
-	// The frame before the session is known has no page, and so no verdict.
-	const spots = frame.querySelectorAll('.spot').length;
-	if (spots !== 1 && !frame.querySelector('.shell[aria-busy]')) out.push(`${spots} spots, where a page has one`);
+	// The frame before the session is known has no page, and so no verdict. A page that is a screen the
+	// person works in has none over it: what wants them is at the end of its places.
+	const spots = frame.querySelectorAll('.spot').length, wants = frame.querySelector('.live') ? 0 : 1;
+	if (spots !== wants && !frame.querySelector('.shell[aria-busy]')) out.push(`${spots} spots, where a page has ${wants ? 'one' : 'none over a screen'}`);
 	// What a page counts is a strip only once there is enough of it to have a shape.
 	const strip = frame.querySelectorAll('.signal i').length;
 	if (strip && strip < 5) out.push(`a strip of ${strip}, where five is the fewest that has a shape`);
@@ -342,6 +343,7 @@ const patterns = {
 	team: { ...forms('nav-branch', '.tree .node > a:not([aria-current])', '-hover', '-focus-visible'), ...forms('nav-branch-current', '.tree a[aria-current=page]', '-focus-visible'),
 		...forms('nav-fold', '.tree .fold', '-hover', '-focus-visible'), 'nav-guide': '.tree .in::before' },
 	'workspace&state=stop': { 'spot-asked': '.spot', 'spot-asked-verdict': '.spot .rank-verdict', 'spot-asked-eyebrow': '.spot .eyebrow' },
+	'workspace&state=desktop': forms('button-waiting', '.btn.waits', '-hover', '-focus-visible'),
 	'workspace&state=suspended': marks('.spot ', { suspended: 'held' }),
 	'workspace&state=menu': { menu: '.menu-list', ...forms('menu-item', '.menu-list button', '-hover', '-focus-visible'), 'menu-icon': '.menu-list button > svg', 'menu-icon-danger': '.menu-list .danger > svg' },
 	'project-new': { draft: '.draft-says', 'panel-form': '.form-page section > .panel', ...forms('input', '.field input:not(.mono)', '-focus-visible', ':invalid', ':invalid-focus-visible', ':read-only'),
@@ -525,7 +527,7 @@ console.log(`dist/patterns.json: ${Object.keys(once).length} patterns`);
 const screens = ['workspaces', 'workspace', 'teams', 'team', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
-	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
+	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'desktop', 'desktop'], ['workspace', 'desktop', 'phone'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
 	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 // A verdict takes the place its skeleton held, whatever it says.
