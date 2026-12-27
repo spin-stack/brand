@@ -359,7 +359,7 @@ ring = 0.45
 # commands, output, ids, an image, a state, a time - and for headings: the site's (type.display) and
 # a dashboard page's title (type.rank.title), which set Spinbox in its console's face. Mono beside
 # sans in a line of text is set at the sans' size, never smaller: an id or a state at 11 px beside a
-# 13 px name was the least legible thing on every screen. Two things are set under 13 px, because
+# 13 px name was the least legible thing on every screen. Two things are set under the body, because
 # neither is ever in a line of text: the label (type.rank.label), uppercase and tracked, alone in its
 # cell or on its line; and a key hint (controls.kbd), a key's name on its cap.
 [type]
@@ -368,11 +368,13 @@ mono = "Geist Mono"
 fallback_sans = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 fallback_mono = "ui-monospace, 'SF Mono', Menlo, monospace"
 reading_size = 16       # px: the docs' body. Below 16 iOS zooms into a focused input
-dense_size = 13         # px: the dashboard's body, where a table of runners is the content
-# The dashboard's scale, by the names its Tailwind theme gives them: a step under Tailwind's own,
-# which is sized for reading an article; set a table of runners in it and it reads as shouting.
+dense_size = 14         # px: the dashboard's body, where a table of runners is the content
+# The dashboard's scale, by the names its Tailwind theme gives them. Its letters are near Tailwind's
+# own and its lines closer, so a table of runners is read and still fits: until 2026-12-27 each
+# letter was a step smaller, and at 13 px, with labels at 11, a page looked small on a large monitor.
+# The lines stayed as they were, and so did how much a page holds.
 # Each step is [size, line height] in px. 2xs is the label's and a key hint's alone, 4xl a figure's.
-dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22], lg = [16, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 30], "4xl" = [30, 36] }
+dense_scale = { "2xs" = [12, 16], xs = [13, 18], sm = [14, 20], base = [15, 22], lg = [17, 24], xl = [18, 26], "2xl" = [20, 28], "3xl" = [24, 30], "4xl" = [30, 36] }
 # A dashboard page has six ranks, and each is one size at one weight, the same on every page. Four
 # ranks from 13 to 24 px, the title 1.85 times the body, left a reader unable to tell what leads a
 # page (spin-stack/brand#69). The sizes and weights are the prototype's of 2026-12-04, which the
@@ -380,7 +382,7 @@ dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22],
 #   title    a page's title: the mono at the display tracking, as the site's headings are, fluid
 #            from 32 px on a phone to 44 on a desktop (fluid.title)
 #   verdict  the one sentence a page leads with, whether anything needs the person: 3xl strong
-#   section  a section's heading: lg strong
+#   section  a section's heading: xl strong
 #   name     a row's or a card's name: base strong, in the mono where the name is an id
 #   body     the rest, sm regular; muted for what explains - a page's or a section's line, a reason
 #   label    an eyebrow, a column's head, a figure's caption, a count beside a heading: the mono,
@@ -393,7 +395,7 @@ dense_scale = { "2xs" = [11, 16], xs = [12, 16], sm = [13, 20], base = [14, 22],
 # it is set in capitals; the outputs write each as --spin-rank-<name>-{font,size,lh,weight,tracking,case}.
 rank.title = { face = "mono", fluid = "title", leading = 1.05, weight = 600, tracking = -0.05 }
 rank.verdict = { face = "sans", step = "3xl", weight = 600, tracking = -0.03 }
-rank.section = { face = "sans", step = "lg", weight = 600, tracking = -0.025 }
+rank.section = { face = "sans", step = "xl", weight = 600, tracking = -0.025 }
 rank.name = { face = "sans", step = "base", weight = 600, tracking = -0.01 }
 rank.body = { face = "sans", step = "sm", weight = 400, tracking = 0 }
 rank.label = { face = "mono", step = "2xs", weight = 500, tracking = 0.05, upper = true }
@@ -423,7 +425,7 @@ heading = "sans"        # the face of the app's headings, and the laboratory's
 # it, but its glyphs fill more of it - a lowercase letter 0.502 em of ink to 0.485, a capital 0.512
 # to 0.482 - so at one tracking its letters sit closer, and its x-height is lower (0.547 em to
 # 0.563). The display and the title take -0.05 em, the prototype's of that day: 0.048 em between
-# two lowercase letters, a word and not a row of cells. The label, capitals at 11 px, takes 0.05 em,
+# two lowercase letters, a word and not a row of cells. The label, capitals at 12 px, takes 0.05 em,
 # and keeps 0.138 em between two of them.
 display = "mono"
 display_tracking = -0.05
@@ -443,13 +445,18 @@ wordmark = "Spinbox"
 
 # Layout. A measure readers keep their place in, targets fingers hit, and corners that read as
 # one product from the site to the dashboard.
+#
+# Sizes are written here in px, where the root is 16, and the outputs write them in rem: type, a
+# space, a control and a width are as large as the root says (--spin-root, which a consumer sets its
+# root to). So one size grows all of them together, for a person who asked their browser for larger
+# text and in a window wide enough to hold it. What stays in px is what is not read by its size: a
+# hairline, a corner, a shadow, and the least a target is, which is a finger's.
 [layout]
 measure = 72            # ch: a line of reading text; 45-75 is the range people read without losing it
 sidebar = 17            # rem: the docs' sidebar (Starlight's --sl-sidebar-width), in rem because a
                         # page read at a larger text size needs its navigation wider too
 # The app's navigation is a different thing from the docs': a dozen one- or two-word destinations
-# at the dense size, each with its icon and its key, which fit in 240 px. In px, as everything the
-# app sets is: the dashboard's text does not grow with the reader's, and a column that did would.
+# at the dense size, each with its icon and its key, which fit in 240 px.
 sidebar_app = 240       # px
 bar = 56                # px: the bar over a dashboard page - where the person is, and its action
 spot_grid = 24          # px: the spot's grid, between two of its lines (tint.spot_grid)
@@ -479,6 +486,12 @@ phone = 390             # px: the narrow width every page is drawn at, in index.
 tablet = 768            # px: under it, the console's frame is a phone (target/README.md, 12)
 desktop = 1280          # px: under it, the console's navigation is behind its button and a table's
                         # row is a block; the headings reach their size here (fluid.*)
+# A wide window is a large monitor, read from further away: from the first of these widths the root
+# grows with the window, and from the second it is as much larger as the second is (1800 / 1600, so
+# 112.5%: the body is 15.75 px) and grows no more (2026-12-27). In between it is a share of the
+# window alone, and not a step at one width: zooming in makes a window narrower, and past a step it
+# would have drawn every letter smaller.
+root = [1600, 1800]     # px
 # How wide a page grows: every page but an explorer is one column of this width, centred, so a
 # page keeps its edges where the one before it had them. Three widths by what a page showed
 # moved the title and the primary action between pages; the user read that as a bug
@@ -532,7 +545,7 @@ width_card_min = 240    # px
 # screen the row grows to `target_touch`.
 #
 # A density is the room a page gives: comfortable for a person who visits it, compact for one who
-# lives in it all day. Each is the same set of sizes, in px, written as --spin-<name>, with "_" as
+# lives in it all day. Each is the same set of sizes, written as --spin-<name>, with "_" as
 # "-": comfortable on the root, compact under [data-density='compact']. Type does not change with
 # density: each rank is one size on every page.
 #
@@ -562,7 +575,7 @@ row = 32
 row_two = 44
 row_item = 52
 # The steps a component's own parts are spaced by - an icon from its word, a title from its line, a
-# card's head from its name - in px, written as --spin-space-<step>. A space no step names is a
+# card's head from its name - written as --spin-space-<step>. A space no step names is a
 # number a page wrote for itself.
 [layout.space]
 "3xs" = 2

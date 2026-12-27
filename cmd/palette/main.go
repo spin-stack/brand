@@ -258,6 +258,7 @@ type palette struct {
 		Target                 int
 		TargetTouch            int `toml:"target_touch"`
 		Phone, Tablet, Desktop int
+		Root                   [2]int
 		WidthPage              int `toml:"width_page"`
 		WidthAside             int `toml:"width_aside"`
 		WidthPanelMin          int `toml:"width_panel_min"`

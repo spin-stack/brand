@@ -3,7 +3,7 @@
 // writing every image:
 //   - a colour written in the page: every colour is a --spin-* token;
 //   - a --spin-* token dist/tokens.css does not declare;
-//   - text under 13 px other than the label rank (the mono, uppercase, at its size) or a key hint;
+//   - text smaller than the body's other than the label rank (the mono, uppercase, at its size) or a key hint;
 //   - two filled buttons in one view outside its open confirmations, or a fill whose label is under
 //     4.5:1 (WCAG 2.2), or light's fill not being the cyan, #0A6FA3, or destructive;
 //   - a view without one spot, or with two, but for the frame before the session is known; one of another
@@ -40,7 +40,7 @@
 //   - a key's cap drawn while Alt is not held, or, while it is, a control with a key and no cap.
 // Each screen is drawn whole, at 1440 and 390 px wide, and in its other views at 1440, at 390 too
 // where a view opens something under a hand; an image is as tall as its page. Each is held, and not
-// drawn, at 1280 and 768 px.
+// drawn, at 1280 and 768 px, in a window wide enough for the root to grow, and at a larger text.
 // `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps. With -check
 // it reads the patterns alone, writes nothing, and exits 1 when dist/patterns.json is not what it
 // read; `task check` runs that.
@@ -130,7 +130,15 @@ const read = (scope) => {
 	const out = [];
 	const frame = document.querySelector(scope);
 	const root = getComputedStyle(frame);
-	const label = parseFloat(root.getPropertyValue('--spin-rank-label-size'));
+	// Drawn, and not as it is written: a size in rem is what the root makes of it.
+	const drawn = (size) => {
+		const probe = frame.appendChild(document.createElement('i'));
+		probe.style.cssText = `position:absolute;width:var(${size})`;
+		const px = parseFloat(getComputedStyle(probe).width);
+		probe.remove();
+		return px;
+	};
+	const [label, body] = [drawn('--spin-rank-label-size'), drawn('--spin-rank-body-size')];
 	const first = (v) => v.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
 	const mono = first(root.getPropertyValue('--spin-font-mono'));
 	// A field's own text is drawn inside its control, and a range over it measures nothing.
@@ -142,14 +150,14 @@ const read = (scope) => {
 		const size = parseFloat(s.fontSize);
 		const inMono = first(s.fontFamily) === mono && size === label;
 		const allowed = (inMono && s.textTransform === 'uppercase') || (inMono && el.closest('kbd'));
-		if (size < 13 && !allowed) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
+		if (size < body && !allowed) small.add(`${el.className || el.tagName}:${size}px "${el.textContent.trim().slice(0, 24)}"`);
 	}
-	if (small.size) out.push(`under 13 px: ${[...small].join(', ')}`);
+	if (small.size) out.push(`smaller than the body's ${body} px: ${[...small].join(', ')}`);
 	const fills = [...frame.querySelectorAll('.btn:is(.primary, .danger):not(:disabled)')].filter((b) => b.getClientRects().length);
 	const outside = fills.filter((b) => !b.closest('.row-confirm'));
 	if (outside.length > 1) out.push(`${outside.length} filled buttons: ${outside.map((b) => b.textContent.trim()).join(', ')}`);
 	// A machine's last hour is drawn at the size its tokens give, which a rule for icons once took.
-	const usage = parseFloat(root.getPropertyValue('--spin-usage-width'));
+	const usage = drawn('--spin-usage-width');
 	for (const s of frame.querySelectorAll('svg.spark')) {
 		const w = s.getBoundingClientRect().width;
 		if (s.getClientRects().length && Math.abs(w - usage) > 0.5) out.push(`a last hour is ${w} px wide, not --spin-usage-width's ${usage}`);
@@ -549,15 +557,20 @@ for (const [screen, state, width] of views) {
 // narrowest of each form, layout.desktop's 1280, where the navigation is beside the page and a table
 // leaves out its wide columns, and layout.tablet's 768, where the navigation is behind its button
 // and a table's row is a block. The workspaces' table ran 100 px past its panel at 1280 until it did.
-for (const px of [1280, 768]) {
+// So is one in a window wide enough for the root to grow (layout.root), at a monitor's 1974 and at 2560,
+// and one whose reader asked their browser for text of 20 px.
+for (const [px, own] of [[1280, 16], [768, 16], [1974, 16], [2560, 16], [1440, 20]]) {
 	await page.setViewportSize({ width: px, height: 900 });
+	const at = `${px} px${own === 16 ? '' : `, a reader's ${own}`}`;
 	const before = problems.length;
 	for (const screen of screens) {
 		await open(`screen=${screen}&width=${px}&theme=light`);
+		// A person's own size is what 100% is, which a page has no way to set: the root is as if it were.
+		if (own !== 16) await page.evaluate((own) => { document.documentElement.style.fontSize = `max(${own}px, min(1vw, ${own * 1.125}px))`; }, own);
 		const { out } = await page.evaluate(read, '#frame');
-		problems.push(...out.map((f) => `${screen} at ${px} px: ${f}`));
+		problems.push(...out.map((f) => `${screen} at ${at}: ${f}`));
 	}
-	console.log(`${px} px: ${problems.length > before ? `${problems.length - before} problems` : `the ${screens.length} screens hold`}, none drawn`);
+	console.log(`${at}: ${problems.length > before ? `${problems.length - before} problems` : `the ${screens.length} screens hold`}, none drawn`);
 }
 // What a hand does to the surfaces, on each screen as it opens: a typed-name confirmation's verb
 // waits for the exact name; a verb with aria-expanded opens what it controls in place with the focus on

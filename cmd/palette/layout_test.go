@@ -3,7 +3,9 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -57,20 +59,21 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	p := readPalette(t)
 	files := written(t, p)
 	px := func(n int) string { return fmt.Sprintf("%dpx", n) }
+	rem := func(n int) string { return fmt.Sprintf("%grem", float64(n)/16) }
 	app := map[string]string{
-		"spin-control-sm": px(p.Controls.Sm), "spin-control-md": px(p.Controls.Md), "spin-control-lg": px(p.Controls.Lg),
-		"spin-kbd": px(p.Controls.Kbd), "spin-sidebar-app": px(p.Layout.SidebarApp), "spin-bar": px(p.Layout.Bar),
+		"spin-control-sm": rem(p.Controls.Sm), "spin-control-md": rem(p.Controls.Md), "spin-control-lg": rem(p.Controls.Lg),
+		"spin-kbd": rem(p.Controls.Kbd), "spin-sidebar-app": rem(p.Layout.SidebarApp), "spin-bar": rem(p.Layout.Bar),
 		"spin-radius-xs": px(p.Layout.RadiusXs), "spin-radius-sm": px(p.Layout.RadiusSm), "spin-radius": px(p.Layout.Radius),
-		"spin-width-card-min": px(p.Layout.WidthCardMin),
-		"spin-spot-grid-size": px(p.Layout.SpotGrid),
-		"spin-signal-width":   px(p.Layout.Signal[0]), "spin-signal-height": px(p.Layout.Signal[1]),
-		"spin-width-figure": px(p.Layout.WidthFigure), "spin-mark": px(p.Layout.Mark),
-		"spin-width-key": px(p.Layout.WidthKey), "spin-width-search": px(p.Layout.WidthSearch),
-		"spin-usage-width": px(p.Chart.Usage.Width), "spin-usage-height": px(p.Chart.Usage.Height),
+		"spin-width-card-min": rem(p.Layout.WidthCardMin),
+		"spin-spot-grid-size": rem(p.Layout.SpotGrid),
+		"spin-signal-width":   rem(p.Layout.Signal[0]), "spin-signal-height": rem(p.Layout.Signal[1]),
+		"spin-width-figure": rem(p.Layout.WidthFigure), "spin-mark": rem(p.Layout.Mark),
+		"spin-width-key": rem(p.Layout.WidthKey), "spin-width-search": rem(p.Layout.WidthSearch),
+		"spin-usage-width": rem(p.Chart.Usage.Width), "spin-usage-height": rem(p.Chart.Usage.Height),
 		"spin-blink": fmt.Sprintf("%dms", p.Motion.Blink.Period), "spin-blink-times": fmt.Sprint(p.Motion.Blink.Times),
 	}
 	for _, k := range spaceSteps {
-		app["spin-space-"+k] = px(p.Layout.Space[k])
+		app["spin-space-"+k] = rem(p.Layout.Space[k])
 	}
 	for file, want := range map[string]map[string]string{
 		"tokens.css": merge(app, map[string]string{"spin-sidebar": fmt.Sprintf("%drem", p.Layout.Sidebar)}),
@@ -120,6 +123,56 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	}
 }
 
+// What is read or pressed is as large as the root says, so no output writes one in px but the least a
+// pointer's target is; a line and a corner are px whatever the root is.
+func TestOnlyALineACornerAndATargetAreInPx(t *testing.T) {
+	files := written(t, readPalette(t))
+	for _, file := range []string{"tokens.css", "dashboard.css"} {
+		for _, b := range blocks(files[file]) {
+			for name, v := range b.vars {
+				if regexp.MustCompile(`^\d+px$`).MatchString(v) && !regexp.MustCompile(`radius|^spin-target`).MatchString(name) {
+					t.Errorf("%s: --%s is %s, which grows with neither a person's text nor a wide window", file, name, v)
+				}
+			}
+		}
+	}
+}
+
+// Zooming in never draws a letter smaller: the window it leaves is narrower by as much as a pixel is
+// larger, and the root of a narrower window is less. Until the first width a letter is a person's own
+// size, and from the second it is as much larger as palette.toml says.
+func TestALetterIsNeverSmallerZoomedIn(t *testing.T) {
+	p := readPalette(t)
+	files := written(t, p)
+	from, to := float64(p.Layout.Root[0]), float64(p.Layout.Root[1])
+	for _, file := range []string{"tokens.css", "dashboard.css"} {
+		m := regexp.MustCompile(`--spin-root: clamp\(100%, ([\d.]+)vw, ([\d.]+)%\);`).FindSubmatch(files[file])
+		if m == nil {
+			t.Fatalf("%s has no --spin-root", file)
+		}
+		vw, _ := strconv.ParseFloat(string(m[1]), 64)
+		most, _ := strconv.ParseFloat(string(m[2]), 64)
+		root := func(window, own float64) float64 { return max(own, min(vw*window/100, most*own/100)) }
+		for _, own := range []float64{16, 20} {
+			for window := 390.0; window <= 3840; window++ {
+				last := root(window, own)
+				for _, zoom := range []float64{1.1, 1.25, 1.5, 1.75, 2, 2.5, 3} {
+					if now := zoom * root(window/zoom, own); now < last-1e-9 {
+						t.Fatalf("%s: a window of %g px at %g%% draws a root of %g, and %g at the zoom before", file, window, zoom*100, now, last)
+					} else {
+						last = now
+					}
+				}
+			}
+		}
+		for window, want := range map[float64]float64{390: 16, from: 16, to: 16 * to / from, 2560: 16 * to / from} {
+			if got := root(window, 16); math.Abs(got-want) > 1e-9 {
+				t.Errorf("%s: a window of %g px has a root of %g, want %g", file, window, got, want)
+			}
+		}
+	}
+}
+
 // A page drawn in either density has every size: each output that draws a dashboard carries
 // comfortable on its root and compact under its attribute, each with every size palette.toml sets.
 func TestEveryOutputCarriesBothDensities(t *testing.T) {
@@ -138,7 +191,7 @@ func TestEveryOutputCarriesBothDensities(t *testing.T) {
 				}
 				found[name] = true
 				for _, k := range densitySizes {
-					want := fmt.Sprintf("%dpx", p.Layout.Density[name][k])
+					want := fmt.Sprintf("%grem", float64(p.Layout.Density[name][k])/16)
 					if got := b.vars["spin-"+strings.ReplaceAll(k, "_", "-")]; got != want {
 						t.Errorf("%s %s: --spin-%s is %q, want %q", file, sel, k, got, want)
 					}

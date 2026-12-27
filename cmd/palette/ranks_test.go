@@ -21,7 +21,7 @@ func TestEveryOutputCarriesThePagesRanks(t *testing.T) {
 			r := p.Type.Rank[name]
 			want := map[string]string{"font": "var(--spin-font-" + r.Face + ")", "weight": fmt.Sprint(r.Weight)}
 			if r.Step != "" {
-				want["size"] = fmt.Sprintf("%dpx", p.Type.DenseScale[r.Step][0])
+				want["size"] = fmt.Sprintf("%grem", float64(p.Type.DenseScale[r.Step][0])/16)
 			} else {
 				want["size"] = fluid(p, r.Fluid)
 			}
