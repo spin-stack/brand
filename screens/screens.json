@@ -1,7 +1,7 @@
 {
-	"release": "v20261226.01",
-	"commit": "9d2532c0f216838a8e5fef8c1ba6d44b30d98c4e",
-	"tag": "screens-v20261226.01-9d2532c0f216",
+	"release": "v20261227.01",
+	"commit": "91eb3582cbb1580f93d999fa63a4afaf76b172c4",
+	"tag": "screens-v20261227.01-91eb3582cbb1",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -779,6 +779,14 @@
 		"workspace-traces.light.large.png",
 		"workspace-traces.light.mobile.png",
 		"workspace-traces.light.tablet.png",
+		"workspace-traffic.dark.desktop.png",
+		"workspace-traffic.dark.large.png",
+		"workspace-traffic.dark.mobile.png",
+		"workspace-traffic.dark.tablet.png",
+		"workspace-traffic.light.desktop.png",
+		"workspace-traffic.light.large.png",
+		"workspace-traffic.light.mobile.png",
+		"workspace-traffic.light.tablet.png",
 		"workspace.dark.desktop.png",
 		"workspace.dark.large.png",
 		"workspace.dark.mobile.png",
@@ -893,6 +901,13 @@
 			"title": "A running workspace's settings",
 			"area": "workspaces",
 			"route": "/workspaces/$id/settings",
+			"kind": "page"
+		},
+		{
+			"name": "workspace-traffic",
+			"title": "A running workspace's traffic",
+			"area": "workspaces",
+			"route": "/workspaces/$id/traffic",
 			"kind": "page"
 		},
 		{
@@ -1526,11 +1541,11 @@
 		},
 		{
 			"what": "/workspaces/$id/desktop",
-			"reason": "it is a workspace's whose size includes the desktop, and the stack's fixture workspaces are of none; e2e/desktop.spec.ts draws it, light and dark, on a workspace of its own"
+			"reason": "opening it starts a desktop in a fixture other pages are drawn of; e2e/desktop.spec.ts draws it, light and dark, on a workspace of its own"
 		},
 		{
 			"what": "/workspaces/$id/calls",
-			"reason": "it is a workspace's whose size includes the desktop, as /workspaces/$id/desktop is; the preview's state desktop draws it"
+			"reason": "it is what agents did on a desktop, and none drives the stack's fixture workspaces; the preview's state desktop draws it"
 		},
 		{
 			"what": "/workspace-sign-in",
