@@ -502,7 +502,8 @@ const shortId = (id) => id.slice(-8);
 // being published or its menu open, with the confirmation a stop asks open under its head, or at rest:
 // suspended with its memory or stopped with its disk, each saying which and drawing no use.
 function workspace(state) {
-	const views = tabs([['Overview'], ['Terminal'], ['Logs'], ['Settings']], 'Overview');
+	const live = state === 'desktop';
+	const views = tabs([['Overview'], ['Terminal'], ['Desktop'], ['Traffic'], ['Logs'], ['Settings']], live ? 'Desktop' : 'Overview');
 	if (state === 'reading') return pageLoading(refunds.name, views);
 	const w = machines.find((x) => x.name === refunds.name), thread = taskOf(w, tasks);
 	const rest = ['suspended', 'stopped'].includes(state), suspended = state === 'suspended';
@@ -515,7 +516,7 @@ function workspace(state) {
 		verb('What it needs') + (rest ? btn('primary', `${icon('play')}${states[state][2]}`, 's') : btn('', `${icon('pause')}Suspend`) + btn('primary', `${icon('code-xml')}Open in VS Code`, 'v'))
 		+ (state === 'menu' ? menu(w.name, [[['terminal', 'Open a terminal'], ['user-plus', 'Share'], ['globe', 'Publish a port'], ['camera', 'Take a snapshot']], [['copy', 'Clone'], ['arrow-right-left', 'Move'], ['square', 'Stop']], [['trash-2', 'Delete', true]]]) : more(w.name, '')))
 		+ (state === 'stop' ? `<div class="asked">${rowConfirm(stopOf(w))}</div>` : '')
-		+ views
+		+ (live ? `<div class="places">${views}<button class="btn waits warn" aria-expanded="false">${mark('warn')}<b class="few" aria-hidden="true">1</b><b class="says">1 thing wants you</b><span class="says">${mono(refused.name)} was refused in the last hour.</span></button></div><div class="live" role="img" aria-label="The desktop"></div>` : views
 		+ (rest ? spot({ eyebrow: [states[state][0], states[state][1]], verdict: suspended ? 'Suspended with its memory. Resume picks up where it was.' : 'Stopped. Its disk is kept, and Start boots it again.',
 			ex: `${left} ${suspended ? 'Its processes, its terminal and its agent are as they were' : 'Its processes ended, and what they wrote to its disk is there'}. One thing still wants you. Checked at ${at(0, true)}.` })
 		: spot({ eyebrow: ['warn', '1 thing wants you'], verdict: 'Running, and one thing wants you. It does not stop it.',
@@ -563,7 +564,7 @@ function workspace(state) {
 				${row2('Snapshot', `Taken ${span(snapshot.minutes)} ago`, copied(mono(shortId(snapshot.id)), 'its newest snapshot’s id'), { verbs: verb('Take') })}
 				${rest ? '' : row2('Suspends', 'Once idle, or once it has run as long as the installation allows', 'Not in the next 10 min', { verbs: verb('Keep') })}
 			</section>
-		</div></div>`;
+		</div></div>`);
 }
 
 // Settings: who the person is here, every key that logs in as them, what their agents log in with and
@@ -964,7 +965,7 @@ export const screens = {
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
 		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['cold', 'Before the session'], ['error', 'Did not load']] },
 	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: [['team', 'Payments'], ['project', 'payments'], refunds.name], draw: workspace,
-		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped'], ['reading', 'Being read']] },
+		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped'], ['reading', 'Being read'], ['desktop', 'Its desktop']] },
 	teams: { name: 'Teams', nav: 'All teams', crumb: ['Teams'], draw: teamsPage },
 	team: { name: 'Team', nav: 'Payments', folded: ['Refunds', 'Personal'], crumb: [['team', 'Payments']], draw: teamPage },
 	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
