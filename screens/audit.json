@@ -250,7 +250,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 542
+			"count": 536
 		},
 		{
 			"screen": "admin-logs",
@@ -277,7 +277,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 542
+			"count": 536
 		},
 		{
 			"screen": "admin-logs",
@@ -349,7 +349,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 542
+			"count": 536
 		},
 		{
 			"screen": "admin-logs",
@@ -376,7 +376,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 542
+			"count": 536
 		},
 		{
 			"screen": "admin-logs",
@@ -528,7 +528,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -537,7 +537,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -546,7 +546,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -555,7 +555,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -564,7 +564,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -573,7 +573,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -582,7 +582,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -591,7 +591,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -600,7 +600,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -609,7 +609,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -618,7 +618,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -627,7 +627,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-63-178\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-30-35\"",
 			"count": 4
 		},
 		{
@@ -763,7 +763,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -781,7 +781,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -790,7 +790,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -799,7 +799,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -808,7 +808,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -826,7 +826,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -835,7 +835,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "admin-traces",
@@ -844,7 +844,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 9
+			"count": 8
 		},
 		{
 			"screen": "agents",
@@ -852,7 +852,7 @@
 			"width": "tablet",
 			"kind": "contrast",
 			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -870,7 +870,7 @@
 			"width": "desktop",
 			"kind": "contrast",
 			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -888,7 +888,7 @@
 			"width": "large",
 			"kind": "contrast",
 			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -906,7 +906,7 @@
 			"width": "tablet",
 			"kind": "contrast",
 			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -924,7 +924,7 @@
 			"width": "desktop",
 			"kind": "contrast",
 			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -942,7 +942,7 @@
 			"width": "large",
 			"kind": "contrast",
 			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": "iframe .py-6 \u003e span",
+			"selector": "iframe .py-6",
 			"count": 1
 		},
 		{
@@ -1816,7 +1816,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 543
+			"count": 537
 		},
 		{
 			"screen": "search-syntax",
@@ -1843,7 +1843,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 543
+			"count": 537
 		},
 		{
 			"screen": "search-syntax",
@@ -1915,7 +1915,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 543
+			"count": 537
 		},
 		{
 			"screen": "search-syntax",
@@ -1942,7 +1942,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 543
+			"count": 537
 		},
 		{
 			"screen": "search-syntax",
