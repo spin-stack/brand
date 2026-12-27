@@ -266,7 +266,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	fmt.Fprintf(&b, "\t--spin-wordmark: %q;\n", p.Type.Wordmark)
 	fmt.Fprintf(&b, "\t--spin-font-sans: '%s', %s;\n", p.Type.Sans, p.Type.FallbackSans)
 	fmt.Fprintf(&b, "\t--spin-font-mono: '%s', %s;\n", p.Type.Mono, p.Type.FallbackMono)
-	fmt.Fprintf(&b, "\t--spin-text-reading: %dpx;\n\t--spin-text-dense: %dpx;\n", p.Type.ReadingSize, p.Type.DenseSize)
+	fmt.Fprintf(&b, "\t--spin-text-reading: %s;\n\t--spin-text-dense: %s;\n", rem(p.Type.ReadingSize), rem(p.Type.DenseSize))
 	fmt.Fprintf(&b, "\t--spin-line-height: %g;\n", p.Type.LineHeight)
 	b.WriteString(weightVars(p))
 	fmt.Fprintf(&b, "\t--spin-heading-weight: %d;\n\t--spin-heading-tracking: %gem;\n", p.Type.HeadingWeight, p.Type.HeadingTracking)
@@ -276,6 +276,7 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	for _, k := range []string{"display", "h1", "h2", "h3", "h4"} {
 		fmt.Fprintf(&b, "\t--spin-text-%s: %s;\n", k, fluid(p, k))
 	}
+	b.WriteString(rootVar(p))
 	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-measure: %dch;\n\t--spin-sidebar: %drem;\n", p.Layout.Measure, p.Layout.Sidebar)
 	b.WriteString(appSizeVars(p))
@@ -497,9 +498,10 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 		if !ok {
 			panic("palette.toml's dense_scale has no " + k)
 		}
-		fmt.Fprintf(&b, "\t--spin-text-%s: %dpx;\n\t--spin-text-%s-lh: %dpx;\n", k, step[0], k, step[1])
+		fmt.Fprintf(&b, "\t--spin-text-%s: %s;\n\t--spin-text-%s-lh: %s;\n", k, rem(step[0]), k, rem(step[1]))
 	}
 	b.WriteString(weightVars(p))
+	b.WriteString(rootVar(p))
 	// A page's ranks, which the dashboard's theme maps onto its own names.
 	b.WriteString(rankVars(p))
 	fmt.Fprintf(&b, "\t--spin-heading-tracking: %gem;\n", p.Type.HeadingTracking)
@@ -697,7 +699,7 @@ func appSizeVars(p palette) string {
 		// A state's mark, and a machine's last hour in its row.
 		{"mark", p.Layout.Mark}, {"usage-width", p.Chart.Usage.Width}, {"usage-height", p.Chart.Usage.Height},
 	} {
-		fmt.Fprintf(&b, "\t--spin-%s: %dpx;\n", v.name, v.px)
+		fmt.Fprintf(&b, "\t--spin-%s: %s;\n", v.name, rem(v.px))
 	}
 	return b.String()
 }
@@ -705,9 +707,27 @@ func appSizeVars(p palette) string {
 // controlVars is a control's geometry ([controls]): its three heights, its icon, the gap from its
 // icon to its word, and a key hint's cap.
 func controlVars(p palette) string {
-	return fmt.Sprintf("\t--spin-control-sm: %dpx;\n\t--spin-control-md: %dpx;\n\t--spin-control-lg: %dpx;\n"+
-		"\t--spin-control-icon: %dpx;\n\t--spin-control-gap: %dpx;\n\t--spin-kbd: %dpx;\n",
-		p.Controls.Sm, p.Controls.Md, p.Controls.Lg, p.Controls.Icon, p.Controls.Gap, p.Controls.Kbd)
+	return fmt.Sprintf("\t--spin-control-sm: %s;\n\t--spin-control-md: %s;\n\t--spin-control-lg: %s;\n"+
+		"\t--spin-control-icon: %s;\n\t--spin-control-gap: %s;\n\t--spin-kbd: %s;\n",
+		rem(p.Controls.Sm), rem(p.Controls.Md), rem(p.Controls.Lg), rem(p.Controls.Icon), rem(p.Controls.Gap), rem(p.Controls.Kbd))
+}
+
+// rem is a size of palette.toml, which is in px where the root is 16, as every output writes one:
+// type, a space, a control and a width are as large as the root says, so that a wide window and a
+// person's own text size grow all of them together and a page keeps its proportions. A hairline, a
+// corner, a shadow and the least a pointer's target is stay in px.
+func rem(px int) string { return fmt.Sprintf("%grem", float64(px)/16) }
+
+// rootVar is the root's size ([layout].root): 100%, which is a person's own text size, up to the
+// first width; as many times that as the window is wider, until the second; and no larger after it.
+// In between it is a share of the window and of nothing else, so that zooming in, which makes the
+// window narrower by as much as it makes a pixel larger, never draws a letter smaller.
+func rootVar(p palette) string {
+	from, to := p.Layout.Root[0], p.Layout.Root[1]
+	if from < p.Layout.Desktop || to <= from {
+		panic(fmt.Sprintf("palette.toml's layout.root is %v: two widths over a desktop's, the second the wider", p.Layout.Root))
+	}
+	return fmt.Sprintf("\t--spin-root: clamp(100%%, %gvw, %g%%);\n", 16*100/float64(from), 100*float64(to)/float64(from))
 }
 
 // radiusVars is the dashboard's corners by what they hold: what sits in a control, what is pressed
@@ -729,7 +749,7 @@ func spaceVars(p palette) string {
 		if !ok {
 			panic("palette.toml's layout.space has no " + k)
 		}
-		fmt.Fprintf(&b, "\t--spin-space-%s: %dpx;\n", k, v)
+		fmt.Fprintf(&b, "\t--spin-space-%s: %s;\n", k, rem(v))
 	}
 	return b.String()
 }
@@ -760,7 +780,7 @@ func densityBlocks(p palette) string {
 			if !ok {
 				panic("palette.toml's layout.density." + name + " has no " + k)
 			}
-			fmt.Fprintf(&b, "\t--spin-%s: %dpx;\n", strings.ReplaceAll(k, "_", "-"), v)
+			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", strings.ReplaceAll(k, "_", "-"), rem(v))
 		}
 		b.WriteString("}\n")
 	}
@@ -836,7 +856,7 @@ func rankVars(p palette) string {
 			if !ok {
 				panic("palette.toml's type.rank." + name + " is on " + r.Step + ", which dense_scale has not")
 			}
-			size, lh = fmt.Sprintf("%dpx", s[0]), fmt.Sprintf("%dpx", s[1])
+			size, lh = rem(s[0]), rem(s[1])
 		case r.Fluid != "" && r.Step == "" && r.Leading > 0:
 			size, lh = fluid(p, r.Fluid), fmt.Sprintf("%g", r.Leading)
 		default:

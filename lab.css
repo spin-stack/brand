@@ -7,6 +7,9 @@
    for what is outside it. A button and a key hint are one component inside and out, on the site
    and on a test's sheet. Every colour is a --spin-* token, and the faces are dist/fonts.css's. */
 
+/* The size every other is a multiple of: the reader's own, and more in a wide window. */
+:root { font-size: var(--spin-root); }
+
 /* What the browser draws itself, a checkbox's box, a select's arrow, a scrollbar, in the theme: a
    dark page with a white box in it is a control from another page. */
 [data-theme=light] { color-scheme: light; }
@@ -32,8 +35,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 .btn.icon { width: var(--spin-control-md); padding: 0; }
 .btn.icon.sm { width: var(--spin-control-sm); }
 /* A button pressed in says so under the pointer as well. */
-.btn[aria-pressed=true], .btn[aria-pressed=true]:is(:hover, :active, .is-hover, .is-active) { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }
-.btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
+.btn[aria-pressed=true], .btn[aria-pressed=true]:is(:hover, :active, .is-hover, .is-active) { border-color: var(--spin-accent); background: var(--spin-selected); color: var(--spin-accent-text); }.btn.is-focus { outline: 2px solid var(--spin-accent-text); outline-offset: 2px; }
 /* One that cannot be pressed is itself at half strength, and the view's fill is none: neutral, since a
    pale fill still reads as the one to press. */
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
@@ -94,7 +96,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.mark.idle { border: 2px solid var(--c); background: none; }
 	.mark.held { border-width: 0 3px; border-radius: 0; }
 	/* A record that says nothing went wrong is a small dot, and what is not over yet a broken ring. */
-	.mark.small { width: 6px; height: 6px; margin: 0 1px; border: 0; background: var(--c); }
+	.mark.small { width: var(--spin-space-xs); height: var(--spin-space-xs); margin: 0 1px; border: 0; background: var(--c); }
 	.mark.going { border-style: dashed; }
 	.st { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 
@@ -276,6 +278,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.badge { display: inline-flex; align-items: center; gap: var(--spin-space-xs); }
 	.badge.rank-label { color: var(--c); }
 	.card h3 { margin: var(--spin-space-md) 0 var(--spin-space-2xs); }
+	/* A card of two things breaks between their names, and in neither. */
+	.card h3:has(> .mono) { white-space: normal; }
 	.card p { flex: 1; margin: 0; color: var(--spin-muted); }
 	.card p b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 	.card p.why { color: var(--spin-error); }
@@ -430,11 +434,11 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.forecast { border-style: dashed; }
 	.swatch { width: var(--spin-space-md); height: var(--spin-space-sm); flex: none; border-radius: 1px; }
 	.swatch.budget, .area .budget { height: 2px; background: repeating-linear-gradient(90deg, var(--spin-text) 0 5px, transparent 5px 9px); }
-	.swatch.budget { width: 14px; border-radius: 0; }
-	.plot { --tall: 96px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--spin-space-2xs); }
+	.swatch.budget { width: .875rem; border-radius: 0; }
+	.plot { --tall: 6rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--spin-space-2xs); }
 	.rank-axis { font: var(--spin-rank-axis-weight) var(--spin-rank-axis-size)/var(--spin-rank-axis-lh) var(--spin-rank-axis-font); letter-spacing: var(--spin-rank-axis-tracking); text-transform: var(--spin-rank-axis-case); color: var(--spin-muted); white-space: nowrap; }
 	.plot .y { display: flex; flex-direction: column-reverse; justify-content: space-between; margin: calc(-.5 * var(--spin-rank-axis-lh)) var(--spin-space-sm) calc(-.5 * var(--spin-rank-axis-lh)) 0; text-align: right; }
-	.plot.tall { --tall: 144px; }
+	.plot.tall { --tall: 9rem; }
 	.area { position: relative; height: var(--tall); border-radius: var(--spin-radius-xs); }
 	.area > :is(.band, .rule, .budget) { position: absolute; }
 	.rule { left: 0; right: 0; height: 1px; background: var(--spin-border); }
@@ -505,15 +509,15 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	& input[type=radio] { border-radius: 50%; }
 	& input:is(:checked, [type=checkbox]:indeterminate) { border-color: var(--spin-accent); background: var(--spin-accent); }
 	& input:is(:checked, [type=checkbox]:indeterminate)::after { content: ''; width: var(--spin-space-xs); height: var(--spin-space-xs); border-radius: 50%; background: currentColor; }
-	& input[type=checkbox]:checked::after { box-sizing: border-box; width: 10px; height: 6px; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 0; background: none; transform: translateY(-1px) rotate(-45deg); }
-	& input[type=checkbox]:indeterminate::after { width: 8px; height: 2px; border: 0; border-radius: 1px; background: currentColor; transform: none; }
+	& input[type=checkbox]:checked::after { box-sizing: border-box; width: .625rem; height: .375rem; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 0; background: none; transform: translateY(-1px) rotate(-45deg); }
+	& input[type=checkbox]:indeterminate::after { width: .5rem; height: 2px; border: 0; border-radius: 1px; background: currentColor; transform: none; }
 	/* A switch turns what it names on and off as it is pressed: off a ring in an empty track, on the
 	   accent with a tick in its knob, which has moved to the other end. */
 	.switch { position: relative; display: inline-flex; align-items: center; width: calc(2 * var(--spin-space-xl) - var(--spin-space-2xs)); height: var(--spin-space-xl); padding: var(--spin-space-3xs); flex: none; border: 1px solid var(--spin-border-strong); border-radius: calc(var(--spin-space-xl) / 2); background: var(--spin-surface); color: var(--spin-accent); cursor: pointer; }
-	.switch i { display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--spin-muted); border-radius: 50%; }
-	.switch svg { width: 12px; height: 12px; stroke-width: 3; visibility: hidden; }
+	.switch i { display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border: 2px solid var(--spin-muted); border-radius: 50%; }
+	.switch svg { width: .75rem; height: .75rem; stroke-width: 3; visibility: hidden; }
 	.switch[aria-checked=true] { border-color: var(--spin-accent); background: var(--spin-accent); }
-	.switch[aria-checked=true] i { border-color: var(--spin-on-accent); background: var(--spin-on-accent); transform: translateX(20px); }
+	.switch[aria-checked=true] i { border-color: var(--spin-on-accent); background: var(--spin-on-accent); transform: translateX(1.25rem); }
 	.switch[aria-checked=true] svg { visibility: visible; }
 	/* One that cannot be changed keeps its shape and its mark, on a disabled field's ground and in its
 	   edge, the mark a step quieter than what it is beside: in dark that ground is the panel's own. */
@@ -590,7 +594,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	   row's result, said in a line with what undoes it. */
 	.row-confirm { --c: var(--spin-accent); --tint: var(--spin-selected); position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--spin-space-lg) var(--spin-space-xl); padding: var(--spin-inset-card); border: 1px solid var(--c); border-radius: var(--spin-radius); background: var(--tint); box-shadow: var(--spin-shadow-overlay); white-space: normal; }
 	.row-confirm.takes { --c: var(--spin-destructive); --tint: var(--spin-confirm-danger); }
-	.row-confirm::before { content: ''; position: absolute; top: -6px; left: var(--spin-space-xl); width: 10px; height: 10px; border: solid var(--c); border-width: 1px 0 0 1px; border-radius: 2px 0 0; background: var(--tint); transform: rotate(45deg); }
+	.row-confirm::before { content: ''; position: absolute; top: -.375rem; left: var(--spin-space-xl); width: .625rem; height: .625rem; border: solid var(--c); border-width: 1px 0 0 1px; border-radius: 2px 0 0; background: var(--tint); transform: rotate(45deg); }
 	.row-confirm .asks { display: flex; flex: 1 1 var(--spin-width-card-min); flex-direction: column; gap: var(--spin-space-md); min-width: 0; }
 	.row-confirm :is(h3, p, .kv) { margin: 0; }
 	.row-confirm p { max-width: var(--spin-measure); }
@@ -620,21 +624,24 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.tools > div:has(> label > input, > label + label) { column-gap: var(--spin-space-lg); }
 	.tools label:has(> input[type=checkbox]) { color: inherit; cursor: pointer; }
 
-	/* Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
+	/* A width is in rem, as the sizes in it are, so a page takes the form that fits its text.
+	   Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
 	   as a block. A column of navigation beside a table of six columns needs a desktop: on a tablet
 	   or a small laptop the two cut the table off at its end, where a row's next step is. */
-	@container app (width < 1280px) {
+	@container app (width < 80rem) {
 		.shell { grid-template-columns: minmax(0, 1fr); }
 		.side { display: none; }
 		.bar .menu { display: inline-flex; }
 		.table thead { display: none; }
-		.table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
+		/* Its name is whole, and what its state says after its chip goes under it where both do not fit. */
+		.table tr { display: grid; grid-template-columns: minmax(min-content, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
 		.table tbody tr + tr { border-top: 1px solid var(--spin-hairline); }
 		.table tbody tr.sub { padding-top: 0; border-top: 0; }
 		.table td, .table tbody tr + tr td, .table td:is(:first-child, :last-child), .table.log td:not(:last-child), .table:is(.log, .short) td { width: auto; height: auto; padding: 0; border: 0; }
 		.table td.span, .table td:last-child, .table tr:is(.group, .sub) td { grid-column: 1 / -1; min-width: 0; }
 		.table td.hour:has(.none) { display: none; }
 		.table td.lead { order: -1; }
+		.table td:has(> .chip) { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: var(--spin-space-xs); }
 		/* A team's or a project's facts are a line under its name, each figure with what it counts. */
 		.table.kinds tr { position: relative; display: flex; flex-wrap: wrap; gap: var(--spin-space-3xs) var(--spin-space-md); padding-left: calc(var(--spin-space-lg) + (var(--level, 0) + 1) * var(--step)); }
 		.table.kinds :is(td, td:last-child, .num) { flex: none; width: auto; height: auto; }
@@ -652,16 +659,18 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	   workspaces' six columns fit beside it only without Where, which a workspace's page says, and
 	   with a row's verb, its button and its menu side by side: each has its own inset, and Suspend
 	   is wider than the Stop it took the place of. */
-	@container app (width < 1440px) {
+	@container app (width < 90rem) {
 		.table .wide { display: none; }
 	}
-	@container app (1280px <= width < 1440px) {
+	@container app (80rem <= width < 90rem) {
 		.table .actions { gap: 0; }
 	}
 	/* A phone (layout.phone, under layout.tablet): every section one column, a row's value under its
 	   name, and no key hints, since a phone has no keys. */
-	@container app (width < 768px) {
+	@container app (width < 48rem) {
 		.crumb .desk, kbd, .sec-note, .rail { display: none; }
+		/* A page's places are reached by moving them, and the one it is on is in view. */
+		.tabs { overflow-x: auto; scrollbar-width: none; }
 		.bar { padding: 0 var(--spin-space-lg); }
 		.btn, .seg button, .verb, .tabs a { min-height: var(--spin-target-touch); }
 		.btn.icon { width: var(--spin-target-touch); }
@@ -737,20 +746,20 @@ b, strong { font-weight: var(--spin-weight-strong); }
 .sheet a { color: var(--spin-accent-text); text-underline-offset: .2em; }
 .sheet code { font-family: var(--spin-font-mono); font-size: .9em; }
 .sheet h1 { font: var(--spin-heading-weight) var(--spin-text-h2)/1.2 var(--spin-font-heading); letter-spacing: var(--spin-heading-tracking); margin: 1.5rem 0 .75rem; }
-.sheet h2 { font: var(--spin-heading-weight) 16px/1.4 var(--spin-font-heading); margin: 2rem 0 .5rem; }
+.sheet h2 { font: var(--spin-heading-weight) 1rem/1.4 var(--spin-font-heading); margin: 2rem 0 .5rem; }
 .sheet p { margin: 0 0 1rem; }
-.sheet .back { font: 500 13px var(--spin-font-mono); }
+.sheet .back { font: 500 .8125rem var(--spin-font-mono); }
 .sheet .go { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
-.sheet .note { font-size: 13px; color: var(--spin-muted); }
+.sheet .note { font-size: .8125rem; color: var(--spin-muted); }
 .sheet details { margin-top: 1.5rem; border-top: 1px solid var(--spin-hairline); padding-top: 1rem; }
-.sheet summary { cursor: pointer; font: 500 13px var(--spin-font-mono); }
-.sheet details p, .sheet details li { font-size: 14px; color: var(--spin-muted); }
-.sheet input[type=text] { font: 16px var(--spin-font-sans); color: var(--spin-text); background: var(--spin-field); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-target-touch); padding: 0 12px; width: 100%; }
+.sheet summary { cursor: pointer; font: 500 .8125rem var(--spin-font-mono); }
+.sheet details p, .sheet details li { font-size: .875rem; color: var(--spin-muted); }
+.sheet input[type=text] { font: 1rem var(--spin-font-sans); color: var(--spin-text); background: var(--spin-field); border: 1px solid var(--spin-border-strong); border-radius: var(--spin-radius-sm); height: var(--spin-target-touch); padding: 0 12px; width: 100%; }
 .answers { display: grid; gap: .5rem; margin: 1.5rem 0; }
-.answers .btn { justify-content: flex-start; height: var(--spin-target-touch); font-size: 15px; }
-.tally { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--spin-font-sans); font-variant-numeric: var(--spin-numeric); }
+.answers .btn { justify-content: flex-start; height: var(--spin-target-touch); font-size: .9375rem; }
+.tally { width: 100%; border-collapse: collapse; font: .8125rem/1.45 var(--spin-font-sans); font-variant-numeric: var(--spin-numeric); }
 .tally th, .tally td { padding: .45rem .4rem; border-bottom: 1px solid var(--spin-hairline); text-align: right; }
-.tally th { font-weight: 500; font-size: 12px; color: var(--spin-muted); vertical-align: bottom; }
+.tally th { font-weight: 500; font-size: .75rem; color: var(--spin-muted); vertical-align: bottom; }
 .tally th:first-child, .tally td:first-child { text-align: left; }
 .tally td:first-child { color: var(--spin-text); }
 .tally .zero { color: var(--spin-muted); }

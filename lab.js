@@ -621,7 +621,7 @@ const on = (r) => machines.filter((w) => w.runner === r.name && w.state !== 'fai
 const held = (r) => on(r).filter(runs).reduce(({ vcpus, gb }, w) => ({ vcpus: vcpus + w.vcpus, gb: gb + w.gb }), { vcpus: 0, gb: 0 });
 const free = builder.gb - held(builder).gb;
 const heldSays = `${held(builder).vcpus} of ${builder.vcpus} vCPUs and ${held(builder).gb} of ${builder.gb} GB`;
-const gone = `${hostA.name}, ${hostB.name}`;
+const gone = `${mono(hostA.name)}, ${mono(hostB.name)}`;
 const clockFails = `“Clock kept in time” fails: its clock may be ${builder.clockOffMs} ms off its time source.`;
 const cordoned = 'it takes no new workspace, and reads Draining until Activate takes it back.';
 

@@ -88,7 +88,7 @@ repository's pages in `dist/fonts.css`, and a page that declares a face of its o
 `go test`) at three weights that
 say rank (600 what a page is and what a person reads first in a row or a card, 500 what is pressed
 and what a machine says beside a name in the mono, 400 the rest; `--spin-weight-*`), a 16 px reading
-size (below it iOS zooms into a focused input) and 13 px for the dashboard, a dashboard page's ranks and its
+size (below it iOS zooms into a focused input) and 14 px for the dashboard, a dashboard page's ranks and its
 figure, each one size at one weight (`[type].rank`, `--spin-rank-<rank>-{font,size,lh,weight,tracking,case}`),
 a 72ch measure, 24 px for any pointer target and 44 px on a coarse pointer (WCAG 2.2, 2.5.8 and
 2.5.5).
@@ -99,8 +99,12 @@ the steps a component's parts are spaced by (`--spin-space-*`); a page's frame -
 (`--spin-bar`), the least a card is (`--spin-width-card-min`), a fact's label
 (`--spin-width-key`), a search field (`--spin-width-search`); a state's mark (`--spin-mark`), the spot's signal and figures
 (`--spin-signal-*`, `--spin-width-figure`) and a machine's last hour (`--spin-usage-width`,
-`--spin-usage-height`); and the two sidebars, the docs' in rem (`--spin-sidebar`, and
-Starlight's `--sl-sidebar-width`) and the app's in px (`--spin-sidebar-app`). What a page gives in
+`--spin-usage-height`); and the two sidebars, the docs' (`--spin-sidebar`, and
+Starlight's `--sl-sidebar-width`) and the app's (`--spin-sidebar-app`). They are in px in
+`palette.toml` and in `tokens.json`, and in rem over 16 in every stylesheet, so all of them are as
+large as the root: a consumer sets its root to `--spin-root`, which is the reader's own text size, and
+up to 112.5% of it in a window from 1600 to 1800 px wide (`[layout].root`). A hairline, a corner, a
+shadow and the least a target is stay px. What a page gives in
 room is its density, comfortable on the root and compact under `[data-density='compact']`: its
 insets, its gaps, a row of one line, of two and with a last hour (`--spin-row`,
 `--spin-row-two`, `--spin-row-item` and the rest). Three lines, by what
