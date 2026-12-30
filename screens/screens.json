@@ -1,7 +1,7 @@
 {
-	"release": "v20261228.01",
-	"commit": "8b2d40dcd4ce4a3a5427f28971293c78a371857f",
-	"tag": "screens-v20261228.01-8b2d40dcd4ce",
+	"release": "v20261230.01",
+	"commit": "6a0940aeca206dd320d33d2dbd93d5d03c36e3ec",
+	"tag": "screens-v20261230.01-6a0940aeca20",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
