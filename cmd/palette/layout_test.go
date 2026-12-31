@@ -100,7 +100,7 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	var tokens struct {
 		Layout struct {
 			SidebarApp, Sidebar, RadiusSm, Radius int
-			Density                               map[string]map[string]int
+			Room                                  map[string]int
 		}
 		Controls map[string]int
 	}
@@ -110,7 +110,7 @@ func TestEveryOutputCarriesTheSizesItsConsumerDraws(t *testing.T) {
 	for name, got := range map[string][2]int{
 		"SidebarApp": {tokens.Layout.SidebarApp, p.Layout.SidebarApp}, "Sidebar": {tokens.Layout.Sidebar, p.Layout.Sidebar},
 		"RadiusSm": {tokens.Layout.RadiusSm, p.Layout.RadiusSm}, "Radius": {tokens.Layout.Radius, p.Layout.Radius},
-		"Density.comfortable.row": {tokens.Layout.Density["comfortable"]["row"], p.Layout.Density["comfortable"]["row"]},
+		"Room.row": {tokens.Layout.Room["row"], p.Layout.Room["row"]},
 	} {
 		if got[0] != got[1] {
 			t.Errorf("tokens.json: layout.%s is %d, want %d", name, got[0], got[1])
@@ -173,51 +173,39 @@ func TestALetterIsNeverSmallerZoomedIn(t *testing.T) {
 	}
 }
 
-// A page drawn in either density has every size: each output that draws a dashboard carries
-// comfortable on its root and compact under its attribute, each with every size palette.toml sets.
-func TestEveryOutputCarriesBothDensities(t *testing.T) {
+// Each output that draws a dashboard carries on its root every size of the room palette.toml gives,
+// and nowhere else: a page has one.
+func TestEveryOutputCarriesTheRoomOnItsRoot(t *testing.T) {
 	p := readPalette(t)
 	files := written(t, p)
 	for _, file := range []string{"tokens.css", "dashboard.css"} {
-		found := map[string]bool{}
-		for _, b := range blocks(files[file]) {
-			for _, name := range densities {
-				sel := fmt.Sprintf("[data-density='%s']", name)
-				if name == densities[0] {
-					sel = ":root, " + sel
-				}
-				if b.selector != sel {
-					continue
-				}
-				found[name] = true
-				for _, k := range densitySizes {
-					want := fmt.Sprintf("%grem", float64(p.Layout.Density[name][k])/16)
-					if got := b.vars["spin-"+strings.ReplaceAll(k, "_", "-")]; got != want {
-						t.Errorf("%s %s: --spin-%s is %q, want %q", file, sel, k, got, want)
-					}
+		for _, k := range roomSizes {
+			name, want := "spin-"+strings.ReplaceAll(k, "_", "-"), fmt.Sprintf("%grem", float64(p.Layout.Room[k])/16)
+			on := map[string]string{}
+			for _, b := range blocks(files[file]) {
+				if v, ok := b.vars[name]; ok {
+					on[b.selector] = v
 				}
 			}
-		}
-		for _, name := range densities {
-			if !found[name] {
-				t.Errorf("%s has no block for %s", file, name)
+			if len(on) != 1 || on[":root"] != want {
+				t.Errorf("%s: --%s is %v, want %q on :root alone", file, name, on, want)
 			}
 		}
 	}
 }
 
-// A density that leaves a size out, a space step that is missing, and a movement that runs for 5 s
+// A room that leaves a size out, a space step that is missing, and a movement that runs for 5 s
 // or longer are refused before anything is written.
 func TestASizeLeftOutOrAMovementThatDoesNotStopIsRefused(t *testing.T) {
 	for what, tc := range map[string]struct {
 		plant func(*palette)
 		write func(palette) string
 	}{
-		"compact without its row":  {func(p *palette) { delete(p.Layout.Density["compact"], "row") }, densityBlocks},
-		"a density nothing writes": {func(p *palette) { p.Layout.Density["roomy"] = p.Layout.Density["compact"] }, densityBlocks},
-		"a space step missing":     {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
-		"a blink for 6 s":          {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, motionVars},
-		"a blink that never runs":  {func(p *palette) { p.Motion.Blink.Times = 0 }, motionVars},
+		"a room without its row":  {func(p *palette) { delete(p.Layout.Room, "row") }, roomVars},
+		"a size nothing writes":   {func(p *palette) { p.Layout.Room["roomy"] = 1 }, roomVars},
+		"a space step missing":    {func(p *palette) { delete(p.Layout.Space, "md") }, spaceVars},
+		"a blink for 6 s":         {func(p *palette) { p.Motion.Blink = movement{Period: 1000, Times: 6} }, motionVars},
+		"a blink that never runs": {func(p *palette) { p.Motion.Blink.Times = 0 }, motionVars},
 	} {
 		t.Run(what, func(t *testing.T) {
 			p := readPalette(t)

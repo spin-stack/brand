@@ -311,8 +311,6 @@
 	--spin-space-lg: 1rem;
 	--spin-space-xl: 1.5rem;
 	--spin-space-2xl: 2rem;
-}
-:root, [data-density='comfortable'] {
 	--spin-inset-page: 2rem;
 	--spin-gap-head: 2rem;
 	--spin-gap-section: 2.75rem;
@@ -323,18 +321,6 @@
 	--spin-row: 2.25rem;
 	--spin-row-two: 3.25rem;
 	--spin-row-item: 4rem;
-}
-[data-density='compact'] {
-	--spin-inset-page: 1.5rem;
-	--spin-gap-head: 1.25rem;
-	--spin-gap-section: 1.75rem;
-	--spin-gap: 0.75rem;
-	--spin-inset-card: 1rem;
-	--spin-inset-spot: 1rem;
-	--spin-inset-cell: 1rem;
-	--spin-row: 2rem;
-	--spin-row-two: 2.75rem;
-	--spin-row-item: 3.25rem;
 }
 @media (prefers-reduced-motion: reduce) {
 	:root {

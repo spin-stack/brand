@@ -286,8 +286,8 @@ func tokensCSS(p palette, dark, light map[string]rgb) string {
 	b.WriteString(controlVars(p))
 	b.WriteString(spaceVars(p))
 	b.WriteString(motionVars(p))
+	b.WriteString(roomVars(p))
 	b.WriteString("}\n")
-	b.WriteString(densityBlocks(p))
 	b.WriteString(reducedMotion(p))
 	return b.String()
 }
@@ -508,8 +508,8 @@ func dashboardCSS(p palette, dark, light map[string]rgb) string {
 	fmt.Fprintf(&b, "\t--spin-numeric: %s;\n", p.Type.Numeric)
 	b.WriteString(motionVars(p))
 	b.WriteString(spaceVars(p))
+	b.WriteString(roomVars(p))
 	b.WriteString("}\n")
-	b.WriteString(densityBlocks(p))
 	b.WriteString(reducedMotion(p))
 	return b.String()
 }
@@ -675,7 +675,7 @@ func fontsCSS(p palette) string {
 	return b.String()
 }
 
-// appSizeVars is the app's sizes that do not change with its density: the navigation's width, the
+// appSizeVars is the app's sizes that are not its room: the navigation's width, the
 // bar over a page, how wide a page, a panel, a card, the rail beside a page's sections, a fact's
 // label and a search field may be, the spot's grid and signal, a state's mark and a machine's last
 // hour. A size a consumer has no variable for is one it writes itself, and then it
@@ -754,35 +754,18 @@ func spaceVars(p palette) string {
 	return b.String()
 }
 
-// densityBlocks is each density's sizes as --spin-<size>: comfortable on the root and under
-// [data-density='comfortable'], compact under [data-density='compact'], which comes after it and so
-// wins where both match. A density that leaves a size out, or sets one nothing writes, panics.
-func densityBlocks(p palette) string {
-	if len(p.Layout.Density) != len(densities) {
-		panic(fmt.Sprintf("palette.toml's layout.density has %d densities, and the outputs write %v", len(p.Layout.Density), densities))
+// roomVars is the room a page gives as --spin-<size>. A size left out, or one nothing writes, panics.
+func roomVars(p palette) string {
+	if len(p.Layout.Room) != len(roomSizes) {
+		panic(fmt.Sprintf("palette.toml's layout.room sets %d sizes, and the outputs write %v", len(p.Layout.Room), roomSizes))
 	}
 	var b strings.Builder
-	for i, name := range densities {
-		sizes, ok := p.Layout.Density[name]
+	for _, k := range roomSizes {
+		v, ok := p.Layout.Room[k]
 		if !ok {
-			panic("palette.toml's layout.density has no " + name)
+			panic("palette.toml's layout.room has no " + k)
 		}
-		if len(sizes) != len(densitySizes) {
-			panic(fmt.Sprintf("palette.toml's layout.density.%s sets %d sizes, and the outputs write %v", name, len(sizes), densitySizes))
-		}
-		sel := fmt.Sprintf("[data-density='%s']", name)
-		if i == 0 {
-			sel = ":root, " + sel
-		}
-		fmt.Fprintf(&b, "%s {\n", sel)
-		for _, k := range densitySizes {
-			v, ok := sizes[k]
-			if !ok {
-				panic("palette.toml's layout.density." + name + " has no " + k)
-			}
-			fmt.Fprintf(&b, "\t--spin-%s: %s;\n", strings.ReplaceAll(k, "_", "-"), rem(v))
-		}
-		b.WriteString("}\n")
+		fmt.Fprintf(&b, "\t--spin-%s: %s;\n", strings.ReplaceAll(k, "_", "-"), rem(v))
 	}
 	return b.String()
 }

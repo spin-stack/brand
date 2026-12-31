@@ -87,7 +87,7 @@ The operator chose three things on 2026-12-04: Geist and Geist Mono are the face
 
 ## The patterns
 
-`dist/patterns.json` is what spin's dashboard is held to: for each pattern of the console, the style Chromium computes for it in light and in dark, at 1440 px and the comfortable density, with the faces loaded. `target/shoot.mjs` says which element of which screen each pattern is (`patterns`) and what it is read at (`properties`). The values are `getComputedStyle`'s own strings. The dashboard draws the same patterns with its components, reads them the same way, and fails on a difference it does not explain.
+`dist/patterns.json` is what spin's dashboard is held to: for each pattern of the console, the style Chromium computes for it in light and in dark, at 1440 px, with the faces loaded. `target/shoot.mjs` says which element of which screen each pattern is (`patterns`) and what it is read at (`properties`). The values are `getComputedStyle`'s own strings. The dashboard draws the same patterns with its components, reads them the same way, and fails on a difference it does not explain.
 
 A pattern is read where the console puts it, so what it inherits is the console's:
 
