@@ -56,6 +56,15 @@
 		},
 		{
 			"screen": "add-team-member",
+			"theme": "light",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
+			"count": 1
+		},
+		{
+			"screen": "add-team-member",
 			"theme": "dark",
 			"width": "mobile",
 			"kind": "target",
@@ -73,6 +82,15 @@
 			"count": 1
 		},
 		{
+			"screen": "add-team-member",
+			"theme": "dark",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
+			"count": 1
+		},
+		{
 			"screen": "admin-audit",
 			"theme": "light",
 			"width": "mobile",
@@ -241,7 +259,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -268,7 +286,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -295,7 +313,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -313,7 +331,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -340,7 +358,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -367,7 +385,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -394,7 +412,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-logs",
@@ -412,7 +430,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "admin-metrics",
@@ -421,7 +439,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.contents.@sm:flex \u003e div.min-w-0.max-w-full \u003e span.flex.flex-wrap \u003e a.text-link.hover:underline \"What to do\"",
-			"count": 2
+			"count": 1
 		},
 		{
 			"screen": "admin-metrics",
@@ -492,7 +510,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -501,7 +519,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -510,7 +528,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -519,7 +537,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -528,7 +546,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -537,7 +555,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -546,7 +564,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -555,7 +573,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -564,7 +582,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -573,7 +591,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -582,7 +600,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 2
 		},
 		{
@@ -591,7 +609,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-45-39\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-31-153\"",
 			"count": 4
 		},
 		{
@@ -956,6 +974,15 @@
 		},
 		{
 			"screen": "ask-for-host-shell",
+			"theme": "light",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Administration\"",
+			"count": 1
+		},
+		{
+			"screen": "ask-for-host-shell",
 			"theme": "dark",
 			"width": "mobile",
 			"kind": "target",
@@ -973,48 +1000,48 @@
 			"count": 1
 		},
 		{
-			"screen": "change-member-role",
-			"theme": "light",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "change-member-role",
-			"theme": "light",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "change-member-role",
+			"screen": "ask-for-host-shell",
 			"theme": "dark",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "change-member-role",
-			"theme": "dark",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "change-member-role",
-			"theme": "dark",
-			"width": "large",
+			"width": "desktop",
 			"kind": "target",
 			"value": "under 24px",
-			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Administration\"",
+			"count": 1
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "light",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
+			"count": 1
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "light",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
+			"count": 1
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "dark",
+			"width": "mobile",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
+			"count": 1
+		},
+		{
+			"screen": "change-member-role",
+			"theme": "dark",
+			"width": "tablet",
+			"kind": "target",
+			"value": "under 44px",
+			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
 			"count": 1
 		},
 		{
@@ -1123,6 +1150,15 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.pattern-panel.group/panel \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 2
+		},
+		{
+			"screen": "create-size",
+			"theme": "dark",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Administration\"",
 			"count": 2
 		},
 		{
@@ -1357,6 +1393,15 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.pattern-panel.group/panel \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 2
+		},
+		{
+			"screen": "edit-size",
+			"theme": "light",
+			"width": "large",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Administration\"",
 			"count": 2
 		},
 		{
@@ -1834,7 +1879,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1861,7 +1906,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1888,7 +1933,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1906,7 +1951,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1933,7 +1978,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1960,7 +2005,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -1987,7 +2032,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "search-syntax",
@@ -2005,7 +2050,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 7
+			"count": 8
 		},
 		{
 			"screen": "settings",
@@ -2149,15 +2194,6 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "team-member-menu",
-			"theme": "dark",
-			"width": "large",
-			"kind": "target",
-			"value": "under 24px",
-			"selector": "div.flex.min-w-0 \u003e header.flex.h-(--spin-bar) \u003e nav.flex.min-w-0 \u003e a.flex.min-w-6 \"Shared Team 1\"",
 			"count": 1
 		},
 		{
