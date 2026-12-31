@@ -178,12 +178,8 @@ type rank struct {
 // ranks is a dashboard page's ranks in the order it is read: the names the outputs write them by.
 var ranks = []string{"title", "verdict", "section", "name", "body", "label", "figure", "axis"}
 
-// densities is the room a page gives, and densitySizes the sizes each sets, in the order the
-// outputs write them: every density sets every one, so a page drawn in either has each.
-var (
-	densities    = []string{"comfortable", "compact"}
-	densitySizes = []string{"inset_page", "gap_head", "gap_section", "gap", "inset_card", "inset_spot", "inset_cell", "row", "row_two", "row_item"}
-)
+// roomSizes is the room a page gives ([layout.room]), in the order the outputs write it.
+var roomSizes = []string{"inset_page", "gap_head", "gap_section", "gap", "inset_card", "inset_spot", "inset_cell", "row", "row_two", "row_item"}
 
 // spaceSteps is the steps a component's parts are spaced by ([layout.space]), smallest first.
 var spaceSteps = []string{"3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl"}
@@ -263,9 +259,9 @@ type palette struct {
 		WidthAside             int `toml:"width_aside"`
 		WidthPanelMin          int `toml:"width_panel_min"`
 		WidthCardMin           int `toml:"width_card_min"`
-		// Each density's sizes by the names in densitySizes, and the space steps by spaceSteps.
-		Density map[string]map[string]int
-		Space   map[string]int
+		// The room a page gives by the names in roomSizes, and the space steps by spaceSteps.
+		Room  map[string]int
+		Space map[string]int
 	}
 	// A control's geometry: the heights of a button or an input, the icon in it, the gap between
 	// an icon and its word, and a key hint's cap.

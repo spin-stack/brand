@@ -527,7 +527,7 @@ width_panel_min = 560   # px
 # desktop's column, three where three need the person, one on a phone. Everything else is a row.
 width_card_min = 240    # px
 # A list of many - tasks, workspaces, runners, snapshots - is rows in one panel: a list is read by
-# scanning down it. A row is as high as what it holds (layout.density): one line, a log's line or a
+# scanning down it. A row is as high as what it holds (layout.room): one line, a log's line or a
 # fact; two lines, a setting or a detail, a name over what it governs; or a row with its last
 # hour, a workspace. A hairline between rows, which
 # at two lines is what tells one from the next, and one under the column heads.
@@ -544,15 +544,12 @@ width_card_min = 240    # px
 # is lifted off its row (`surface` in light, `overlay` in dark), so it is told from it. On a touch
 # screen the row grows to `target_touch`.
 #
-# A density is the room a page gives: comfortable for a person who visits it, compact for one who
-# lives in it all day. Each is the same set of sizes, written as --spin-<name>, with "_" as
-# "-": comfortable on the root, compact under [data-density='compact']. Type does not change with
-# density: each rank is one size on every page.
+# The room a page gives is one set of sizes, written as --spin-<name>, with "_" as "-".
 #
 # What a card, a row, a table and a toolbar say begins at one x down the page: a card's inset and a
-# cell's are one number in either density. They were 16, 16, 12 and 12, three left edges in one
+# cell's are one number. They were 16, 16, 12 and 12, three left edges in one
 # column (2026-12-25).
-[layout.density.comfortable]
+[layout.room]
 inset_page = 32         # the page's inset, from the navigation and under the bar
 gap_head = 32           # under the page's head, over its spot
 gap_section = 44        # over a section's heading
@@ -563,17 +560,6 @@ inset_cell = 20         # a row's, a table's and a toolbar's inset at either end
 row = 36                # a row of one line
 row_two = 52            # a row of two lines: two 20 px lines and 6 px over and under
 row_item = 64           # a row with a machine's last hour
-[layout.density.compact]
-inset_page = 24
-gap_head = 20
-gap_section = 28
-gap = 12
-inset_card = 16
-inset_spot = 16
-inset_cell = 16
-row = 32
-row_two = 44
-row_item = 52
 # The steps a component's own parts are spaced by - an icon from its word, a title from its line, a
 # card's head from its name - written as --spin-space-<step>. A space no step names is a
 # number a page wrote for itself.

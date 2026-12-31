@@ -105,7 +105,7 @@ Starlight's `--sl-sidebar-width`) and the app's (`--spin-sidebar-app`). They are
 large as the root: a consumer sets its root to `--spin-root`, which is the reader's own text size, and
 up to 112.5% of it in a window from 1600 to 1800 px wide (`[layout].root`). A hairline, a corner, a
 shadow and the least a target is stay px. What a page gives in
-room is its density, comfortable on the root and compact under `[data-density='compact']`: its
+room is one set of sizes on the root (`[layout.room]`): its
 insets, its gaps, a row of one line, of two and with a last hour (`--spin-row`,
 `--spin-row-two`, `--spin-row-item` and the rest). Three lines, by what
 each must be seen against: `hairline` separates on the page and is held against the page alone,
