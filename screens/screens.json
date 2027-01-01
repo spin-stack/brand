@@ -1,7 +1,7 @@
 {
-	"release": "v20270101.02",
-	"commit": "5a3773f0e9d442897bf22a7fc8ad7727aab257bd",
-	"tag": "screens-v20270101.02-5a3773f0e9d4",
+	"release": "v20270101.03",
+	"commit": "e322744f618b6adf1b8d8f99cdabb1747264b24b",
+	"tag": "screens-v20270101.03-e322744f618b",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -739,6 +739,14 @@
 		"workspace-logs.light.large.png",
 		"workspace-logs.light.mobile.png",
 		"workspace-logs.light.tablet.png",
+		"workspace-machine.dark.desktop.png",
+		"workspace-machine.dark.large.png",
+		"workspace-machine.dark.mobile.png",
+		"workspace-machine.dark.tablet.png",
+		"workspace-machine.light.desktop.png",
+		"workspace-machine.light.large.png",
+		"workspace-machine.light.mobile.png",
+		"workspace-machine.light.tablet.png",
 		"workspace-settings.dark.desktop.png",
 		"workspace-settings.dark.large.png",
 		"workspace-settings.dark.mobile.png",
@@ -879,6 +887,13 @@
 			"title": "A stopped workspace",
 			"area": "workspaces",
 			"route": "/workspaces/$id",
+			"kind": "page"
+		},
+		{
+			"name": "workspace-machine",
+			"title": "A running workspace's machine",
+			"area": "workspaces",
+			"route": "/workspaces/$id/machine",
 			"kind": "page"
 		},
 		{
