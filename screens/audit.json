@@ -268,7 +268,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 541
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -295,7 +295,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 541
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -367,7 +367,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 541
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -394,7 +394,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 541
+			"count": 533
 		},
 		{
 			"screen": "admin-logs",
@@ -510,7 +510,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -519,7 +519,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -528,7 +528,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -537,7 +537,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -546,7 +546,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -555,7 +555,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -564,7 +564,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -573,7 +573,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -582,7 +582,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -591,7 +591,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -600,7 +600,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 2
 		},
 		{
@@ -609,7 +609,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-38-51\"",
 			"count": 4
 		},
 		{
@@ -763,7 +763,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -781,7 +781,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -790,7 +790,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -799,7 +799,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -808,7 +808,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -826,7 +826,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -835,7 +835,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "admin-traces",
@@ -844,7 +844,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "tr.h-(--spin-row).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e div.flex.h-6 \u003e div.flex.min-w-0",
-			"count": 10
+			"count": 11
 		},
 		{
 			"screen": "ask-for-host-shell",
@@ -1059,8 +1059,8 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 2
+			"selector": "form.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 1
 		},
 		{
 			"screen": "create-snapshot",
@@ -1068,8 +1068,8 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 2
+			"selector": "form.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 1
 		},
 		{
 			"screen": "create-snapshot",
@@ -1077,8 +1077,8 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 2
+			"selector": "form.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 1
 		},
 		{
 			"screen": "create-snapshot",
@@ -1086,8 +1086,8 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 2
+			"selector": "form.flex.flex-col \u003e div.flex.flex-col \u003e div.flex.gap-2 \u003e input.inline-grid.size-(--spin-control-icon)",
+			"count": 1
 		},
 		{
 			"screen": "create-team",
@@ -1528,42 +1528,6 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "div.min-w-0.basis-full \u003e div.grid.min-w-0 \u003e div.min-w-0 \u003e a.block.after:absolute \"Nested Team 1 /shared-te\"",
-			"count": 1
-		},
-		{
-			"screen": "invite-guest",
-			"theme": "light",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 1
-		},
-		{
-			"screen": "invite-guest",
-			"theme": "light",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 1
-		},
-		{
-			"screen": "invite-guest",
-			"theme": "dark",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
-			"count": 1
-		},
-		{
-			"screen": "invite-guest",
-			"theme": "dark",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-1-running\"",
 			"count": 1
 		},
 		{
@@ -1771,7 +1735,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1780,7 +1744,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 521
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1798,7 +1762,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1807,7 +1771,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 521
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1825,7 +1789,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1843,7 +1807,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1870,7 +1834,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1879,7 +1843,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 521
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1897,7 +1861,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1906,7 +1870,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 521
+			"count": 534
 		},
 		{
 			"screen": "search-syntax",
@@ -1924,7 +1888,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "search-syntax",
@@ -1942,7 +1906,7 @@
 			"kind": "radius",
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
-			"count": 6
+			"count": 7
 		},
 		{
 			"screen": "settings",
@@ -2144,6 +2108,24 @@
 		},
 		{
 			"screen": "workspace-actions-menu",
+			"theme": "light",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-actions-menu",
+			"theme": "light",
+			"width": "large",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-actions-menu",
 			"theme": "dark",
 			"width": "mobile",
 			"kind": "target",
@@ -2161,6 +2143,24 @@
 			"count": 1
 		},
 		{
+			"screen": "workspace-actions-menu",
+			"theme": "dark",
+			"width": "desktop",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
+			"count": 1
+		},
+		{
+			"screen": "workspace-actions-menu",
+			"theme": "dark",
+			"width": "large",
+			"kind": "target",
+			"value": "under 24px",
+			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
+			"count": 1
+		},
+		{
 			"screen": "workspace-logs",
 			"theme": "light",
 			"width": "mobile",
@@ -2339,42 +2339,6 @@
 			"value": "2px",
 			"selector": "div.relative.isolate \u003e div.relative.h-24 \u003e div.flex.h-full \u003e div.flex.min-w-0",
 			"count": 4
-		},
-		{
-			"screen": "workspace-settings",
-			"theme": "light",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
-			"count": 1
-		},
-		{
-			"screen": "workspace-settings",
-			"theme": "light",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
-			"count": 1
-		},
-		{
-			"screen": "workspace-settings",
-			"theme": "dark",
-			"width": "mobile",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
-			"count": 1
-		},
-		{
-			"screen": "workspace-settings",
-			"theme": "dark",
-			"width": "tablet",
-			"kind": "target",
-			"value": "under 44px",
-			"selector": "div.flex.flex-wrap \u003e span \u003e span.inline-flex.items-center \u003e a.inline-flex.items-center \"6901-e2e-running\"",
-			"count": 1
 		},
 		{
 			"screen": "workspace-stopped",
