@@ -117,7 +117,7 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.help:hover { background: var(--spin-row-hover); color: var(--spin-text); }
 	.help svg { width: calc(var(--spin-control-icon) - var(--spin-space-3xs)); height: calc(var(--spin-control-icon) - var(--spin-space-3xs)); }
 	/* What ends a row ends its words where the row's do: a verb and a menu are padded past them. */
-	.row2 .verbs:last-child > :is(.verb, .btn.icon):last-child, .actions > :is(.verb, .btn.icon):last-child, .copied > .btn { margin-right: calc(-1 * var(--spin-space-xs)); }
+	.row2 .verbs:last-child > :is(.verb, .btn.icon):last-child, .actions > :is(.verb, .btn.icon, .menu-at):last-child, .copied > .btn { margin-right: calc(-1 * var(--spin-space-xs)); }
 	.verb:disabled { opacity: .5; cursor: not-allowed; background: none; }
 	/* What floats over the page: a menu, on the overlay's plane with its shadow, under the button that
 	   opens it. A line has its icon and its word; what takes something away says so by its icon alone. */
@@ -282,6 +282,8 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	   edge firms, and it stays where it is: one that moved left the pointer on its foot. A card
 	   alone is no wider than a panel's least. */
 	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--spin-width-card-min), 1fr)); gap: var(--spin-gap); }
+	/* Four are two and two, since a quarter of the page is too narrow for what opens in a card. */
+	.cards:has(> .card:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(var(--spin-width-card-min), 40%), 1fr)); }
 	.cards:has(> :only-child) { grid-template-columns: minmax(0, var(--spin-width-panel-min)); }
 	.card { display: flex; flex-direction: column; min-width: 0; padding: var(--spin-inset-card); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius); background: var(--spin-surface); box-shadow: var(--spin-shadow-card); transition: border-color var(--spin-duration-fast) var(--spin-ease), box-shadow var(--spin-duration-fast) var(--spin-ease); }
 	.card:hover { border-color: var(--spin-border); box-shadow: var(--spin-shadow-lift); }
@@ -689,9 +691,10 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table.kinds .thing.over::after { inset: calc(var(--spin-space-md) + var(--spin-rank-name-lh)) auto 0 calc(var(--spin-space-lg) + var(--level, 0) * var(--step) + var(--line)); }
 		.table.kinds .num::after { content: ' ' attr(data-of); color: var(--spin-muted); }
 		.actions { justify-content: flex-start; }
+		.actions .menu-list { right: auto; left: 0; }
 		.cards:has(> .asked) { grid-template-columns: minmax(0, 1fr); }
 		.cards > .asked { order: 0; }
-		.table td:is(.proof, .evidence td) { justify-content: flex-start; }
+		.table td:is(.proof, .hold, .evidence td) { justify-content: flex-start; }
 		.cards > .asked > .row-confirm::before { left: var(--spin-space-xl); }
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws

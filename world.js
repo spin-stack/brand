@@ -137,8 +137,8 @@ export const kernelRefusals = [
 	{ workspace: 'ranking-model', owner: person.email, minutes: 26 * 60, hold: 'released', reasons: [{ reason: 'file_ioctl', count: 2 }] },
 ];
 
-// Kernel protection across the installation, as its administrators' page reads it (a proposal,
-// spin-stack/spin#4450's step 3). Each workspace has its kernel, sealed or plain, and where it runs
+// Kernel protection across the installation, as its administrators' page reads it
+// (spin-stack/spin#4450's step 3). Each workspace has its kernel, sealed or plain, and where it runs
 // what was last proved of it: held, failed, out of date (stale), or not asked since it started
 // (yet); one with none does not run, or is plain and cannot be proved. `proved` is how long ago that
 // was. `waits` is a policy it has not loaded yet. `quiet` is what each says on a day when nothing
@@ -148,9 +148,9 @@ export const kernel = {
 	workspaces: [
 		{ name: 'refunds-api', owner: 'maya@e2e.test', kernel: 'sealed', proof: 'failed', proved: 15, policies: [], failure: 'Its machine gave no proof when the installation asked for it.', quiet: { proof: 'holds', proved: 5 } },
 		{ name: 'search-index', owner: 'priya@e2e.test', kernel: 'sealed', proof: 'stale', proved: 50, policies: [], quiet: { proof: 'holds', proved: 5 } },
-		{ name: 'payments-ledger', owner: person.email, kernel: 'sealed', proof: 'yet', proved: 4, policies: ['kernel-crypto', 'tracing'], waits: 'tracing', quiet: { proof: 'holds', proved: 5, waits: undefined } },
 		{ name: 'ranking-model', owner: person.email, kernel: 'plain', running: true, policies: [], quiet: { kernel: 'sealed', proof: 'holds', proved: 5 } },
 		{ name: 'vmutils', owner: person.email, kernel: 'plain', policies: [], quiet: { kernel: 'sealed' } },
+		{ name: 'payments-ledger', owner: person.email, kernel: 'sealed', proof: 'yet', proved: 4, policies: ['kernel-crypto', 'tracing'], waits: 'tracing', quiet: { proof: 'holds', proved: 5, waits: undefined } },
 		{ name: 'payments-refunds', owner: person.email, kernel: 'sealed', proof: 'holds', proved: 5, policies: ['kernel-crypto'] },
 		{ name: 'webhooks', owner: person.email, kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },
 		{ name: 'chargebacks', owner: 'tom@e2e.test', kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },

@@ -185,7 +185,7 @@ const read = (scope) => {
 	// Nothing is cut off: no text clipped by its box, and none drawn past the box it is in, or past
 	// the page's edge.
 	if (frame.scrollWidth > frame.clientWidth + 1) out.push(`the page is ${frame.scrollWidth - frame.clientWidth} px wider than its frame`);
-	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .row2, .fact, .seg, .field, .readout, .editor, .row-confirm, .disclosure';
+	const boxes = '.card, .panel, .spot, .fig, .side, .bar, .head, .sec-head, td, th, .btn, .chip, kbd, .row2, .fact, .seg, .field, .readout, .editor, .row-confirm, .disclosure, .menu-list';
 	for (const el of frame.querySelectorAll('*')) {
 		if (!own(el) || !el.getClientRects().length) continue;
 		const s = getComputedStyle(el);
@@ -204,7 +204,7 @@ const read = (scope) => {
 	}
 	// A control or a drawing has no text of its own to be cut: it is cut when its box clips it, which
 	// a panel's rounded corner does to whatever runs past its edge.
-	for (const el of frame.querySelectorAll('.btn, .verb, .chip, kbd, .spark, .signal, input, select, textarea')) {
+	for (const el of frame.querySelectorAll('.btn, .verb, .chip, kbd, .menu-list, .spark, .signal, input, select, textarea')) {
 		if (!el.getClientRects().length) continue;
 		const box = el.parentElement.closest('.card, .panel, .spot, .side, .bar') ?? frame;
 		const [r, b] = [el.getBoundingClientRect(), box.getBoundingClientRect()];
@@ -528,7 +528,7 @@ const screens = ['workspaces', 'workspace', 'teams', 'team', 'project-new', 'reg
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'desktop', 'desktop'], ['workspace', 'desktop', 'phone'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
-	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-kernel', 'release'], ['admin-kernel', 'quiet'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
+	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-kernel', 'release'], ['admin-kernel', 'review'], ['admin-kernel', 'menu'], ['admin-kernel', 'quiet'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 // A verdict takes the place its skeleton held, whatever it says.
 await open('screen=workspaces&theme=light&state=loading');

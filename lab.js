@@ -94,10 +94,7 @@ const plot = ({ kind = '', what, stacks, ticks, places, end = '', over = '', rea
 const work = [['Workspaces', 'monitor'], ['Agents', 'bot']];
 const places = [['Overview', 'activity'], ['Runners', 'server'], ['Network', 'globe'], ['Kernel protection', 'shield'], ['Storage', 'database'], ['Metrics', 'chart-no-axes-combined'], ['Runbooks', 'book-open'],
 	['What happened', 'history', ['Timeline', 'Logs', 'Traces', 'Audit log', 'Jobs', 'Indexes']], ['People and access', 'key-round', ['Users', 'Roles', 'Security']],
-	['Installation', 'sliders-horizontal', ['Installation settings', 'Integrations', 'Extensions', 'Costs', 'Upatches', 'Vulnerabilities']]];
-// Kernel protection is a proposal (spin-stack/spin#4450's step 3): the navigation names it on its own
-// page alone until the operator takes it, and then on every one of Administration's.
-const placesFrom = (current) => places.filter(([name]) => name !== 'Kernel protection' || name === current);
+	['Installation', 'sliders-horizontal', ['Installation settings', 'Integrations', 'Extensions', 'Costs', 'Vulnerabilities']]];
 const navLink = (name, ic, current, n) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`;
 const navPage = (name, current) => `<a href="#" class="page"${current ? ' aria-current="location"' : ''}>${name}</a>`;
 // A team and a project, each its kind's icon before its name wherever one is named.
@@ -138,7 +135,7 @@ export const shell = ({ nav: current, page: open, of = [], folded = [], admin, c
 		<div class="brand">${brand ? '<img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span>' : '<i class="no-mark"></i><i class="no-word rank-section"></i>'}</div>
 		<button class="search" aria-keyshortcuts="Meta+K">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
 		<nav class="nav" aria-label="Your work">${label('Your work')}${work.map(([name, ic]) => navLink(name, ic, current, name === 'Workspaces' && !['clear', 'loading', 'error'].includes(state) && needing.length)).join('')}</nav>
-		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${placesFrom(current).map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav({ current, of, folded })}
+		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav({ current, of, folded })}
 		<div class="foot">
 			<nav class="nav" aria-label="You">${admin ? '' : navLink('Administration', 'sliders-horizontal')}${navLink('Settings', 'settings-2', current)}</nav>
 			<div class="who"><span class="avatar rank-label">${person.initials}</span><div><b>${person.name}</b><span>${person.email}</span></div></div>
@@ -497,7 +494,7 @@ const kinds = {
 		sending: (e) => (e.made ? 'Creating' : 'Saving'),
 	},
 	project: { made: 'created', send: () => 'Create project', sending: () => 'Creating' },
-	registry: { made: 'created', send: () => 'Create registry', sending: () => 'Creating' },
+	registry: { made: 'created', send: () => 'Create publisher', sending: () => 'Creating' },
 };
 // What a policy lets a workspace reach: its destinations on its ports.
 const reach = ({ destinations, ports }) => `${destinations.length ? and(destinations.map(mono)) : 'every address'}, on ${ports.length ? and(ports.map(mono)) : 'every port'}`;
@@ -644,14 +641,16 @@ const dollars = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 
 
 // The Overview: whether workspaces start, what stops them, worst first, and each part of the fleet. A
 // problem says its cause, and what it touches and where its evidence is open under it. The workspace
-// Network says is still held is one of them, since the two pages are of one moment (target/README.md's
-// 8): it has its card (4), and its row's verb goes to what it attempted (5).
+// Kernel protection says is still held and the one it says gave no proof are two of them, since the
+// pages are of one moment (target/README.md's 8): each has its card (4), and its row's verb goes to it
+// there (5).
 function overview(state) {
 	const problem = ({ id, condition: [k, word], minutes, open, holds = '', evidence, impact, acts = '', under = '', ...rest }) => card({ ...rest, k, word, t: span(minutes),
 		foot: `${holds && said(holds)}<span class="acts">${opens('Impact and evidence', id, { open })}${acts}</span>`,
 		under: `<div class="facts" id="${id}"${open ? '' : ' hidden'}>${fact('Impact', impact)}${fact('Evidence', `<span class="links">${evidence.map((e) => `<a href="#">${e}</a>`).join('')}</span>`)}</div>${under}` });
 	const check = (name, k, word, detail, act) => `<tr><td><span class="rank-name">${name}</span></td><td>${chip(k, word)}</td><td class="wrap span">${detail}</td><td><div class="actions">${act ? verb(act) : ''}</div></td></tr>`;
-	const hold = kernelRefusals.find((r) => r.hold === 'held'), problems = fleet.length + 1;
+	const hold = kernelRefusals.find((r) => r.hold === 'held'), failed = kernel.workspaces.find((w) => w.proof === 'failed'), problems = fleet.length + 2;
+	const proofCause = `1 workspace gave no proof of its kernel, ${mono(failed.name)} since ${at(failed.proved)}. Its agents are stopped until it does, and the rest of it works.`;
 	const holdCause = `1 workspace is held because its machine’s guard refused what it attempted, ${mono(hold.workspace)} since ${at(hold.minutes)}.`;
 	const checks = [
 		['Runners', 'warn', '1 degraded, 2 not connected', `1 takes work: ${mono(builder.name)}, degraded. <span class="warn-t">None is healthy.</span>`, 'See runners'],
@@ -660,7 +659,7 @@ function overview(state) {
 		['Failed workspaces', 'ok', 'Fine', `1 failed from what ran in it: ${mono('qboot-73')}`, 'See workspaces'],
 		['New workspaces', 'ok', 'Fine', 'What a new workspace is given is published, and runners take its signature. One starts where a runner has room for it.'],
 		['Waiting workspaces', 'ok', 'Fine', 'No workspace waits to start.'],
-		['Kernel proofs', 'ok', 'Fine', `No failed attestation among ${on(builder).filter(runs).length} running workspaces.`],
+		['Kernel proofs', 'warn', 'Degraded', proofCause, 'See coverage'],
 		['Runner versions', 'ok', 'Fine', mono(release)],
 		['Services', 'ok', 'Fine', '<span class="muted">Database, log store, jobs, config file</span>'],
 		['Cost', 'warn', `${dollars(costs.spent)} so far`, `This month is forecast to spend more than its budget. <span class="muted">${dollars(costs.forecast)} forecast of ${dollars(costs.budget)}.</span>`, 'See costs'],
@@ -678,7 +677,9 @@ function overview(state) {
 			evidence: ['Their pages', 'Their logs', 'Runbook: A host stopped reporting'], acts: btn('sm', 'Cordon the other'),
 			under: rowConfirm({ level: 'none', k: 'ok', says: `${mono(hostB.name)} is cordoned: ${cordoned}`, undo: 'Activate' }) })}${problem({ id: 'evidence-held', condition: ['warn', 'Degraded'], minutes: hold.minutes, title: 'Held workspaces', says: holdCause, holds: '1 workspace',
 			impact: `Nobody can start, move or delete one until a security administrator releases it. 1 held: ${mono(hold.workspace)}.`,
-			evidence: ['Runbook: Quarantine a workspace, read what it was refused, release it'] })}</div>`
+			evidence: ['Runbook: Quarantine a workspace, read what it was refused, release it'] })}${problem({ id: 'evidence-proofs', condition: ['warn', 'Degraded'], minutes: failed.proved, title: 'Kernel proofs', says: proofCause, holds: '1 workspace',
+			impact: `No agent runs in one until its kernel is proved. 1 not proved: ${mono(failed.name)}.`,
+			evidence: ['Its audit entries', 'Runbook: A workspace is not proved'] })}</div>`
 		+ sectionHead('The fleet', checks.length, 'As last checked')
 		+ `<section class="panel"><table class="table"><thead><tr>${['Check', 'State', 'What it is', ''].map((h) => th(h)).join('')}</tr></thead><tbody>${checks.map((c) => check(...c)).join('')}</tbody></table></section>`;
 }
@@ -727,16 +728,9 @@ function runners(state) {
 		+ log(runnerEvents.map((e) => [at(e.minutes, true), e.runner, event[e.kind](e)]));
 }
 
-// What was attempted and a kernel refused, by the reason its protection gives.
-const attempts = {
-	daemon_connect: 'An agent tried to use the workspace’s container daemon, which acts as root',
-	device_rebind: 'A program tried to take a device from its driver, or to give it another',
-	file_ioctl: 'An agent tried to type into a terminal in its person’s place',
-};
-
 // Network: the installation's policies, each a row whose editor opens in it, and a new one at the top
-// of the list; what every workspace reaches; what the runners refused; and what the kernels of
-// workspaces' machines did. A policy is applied once every runner that is connected runs it as it is
+// of the list; what every workspace reaches; and what the runners refused. A policy is applied once
+// every runner that is connected runs it as it is
 // declared. Its views are the phases of the edit of github beside a draft row and a draft closed, and
 // nothing edited, with diagnostics saved a moment ago.
 //
@@ -758,11 +752,6 @@ function network(state) {
 		: rowEditor({ id: p.name, phase: 'idle', open: false, confirmed: p, ...edits[p.name] }, kinds.policy, { name: p.name, mono: true,
 			sub: `${rule(p)} · ${p.installationDefault ? 'The default · ' : ''}${under(p) ? count(under(p), 'workspace') : 'No workspace runs under it'}`, value: waits(p) ? chip('warn', 'Not applied yet') : chip('ok', 'Applied'), more: more(p.name) }));
 	const kindSays = { lookup: 'Lookup' };
-	const holdSays = { held: chip('err', 'Held'), released: '<span class="muted">Released</span>' };
-	const refusedRow = ({ workspace, owner, prebuildOf, minutes, hold, reasons }) => `<tr><td><span class="rank-name mono">${workspace}</span><span class="why">${owner ?? `prebuild of ${prebuildOf}`}</span></td>
-		<td class="wrap span"><span class="muted">${reasons.length > 1 ? `${reasons.length} reasons, most often: ` : ''}${attempts[reasons[0].reason]}</span></td>
-		<td class="num desk">${reasons.reduce((n, r) => n + r.count, 0).toLocaleString('en-US')}</td><td${hold ? '' : ' class="desk"'}>${holdSays[hold] ?? '<span class="muted">No</span>'}</td>
-		<td class="wide">${said(`${day(minutes, true)}, ${at(minutes)}`)}</td><td><div class="actions">${hold === 'held' ? verb('Review hold') : ''}</div></td></tr>`;
 	return pageHead(`Administration / ${count(policies.length, 'policy', 'policies')}`, 'Network', 'What a workspace may reach. A workspace’s policies add up, and everything else is refused.', btn('primary', `${icon('plus')}New policy`, 'n', ` aria-expanded="${!rest}" aria-controls="row-npm" data-make`))
 		+ spot({ ...(rest ? { eyebrow: ['warn', `${waiting.length} policy not applied yet`], verdict: `${mono(waiting[0].name)} is saved, and not applied yet.` } : { eyebrow: ['ok', `${policies.length} policies applied`], verdict: 'Every policy is applied.' }),
 			ex: `${strong(builder.name)} ${rest ? 'takes it on its next heartbeat' : 'runs each as declared'}. ${strong(hostA.name)} and ${strong(hostB.name)} are not connected: what they enforce is known when they are back.`,
@@ -772,15 +761,12 @@ function network(state) {
 		+ sectionHead('Every workspace', '', '', btn('sm', 'Add a site')) + '<p class="intro">What a workspace reaches where its team, its project and its owner say nothing; none of them undoes a block.</p>'
 		+ `<section class="panel">${row2('Network policies', 'What a workspace reaches where it has no policies of its own', mono(policies.find((p) => p.installationDefault).name), { verbs: verb('Edit') })}${blockedSites.map((s) => row2(mono(s), '', 'Blocked', { verbs: verb('Take back') })).join('')}</section>`
 		+ sectionHead('Refused and brokered', refusals.length) + '<p class="intro">Each name the runners refused and each request they brokered, across workspaces, by who asked.</p>'
-		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last hour', 'Last 7 days')}</div></div><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspaces')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)} <span class="muted">${kindSays[r.kind]}</span></td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`
-		+ sectionHead('Refused by kernel protection', kernelRefusals.length) + '<p class="intro">What workspaces attempted and their machines’ kernels refused: those still held first, then the most refused. Reported since keeps what was reported from then on, each count still of a workspace’s whole boot.</p>'
-		+ `<section class="panel"><div class="tools"><div>${filterOf('Reported since', 'Any time', 'The last 7 days', 'The last 24 hours', 'The last hour')}${filterOf('Added up by', 'Workspace', 'Reason', 'Source', 'Owner')}</div></div>
-			<table class="table"><thead><tr>${th('Workspace')}${th('Attempted')}${th('Times in those boots', 'num')}${th('Held')}${th('Last reported', 'wide')}${th('')}</tr></thead><tbody>${kernelRefusals.map(refusedRow).join('')}</tbody></table></section>`;
+		+ `<section class="panel"><div class="tools"><div>${filterOf('Window', 'Last 24 hours', 'Last hour', 'Last 7 days')}</div></div><table class="table"><thead><tr>${th('Name')}${th('By')}${th('Outcome')}${th('Lines', 'num')}${th('Workspaces')}</tr></thead><tbody>${refusals.map((r) => `<tr><td>${mono(r.name)} <span class="muted">${kindSays[r.kind]}</span></td><td>${r.by}</td><td><span class="err-t">refused</span></td><td class="num desk">${r.count}</td><td>${mono(r.workspace)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 // What a kernel refused, by the reason its protection gives: what was tried and what usually causes it,
 // as spin's internal/words/words.json has them.
-const ownIds = 'It ran as a user ID from 61000 to 61999, which Spinbox keeps for itself.';
+const ownIds = 'It ran as a user ID from 61000 to 61183, which Spinbox keeps for itself.';
 const tried = {
 	ptrace_access_check: ['A program tried to take control of Spinbox’s own process in the workspace, or to read its memory', 'A debugger or strace does this where it attaches to that process.'],
 	socket_create: ['A program tried to open a socket to the workspace’s runner, or one that reads raw network traffic', ownIds],
@@ -789,7 +775,7 @@ const tried = {
 };
 const often = (n) => (n === 1 ? 'once' : `${n.toLocaleString('en-US')} times`);
 
-// Kernel protection, a proposal (spin-stack/spin#4450's step 3): one page for what a security
+// Kernel protection (spin-stack/spin#4450's step 3): one page for what a security
 // administrator does, in the order of how often. What is held and waits for them, each a card whose
 // Review opens under the cards; whether every workspace is covered; what was refused of late; and the
 // policies and the publishers their rules come from. Nothing in it is filled but the verb of an open
@@ -799,8 +785,8 @@ function kernelPage(state) {
 	const quiet = state === 'quiet';
 	const all = kernel.workspaces.map(({ quiet: then, ...w }) => (quiet ? { ...w, ...then } : w)).sort((a, b) => (quiet ? !a.proof - !b.proof || a.name.localeCompare(b.name) : 0)), holds = quiet ? [] : kernel.holds;
 	const sealed = all.filter((w) => w.kernel === 'sealed'), plain = all.filter((w) => w.kernel === 'plain'), waiting = all.filter((w) => w.waits);
-	const proved = sealed.filter((w) => w.proof === 'holds'), unproved = sealed.filter((w) => w.proof && w.proof !== 'holds'), resting = sealed.filter((w) => !w.proof), failed = unproved.filter((w) => w.proof === 'failed');
-	const id = (h) => `release-${h.workspace}`;
+	const proved = sealed.filter((w) => w.proof === 'holds'), unproved = sealed.filter((w) => ['failed', 'stale'].includes(w.proof)), resting = sealed.filter((w) => !w.proof), failed = unproved.filter((w) => w.proof === 'failed');
+	const id = (h) => `release-${h.workspace}`, asked = { release: 0, review: 1 }[state];
 
 	// A release: what it was refused, each with what usually causes it, then its owner's word, then why.
 	const release = (h) => {
@@ -811,16 +797,16 @@ function kernelPage(state) {
 			<div>${opens('Details', `${id(h)}-details`)}<section class="disclosure" id="${id(h)}-details" aria-label="Details" hidden><p>${h.refused.map((r) => mono(`${r.source}: ${r.reason}`)).join(', ')}. The counts are of whole boots of its machine.</p></section></div>
 			${h.asks ? `<div class="word"><span class="muted">${h.owner} asks for it back, at ${at(h.asks.minutes)}:</span><q>${h.asks.says}</q><span class="muted">Their word, and not proof: compare it with what was refused.</span></div>` : '<p class="muted">Its owner has not asked for it back.</p>'}`;
 		return rowConfirm({ id: id(h), level: 'consequences', verb: 'Release', ask: `Release ${mono(h.workspace)}?`, evidence,
-			does: first ? `Held since ${at(h.minutes)}, for the first refusal below. It was stopped, and its disk is kept: waiting loses nothing more.` : `${h.by} holds it since ${at(h.minutes)}: “${h.why}” Its disk is kept: waiting loses nothing more.`,
-			touches: [['Held before', 'Never'], ['If you release', 'It stays stopped with its disk as it is now, and its owner can start, move and delete it again'], ['If you doubt', `Cancel: it stays held. ${go('Runbook: a held workspace')}`]],
+			does: first ? `Held since ${at(h.minutes)}, for the first refusal below. It was stopped, and its disk is kept: waiting loses nothing more.` : `${h.by} holds it since ${at(h.minutes)}: “${h.why}” No refusal holds it. It was stopped, and its disk is kept: waiting loses nothing more.`,
+			touches: [['Held before', 'Never'], ['If you release', 'It stays stopped with its disk as it is now, and its owner can start, move and delete it again'], ['If you doubt', `${h.by ? `Ask ${h.by}, who holds it, and cancel` : 'Cancel'}: it stays held. ${go('Runbook: a held workspace')}`]],
 			reason: { label: 'Why you release it', value: first ? 'Called its owner: strace by hand, and the socket a test' : '', hint: 'Needed. The audit log keeps it with your name, and its owner reads it.' } });
 	};
 	const needs = [
 		...holds.map((h, i) => card({ k: 'err', word: h.by ? 'Held by an administrator' : 'Held for a refusal', t: span(h.minutes), title: h.workspace, mono: true,
 			says: h.by ? `${h.by} holds it: “${h.why}”<span class="then">Its owner has not asked for it back.</span>`
 				: `${tried[h.refused[0].reason][0]}, ${often(h.refused[0].count)}.<span class="word"><span>Its owner asks for it back, ${span(h.asks.minutes)} ago:</span><q>${h.asks.says}</q></span>`,
-			foot: `${said(h.owner)}<span class="acts">${btn('sm', 'Review', '', ` aria-expanded="${state === 'release' && i === 0}" aria-controls="confirm-${id(h)}"`)}</span>` })
-			+ `<div class="asked" id="confirm-${id(h)}" style="--card:${i}"${state === 'release' && i === 0 ? '' : ' hidden'}>${release(h)}</div>`),
+			foot: `${said(h.owner)}<span class="acts">${btn('sm', 'Review', '', ` aria-expanded="${i === asked}" aria-controls="confirm-${id(h)}"`)}</span>` })
+			+ `<div class="asked" id="confirm-${id(h)}" style="--card:${i}"${i === asked ? '' : ' hidden'}>${release(h)}</div>`),
 		...failed.map((w) => card({ k: 'err', word: 'Not proved', t: span(w.proved), title: w.name, mono: true, says: `${w.failure} Its agents are stopped until it does, and the rest of it works.<span class="then">A restart by its owner asks for a new proof.</span>`, foot: `${said(w.owner)}${go('See it in Coverage')}` })),
 	];
 
@@ -828,10 +814,10 @@ function kernelPage(state) {
 		if (w.kernel === 'plain') return `<span class="muted">Cannot be proved</span><span class="why">It refuses less, and nothing of how its traffic leaves</span>`;
 		if (!w.proof) return `${chip('idle', w.held ? 'Held' : 'Not running')}<span class="why">Proved once it runs</span>`;
 		return { holds: `${chip('ok', 'Proved')}<span class="why">${span(w.proved)} ago</span>`, failed: `${chip('err', 'Not proved')}<span class="why">${w.failure}</span>`,
-			stale: `${chip('warn', 'Not proved')}<span class="why">Last proved ${span(w.proved)} ago, and not since</span>`, yet: `${chip('warn', 'Not proved')}<span class="why">Not asked yet: it started ${span(w.proved)} ago</span>` }[w.proof];
+			stale: `${chip('warn', 'Not proved')}<span class="why">Last proved ${span(w.proved)} ago, and not since</span>`, yet: `<span class="muted">Not asked yet</span><span class="why">It started ${span(w.proved)} ago, and is asked within 5 min</span>` }[w.proof];
 	};
 	const covered = (w) => `<tr><td><span class="rank-name mono">${w.name}</span><span class="why">${w.owner}</span></td><td>${w.kernel === 'sealed' ? 'Sealed' : '<b>Plain</b>'}</td><td class="wrap span proof">${proofOf(w)}</td>
-		<td class="wrap span${w.policies.length ? '' : ' desk'}">${w.policies.length ? w.policies.map((p) => `${mono(p)}${p === w.waits ? ' <span class="warn-t">waits to load</span>' : ''}`).join(', ') : `<span class="muted">${w.kernel === 'plain' ? 'Takes none' : 'None'}</span>`}</td><td><div class="actions">${more(w.name)}</div></td></tr>`;
+		<td class="wrap span${w.policies.length ? '' : ' desk'}">${w.policies.length ? w.policies.map((p) => `${mono(p)}${p === w.waits ? ' <span class="warn-t">waits to load</span>' : ''}`).join(', ') : `<span class="muted">${w.kernel === 'plain' ? 'Takes none' : 'None'}</span>`}</td><td><div class="actions">${state === 'menu' && w.name === 'search-index' ? menu(w.name, [[['shield', 'Attach a policy'], ['history', 'What it was refused']], [['copy', 'Copy its ID']], [['square', 'Hold it', true]]]) : more(w.name)}</div></td></tr>`;
 	const shown = quiet ? 4 : 6, rest = all.slice(shown), filters = [['All', all.length], ...(quiet ? [[`${mark('ok')}Proved`, proved.length], [`${mark('idle')}Not running`, resting.length]] : [[`${mark('warn')}Not proved`, unproved.length], ['Plain', plain.length], ['Policy waits to load', waiting.length]])];
 	const fold = and([`${rest.filter((w) => w.proof === 'holds').length} proved`, `${rest.filter((w) => !w.proof).length} not running`]);
 
@@ -840,7 +826,7 @@ function kernelPage(state) {
 		const why = kernel.holds.find((h) => h.workspace === workspace)?.refused.find((r) => r.holds === 'for')?.reason ?? reasons[0].reason;
 		return `<tr><td><span class="rank-name mono">${workspace}</span><span class="why">${owner ?? `prebuild of ${prebuildOf}`}</span></td>
 			<td class="wrap span">${tried[why][0]}${reasons.length > 1 ? `<span class="why">and ${count(reasons.length - 1, 'other reason')}</span>` : ''}</td>
-			<td class="num desk">${reasons.reduce((n, r) => n + r.count, 0).toLocaleString('en-US')}</td><td${hold === 'held' ? '' : ' class="desk"'}>${hold === 'held' ? chip('err', 'Held') : '<span class="muted">No</span>'}</td><td class="desk">${said(`${span(minutes)} ago`)}</td></tr>`;
+			<td class="num desk">${reasons.reduce((n, r) => n + r.count, 0).toLocaleString('en-US')}</td><td class="${hold === 'held' ? 'hold' : 'desk'}">${hold === 'held' ? chip('err', 'Held') : '<span class="muted">No</span>'}</td><td class="desk">${said(`${span(minutes)} ago`)}</td></tr>`;
 	};
 
 	const policy = (p) => {
@@ -856,7 +842,7 @@ function kernelPage(state) {
 			signal: all.map((w) => (w.proof ? 'ok' : 'idle')), figs: [['ok', proved.length, 'Proved'], ['idle', resting.length, 'Not running'], ['', `${sealed.length} of ${all.length}`, 'Sealed']] })
 			: spot({ eyebrow: ['err', `${needs.length} workspaces need you`], verdict: 'Two workspaces are held until you decide.',
 				ex: `The owner of ${strong(holds[0].workspace)} asks for it back. ${strong(failed[0].name)} gave no proof of its kernel, so its agents are stopped.`,
-				signal: all.map((w) => (w.held || w.proof === 'failed' ? 'err' : w.proof === 'holds' ? 'ok' : w.proof ? 'warn' : 'idle')).sort((a, b) => ['err', 'warn', 'ok', 'idle'].indexOf(a) - ['err', 'warn', 'ok', 'idle'].indexOf(b)),
+				signal: all.map((w) => (w.held || w.proof === 'failed' ? 'err' : w.proof === 'holds' ? 'ok' : w.proof === 'stale' ? 'warn' : 'idle')).sort((a, b) => ['err', 'warn', 'ok', 'idle'].indexOf(a) - ['err', 'warn', 'ok', 'idle'].indexOf(b)),
 				figs: [['err', holds.length, 'Held'], ['warn', unproved.length, 'Not proved'], ['', `${sealed.length} of ${all.length}`, 'Sealed']] }))
 		+ (quiet ? '' : sectionHead('Needs you', needs.length, 'Held first') + `<div class="cards" style="--cards:${Math.min(3, needs.length)}">${needs.join('')}</div>`)
 		+ sectionHead('Coverage', all.length, quiet ? 'Running first' : 'Not covered first') + '<p class="intro">A Sealed workspace proves every 5 minutes which kernel it runs. A Plain one cannot, and still refuses control of Spinbox’s own process.</p>'
@@ -868,7 +854,7 @@ function kernelPage(state) {
 			<table class="table"><thead><tr>${th('Workspace')}${th('What was tried')}${th('Times in those boots', 'num')}${th('Held for it')}${th('Last reported')}</tr></thead><tbody>${refused.map(refusedRow).join('')}</tbody></table></section>`
 		+ sectionHead('Kernel policies', kernel.policies.length, '', btn('sm', `${icon('plus')}New policy`, '', ` aria-expanded="false" aria-controls="row-${fresh.id}" data-make`)) + '<p class="intro">More rules for Sealed workspaces, beyond what each refuses already. What a policy refuses is not listed above yet.</p>'
 		+ `<section class="panel">${rowEditor(fresh, kinds.kernelPolicy, { name: 'New policy', sub: '' })}${kernel.policies.map(policy).join('')}</section>`
-		+ sectionHead('Publishers', kernel.publishers.length, '', btn('sm', 'Add a publisher')) + '<p class="intro">Where rules that Spinbox does not carry come from, each held to the certificates it signs with.</p>'
+		+ sectionHead('Publishers', kernel.publishers.length, '', btn('sm', `${icon('plus')}New publisher`)) + '<p class="intro">Where rules that Spinbox does not carry come from, each held to the certificates it signs with.</p>'
 		+ `<section class="panel">${kernel.publishers.map((p) => row2(mono(p.name), `${path(p.address)} · ${count(p.signers, 'signer')} · ${p.pulled}, approved by ${p.by}`, '', { verbs: `${verb('Packages')}${verb('Edit')}${more(p.name)}` })).join('')}</section>`;
 }
 
@@ -904,14 +890,14 @@ function projectNew(state) {
 	});
 }
 
-// A publisher's registry, a page of its own: whose kernel patches this installation loads, each
+// A publisher, a page of its own: whose rules this installation's kernels load, from its registry, each
 // certificate beside the fingerprint its publisher stated, which the control plane holds it to.
 function registryNew() {
 	const { registry: typed } = drafts;
 	const certificate = (key, name, hint) => [{ key, label: name, kind: 'file', hint }, { key: `${key}Print`, label: 'Its fingerprint', mono: true, placeholder: '64 hex digits', hint: 'What the publisher stated, and not what the file says.' }];
 	return formPage({ id: 'registry', made: true, phase: 'editing', draft: typed }, {
-		kind: kinds.registry, back: 'Upatches', eyebrow: 'Upatches / a registry', title: 'New registry',
-		line: 'A publisher’s kernel patches, beyond the release’s own. What is pinned here decides whose code a workspace’s kernel loads.',
+		kind: kinds.registry, back: 'Kernel protection', eyebrow: 'Kernel protection / a publisher', title: 'New publisher',
+		line: 'A publisher’s rules, beyond Spinbox’s own. What is pinned here decides whose code a workspace’s kernel loads.',
 		kept: 'This draft lasts while you move in the console. A reload discards it.',
 		sections: [
 			['registry', 'Registry', '', [[{ key: 'name', label: 'Name', hint: 'What this installation calls it: lower-case letters, digits and dashes.' }, { key: 'address', label: 'Address', mono: true, hint: 'As the publisher gives it.' }]]],
@@ -1077,12 +1063,12 @@ export const screens = {
 	teams: { name: 'Teams', nav: 'All teams', crumb: ['Teams'], draw: teamsPage },
 	team: { name: 'Team', nav: 'Payments', folded: ['Refunds', 'Personal'], crumb: [['team', 'Payments']], draw: teamPage },
 	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
-	'registry-new': { name: 'New registry', nav: 'Installation', page: 'Upatches', admin: true, crumb: ['Administration', 'Installation', 'Upatches'], draw: registryNew },
+	'registry-new': { name: 'New publisher', nav: 'Kernel protection', admin: true, crumb: ['Administration', 'Kernel protection', 'New publisher'], draw: registryNew },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', admin: true, crumb: ['Administration', 'Overview'], draw: overview, states: [['problems', 'Problems'], ['evidence', 'Evidence open']] },
 	'admin-runners': { name: 'Admin runners', nav: 'Runners', admin: true, crumb: ['Administration', 'Runners'], draw: runners, states: [['fleet', 'The fleet'], ['revoke', 'Revoke asked']] },
 	'admin-network': { name: 'Admin network', nav: 'Network', admin: true, crumb: ['Administration', 'Network'], draw: network, states: [['open', 'Open'], ['saving', 'Saving'], ['failed', 'Failed'], ['conflict', 'Conflict'], ['waiting', 'Not applied yet']] },
-	'admin-kernel': { name: 'Admin kernel protection', nav: 'Kernel protection', admin: true, crumb: ['Administration', 'Kernel protection'], draw: kernelPage, states: [['held', 'Two held'], ['release', 'Release asked'], ['quiet', 'A quiet day']] },
+	'admin-kernel': { name: 'Admin kernel protection', nav: 'Kernel protection', admin: true, crumb: ['Administration', 'Kernel protection'], draw: kernelPage, states: [['held', 'Two held'], ['release', 'Release asked'], ['review', 'Held by an administrator'], ['menu', 'Menu open'], ['quiet', 'A quiet day']] },
 	'admin-jobs': { name: 'Admin jobs', nav: 'What happened', page: 'Jobs', admin: true, crumb: ['Administration', 'What happened', 'Jobs'], draw: jobs, states: [['list', 'The list'], ['run', 'Run asked']] },
 	'admin-logs': { name: 'Admin logs', nav: 'What happened', page: 'Logs', admin: true, crumb: ['Administration', 'What happened', 'Logs'], draw: logs, states: [['newest', 'The newest'], ['day', 'A day, read'], ['syntax', 'Syntax open']] },
 	'admin-costs': { name: 'Admin costs', nav: 'Installation', page: 'Costs', admin: true, crumb: ['Administration', 'Installation', 'Costs'], draw: costsPage, states: [['year', 'The year'], ['read', 'A month read']] },
