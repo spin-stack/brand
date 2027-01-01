@@ -1,5 +1,5 @@
 spin admin kernel: what each command prints for the data of admin-kernel.*.png, at 14:10.
-A proposal, spin-stack/spin#4450's step 3. Every read has -o json. A write opens the browser for your passkey.
+spin-stack/spin#4450's step 3, not built yet. Every read has -o json. A write opens the browser for your passkey.
 
 What you do first is the first command, and it ends with what to type next.
 
@@ -14,7 +14,8 @@ ledger-export  owner@e2e.test   5 min ago     Held by ops@e2e.test: "1,840 tries
 refunds-api    maya@e2e.test    15 min ago    Not proved: its machine gave no proof when the installation asked for it.
                                               Its agents are stopped.
 
-Coverage: 16 workspaces, 14 Sealed and 2 Plain. Of the Sealed, 5 are proved, 3 are not proved and 6 do not run.
+Coverage: 16 workspaces, 14 Sealed and 2 Plain. Of the Sealed, 5 are proved, 2 are not proved, 1 is not asked
+yet and 6 do not run.
 Refused in the last 24 hours: in 3 workspaces. Kernel policies: 2, and 1 workspace waits to load one.
 
   spin admin kernel held fraud-rules    what it was refused, and what its owner says
@@ -32,9 +33,9 @@ WHAT IT DID    HOW OFTEN   LAST TRIED BY              REPORTED   WHAT IT WAS REF
 holds it       3 times     root (uid 0)               13:29      A program tried to take control of Spinbox's own process ...
                                                                  Usually: a debugger or strace that attaches to that process.
 holds it too   once        agent claude (uid 61004)   13:29      A program tried to open a socket to the workspace's runner ...
-                                                                 Usually: it ran as a user ID from 61000 to 61999.
+                                                                 Usually: it ran as a user ID from 61000 to 61183.
 holds nothing  12 times    caller not kept            13:26      A program tried to use the workspace's container daemon ...
-                                                                 Usually: it ran as a user ID from 61000 to 61999.
+                                                                 Usually: it ran as a user ID from 61000 to 61183.
 
 owner@e2e.test asks for it back, at 13:52. Their word, and not proof:
   "I attached strace to every process to see why the rules engine hangs. It was me, by hand. I need
@@ -42,6 +43,20 @@ owner@e2e.test asks for it back, at 13:52. Their word, and not proof:
 
   spin workspace unquarantine 0194f0c2-7a10-7000-8000-0000000000a2 --reason "..."    release it
 If you doubt, leave it: it stays held. The runbook is 'Quarantine a workspace', under Runbooks in the console.
+
+$ spin admin kernel held ledger-export
+ledger-export, of owner@e2e.test, is held since 14:05 by ops@e2e.test. It was never held before.
+  "1,840 tries at its container daemon. I want to see what runs in it first."
+No refusal holds it. It was stopped, and its disk is kept: waiting loses nothing more.
+
+WHAT IT DID    HOW OFTEN    LAST TRIED BY      REPORTED   WHAT IT WAS REFUSED
+holds nothing  1,840 times  caller not kept    14:04      A program tried to use the workspace's container daemon ...
+                                                          Usually: it ran as a user ID from 61000 to 61183.
+
+Its owner has not asked for it back.
+
+  spin workspace unquarantine 0194f0c2-7a10-7000-8000-0000000000a3 --reason "..."    release it
+If you doubt, ask ops@e2e.test, who holds it, and leave it: it stays held.
 
 'spin admin kernel held' alone lists every held workspace. --details adds each refusal's source and reason
 (guard: ptrace_access_check) and the boot it is of.
@@ -54,19 +69,19 @@ Release fraud-rules? It stays stopped, and its owner can start it again. [y/N] y
 fraud-rules is released, stopped.
 
 
-$ spin admin kernel coverage                     --not-proved, --plain and --waiting each list only those
+$ spin admin kernel coverage                     --not-proved, --plain, --waiting or --policy keeps only those
 WORKSPACE         OWNER            KERNEL   PROOF                                                KERNEL POLICIES
 refunds-api       maya@e2e.test    Sealed   not proved: its machine gave no proof when asked     none
 search-index      priya@e2e.test   Sealed   not proved: last 50 min ago, and not since           none
-payments-ledger   admin@e2e.test   Sealed   not proved: not asked yet, it started 4 min ago      kernel-crypto, tracing (waits to load)
 ranking-model     admin@e2e.test   Plain    cannot be proved                                     takes none
 vmutils           admin@e2e.test   Plain    cannot be proved                                     takes none
+payments-ledger   admin@e2e.test   Sealed   not asked yet: it started 4 min ago                  kernel-crypto, tracing (waits to load)
 payments-refunds  admin@e2e.test   Sealed   proved 5 min ago                                     kernel-crypto
 fraud-rules       owner@e2e.test   Sealed   held: proved once it runs                            none
 mobile-app        admin@e2e.test   Sealed   not running: proved once it runs                     none
 ... 8 more, in the same form
 
-$ spin admin kernel refusals --since 24h         --by workspace, reason or owner; --held; --owner
+$ spin admin kernel refusals list --since 24h         --by workspace, reason or owner; --held; --owner
 Each count is of whole boots of a workspace, and not of the last 24 hours alone.
 WORKSPACE       OWNER                  LAST REPORTED   TIMES IN THOSE BOOTS   HELD FOR IT   WHAT WAS TRIED
 fraud-rules     owner@e2e.test         41 min ago      16                     held          A program tried to take control ... (and 2 other reasons)
@@ -75,24 +90,18 @@ prebuild-7f3a   prebuild of payments   9 h ago         7                      no
 
 
 $ spin admin kernel policy list
-NAME            RULES          NEW WORKSPACES OF   LOADED IN   WHAT IT IS FOR
-kernel-crypto   af-alg-block   Standard            2 of 2      No AF_ALG sockets
-tracing         acme-trace     none                0 of 1      The publisher's system call tracer
+NAME            WORKSPACES   LOADED IN   NEW WORKSPACES OF   RULES                                    DESCRIPTION
+kernel-crypto   2            2 of 2      Standard            af-alg-block                             No AF_ALG sockets
+tracing         1            0 of 1      none                acme-trace (probes, acme-obs 1.2.0)      The publisher's system call tracer
 
-$ spin admin kernel policy show tracing
-tracing: the publisher's system call tracer. Changed 3 h ago.
-Rules:       acme-trace, traces system calls. From probes, acme-obs 1.2.0
-Sizes:       none starts with it
-Workspaces:  payments-ledger, waits to load
-
-$ spin admin kernel policy create no-raw-crypto --rule af-alg-block --for "No AF_ALG sockets on build machines"
+$ spin admin kernel policy set no-raw-crypto --rule af-alg-block --description "No AF_ALG sockets on build machines"
 Confirm with your passkey in the browser ... confirmed.
-Kernel policy no-raw-crypto is created, with 1 rule. No workspace loads it until it is given to one, or to a size.
+Kernel policy no-raw-crypto set: 1 rule. No workspace loads it until it is given to one, or to a size.
 
-$ spin admin kernel policy change tracing --rule acme-trace --rule af-alg-block
-This changes 1 workspace that has it: payments-ledger loads af-alg-block.
+$ spin admin kernel policy set tracing --rule acme-trace --rule af-alg-block
+This replaces its rules whole. payments-ledger has it, and loads af-alg-block.
 Confirm with your passkey in the browser ... confirmed.
-Kernel policy tracing is changed: 2 rules.
+Kernel policy tracing set: 2 rules.
 
 $ spin admin kernel policy delete kernel-crypto
 Error: kernel-crypto is in use, by the size Standard and 2 workspaces: take it from each first, and then delete it.
@@ -108,3 +117,13 @@ acme-obs      1.3.0     newer, signer not trusted    no
 acme-obs      1.2.0     newest                       yes, by ana@e2e.test
 app-sandbox   0.2.0     newest                       no
 3 older versions left out; --all-versions lists them. A version is pulled in the console, with your passkey.
+
+
+One workspace, another person's too, by its ID as the row's menu copies it. These are today's commands:
+  spin workspace upatches attach <workspace> <policy>         give it a policy
+  spin workspace refusals <workspace>                         what it was refused
+  spin workspace quarantine <workspace> --reason "..."        hold it
+
+The verbs are those of the same act in 'spin admin policy' (list, set, delete), 'spin admin refusals' (list)
+and 'spin admin upatch registry' (list, packages). Three are new, since nothing in spin does the same:
+status, held and coverage. The noun is 'publisher' and not 'registry', since that is the page's word.
