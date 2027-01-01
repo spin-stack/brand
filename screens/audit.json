@@ -169,7 +169,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-job",
@@ -178,7 +178,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-job",
@@ -187,7 +187,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-job",
@@ -196,7 +196,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-jobs",
@@ -205,7 +205,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-jobs",
@@ -214,7 +214,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-jobs",
@@ -223,7 +223,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-jobs",
@@ -232,7 +232,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).border-b \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "admin-logs",
@@ -268,7 +268,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 579
+			"count": 541
 		},
 		{
 			"screen": "admin-logs",
@@ -295,7 +295,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 579
+			"count": 541
 		},
 		{
 			"screen": "admin-logs",
@@ -367,7 +367,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 579
+			"count": 541
 		},
 		{
 			"screen": "admin-logs",
@@ -394,7 +394,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "td.px-(--spin-space-sm).py-1 \u003e span.inline-flex.items-center \u003e span.min-w-0 \u003e button.min-h-6.min-w-6 \"info\"",
-			"count": 579
+			"count": 541
 		},
 		{
 			"screen": "admin-logs",
@@ -510,7 +510,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -519,7 +519,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -528,7 +528,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -537,7 +537,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -546,7 +546,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -555,7 +555,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -564,7 +564,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -573,7 +573,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -582,7 +582,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -591,7 +591,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -600,7 +600,7 @@
 			"width": "mobile",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 2
 		},
 		{
@@ -609,7 +609,7 @@
 			"width": "tablet",
 			"kind": "target",
 			"value": "under 44px",
-			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-20-141\"",
+			"selector": "tr.h-(--spin-row-item).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e span.flex.flex-wrap \u003e a.truncate.rank-name \"ip-10-42-37-66\"",
 			"count": 4
 		},
 		{
@@ -847,114 +847,6 @@
 			"count": 10
 		},
 		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "tablet",
-			"kind": "contrast",
-			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "tablet",
-			"kind": "contrast",
-			"value": "#9199a8 on #f1f4f9: 2.6 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "desktop",
-			"kind": "contrast",
-			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "desktop",
-			"kind": "contrast",
-			"value": "#9199a8 on #f1f4f9: 2.6 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "large",
-			"kind": "contrast",
-			"value": "#979daa on #ffffff: 2.72 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "light",
-			"width": "large",
-			"kind": "contrast",
-			"value": "#9199a8 on #f1f4f9: 2.6 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "tablet",
-			"kind": "contrast",
-			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "tablet",
-			"kind": "contrast",
-			"value": "#606b7d on #09101f: 3.52 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "desktop",
-			"kind": "contrast",
-			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "desktop",
-			"kind": "contrast",
-			"value": "#606b7d on #09101f: 3.52 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "large",
-			"kind": "contrast",
-			"value": "#646f83 on #121a2e: 3.41 (needs 4.5:1)",
-			"selector": ".border-0 .py-6",
-			"count": 1
-		},
-		{
-			"screen": "agents",
-			"theme": "dark",
-			"width": "large",
-			"kind": "contrast",
-			"value": "#606b7d on #09101f: 3.52 (needs 4.5:1)",
-			"selector": ".border-0 .md\\:text-muted-foreground\\/60",
-			"count": 1
-		},
-		{
 			"screen": "ask-for-host-shell",
 			"theme": "light",
 			"width": "mobile",
@@ -1825,7 +1717,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "run-job-now",
@@ -1834,7 +1726,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "run-job-now",
@@ -1843,7 +1735,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "run-job-now",
@@ -1852,7 +1744,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "tbody \u003e tr.h-(--spin-row-two).last:border-b-0 \u003e td.px-(--spin-space-sm).py-1 \u003e button.truncate.rank-name \"Agent CLI releases\"",
-			"count": 31
+			"count": 32
 		},
 		{
 			"screen": "search-syntax",
@@ -1888,7 +1780,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 531
+			"count": 521
 		},
 		{
 			"screen": "search-syntax",
@@ -1915,7 +1807,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 531
+			"count": 521
 		},
 		{
 			"screen": "search-syntax",
@@ -1987,7 +1879,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 531
+			"count": 521
 		},
 		{
 			"screen": "search-syntax",
@@ -2014,7 +1906,7 @@
 			"kind": "target",
 			"value": "under 44px",
 			"selector": "dl.mt-2.space-y-2 \u003e div \u003e dt.break-all \u003e button.min-h-6.break-all \"*\"",
-			"count": 531
+			"count": 521
 		},
 		{
 			"screen": "search-syntax",
