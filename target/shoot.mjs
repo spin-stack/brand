@@ -524,11 +524,11 @@ console.log(`dist/patterns.json: ${Object.keys(once).length} patterns`);
 
 // Each screen at each width, and its other views, drawn at its end state, as reduced motion asks for it.
 // A screen's first view is the one it opens on.
-const screens = ['workspaces', 'workspace', 'teams', 'team', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
+const screens = ['workspaces', 'workspace', 'teams', 'team', 'project-new', 'registry-new', 'settings', 'admin-overview', 'admin-runners', 'admin-network', 'admin-kernel', 'admin-jobs', 'admin-logs', 'admin-audit', 'admin-costs'];
 const views = [
 	...screens.flatMap((s) => [[s, '', 'desktop'], [s, '', 'phone']]),
 	...['clear', 'loading', 'cold', 'error', 'project', 'keys'].map((v) => ['workspaces', v, 'desktop']), ['workspaces', 'loading', 'phone'], ['workspaces', 'cold', 'phone'], ['workspace', 'reading', 'desktop'], ['workspace', 'desktop', 'desktop'], ['workspace', 'desktop', 'phone'], ['workspace', 'menu', 'desktop'], ['workspace', 'access', 'desktop'], ['admin-overview', 'evidence', 'desktop'], ['admin-network', 'waiting', 'desktop'], ['admin-logs', 'syntax', 'desktop'], ['admin-logs', 'day', 'desktop'], ['admin-logs', 'day', 'phone'], ['admin-costs', 'read', 'desktop'],
-	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
+	...[['workspaces', 'stop'], ['settings', 'revoke'], ['workspace', 'port'], ['workspace', 'stop'], ['workspace', 'suspended'], ['workspace', 'stopped'], ['admin-network', 'saving'], ['admin-network', 'failed'], ['admin-network', 'conflict'], ['project-new', 'failed'], ['admin-runners', 'revoke'], ['admin-kernel', 'release'], ['admin-kernel', 'quiet'], ['admin-jobs', 'run']].flatMap(([s, v]) => [[s, v, 'desktop'], [s, v, 'phone']]),
 ];
 // A verdict takes the place its skeleton held, whatever it says.
 await open('screen=workspaces&theme=light&state=loading');

@@ -2,6 +2,8 @@
 
 `target.html` draws fourteen screens of Spinbox's console in light and dark, each whole, at a desktop's 1440 px and a phone's 390 px: Workspaces, a workspace, Teams, a team, a new project, a new registry, Settings, the Overview, Runners, Network, Jobs, Logs, the Audit log and Costs, and each one's other views (13). A screen here is a page the dashboard has, with its sections in its order and its words, so an image and a shot of the app can be put side by side. How each looks is decided here, and what a page holds is decided in the app: where the two differ, the app's page is what this draws next. The console is `lab.css`, `lab.js` and the world in `world.js`, which the laboratory and its two tests draw too; `target.html` is the viewer.
 
+**A proposal, not decided:** `admin-kernel` draws Administration's Kernel protection (spin-stack/spin#4450, step 3), which the dashboard does not have yet. Its page alone names it in the navigation, and `admin-kernel.cli.txt` is what `spin admin kernel` prints for the same data. Once the operator takes it, it is the fifteenth screen, every page of Administration names it, and Network gives it its refusals.
+
 The decisions below are what the images hold; git has how each was reached.
 
 ## Decisions

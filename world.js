@@ -137,6 +137,50 @@ export const kernelRefusals = [
 	{ workspace: 'ranking-model', owner: person.email, minutes: 26 * 60, hold: 'released', reasons: [{ reason: 'file_ioctl', count: 2 }] },
 ];
 
+// Kernel protection across the installation, as its administrators' page reads it (a proposal,
+// spin-stack/spin#4450's step 3). Each workspace has its kernel, sealed or plain, and where it runs
+// what was last proved of it: held, failed, out of date (stale), or not asked since it started
+// (yet); one with none does not run, or is plain and cannot be proved. `proved` is how long ago that
+// was. `waits` is a policy it has not loaded yet. `quiet` is what each says on a day when nothing
+// needs anybody, where that is another thing.
+export const kernel = {
+	round: 5,
+	workspaces: [
+		{ name: 'refunds-api', owner: 'maya@e2e.test', kernel: 'sealed', proof: 'failed', proved: 15, policies: [], failure: 'Its machine gave no proof when the installation asked for it.', quiet: { proof: 'holds', proved: 5 } },
+		{ name: 'search-index', owner: 'priya@e2e.test', kernel: 'sealed', proof: 'stale', proved: 50, policies: [], quiet: { proof: 'holds', proved: 5 } },
+		{ name: 'payments-ledger', owner: person.email, kernel: 'sealed', proof: 'yet', proved: 4, policies: ['kernel-crypto', 'tracing'], waits: 'tracing', quiet: { proof: 'holds', proved: 5, waits: undefined } },
+		{ name: 'ranking-model', owner: person.email, kernel: 'plain', running: true, policies: [], quiet: { kernel: 'sealed', proof: 'holds', proved: 5 } },
+		{ name: 'vmutils', owner: person.email, kernel: 'plain', policies: [], quiet: { kernel: 'sealed' } },
+		{ name: 'payments-refunds', owner: person.email, kernel: 'sealed', proof: 'holds', proved: 5, policies: ['kernel-crypto'] },
+		{ name: 'webhooks', owner: person.email, kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },
+		{ name: 'chargebacks', owner: 'tom@e2e.test', kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },
+		{ name: 'invoices', owner: 'maya@e2e.test', kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },
+		{ name: 'platform-docs', owner: 'ops@e2e.test', kernel: 'sealed', proof: 'holds', proved: 5, policies: [] },
+		{ name: 'fraud-rules', owner: 'owner@e2e.test', kernel: 'sealed', policies: [], held: true, quiet: { held: false } },
+		{ name: 'ledger-export', owner: 'owner@e2e.test', kernel: 'sealed', policies: [], held: true, quiet: { held: false } },
+		{ name: 'mobile-app', owner: person.email, kernel: 'sealed', policies: [] },
+		{ name: 'mobile-login', owner: 'tom@e2e.test', kernel: 'sealed', policies: [] },
+		{ name: 'prebuild-7f3a', owner: 'prebuild of payments', kernel: 'sealed', policies: [] },
+		{ name: 'qboot-73', owner: person.email, kernel: 'sealed', policies: [] },
+	],
+	// Who holds what: kernelRefusals says what fraud-rules is held for. Each refusal of a held one has
+	// whom it was last of, where its source says, how long ago it was last reported, and whether it
+	// holds the workspace: for this one, this one too, or not at all.
+	holds: [
+		{ workspace: 'fraud-rules', owner: 'owner@e2e.test', minutes: 41, asks: { minutes: 18, says: 'I attached strace to every process to see why the rules engine hangs. It was me, by hand. I need it back before the 16:00 run.' },
+			refused: [{ source: 'guard', reason: 'ptrace_access_check', count: 3, by: 'root (uid 0)', minutes: 41, holds: 'for' }, { source: 'guard', reason: 'socket_create', count: 1, by: 'agent claude (uid 61004)', minutes: 41, holds: 'too' }, { source: 'seal', reason: 'daemon_connect', count: 12, minutes: 44 }] },
+		{ workspace: 'ledger-export', owner: 'owner@e2e.test', minutes: 5, by: 'ops@e2e.test', why: '1,840 tries at its container daemon. I want to see what runs in it first.',
+			refused: [{ source: 'seal', reason: 'daemon_connect', count: 1840, minutes: 6 }] },
+	],
+	// The rules a policy may name: Spinbox's own, and what was pulled from a publisher.
+	rules: [{ name: 'af-alg-block', says: 'Refuses AF_ALG sockets', from: 'Spinbox' }, { name: 'acme-trace', says: 'Traces system calls', from: 'probes', package: 'acme-obs 1.2.0' }],
+	policies: [
+		{ name: 'kernel-crypto', says: 'No AF_ALG sockets', rules: ['af-alg-block'], sizes: ['Standard'] },
+		{ name: 'tracing', says: 'The publisher\u2019s system call tracer', rules: ['acme-trace'], sizes: [] },
+	],
+	publishers: [{ name: 'probes', address: 'oci://registry.probes.test/upatches', signers: 1, pulled: 'acme-obs 1.2.0', by: 'ana@e2e.test' }],
+};
+
 // What the person typed and did not save, and what the server answered: a new policy, github and web
 // changed, a port and a project not made yet. `refused` is a draft the server refused, field by
 // field, and `savedSince` what somebody else saved over the object while the draft was open.

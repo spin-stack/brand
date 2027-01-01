@@ -296,6 +296,10 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.card p { flex: 1; margin: 0; color: var(--spin-muted); }
 	.card p b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
 	.card p.why { color: var(--spin-error); }
+	/* What somebody says of it, in their words and set apart from what the console knows. */
+	.word { display: flex; flex-direction: column; gap: var(--spin-space-2xs); margin-top: var(--spin-space-md); padding-left: var(--spin-space-md); border-left: 2px solid var(--spin-border-strong); }
+	.word q { color: var(--spin-text); }
+	.card .then { display: block; margin-top: var(--spin-space-md); }
 	.card .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spin-space-sm); margin-top: var(--spin-space-md); padding-top: var(--spin-space-md); border-top: 1px solid var(--spin-hairline); }
 	.card .foot .acts { display: flex; flex-wrap: wrap; align-items: center; align-self: flex-end; gap: var(--spin-space-xs); margin-left: auto; }
 	/* A place too long for the line breaks in its own room, so the answers stay at the line's end, at
@@ -311,6 +315,11 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.fact + .fact { border-top: 1px solid var(--spin-hairline); }
 	.fact > span:first-child { color: var(--spin-muted); }
 	.card > .row-confirm { margin-top: var(--spin-space-md); }
+	/* What a card's verb asks that a card is too narrow for: under the row of cards, its notch at the
+	   card it is of, and under the card where the cards are one over another. */
+	.cards:has(> .asked) { grid-template-columns: repeat(var(--cards), minmax(0, 1fr)); }
+	.cards > .asked { grid-column: 1 / -1; order: 1; margin: 0; }
+	.cards > .asked > .row-confirm::before { left: calc(var(--card) * (100% + var(--spin-gap)) / var(--cards) + var(--spin-space-xl)); }
 	.kv { flex: 1; display: grid; grid-template-columns: var(--spin-width-key) minmax(0, 1fr); align-content: start; gap: var(--spin-space-xs) var(--spin-space-md); margin: var(--spin-space-sm) 0 0; }
 	.kv dt { color: var(--spin-muted); }
 	.kv dd { margin: 0; }
@@ -614,6 +623,17 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.row-confirm .asks { display: flex; flex: 1 1 var(--spin-width-card-min); flex-direction: column; gap: var(--spin-space-md); min-width: 0; }
 	.row-confirm :is(h3, p, .kv) { margin: 0; }
 	.row-confirm p { max-width: var(--spin-measure); }
+	/* What is decided on, a line for each thing that happened, across the slab and over its buttons. */
+	.row-confirm:has(.evidence) .asks { flex-basis: 100%; }
+	.row-confirm .word { margin-top: 0; border-color: var(--c); }
+	.row-confirm .disclosure { margin-top: var(--spin-space-xs); border: 1px solid var(--spin-hairline); border-radius: var(--spin-radius-sm); }
+	.evidence th { background: none; border-color: var(--spin-border); }
+	.evidence tbody tr + tr td { border-color: var(--spin-border); }
+	.evidence :is(th, td):first-child { padding-left: 0; } .evidence :is(th, td):last-child { padding-right: 0; }
+	.evidence + div { margin-top: calc(-1 * var(--spin-space-sm)); }
+	.evidence + div > .verb { margin-left: calc(-1 * var(--spin-space-xs)); }
+	.evidence td { padding-block: var(--spin-space-sm); vertical-align: top; }
+	.evidence tbody tr:not(.group, .sub):hover td { background: none; }
 	.row-confirm .instead .verb { margin-left: var(--spin-space-2xs); }
 	.row-confirm .field { max-width: var(--spin-width-panel-min); }
 	.row-confirm .acts { display: flex; gap: var(--spin-space-sm); margin-left: auto; }
@@ -669,6 +689,10 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 		.table.kinds .thing.over::after { inset: calc(var(--spin-space-md) + var(--spin-rank-name-lh)) auto 0 calc(var(--spin-space-lg) + var(--level, 0) * var(--step) + var(--line)); }
 		.table.kinds .num::after { content: ' ' attr(data-of); color: var(--spin-muted); }
 		.actions { justify-content: flex-start; }
+		.cards:has(> .asked) { grid-template-columns: minmax(0, 1fr); }
+		.cards > .asked { order: 0; }
+		.table td:is(.proof, .evidence td) { justify-content: flex-start; }
+		.cards > .asked > .row-confirm::before { left: var(--spin-space-xl); }
 	}
 	/* What a table leaves out first, a column marked wide, is drawn from the 1440 px the target draws
 	   a desktop at. Between layout.desktop and that, the navigation is beside the page, and the
