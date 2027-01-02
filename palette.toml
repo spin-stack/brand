@@ -455,9 +455,10 @@ wordmark = "Spinbox"
 measure = 72            # ch: a line of reading text; 45-75 is the range people read without losing it
 sidebar = 17            # rem: the docs' sidebar (Starlight's --sl-sidebar-width), in rem because a
                         # page read at a larger text size needs its navigation wider too
-# The app's navigation is a different thing from the docs': a dozen one- or two-word destinations
-# at the dense size, each with its icon and its key, which fit in 240 px.
-sidebar_app = 240       # px
+# The app's navigation is a different thing from the docs': a few one- or two-word destinations at the
+# dense size, each with its icon, over the person's chats. It is as wide as the agents' client draws the
+# same one beside a chat, so that going from a page to a chat moves nothing.
+sidebar_app = 256       # px
 bar = 56                # px: the bar over a dashboard page - where the person is, and its action
 spot_grid = 24          # px: the spot's grid, between two of its lines (tint.spot_grid)
 # The spot's signal: one segment per thing the page counts, in that thing's state, [width, height]
@@ -484,8 +485,10 @@ target = 24             # px: the least a pointer target is (WCAG 2.2, 2.5.8)
 target_touch = 44       # px: a target on a coarse pointer (WCAG 2.5.5, Apple's HIG)
 phone = 390             # px: the narrow width every page is drawn at, in index.html and the target
 tablet = 768            # px: under it, the console's frame is a phone (target/README.md, 12)
-desktop = 1280          # px: under it, the console's navigation is behind its button and a table's
-                        # row is a block; the headings reach their size here (fluid.*)
+beside = 1024           # px: under it, the console's navigation is behind its button: a page beside it
+                        # has a tablet's width at the least
+desktop = 1280          # px: under it, a table's row is a block; the headings reach their size here
+                        # (fluid.*)
 # A wide window is a large monitor, read from further away: from the first of these widths the root
 # grows with the window, and from the second it is as much larger as the second is (1800 / 1600, so
 # 112.5%: the body is 15.75 px) and grows no more (2026-12-27). In between it is a share of the

@@ -254,6 +254,7 @@ type palette struct {
 		Target                 int
 		TargetTouch            int `toml:"target_touch"`
 		Phone, Tablet, Desktop int
+		Beside                 int
 		Root                   [2]int
 		WidthPage              int `toml:"width_page"`
 		WidthAside             int `toml:"width_aside"`

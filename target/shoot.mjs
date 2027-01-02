@@ -40,7 +40,7 @@
 //   - a key's cap drawn while Alt is not held, or, while it is, a control with a key and no cap.
 // Each screen is drawn whole, at 1440 and 390 px wide, and in its other views at 1440, at 390 too
 // where a view opens something under a hand; an image is as tall as its page. Each is held, and not
-// drawn, at 1280 and 768 px, in a window wide enough for the root to grow, and at a larger text.
+// drawn, at 1280, 1024 and 768 px, in a window wide enough for the root to grow, and at a larger text.
 // `task target` runs it, in the image target/Dockerfile makes: playwright-core in /deps. With -check
 // it reads the patterns alone, writes nothing, and exits 1 when dist/patterns.json is not what it
 // read; `task check` runs that.
@@ -325,6 +325,7 @@ const patterns = {
 		'rank-title': '.rank-title', 'rank-verdict': '.spot .rank-verdict', 'rank-section': '.sec-head .rank-section', 'rank-name': '.review .rank-name', 'rank-name-mono': '.rank-name.mono', 'rank-label': '.head .rank-label', 'section-count': '.sec-head .count',
 		'spot-eyebrow': '.spot .eyebrow', 'spot-label': '.fig .rank-label', 'rank-figure-good': '.fig.ok .rank-figure', 'rank-figure-failed': '.fig.err .rank-figure',
 		...forms('nav-item', '.nav a:not([aria-current], .page)', '-hover', '-focus-visible'), ...forms('nav-item-current', '.nav a[aria-current]', '-focus-visible'),
+		...forms('nav-chat', '.chats a', '-hover', '-focus-visible'), 'nav-chat-letters': '.letters', ...forms('nav-find', '.find > button:first-child', '-hover', '-focus-visible'),
 		filter: '.seg', ...forms('filter-option', '.seg button:not([aria-pressed=true])', '-hover', '-focus-visible'), ...forms('filter-current', '.seg button[aria-pressed=true]', '-focus-visible'),
 		chip: '.chip.ok', 'table-head': '.table th:nth-child(2)', 'table-head-first': '.table th:first-child', 'table-head-last': '.table th:last-child', 'card-hover': '.card',
 		...marks('.spot ', { good: 'ok', waiting: 'warn', rest: 'idle:not(.held)', failed: 'err' }),
@@ -338,10 +339,8 @@ const patterns = {
 	'workspaces&state=stop': { 'confirm-danger': '.row-confirm.takes', 'confirm-ask': '.row-confirm h3', 'confirm-cancel': '.row-confirm [data-close]' },
 	workspace: { ...button('secondary', '.head .btn:not(.primary, .ghost)'), ...forms('tab', '.tabs a:not([aria-current])', '-hover', '-focus-visible'), ...forms('tab-current', '.tabs a[aria-current]', '-focus-visible'),
 		'meter-track': '.meter.ok', 'meter-fill': '.meter.ok i', 'rank-figure': '.fig:not(.ok, .warn, .err, .idle) .rank-figure', 'panel-ask': '.panel.ask', ...forms('help', '.help', '-hover', '-focus-visible'), 'help-icon': '.help > svg', ...forms('input-lines', 'textarea:not(.mono)', '-focus-visible', '-disabled') },
-	'workspace&state=running': { 'nav-branch-of': '.tree a[aria-current=location]', 'crumb-icon': '.crumb .kind > svg' },
+	'workspace&state=running': { 'crumb-icon': '.crumb .kind > svg' },
 	teams: { 'thing-icon': '.thing > svg', 'thing-says': '.thing > .says', 'thing-guide': '.thing.over::after' },
-	team: { ...forms('nav-branch', '.tree .node > a:not([aria-current])', '-hover', '-focus-visible'), ...forms('nav-branch-current', '.tree a[aria-current=page]', '-focus-visible'),
-		...forms('nav-fold', '.tree .fold', '-hover', '-focus-visible'), 'nav-guide': '.tree .in::before' },
 	'workspace&state=stop': { 'spot-asked': '.spot', 'spot-asked-verdict': '.spot .rank-verdict', 'spot-asked-eyebrow': '.spot .eyebrow' },
 	'workspace&state=desktop': forms('button-waiting', '.btn.waits', '-hover', '-focus-visible'),
 	'workspace&state=suspended': marks('.spot ', { suspended: 'held' }),
@@ -384,8 +383,8 @@ const properties = ['color', 'opacity', 'background-color', 'background-image', 
 	...sides.flatMap((side) => [`border-${side}-color`, `border-${side}-width`, `padding-${side}`]), 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
 	'box-shadow', 'outline-style', 'outline-width', 'outline-color', 'outline-offset', 'clip-path', 'transform', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform', 'row-gap', 'column-gap', 'width', 'height'];
 const sized = {
-	width: /^(avatar|mark|nav-(fold|guide)|(thing|crumb)-icon|thing-guide|(checkbox|radio|switch)(?!-mark-)|(select|unfold)-chevron|search-glass|menu-icon|help|meter-track|chart-swatch)/,
-	height: /^(button|confirm-(verb|cancel)|avatar|chip|mark|kbd|draft|meter-track|spot(-warning|-error|-failed|-asked)?$|skeleton|nav-(item|branch|fold)|(thing|crumb)-icon|tab(-|$)(?!le)|filter-|verb|menu-i|help|input(?!-lines)|file-button|checkbox|radio|switch|(select|unfold)-chevron|search-glass|chart-(plot|rule|budget|swatch|key))/,
+	width: /^(avatar|mark|nav-chat-letters|(thing|crumb)-icon|thing-guide|(checkbox|radio|switch)(?!-mark-)|(select|unfold)-chevron|search-glass|menu-icon|help|meter-track|chart-swatch)/,
+	height: /^(button|confirm-(verb|cancel)|avatar|chip|mark|kbd|draft|meter-track|spot(-warning|-error|-failed|-asked)?$|skeleton|nav-(item|find)|(thing|crumb)-icon|tab(-|$)(?!le)|filter-|verb|menu-i|help|input(?!-lines)|file-button|checkbox|radio|switch|(select|unfold)-chevron|search-glass|chart-(plot|rule|budget|swatch|key))/,
 };
 // Puts a pattern's element, or the control it is in, in the states its name says, and marks it for the
 // pointer and the focus; and reads it, then leaves it as it was.
@@ -556,12 +555,12 @@ for (const [screen, state, width] of views) {
 	}
 }
 // Between the two widths an image is drawn at, a frame is held to the same and drawn nowhere: at the
-// narrowest of each form, layout.desktop's 1280, where the navigation is beside the page and a table
-// leaves out its wide columns, and layout.tablet's 768, where the navigation is behind its button
-// and a table's row is a block. The workspaces' table ran 100 px past its panel at 1280 until it did.
+// narrowest of each form, layout.desktop's 1280, where a table leaves out its wide columns, layout.beside's
+// 1024, where a table's row is a block beside the navigation, and layout.tablet's 768, where the
+// navigation is behind its button. The workspaces' table ran 100 px past its panel at 1280 until it did.
 // So is one in a window wide enough for the root to grow (layout.root), at a monitor's 1974 and at 2560,
 // and one whose reader asked their browser for text of 20 px.
-for (const [px, own] of [[1280, 16], [768, 16], [1974, 16], [2560, 16], [1440, 20]]) {
+for (const [px, own] of [[1280, 16], [1024, 16], [768, 16], [1974, 16], [2560, 16], [1440, 20]]) {
 	await page.setViewportSize({ width: px, height: 900 });
 	const at = `${px} px${own === 16 ? '' : `, a reader's ${own}`}`;
 	const before = problems.length;
