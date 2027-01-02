@@ -89,63 +89,67 @@ const plot = ({ kind = '', what, stacks, ticks, places, end = '', over = '', rea
 	<div class="end rank-axis" aria-hidden="true">${end}</div>
 	<div class="x rank-axis" aria-hidden="true">${places.map(([word, x]) => `<span style="--at:${x};--back:${x === 0 || x === 1 ? x : 0.5}">${word}</span>`).join('')}</div></div>`;
 
-// The navigation: the person's work, then their teams and what is in each, or, in Administration,
-// the installation's places. A place with pages lists them while one of them is open.
-const work = [['Workspaces', 'monitor'], ['Agents', 'bot']];
+// The navigation, one on every page and beside a chat: a chat begun, the person's places, their chats
+// or, in Administration, the installation's places, and then the installation, the settings and the
+// person. A place with pages lists them while one of them is open.
+const work = [['Workspaces', 'monitor'], ['To review', 'clipboard-check'], ['Projects', 'folder']];
 const places = [['Overview', 'activity'], ['Runners', 'server'], ['Network', 'globe'], ['Kernel protection', 'shield'], ['Storage', 'database'], ['Metrics', 'chart-no-axes-combined'], ['Runbooks', 'book-open'],
 	['What happened', 'history', ['Timeline', 'Logs', 'Traces', 'Audit log', 'Jobs', 'Indexes']], ['People and access', 'key-round', ['Users', 'Roles', 'Security']],
 	['Installation', 'sliders-horizontal', ['Installation settings', 'Integrations', 'Extensions', 'Costs', 'Vulnerabilities']]];
-const navLink = (name, ic, current, n) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${n ? `<span class="n said">${mark('warn')}${n}</span>` : ''}</a>`;
+const navLink = (name, ic, current, { waits, n } = {}) => `<a href="#"${name === current ? ' aria-current="page"' : ''}>${icon(ic)}${name}${waits || n ? `<span class="n said">${waits ? `${mark('warn')}${waits}` : ''}${n ? `<i>${n}</i>` : ''}</span>` : ''}</a>`;
 const navPage = (name, current) => `<a href="#" class="page"${current ? ' aria-current="location"' : ''}>${name}</a>`;
 // A team and a project, each its kind's icon before its name wherever one is named.
 const glyphs = { team: 'users', project: 'folder-git' };
 const named = (kind, name) => `<span class="kind">${icon(glyphs[kind])}${name}</span>`;
-// The teams as a tree: each over the teams below it, then its projects. The page's own team or project
-// is `current`, the project the page is of but not about is `of`, [team, project], and `folded` are the
-// teams the person folded, each saying how many projects of its own it holds.
 const holding = (t) => and([t.projects.length && count(t.projects.length, 'project'), t.teams.length && count(t.teams.length, 'team')].filter(Boolean));
-const node = (kind, name, level, at, fold) => `<div class="node" style="--level:${level}"><a href="#"${at ? ` aria-current="${at}"` : ''}><span class="name">${icon(glyphs[kind])}<span>${name}</span></span></a>${fold ? `<button class="fold" aria-expanded="${fold.open}" aria-controls="${fold.id}" aria-label="${fold.says}">${fold.n ? `<span>${fold.n}</span>` : ''}${icon('chevron-down')}</button>` : ''}</div>`;
-const branch = (t, level, on) => {
-	const id = `team-${t.name.toLowerCase().replaceAll(' ', '-')}`, says = holding(t), open = !on.folded.includes(t.name);
-	const list = (what, items) => (items.length ? `<ul aria-label="${what} in ${t.name}">${items.join('')}</ul>` : '');
-	return `<li>${node('team', t.name, level, t.name === on.current && 'page', says && { id, open, n: t.projects.length, says: `${says} in ${t.name}` })}
-		${says && `<div class="in" id="${id}" style="--level:${level}"${open ? '' : ' hidden'}>${list('Teams', t.teams.map((s) => branch(s, level + 1, on)))}${list('Projects', t.projects.map((p) => `<li>${node('project', p, level + 1, on.of.join() === [t.name, p].join() && 'location')}</li>`))}</div>`}</li>`;
-};
-const teamsNav = (on) => `<nav class="nav" aria-label="Teams"><span class="of">${label('Teams')}<a href="#"${on.current === 'All teams' ? ' aria-current="page"' : ''}>All</a></span><ul class="tree">${teams.map((t) => branch(t, 0, on)).join('')}</ul></nav>`;
+// A chat: its project, by its letters as the agents' client draws them, and when it was last at work, or
+// that it asks the person; what it is about; and the workspace it works in.
+const lettered = (project) => `<i class="letters" aria-hidden="true">${project[0]}${project.at(-1)}</i>`;
+const chat = (t) => `<li><a href="#"><span class="of">${lettered(t.project)}${t.project}<span class="n">${t.kind.endsWith('request') ? `<span class="st warn warn-t">${mark('warn')}Approval</span>` : span(Math.max(1, t.minutes))}</span></span><b>${t.title}</b><span class="of">${icon('server')}${t.workspace}</span></a></li>`;
+const chats = tasks.flatMap((t) => { const w = machines.find((w) => w.name === t.workspace && w.project); return w ? [{ ...t, project: w.project }] : []; }).sort((a, b) => a.minutes - b.minutes);
+const chatsNav = () => `<section class="chats" aria-label="Chats"><div class="find"><button>${icon('search')}Search chats</button><button class="btn ghost icon" aria-label="Filter the chats">${icon('list-filter')}</button></div><ul>${chats.map(chat).join('')}</ul></section>`;
+const adminNav = (current, open) => `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>`;
+const newChat = btn('', `${icon('square-pen')}New chat`);
 
 // Where a line of a rank will be while it is read, a bar of a width in it.
 const skel = (width, rank = 'body') => `<i class="skel rank-${rank}" style="width:${width}"></i>`;
 // The frame before anything has said who the person is: what every page of the console has - its mark,
-// its bar, the places its navigation will name - and no page, since what they may open is not known.
+// its bar, the places everybody has - and no page, since what they may open is not known.
 const coldShell = () => `<div class="shell" aria-busy="true" aria-label="Loading">
 	<aside class="side"><div class="brand"><img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span></div>
-		<span class="search"></span>
-		<div class="nav">${skel('64px', 'label')}${['96px', '64px', '112px', '80px', '96px'].map((w) => skel(w)).join('')}</div>
+		${newChat}
+		<nav class="nav" aria-label="Your work">${work.map(([name, ic]) => navLink(name, ic)).join('')}</nav>
+		<div class="chats">${['96px', '144px', '112px', '80px', '160px', '96px'].map((w) => skel(w)).join('')}</div>
 	</aside>
 	<main class="main"><header class="bar"><div class="crumb">${skel('160px')}</div></header></main>
 </div>`;
 
+// What a place of the person's holds: how many, and of them how many wait for the person.
+const counted = (name, state) => {
+	const read = !['loading', 'error'].includes(state);
+	if (name === 'Workspaces') return { waits: read && state !== 'clear' && needing.length, n: read && machines.length };
+	return { n: name === 'To review' && read && toReview.length };
+};
 // A step of the bar's path: a word, or [kind, name] for a team or a project, after its icon.
 const step = (c) => (Array.isArray(c) ? named(...c) : c);
-// A screen in its frame, in one of its views: the navigation, the bar and the page. brand is whether
+// A screen in its frame, in one of its views: the navigation, where the page is and the page. brand is whether
 // the navigation says whose console it is: with it off, a block stands where the mark was and another
 // where the wordmark was. The view keys is Alt held, which shows each control's key.
-export const shell = ({ nav: current, page: open, of = [], folded = [], admin, crumb, draw }, state, theme, { brand = true } = {}) => (state === 'cold' ? coldShell() : `<div class="shell${state === 'keys' ? ' keys' : ''}">
+export const shell = ({ nav: current, page: open, admin, crumb, draw }, state, theme, { brand = true } = {}) => (state === 'cold' ? coldShell() : `<div class="shell${state === 'keys' ? ' keys' : ''}">
 	<aside class="side" aria-label="Navigation">
 		<div class="brand">${brand ? '<img src="logos/mark-clear-256.png" alt=""><span class="rank-section">Spinbox</span>' : '<i class="no-mark"></i><i class="no-word rank-section"></i>'}</div>
-		<button class="search" aria-keyshortcuts="Meta+K">${icon('search')}<span>Search</span>${kbd('⌘K')}</button>
-		<nav class="nav" aria-label="Your work">${label('Your work')}${work.map(([name, ic]) => navLink(name, ic, current, name === 'Workspaces' && !['clear', 'loading', 'error'].includes(state) && needing.length)).join('')}</nav>
-		${admin ? `<nav class="nav" aria-label="Administration">${label('Administration')}${places.map(([name, ic, pages]) => navLink(name, ic, current) + (pages && name === current ? pages.map((p) => navPage(p, p === open)).join('') : '')).join('')}</nav>` : teamsNav({ current, of, folded })}
+		${newChat}
+		<nav class="nav" aria-label="Your work">${work.map(([name, ic]) => navLink(name, ic, current, counted(name, state))).join('')}</nav>
+		${admin ? adminNav(current, open) : chatsNav()}
 		<div class="foot">
-			<nav class="nav" aria-label="You">${admin ? '' : navLink('Administration', 'sliders-horizontal')}${navLink('Settings', 'settings-2', current)}</nav>
-			<div class="who"><span class="avatar rank-label">${person.initials}</span><div><b>${person.name}</b><span>${person.email}</span></div></div>
+			<nav class="nav" aria-label="You">${navLink('Administration', 'sliders-horizontal').replace('<a ', admin ? '<a aria-current="location" ' : '<a ')}${navLink('Settings', 'settings-2', current)}</nav>
+			<div class="who"><span class="avatar rank-label">${person.initials}</span><div><b>${person.name}</b><span>${person.email}</span></div>${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}</div>
 		</div>
 	</aside>
 	<main class="main">
 		<header class="bar">
-			<button class="btn ghost icon menu" aria-label="Open the navigation">${icon('menu')}</button>
+			<button class="btn menu">${icon('menu')}Menu${counted('Workspaces', state).waits ? mark('warn') : ''}</button>
 			<div class="crumb">${crumb.slice(0, -1).map((c) => `<span class="desk">${step(c)}</span><span class="desk">${icon('chevron-right')}</span>`).join('')}<b>${step(crumb.at(-1))}</b></div>
-			<div class="acts">${btn('ghost icon', icon(theme === 'dark' ? 'sun' : 'moon'), '', ` data-toggle-theme aria-label="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode"`)}</div>
 		</header>
 		<div class="content">${draw(state)}</div>
 	</main>
@@ -1052,17 +1056,16 @@ function teamPage() {
 		+ `<section class="panel">${row2('Everybody in the installation', 'Are not members by themselves: the team has who was added to it.', '', { verbs: verb('Add everybody') })}${members.map(role).join('')}${row2(invited.email, `Invited until ${until}`, invited.role, { k: 'warn', verbs: verb('Take back') })}</section>`;
 }
 
-// Each screen: its name, what the navigation marks and, under a place with pages, the page of it, the
-// team and the project the screen is of, the teams folded in it, whether it is Administration's, the
-// crumb, how it is drawn and its views, the first the one it opens on.
+// Each screen: its name, what the navigation marks and, under a place with pages, the page of it,
+// whether it is Administration's, the crumb, how it is drawn and its views, the first the one it opens on.
 export const screens = {
 	workspaces: { name: 'Workspaces', nav: 'Workspaces', crumb: ['Your work', 'Workspaces'], draw: workspaces,
 		states: [['list', 'One list'], ['project', 'By project'], ['clear', 'All clear'], ['keys', 'Keys shown'], ['stop', 'Stop asked'], ['loading', 'Loading'], ['cold', 'Before the session'], ['error', 'Did not load']] },
-	workspace: { name: 'Workspace', nav: 'Workspaces', of: ['Payments', 'payments'], crumb: [['team', 'Payments'], ['project', 'payments'], refunds.name], draw: workspace,
+	workspace: { name: 'Workspace', nav: 'Workspaces', crumb: [['team', 'Payments'], ['project', 'payments'], refunds.name], draw: workspace,
 		states: [['running', 'Running'], ['menu', 'Menu open'], ['port', 'Port drafted'], ['access', 'Access edited'], ['stop', 'Stop asked'], ['suspended', 'Suspended'], ['stopped', 'Stopped'], ['reading', 'Being read'], ['desktop', 'Its desktop']] },
-	teams: { name: 'Teams', nav: 'All teams', crumb: ['Teams'], draw: teamsPage },
-	team: { name: 'Team', nav: 'Payments', folded: ['Refunds', 'Personal'], crumb: [['team', 'Payments']], draw: teamPage },
-	'project-new': { name: 'New project', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
+	teams: { name: 'Teams', nav: 'Projects', crumb: ['Teams'], draw: teamsPage },
+	team: { name: 'Team', nav: 'Projects', crumb: [['team', 'Payments']], draw: teamPage },
+	'project-new': { name: 'New project', nav: 'Projects', crumb: ['Teams', 'Projects'], draw: projectNew, states: [['open', 'Open'], ['failed', 'Failed']] },
 	'registry-new': { name: 'New publisher', nav: 'Kernel protection', admin: true, crumb: ['Administration', 'Kernel protection', 'New publisher'], draw: registryNew },
 	settings: { name: 'Settings', nav: 'Settings', crumb: ['Your account', 'Settings'], draw: settings, states: [['keys-listed', 'Keys'], ['revoke', 'Revoke asked']] },
 	'admin-overview': { name: 'Admin overview', nav: 'Overview', admin: true, crumb: ['Administration', 'Overview'], draw: overview, states: [['problems', 'Problems'], ['evidence', 'Evidence open']] },

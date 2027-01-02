@@ -133,17 +133,16 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	/* A next step written as words, with the arrow that says it goes somewhere. */
 	.go { display: inline-flex; align-items: center; gap: var(--spin-space-2xs); color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); white-space: nowrap; }
 
-	/* The navigation, on the surface. Where the person is - the page, the place on it, the view of
-	   it - is the selected tint with its word in accent_text, and the page's has the accent at its
-	   edge, a short bar where a selected row's runs its whole height: the item's corners are round. */
-	.side { display: flex; flex-direction: column; gap: var(--spin-space-xl); padding: var(--spin-space-xl) var(--spin-space-md); background: var(--spin-surface); border-right: 1px solid var(--spin-hairline); }
+	/* The navigation, on the surface, as wide as the agents' client draws it beside a chat. It stands
+	   still, and what scrolls in it is the chats. Where the person is - the page, the place on it, the
+	   view of it - is the selected tint with its word in accent_text, and the page's has the accent at
+	   its edge, a short bar where a selected row's runs its whole height: the item's corners are round. */
+	.side { display: flex; flex-direction: column; gap: var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-sm); background: var(--spin-surface); border-right: 1px solid var(--spin-hairline); }
 	.brand { display: flex; align-items: center; gap: var(--spin-space-sm); padding: 0 var(--spin-space-sm); }
 	.brand img { width: var(--spin-control-sm); height: var(--spin-control-sm); }
 	/* Where the mark and the wordmark were, for a screen shown without them. */
 	.brand .no-mark { width: var(--spin-control-sm); height: var(--spin-control-sm); border-radius: var(--spin-radius-sm); background: var(--spin-border-strong); }
 	.brand .no-word { width: 4.5em; height: .75em; border-radius: var(--spin-radius-xs); background: var(--spin-border); }
-	.search { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-xs) 0 var(--spin-space-md); border: 1px solid var(--spin-control-border); border-radius: var(--spin-radius-sm); background: var(--spin-page); color: var(--spin-muted); cursor: pointer; }
-	.search kbd { margin-left: auto; }
 	.nav { display: flex; flex-direction: column; gap: var(--spin-space-3xs); }
 	.nav > .rank-label { padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
 	.nav a, .tabs a, .rail a { display: flex; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border-radius: var(--spin-radius-sm); color: var(--spin-muted); white-space: nowrap; }
@@ -156,38 +155,34 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	   and quieter than the name, which is what is read. */
 	.kind { display: inline-flex; vertical-align: top; align-items: center; gap: var(--spin-space-xs); min-width: 0; }
 	.kind > svg { flex: none; width: var(--spin-control-icon); height: var(--spin-control-icon); color: var(--spin-muted); }
-	/* The person's teams as a tree. A row is as wide as the navigation, so where the person is has one
-	   edge whatever its level, and what is in it steps in: the icon and its gap a level, which puts a
-	   row's icon under the name of the team it is in. A team open over what it holds, the teams below
-	   it and then its projects, has a line from its icon down them, and one folded says how many
-	   projects of its own it holds. The button that folds it is in its row, at the end. */
-	.nav .of { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--spin-space-sm) var(--spin-space-sm); }
-	.nav .of a { display: inline; height: auto; padding: 0; color: var(--spin-accent-text); font-weight: var(--spin-weight-medium); }
-	.nav .of a:hover { background: none; text-decoration: underline; }
-	.tree { --step: calc(var(--spin-control-icon) + var(--spin-space-sm)); }
-	:is(.tree, .tree ul) { display: flex; flex-direction: column; gap: var(--spin-space-3xs); margin: 0; padding: 0; list-style: none; }
-	.tree .node { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-	.tree .node > a { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: subgrid; gap: 0; height: var(--spin-control-sm); }
-	.tree .name { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; margin-left: calc(var(--level) * var(--step)); }
-	.tree .name > span { overflow: hidden; text-overflow: ellipsis; }
-	.tree .node:hover > a:not([aria-current]) { background: var(--spin-row-hover); color: var(--spin-text); }
-	.tree .fold { grid-area: 1 / 2; display: inline-flex; align-items: center; justify-content: center; gap: var(--spin-space-xs); min-width: var(--spin-control-sm); height: var(--spin-control-sm); padding: 0 var(--spin-space-xs); border: 0; border-radius: var(--spin-radius-sm); background: none; color: var(--spin-muted); font: var(--spin-weight-regular) var(--spin-rank-body-size)/var(--spin-rank-body-lh) var(--spin-font-mono); cursor: pointer; }
-	.tree .fold:hover { background: var(--spin-row-action-hover); color: var(--spin-text); }
-	.tree .fold[aria-expanded=false] svg { transform: rotate(-90deg); }
-	.tree .fold[aria-expanded=true] span { display: none; }
-	.tree .fold:focus-visible { outline-offset: -2px; }
-	.tree .in { position: relative; display: flex; flex-direction: column; gap: var(--spin-space-2xs); margin-top: var(--spin-space-3xs); }
-	.tree .in::before { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 calc(var(--spin-space-sm) + (var(--spin-control-icon) - 1px) / 2 + var(--level) * var(--step)); width: 1px; background: var(--spin-border); pointer-events: none; }
+	/* The chats, newest first, under what searches them: each its project and when it was last at work,
+	   what it is about, and its workspace. */
+	.chats { display: flex; flex-direction: column; gap: var(--spin-space-xs); min-width: 0; }
+	:is(.chats, .side > .nav[aria-label=Administration]) { padding-top: var(--spin-space-md); border-top: 1px solid var(--spin-hairline); margin: 0 calc(-1 * var(--spin-space-sm)); padding-inline: var(--spin-space-sm); }
+	.find { display: flex; align-items: center; }
+	.find > button:first-child { display: flex; flex: 1; align-items: center; gap: var(--spin-space-sm); height: var(--spin-control-md); padding: 0 var(--spin-space-sm); border: 0; border-radius: var(--spin-radius-sm); background: none; color: var(--spin-muted); cursor: pointer; }
+	.find > button:first-child:hover { background: var(--spin-row-hover); color: var(--spin-text); }
+	.chats ul { display: flex; flex-direction: column; gap: var(--spin-space-3xs); margin: 0; padding: 0; list-style: none; }
+	.chats a { display: flex; flex-direction: column; gap: var(--spin-space-3xs); padding: var(--spin-space-sm); border-radius: var(--spin-radius-sm); color: var(--spin-muted); }
+	.chats a:hover { background: var(--spin-row-hover); }
+	.chats b { overflow: hidden; color: var(--spin-text); font-weight: var(--spin-weight-regular); text-overflow: ellipsis; white-space: nowrap; }
+	.chats .of { display: flex; align-items: center; gap: var(--spin-space-sm); }
+	.chats .n { margin-left: auto; }
+	.chats > .skel { margin: var(--spin-space-sm); }
+	.letters { display: inline-grid; place-items: center; width: var(--spin-control-icon); height: var(--spin-control-icon); border-radius: var(--spin-radius-xs); background: var(--spin-selected); color: var(--spin-accent-text); font: var(--spin-weight-strong) var(--spin-rank-label-size)/1 var(--spin-rank-label-font); text-transform: var(--spin-rank-label-case); }
 	/* A page of one of Administration's places is its name alone. Open, it is named in accent_text,
-	   without the tint its place has; so is the project of the workspace a page is about. */
+	   without the tint its place has. */
 	.nav .page { height: var(--spin-control-sm); padding-left: calc(var(--spin-space-sm) + var(--spin-control-icon) + var(--spin-space-sm)); }
-	.nav a[aria-current=location]:not(:hover), .nav .of a[aria-current] { background: none; }
+	.nav a[aria-current=location]:not(:hover) { background: none; }
 	.nav a[aria-current=location]:hover { background: var(--spin-row-hover); }
+	/* How many of a place's wait for the person, by their state's mark, and how many it has. */
 	.nav .n { display: inline-flex; align-items: center; gap: var(--spin-space-xs); margin-left: auto; color: var(--spin-text); }
-	.side .foot { display: flex; flex-direction: column; gap: var(--spin-space-md); margin-top: auto; }
+	.nav .n > i { margin-left: var(--spin-space-xs); color: var(--spin-muted); font-style: normal; }
+	.side .foot { display: flex; flex-direction: column; gap: var(--spin-space-xs); margin: auto calc(-1 * var(--spin-space-sm)) 0; padding: var(--spin-space-sm) var(--spin-space-sm) 0; border-top: 1px solid var(--spin-hairline); }
 	/* The person: their initials on the avatar's gradient, in its ring ([avatar]). A tracked label
 	   ends in its tracking, so the initials are indented by it to sit in the middle. */
-	.who { display: flex; align-items: center; gap: var(--spin-space-md); min-width: 0; padding: var(--spin-space-md) var(--spin-space-sm) 0; border-top: 1px solid var(--spin-hairline); }
+	.who { display: flex; align-items: center; gap: var(--spin-space-md); min-width: 0; padding: var(--spin-space-xs) var(--spin-space-sm); }
+	.who .btn { margin-left: auto; }
 	.who .avatar { display: grid; place-items: center; width: var(--spin-control-md); height: var(--spin-control-md); flex: none; border-radius: 50%; background: var(--spin-avatar); color: var(--spin-on-avatar); text-indent: var(--spin-rank-label-tracking); box-shadow: var(--spin-avatar-ring); }
 	.who > div { min-width: 0; line-height: var(--spin-rank-label-lh); }
 	.who b { display: block; font-weight: var(--spin-weight-strong); }
@@ -200,7 +195,6 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.crumb { display: flex; align-items: center; gap: var(--spin-space-sm); min-width: 0; color: var(--spin-muted); }
 	.crumb > span > svg { display: block; }
 	.crumb b { color: var(--spin-text); font-weight: var(--spin-weight-strong); }
-	.bar .acts { display: flex; align-items: center; gap: var(--spin-space-sm); margin-left: auto; }
 	.content { max-width: var(--spin-width-page); margin: 0 auto; padding: var(--spin-inset-page) var(--spin-inset-page) calc(2 * var(--spin-inset-page)); }
 
 	/* A page's head: what it counts, its title with the cursor that says it has just arrived, its
@@ -663,13 +657,17 @@ kbd { display: inline-grid; place-items: center; min-width: var(--spin-kbd); hei
 	.tools label:has(> input[type=checkbox]) { color: inherit; cursor: pointer; }
 
 	/* A width is in rem, as the sizes in it are, so a page takes the form that fits its text.
-	   Under a desktop's width (layout.desktop): the navigation behind its button, and a table's row
-	   as a block. A column of navigation beside a table of six columns needs a desktop: on a tablet
-	   or a small laptop the two cut the table off at its end, where a row's next step is. */
-	@container app (width < 80rem) {
+	   Under layout.beside the navigation is behind its button, which says Menu: beside it a page would
+	   have less than a tablet's width. */
+	@container app (width < 64rem) {
 		.shell { grid-template-columns: minmax(0, 1fr); }
 		.side { display: none; }
 		.bar .menu { display: inline-flex; }
+	}
+	/* Under a desktop's width (layout.desktop) a table's row is a block. A column of navigation beside a
+	   table of six columns needs a desktop: on a small laptop the two cut the table off at its end,
+	   where a row's next step is. */
+	@container app (width < 80rem) {
 		.table thead { display: none; }
 		/* Its name is whole, and what its state says after its chip goes under it where both do not fit. */
 		.table tr { display: grid; grid-template-columns: minmax(min-content, 1fr) auto; gap: var(--spin-space-xs) var(--spin-space-md); padding: var(--spin-space-md) var(--spin-space-lg); }
