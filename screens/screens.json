@@ -1,7 +1,7 @@
 {
-	"release": "v20270101.03",
-	"commit": "e322744f618b6adf1b8d8f99cdabb1747264b24b",
-	"tag": "screens-v20270101.03-e322744f618b",
+	"release": "v20270102.01",
+	"commit": "fd674fac2eb2cb0a6f70833261a7a4cfa02d0bdc",
+	"tag": "screens-v20270102.01-fd674fac2eb2",
 	"images": [
 		"add-identity-provider.dark.desktop.png",
 		"add-identity-provider.dark.large.png",
@@ -83,6 +83,14 @@
 		"admin-jobs.light.large.png",
 		"admin-jobs.light.mobile.png",
 		"admin-jobs.light.tablet.png",
+		"admin-kernel.dark.desktop.png",
+		"admin-kernel.dark.large.png",
+		"admin-kernel.dark.mobile.png",
+		"admin-kernel.dark.tablet.png",
+		"admin-kernel.light.desktop.png",
+		"admin-kernel.light.large.png",
+		"admin-kernel.light.mobile.png",
+		"admin-kernel.light.tablet.png",
 		"admin-logs.dark.desktop.png",
 		"admin-logs.dark.large.png",
 		"admin-logs.dark.mobile.png",
@@ -251,14 +259,6 @@
 		"admin-traces.light.large.png",
 		"admin-traces.light.mobile.png",
 		"admin-traces.light.tablet.png",
-		"admin-upatches.dark.desktop.png",
-		"admin-upatches.dark.large.png",
-		"admin-upatches.dark.mobile.png",
-		"admin-upatches.dark.tablet.png",
-		"admin-upatches.light.desktop.png",
-		"admin-upatches.light.large.png",
-		"admin-upatches.light.mobile.png",
-		"admin-upatches.light.tablet.png",
 		"admin-users.dark.desktop.png",
 		"admin-users.dark.large.png",
 		"admin-users.dark.mobile.png",
@@ -555,6 +555,14 @@
 		"move-workspace.light.large.png",
 		"move-workspace.light.mobile.png",
 		"move-workspace.light.tablet.png",
+		"new-kernel-policy.dark.desktop.png",
+		"new-kernel-policy.dark.large.png",
+		"new-kernel-policy.dark.mobile.png",
+		"new-kernel-policy.dark.tablet.png",
+		"new-kernel-policy.light.desktop.png",
+		"new-kernel-policy.light.large.png",
+		"new-kernel-policy.light.mobile.png",
+		"new-kernel-policy.light.tablet.png",
 		"new-network-policy.dark.desktop.png",
 		"new-network-policy.dark.large.png",
 		"new-network-policy.dark.mobile.png",
@@ -571,6 +579,14 @@
 		"new-project.light.large.png",
 		"new-project.light.mobile.png",
 		"new-project.light.tablet.png",
+		"new-publisher.dark.desktop.png",
+		"new-publisher.dark.large.png",
+		"new-publisher.dark.mobile.png",
+		"new-publisher.dark.tablet.png",
+		"new-publisher.light.desktop.png",
+		"new-publisher.light.large.png",
+		"new-publisher.light.mobile.png",
+		"new-publisher.light.tablet.png",
 		"new-team-network-policy.dark.desktop.png",
 		"new-team-network-policy.dark.large.png",
 		"new-team-network-policy.dark.mobile.png",
@@ -579,22 +595,6 @@
 		"new-team-network-policy.light.large.png",
 		"new-team-network-policy.light.mobile.png",
 		"new-team-network-policy.light.tablet.png",
-		"new-upatch-policy.dark.desktop.png",
-		"new-upatch-policy.dark.large.png",
-		"new-upatch-policy.dark.mobile.png",
-		"new-upatch-policy.dark.tablet.png",
-		"new-upatch-policy.light.desktop.png",
-		"new-upatch-policy.light.large.png",
-		"new-upatch-policy.light.mobile.png",
-		"new-upatch-policy.light.tablet.png",
-		"pin-upatch-registry.dark.desktop.png",
-		"pin-upatch-registry.dark.large.png",
-		"pin-upatch-registry.dark.mobile.png",
-		"pin-upatch-registry.dark.tablet.png",
-		"pin-upatch-registry.light.desktop.png",
-		"pin-upatch-registry.light.large.png",
-		"pin-upatch-registry.light.mobile.png",
-		"pin-upatch-registry.light.tablet.png",
 		"projects.dark.desktop.png",
 		"projects.dark.large.png",
 		"projects.dark.mobile.png",
@@ -863,9 +863,9 @@
 		},
 		{
 			"name": "first-steps",
-			"title": "A person's workspaces on their first visit, with their setup ahead",
-			"area": "workspaces",
-			"route": "/workspaces/",
+			"title": "A person's first steps, on their first visit",
+			"area": "everywhere",
+			"route": "/",
 			"kind": "page"
 		},
 		{
@@ -1359,24 +1359,24 @@
 			"kind": "page"
 		},
 		{
-			"name": "admin-upatches",
-			"title": "Upatches",
+			"name": "admin-kernel",
+			"title": "Kernel protection",
 			"area": "admin",
-			"route": "/admin/upatches",
+			"route": "/admin/kernel",
 			"kind": "page"
 		},
 		{
-			"name": "new-upatch-policy",
-			"title": "Make an upatch policy",
+			"name": "new-kernel-policy",
+			"title": "Make a kernel policy",
 			"area": "admin",
-			"route": "/admin/upatches",
+			"route": "/admin/kernel",
 			"kind": "page"
 		},
 		{
-			"name": "pin-upatch-registry",
-			"title": "Pin a publisher's registry",
+			"name": "new-publisher",
+			"title": "Add a publisher of rules",
 			"area": "admin",
-			"route": "/admin/upatches/registries/new",
+			"route": "/admin/kernel/publishers/new",
 			"kind": "page"
 		},
 		{
@@ -1508,8 +1508,8 @@
 	],
 	"exempt": [
 		{
-			"what": "/admin/upatches/registries/$id",
-			"reason": "pin-upatch-registry's form over a registry there is, and one is pinned with an administrator's passkey, which no browser of this suite has"
+			"what": "/admin/kernel/publishers/$id",
+			"reason": "new-publisher's form over a publisher there is, and one is made with an administrator's passkey, which no browser of this suite has"
 		},
 		{
 			"what": "/settings/keys",
@@ -1585,7 +1585,7 @@
 		},
 		{
 			"what": "/agents/new",
-			"reason": "sends the person on to the project a task is written on, and draws nothing of its own"
+			"reason": "sends the person on to Agents, and draws nothing of its own"
 		},
 		{
 			"what": "/projects/$id",
